@@ -326,6 +326,10 @@ Rashad is an AI engineer, entrepreneur, and educator who has been building with 
 - **UTP Expert Panelist** - Appointed (2025)
 - **AI Resident** - 500 Global
 - **Research Publication** - Co-authored with MIT, presented at ASME IDETC/CIE 2021
+- **Gold Award, International Symposium on Innovative Engineering (ISIE) 2021** - UTP + Japan's KOSEN colleges, 21–22 Dec 2021; FYP paper "Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis", co-authored with supervisor Dr Eric Ho Tatt Wei. Certificate: /awards/isie-2021-gold-certificate.webp. Proceedings (UTP Press) not yet verified, so call it a symposium/conference paper, never peer-reviewed or a journal article.
+- **Gold Final Year Project Award** - Computer Engineering, UTP (2021); presented at the VC's Award Ceremony, 6 Jan 2022
+- **FYP Bronze Award, SEDEX 47** - UTP's university-wide Science & Engineering Design Exhibition (Oct 2021)
+- **Team Chess Gold** - International Student Sports Carnival, representing UTP (Foundation year)
 - **Featured in Robot Design Handbook** - IIUM Press, Robocon Malaysia 2019
 
 ---
