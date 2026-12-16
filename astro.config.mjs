@@ -24,7 +24,7 @@ export default defineConfig({
             expiration: 60,
             // ISR caches by path and drops the query string, so any route whose
             // behaviour depends on query params must bypass it.
-            exclude: ['/api/whatsapp/webhook'],
+            exclude: ['/api/whatsapp/webhook', '/api/refs/seen'],
         }
     }),
     redirects: {
@@ -44,7 +44,7 @@ export default defineConfig({
         react(),
         mdx(),
         sitemap({
-            filter: (page) => !page.includes('/admin/'),
+            filter: (page) => !page.includes('/admin/') && !page.includes('/refs/'),
         }),
     ],
     markdown: {
