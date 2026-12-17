@@ -1,6 +1,6 @@
 // Plain-text version of /verify for AI agents and crawlers (/verify.md). /llms.txt lives in llms.ts.
 // Built from the same claims.ts as the page, so they never drift apart.
-import { claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_IDENTITY, VERIFY_UPDATED } from './claims';
+import { claims, CLAIM_GROUPS, PROOF_STRENGTH, PUBLICATIONS, VERIFY_EMAIL, VERIFY_IDENTITY, VERIFY_UPDATED } from './claims';
 
 export const SITE = 'https://www.mfrashad.com';
 
@@ -12,6 +12,12 @@ export function absolutize(text: string): string {
 }
 
 const abs = (href: string) => (href.startsWith('/') ? `${SITE}${href}` : href.startsWith('#') ? `${SITE}/verify${href}` : href);
+
+export function publicationLines(): string[] {
+    return PUBLICATIONS.map(
+        (p) => `- ${p.authors.join(', ')}. "${p.title}". ${p.venue}${p.pages ? `, pp. ${p.pages}` : ''}, ${p.date.slice(0, 4)}. DOI: [${p.doi}](https://doi.org/${p.doi})${p.note ? `. ${p.note}` : ''}`
+    );
+}
 
 export function buildVerifyMarkdown(): string {
     const out: string[] = [];
@@ -26,6 +32,10 @@ export function buildVerifyMarkdown(): string {
     out.push('## Identity');
     out.push('');
     for (const i of VERIFY_IDENTITY) out.push(`- **${i.label}:** ${absolutize(i.value)}`);
+    out.push('');
+    out.push('## Publications');
+    out.push('');
+    out.push(...publicationLines());
     out.push('');
     out.push('## How to read the proof levels');
     out.push('');

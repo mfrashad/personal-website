@@ -73,6 +73,29 @@ export const VERIFY_IDENTITY: { label: string; value: string }[] = [
     { label: 'Press', value: 'Bernama, The Star, The Borneo Post, Kosmo, Hankyoreh and more, all linked on [Mentions](/mentions)' },
 ];
 
+// Papers, with DOIs, for the /verify JSON-LD, verify.md and llms.txt (so search engines and agents can match them to me).
+export const PUBLICATIONS: { title: string; authors: string[]; venue: string; pages?: string; date: string; doi: string; url?: string; note?: string }[] = [
+    {
+        title: 'CreativeGAN: Editing Generative Adversarial Networks for Creative Design Synthesis',
+        authors: ['Amin Heyrani Nobari', 'Muhammad Fathy Rashad', 'Faez Ahmed'],
+        venue: 'Proceedings of the ASME 2021 International Design Engineering Technical Conferences and Computers and Information in Engineering Conference (IDETC-CIE 2021)',
+        date: '2021-08',
+        doi: '10.1115/DETC2021-68103',
+        url: 'https://arxiv.org/abs/2103.06242',
+        note: 'With the MIT DeCoDE Lab.',
+    },
+    {
+        title: 'Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis',
+        authors: ['Muhammad Fathy Rashad', 'Ho Tatt Wei'],
+        venue: 'Proceedings of the International Symposium on Innovative Engineering 2021 (ISIE 2021), UTP Press',
+        pages: '100-106',
+        date: '2021-12-21',
+        doi: '10.5281/zenodo.25332332',
+        url: 'https://zenodo.org/records/25332332',
+        note: 'Gold Award at ISIE 2021. Based on the final-year project, with the supervisor as co-author.',
+    },
+];
+
 export const claims: Claim[] = [
     {
         id: 'hacking-at-11',

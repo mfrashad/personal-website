@@ -7,7 +7,7 @@ import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
 import { marked } from 'marked';
-import { claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_UPDATED, VERIFY_IDENTITY, type ProofStrength } from '@data/claims';
+import { PUBLICATIONS, claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_UPDATED, VERIFY_IDENTITY, type ProofStrength } from '@data/claims';
 
 const md = (s: string) => marked.parseInline(s) as string;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -37,6 +37,7 @@ const verifySchema = {
     dateModified: new Date(`${VERIFY_UPDATED} 12:00 UTC`).toISOString().slice(0, 10),
     mainEntity: {
         '@type': 'Person',
+        '@id': `${SITE}/#person`,
         name: 'Muhammad Fathy Rashad',
         alternateName: ['Rashad', 'Fathy Rashad', 'mfrashad', 'Rashadventure'],
         url: SITE,
@@ -53,6 +54,19 @@ const verifySchema = {
         text: plainText(c.tooltip),
     })),
 };
+const papersSchema = PUBLICATIONS.map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline: p.title,
+    name: p.title,
+    author: p.authors.map((a) => (a === 'Muhammad Fathy Rashad' ? { '@type': 'Person', '@id': `${SITE}/#person`, name: a } : { '@type': 'Person', name: a })),
+    datePublished: p.date,
+    isPartOf: { '@type': 'PublicationVolume', name: p.venue },
+    ...(p.pages ? { pagination: p.pages } : {}),
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi },
+    sameAs: [`https://doi.org/${p.doi}`, ...(p.url ? [p.url] : [])],
+    url: `https://doi.org/${p.doi}`,
+}));
 ---
 
 <Layout
@@ -62,6 +76,7 @@ const verifySchema = {
     <Fragment slot="head">
         <link rel="alternate" type="text/markdown" title="Verify my claims (Markdown)" href="/verify.md" />
         <script type="application/ld+json" set:html={JSON.stringify(verifySchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(papersSchema)} />
     </Fragment>
     <Grid>
         <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">

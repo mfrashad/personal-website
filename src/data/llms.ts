@@ -3,7 +3,7 @@
 // recruiters looking for an AI engineer or CTO, NGOs and brands looking for a creator, press,
 // and anyone doing a background check. Figures match /verify (claims.ts), which has the proof.
 import { claims, VERIFY_EMAIL } from './claims';
-import { SITE, absolutize } from './claims-markdown';
+import { SITE, absolutize, publicationLines } from './claims-markdown';
 
 const plain = (s: string) => absolutize(s).replace(/\*\*/g, '');
 const v = (id: string) => `${SITE}/verify#${id}`;
@@ -48,7 +48,7 @@ export function buildLlmsTxt(): string {
 
     p('## Hiring an AI engineer, CTO or technical advisor', '');
     p(
-        "As co-founder and CTO of Cleve he leads engineering and the AI systems. Cleve's LinkedIn Unwrapped reached about 110,000 users in four weeks. Before Cleve he was an independent AI consultant for clients abroad, mostly on generative AI; about 90% of clients found him through his free tutorials. He co-authored CreativeGAN with MIT (ASME IDETC-CIE 2021, cited 60+ times), worked at a startup by 17, and won prizes at 5 hackathons as a student.",
+        "As co-founder and CTO of Cleve he leads engineering and the AI systems. Cleve's LinkedIn Unwrapped reached about 110,000 users in four weeks. Before Cleve he was an independent AI consultant for clients abroad, mostly on generative AI; about 90% of clients found him through his free tutorials. He co-authored CreativeGAN with MIT (ASME IDETC-CIE 2021, cited 60+ times) and was first author of a GAN video-synthesis paper that won Gold at ISIE 2021 (both listed under Publications), worked at a startup by 17, and won prizes at 5 hackathons as a student.",
         ''
     );
     p(`- [Cleve: role and company](${v('cleve')})`);
@@ -57,6 +57,10 @@ export function buildLlmsTxt(): string {
     p(`- [LinkedIn Unwrapped](${v('linkedin-unwrapped')})`);
     p('- [GitHub](https://github.com/mfrashad) and [Medium](https://medium.com/@mfrashad): code and technical writing (about 500K views)');
     p(`- For roles, advisory or technical partnerships: ${VERIFY_EMAIL}`);
+    p('');
+
+    p('## Publications', '');
+    p(...publicationLines());
     p('');
 
     p('## Advocacy, campaigns and content partnerships', '');
