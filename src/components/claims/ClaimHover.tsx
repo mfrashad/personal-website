@@ -35,7 +35,7 @@ interface Props {
 
 export default function ClaimHover({ claim, children }: Props) {
     const [open, setOpen] = useState(false);
-    const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
+    const [pos, setPos] = useState<{ top: number; left: number; width: number; above: boolean } | null>(null);
     const triggerRef = useRef<HTMLSpanElement>(null);
     const cardRef = useRef<HTMLDivElement>(null);
     const timer = useRef<number | undefined>(undefined);
@@ -67,8 +67,9 @@ export default function ClaimHover({ claim, children }: Props) {
         const cardH = cardRef.current?.offsetHeight ?? 0;
         const last = rects[rects.length - 1] ?? r;
         let top = last.bottom + GAP;
-        if (cardH && top + cardH > vh - EDGE && r.top - GAP - cardH > EDGE) top = r.top - GAP - cardH;
-        setPos({ top, left, width });
+        const above = !!cardH && top + cardH > vh - EDGE && r.top - GAP - cardH > EDGE;
+        if (above) top = r.top - GAP - cardH;
+        setPos({ top, left, width, above });
     }, []);
 
     useLayoutEffect(() => {
@@ -112,6 +113,21 @@ export default function ClaimHover({ claim, children }: Props) {
     useEffect(() => () => clear(), []);
 
     const href = `/verify#${claim.id}`;
+    const figure = (spacing: string) =>
+        claim.image && (
+            <figure className={spacing}>
+                <img
+                    src={claim.image.src}
+                    alt={claim.image.alt}
+                    loading="lazy"
+                    onLoad={place}
+                    className="w-full max-h-40 object-cover object-top rounded-md border border-neutral-200 dark:border-neutral-700"
+                />
+                {claim.image.caption && (
+                    <figcaption className="mt-1 text-[11px] leading-snug text-content-muted">{claim.image.caption}</figcaption>
+                )}
+            </figure>
+        );
 
     return (
         <>
@@ -194,21 +210,10 @@ export default function ClaimHover({ claim, children }: Props) {
                             )}
                             <span className="font-semibold text-[15px] leading-tight text-content-headings">{claim.title}</span>
                         </div>
+                        {/* The text sits next to the phrase: below it, text then image; above it, image then text. */}
+                        {pos?.above && figure('mb-2.5')}
                         <p className="text-[14px] leading-relaxed text-content-body">{renderRich(claim.tooltip)}</p>
-                        {claim.image && (
-                            <figure className="mt-2.5 mb-0">
-                                <img
-                                    src={claim.image.src}
-                                    alt={claim.image.alt}
-                                    loading="lazy"
-                                    onLoad={place}
-                                    className="w-full max-h-40 object-cover object-top rounded-md border border-neutral-200 dark:border-neutral-700"
-                                />
-                                {claim.image.caption && (
-                                    <figcaption className="mt-1 text-[11px] leading-snug text-content-muted">{claim.image.caption}</figcaption>
-                                )}
-                            </figure>
-                        )}
+                        {!pos?.above && figure('mt-2.5')}
                         <div className="mt-3 pt-2.5 border-t border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-3">
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-content-muted">
                                 <span className={`w-1.5 h-1.5 rounded-full ${STRENGTH_DOT[claim.strength]}`} />
