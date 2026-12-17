@@ -1111,10 +1111,10 @@ export const metrics: Metric[] = [
     {
         id: 'papers-published',
         label: 'Research Papers',
-        value: 1,
+        value: 2,
         unit: 'papers',
         tags: ['research', 'academic'],
-        note: 'CreativeGAN, with MIT',
+        note: 'CreativeGAN with MIT, plus a first-author paper at ISIE 2021',
         claimId: 'mit-research'
     },
     {

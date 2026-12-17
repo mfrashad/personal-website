@@ -190,6 +190,7 @@ export const claims: Claim[] = [
             'I was writing AI tutorials on Medium to learn in public. On 25 Sep 2020, Towards Data Science published my article "Generating Novel Content without Dataset". Two days later, Prof. Faez Ahmed from MIT emailed me about it and invited me to a call.',
             'He gave me his lab\'s bicycle design dataset and one goal: generate novel bike designs. I sent back my first results ten days later. For the next eight months I joined the lab meetings across a 12-hour time difference, trained the generative, segmentation and novelty-detection models, ran the experiments on MIT SuperCloud and made the figures, alongside my final year and an internship.',
             'The work became "CreativeGAN: Editing Generative Adversarial Networks for Creative Design Synthesis", published at ASME IDETC-CIE 2021, with me as second author. I released the code and a demo notebook on GitHub.',
+            'It\'s my first paper but not my only one. Later in 2021 my final-year project, on editing and generating videos with GANs, became a paper with my supervisor Dr Ho Tatt Wei, with me as first author: "Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis", in the proceedings of the International Symposium on Innovative Engineering 2021 (UTP Press, pp. 100–106). It won a Gold Award there (see [valedictorian](#valedictorian)).',
         ],
         proof: [
             { label: 'arXiv: 2103.06242', href: 'https://arxiv.org/abs/2103.06242' },
@@ -198,6 +199,7 @@ export const claims: Claim[] = [
             { label: 'Code on GitHub (my account)', href: 'https://github.com/mfrashad/creativegan' },
             { label: 'The article that started it (Towards Data Science, 25 Sep 2020)', href: 'https://medium.com/data-science/generating-novel-content-without-dataset-544107da4cc8' },
             { label: 'Citations on Semantic Scholar', href: 'https://www.semanticscholar.org/paper/998e84f59f9774348a8826b5ff39ab7d89a38be3' },
+            { label: 'My second paper, first author: ISIE 2021 proceedings, pp. 100–106', href: 'https://heyzine.com/flip-book/2928a5fd83.html#page/130' },
             { label: 'Bernama (Sep 2021)', href: 'https://www.bernama.com/en/general/news.php?id=2008546' },
         ],
         gallery: [
