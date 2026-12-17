@@ -38,8 +38,15 @@ const personSchema = {
         "https://tiktok.com/@rashadventure",
         "https://instagram.com/rashadventure",
         "https://github.com/mfrashad",
-        "https://linkedin.com/in/mfrashad"
+        "https://linkedin.com/in/mfathyrashad",
+        "https://medium.com/@mfrashad"
     ],
+    // Points crawlers and AI agents at the sourced, up-to-date version of every claim.
+    "subjectOf": {
+        "@type": "WebPage",
+        "name": "Verify my claims",
+        "url": "https://www.mfrashad.com/verify"
+    },
     "jobTitle": "AI Engineer",
     "description": adjustedDescription,
     "worksFor": {
@@ -92,6 +99,8 @@ const personSchema = {
         />
         <ViewTransitions />
         <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <slot name="head" />
         <script>
             import posthog from 'posthog-js';
 

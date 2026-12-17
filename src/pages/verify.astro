@@ -7,7 +7,7 @@ import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
 import { marked } from 'marked';
-import { claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_UPDATED, type ProofStrength } from '@data/claims';
+import { claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_UPDATED, VERIFY_IDENTITY, type ProofStrength } from '@data/claims';
 
 const md = (s: string) => marked.parseInline(s) as string;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -24,21 +24,45 @@ const badge: Record<ProofStrength, string> = {
 };
 const counts = (Object.keys(PROOF_STRENGTH) as ProofStrength[]).map((k) => ({ k, n: claims.filter((c) => c.strength === k).length }));
 
-const identity: { label: string; value: string }[] = [
-    { label: 'Full name', value: 'Muhammad Fathy Rashad' },
-    { label: 'Goes by', value: 'Rashad, or Fathy (at university)' },
-    { label: 'Born', value: 'April 2001. Every age on this site counts from that. Passport on request.' },
-    { label: 'Nationality', value: 'Indonesian citizen, Malaysian permanent resident' },
-    { label: 'Based in', value: 'Kuala Lumpur, Malaysia' },
-    { label: 'Profiles', value: '[LinkedIn](https://linkedin.com/in/mfathyrashad) · [GitHub](https://github.com/mfrashad) · [Instagram](https://www.instagram.com/rashadventure/) · [TikTok](https://www.tiktok.com/@rashadventure) · [X](https://twitter.com/rashadventure)' },
-    { label: 'Press', value: 'Bernama, The Star, The Borneo Post, Kosmo, Hankyoreh and more, all linked on [Mentions](/mentions)' },
-];
+const identity = VERIFY_IDENTITY;
+
+// Structured data so search engines and AI agents can read the page as a profile with a list of claims.
+const SITE = 'https://www.mfrashad.com';
+const plainText = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const verifySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: 'Verify my claims: Muhammad Fathy Rashad',
+    url: `${SITE}/verify`,
+    dateModified: new Date(`${VERIFY_UPDATED} 12:00 UTC`).toISOString().slice(0, 10),
+    mainEntity: {
+        '@type': 'Person',
+        name: 'Muhammad Fathy Rashad',
+        alternateName: ['Rashad', 'Fathy Rashad', 'mfrashad', 'Rashadventure'],
+        url: SITE,
+        nationality: 'Indonesia',
+        homeLocation: { '@type': 'Place', name: 'Kuala Lumpur, Malaysia' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universiti Teknologi PETRONAS' },
+        worksFor: { '@type': 'Organization', name: 'Cleve', url: 'https://cleve.ai' },
+        sameAs: ['https://linkedin.com/in/mfathyrashad', 'https://github.com/mfrashad', 'https://www.instagram.com/rashadventure/', 'https://www.tiktok.com/@rashadventure', 'https://medium.com/@mfrashad'],
+    },
+    hasPart: claims.map((c) => ({
+        '@type': 'Claim',
+        name: c.title,
+        url: `${SITE}/verify#${c.id}`,
+        text: plainText(c.tooltip),
+    })),
+};
 ---
 
 <Layout
     title="Verify my claims"
     description="Due diligence on Rashad (Muhammad Fathy Rashad): every claim in his bio, the story behind it, and public proof you can check yourself."
 >
+    <Fragment slot="head">
+        <link rel="alternate" type="text/markdown" title="Verify my claims (Markdown)" href="/verify.md" />
+        <script type="application/ld+json" set:html={JSON.stringify(verifySchema)} />
+    </Fragment>
     <Grid>
         <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
             <div class="mx-auto w-full max-w-[760px]">

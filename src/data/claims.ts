@@ -60,6 +60,17 @@ export const CLAIM_GROUPS: { id: ClaimGroup; title: string; intro: string }[] = 
 export const VERIFY_EMAIL = 'hi@rashadventure.com';
 export const VERIFY_UPDATED = '17 Dec 2026';
 
+// Identity block at the top of /verify (and of /verify.md and /llms.txt for AI agents).
+export const VERIFY_IDENTITY: { label: string; value: string }[] = [
+    { label: 'Full name', value: 'Muhammad Fathy Rashad' },
+    { label: 'Goes by', value: 'Rashad, or Fathy (at university)' },
+    { label: 'Born', value: 'April 2001. Every age on this site counts from that. Passport on request.' },
+    { label: 'Nationality', value: 'Indonesian citizen, Malaysian permanent resident' },
+    { label: 'Based in', value: 'Kuala Lumpur, Malaysia' },
+    { label: 'Profiles', value: '[LinkedIn](https://linkedin.com/in/mfathyrashad) · [GitHub](https://github.com/mfrashad) · [Instagram](https://www.instagram.com/rashadventure/) · [TikTok](https://www.tiktok.com/@rashadventure) · [X](https://twitter.com/rashadventure)' },
+    { label: 'Press', value: 'Bernama, The Star, The Borneo Post, Kosmo, Hankyoreh and more, all linked on [Mentions](/mentions)' },
+];
+
 export const claims: Claim[] = [
     {
         id: 'hacking-at-11',
