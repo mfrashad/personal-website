@@ -13,15 +13,16 @@ interface MediaMentionListProps {
     mentions: MediaMention[];
 }
 
-const mediaLogos = [
-    { name: 'Kosmo', logo: '/media/logo/Kosmo!_logo_2020.webp' },
-    { name: 'BERNAMA', logo: '/media/logo/bernama.webp' },
-    { name: 'The Borneo Post', logo: '/media/logo/borneopost.webp' },
-    { name: 'Era FM', logo: '/media/logo/erafm.webp' },
-    { name: 'Sin Chew', logo: '/media/logo/sinchew.webp' },
-    { name: 'The Star', logo: '/media/logo/thestar.webp' },
-    { name: 'TV1', logo: '/media/logo/tv1.webp' },
-    { name: 'UTP', logo: '/media/logo/utp.webp' },
+// Each logo links to the piece it stands for: `pub` matches a mention's publication; `href` overrides it.
+const mediaLogos: { name: string; logo: string; pub?: string; href?: string }[] = [
+    { name: 'Kosmo', logo: '/media/logo/Kosmo!_logo_2020.webp', pub: 'Kosmo' },
+    { name: 'BERNAMA', logo: '/media/logo/bernama.webp', pub: 'BERNAMA' },
+    { name: 'The Borneo Post', logo: '/media/logo/borneopost.webp', pub: 'The Borneo Post' },
+    { name: 'Era FM', logo: '/media/logo/erafm.webp', pub: 'Era.fm Radio' },
+    { name: 'Sin Chew', logo: '/media/logo/sinchew.webp', href: '/media/sinchew.jpg' },
+    { name: 'The Star', logo: '/media/logo/thestar.webp', pub: 'The Star' },
+    { name: 'TV1', logo: '/media/logo/tv1.webp', href: '/speaking/rtm-tv1-interview-2025' },
+    { name: 'UTP', logo: '/media/logo/utp.webp', pub: 'UTP' },
 ];
 
 export default function MediaMentionList({ mentions }: MediaMentionListProps) {
@@ -30,6 +31,11 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
 
     // Duplicate logos for seamless infinite scroll
     const duplicatedLogos = [...mediaLogos, ...mediaLogos];
+    const logoHref = (media: (typeof mediaLogos)[number]) => {
+        if (media.href) return media.href;
+        const url = mentions.find((m) => m.publication === media.pub)?.url;
+        return url && url !== '#' ? url : '/mentions';
+    };
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -101,8 +107,14 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
                 {/* Scrolling container */}
                 <div className="flex animate-infinite-scroll hover:[animation-play-state:paused]">
                     {duplicatedLogos.map((media, index) => (
-                        <div
+                        <a
                             key={`${media.name}-${index}`}
+                            href={logoHref(media)}
+                            target={logoHref(media).startsWith('http') ? '_blank' : undefined}
+                            rel="noopener noreferrer"
+                            aria-label={`${media.name} coverage`}
+                            aria-hidden={index >= mediaLogos.length ? true : undefined}
+                            tabIndex={index >= mediaLogos.length ? -1 : undefined}
                             className="flex-shrink-0 mx-8 flex items-center justify-center"
                             style={{ minWidth: '200px' }}
                         >
@@ -119,7 +131,7 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
                                     target.parentElement?.appendChild(textDiv);
                                 }}
                             />
-                        </div>
+                        </a>
                     ))}
                 </div>
             </div>

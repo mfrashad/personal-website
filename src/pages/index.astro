@@ -205,7 +205,7 @@ const categoryLabels = Object.fromEntries(
 import BookSection from '@components/books/BookSection.astro';
 ---
 
-<Layout title="Rashad | AI Engineer, Entrepreneur, Speaker" showLoader={false}>
+<Layout title="Muhammad Fathy Rashad (Rashad) | AI Engineer, Entrepreneur, Speaker" showLoader={false}>
     <!-- Global Animation Provider (cursor, particles, easter eggs) -->
     <AnimationProvider client:idle />
 
@@ -379,7 +379,7 @@ import BookSection from '@components/books/BookSection.astro';
             </SectionContent>
             <Grid>
                 <GridBox desktopFull>
-                    <StatsGrid metrics={metrics} client:visible />
+                    <StatsGrid metrics={metrics} client:visible={{ rootMargin: '400px' }} />
                 </GridBox>
             </Grid>
         </section>

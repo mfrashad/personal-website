@@ -213,7 +213,7 @@ export const hackathonEngagements: HackathonEngagement[] = [
         event: 'DSC Kita Hack 2020',
         organizer: 'DSC Malaysia & Google Developers',
         role: 'participant',
-        result: 'Winner',
+        result: 'Winner (top 3 team)',
         description: 'Developed Food Aid Management system to ease food distribution process and prevent corruption, fraud and food hoarding.',
         topics: ['Social Impact', 'Technology'],
     },

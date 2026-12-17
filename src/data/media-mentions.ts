@@ -14,13 +14,13 @@ export const mediaMentions: MediaMention[] = [
         publication: 'Era.fm Radio',
         url: 'https://www.instagram.com/reel/DP1KFOJkZjs/',
         type: 'radio',
-        date: '2024-11-03',
+        date: '2025-10-15',
     },
     {
         title: 'Dahulu pelajar UTP termuda, kini pengasas syarikat AI',
         publication: 'Kosmo',
-        date: '2024-11-01',
-        url: 'https://www.kosmo.com.my/2024/10/01/dahulu-pelajar-utp-termuda-kini-pengasas-syarikat-ai/',
+        date: '2025-10-01',
+        url: 'https://www.kosmo.com.my/2025/10/01/dahulu-pelajar-utp-termuda-kini-pengasas-syarikat-ai/',
         type: 'newspaper',
         image: '/media/kosmo.png'
     },
@@ -58,7 +58,7 @@ export const mediaMentions: MediaMention[] = [
         title: 'UTP學生姆哈末法迪國際工程^支術會議發表論文',
         publication: 'Sin Chew Media Corporation',
         date: '2021-10-17',
-        url: '#',
+        url: '/media/sinchew.jpg',
         type: 'article',
         image: '/media/sinchew.jpg'
     },

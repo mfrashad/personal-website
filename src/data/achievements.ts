@@ -19,6 +19,12 @@ export interface Metric {
     maxValue?: number;
     unit: string;
     tags: string[];
+    // Show "30+" rather than "30".
+    plus?: boolean;
+    // One short line under the number that says what it counts (so different numbers on the site don't look like they disagree).
+    note?: string;
+    // Claim in src/data/claims.ts whose hover card explains the number and links to /verify.
+    claimId?: string;
 }
 
 export const achievements: Achievement[] = [
@@ -1107,55 +1113,74 @@ export const metrics: Metric[] = [
         label: 'Research Papers',
         value: 1,
         unit: 'papers',
-        tags: ['research', 'academic']
+        tags: ['research', 'academic'],
+        note: 'CreativeGAN, with MIT',
+        claimId: 'mit-research'
     },
     {
         id: 'talks-given',
         label: 'Public Talks',
-        value: 20,
+        value: 30,
+        plus: true,
         unit: 'talks',
-        tags: ['speaking', 'community']
+        tags: ['speaking', 'community'],
+        claimId: 'talks'
     },
     {
         id: 'hackathons-won',
         label: 'Hackathons Won',
         value: 5,
         unit: 'wins',
-        tags: ['hackathon', 'competition']
+        tags: ['hackathon', 'competition'],
+        note: 'Prizes and top-3 finishes',
+        claimId: 'hackathons'
     },
     {
         id: 'hackathons-judged',
         label: 'Hackathons Judged',
         value: 15,
+        plus: true,
         unit: 'events',
-        tags: ['hackathon', 'mentorship']
+        tags: ['hackathon', 'mentorship'],
+        note: 'Judged or mentored',
+        claimId: 'hackathons'
     },
     {
         id: 'companies-founded',
-        label: 'Companies Founded',
+        label: 'Ventures Started',
         value: 2,
-        unit: 'companies',
-        tags: ['entrepreneurship']
+        unit: 'ventures',
+        tags: ['entrepreneurship'],
+        note: 'Cleve + my AI consulting',
+        claimId: 'cleve'
     },
     {
         id: 'users-impacted',
         label: 'Users Impacted',
         value: 100000,
+        plus: true,
         unit: 'users',
-        tags: ['impact']
+        tags: ['impact'],
+        note: 'LinkedIn Unwrapped; Cleve app: 40K',
+        claimId: 'users'
     },
     {
         id: 'social-followers',
         label: 'Social Media Followers',
         value: 40000,
         unit: 'followers',
-        tags: ['content', 'social-media']
+        tags: ['content', 'social-media'],
+        note: 'All socials; 30K on TikTok + IG',
+        claimId: 'audience'
     },
     {
         id: 'content-views',
         label: 'Content Views',
         value: 10000000,
+        plus: true,
         unit: 'views',
-        tags: ['content', 'social-media']
+        tags: ['content', 'social-media'],
+        note: 'Across all my videos',
+        claimId: 'audience'
     }
 ];

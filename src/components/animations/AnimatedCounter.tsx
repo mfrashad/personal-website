@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
 interface AnimatedCounterProps {
@@ -66,15 +66,32 @@ function formatWithSuffix(value: number, suffix: string, prefix: string): string
 
 export default function AnimatedCounter({ value, duration = 2000, className = '' }: AnimatedCounterProps) {
     const { numericValue, suffix, prefix } = parseAbbreviatedValue(value);
-    const [count, setCount] = useState(0);
+    // Start at the real number so the server-rendered HTML (what search engines, AI agents and
+    // no-JS readers see) shows it, not "0". The count-up only runs if the counter is still
+    // off-screen when it hydrates; one already on screen keeps its number rather than flashing to 0.
+    const [count, setCount] = useState(numericValue);
     const { ref, inView } = useInView({
         threshold: 0.3,
         triggerOnce: true
     });
+    const spanRef = useRef<HTMLSpanElement | null>(null);
     const hasAnimated = useRef(false);
+    const shouldAnimate = useRef(false);
+
+    useLayoutEffect(() => {
+        const el = spanRef.current;
+        if (!el) return;
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const r = el.getBoundingClientRect();
+        const onScreen = r.top < window.innerHeight && r.bottom > 0;
+        if (!reduced && !onScreen) {
+            shouldAnimate.current = true;
+            setCount(0);
+        }
+    }, []);
 
     useEffect(() => {
-        if (inView && !hasAnimated.current) {
+        if (inView && shouldAnimate.current && !hasAnimated.current) {
             hasAnimated.current = true;
             let startTime: number | null = null;
 
@@ -100,7 +117,13 @@ export default function AnimatedCounter({ value, duration = 2000, className = ''
     }, [inView, numericValue, duration]);
 
     return (
-        <span ref={ref} className={className}>
+        <span
+            ref={(el) => {
+                spanRef.current = el;
+                ref(el);
+            }}
+            className={className}
+        >
             {formatWithSuffix(count, suffix, prefix)}
         </span>
     );

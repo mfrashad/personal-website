@@ -1023,7 +1023,7 @@ export const skills: Skill[] = [
         xp: 'hobbyist',
         amount: 100,
         image: '/skill-images/content-creation.webp',
-        description: 'Est. 200+ posts, 300+ hours. 27K followers, 9M+ views.',
+        description: 'Est. 200+ posts, 300+ hours. 40K followers across socials (30K on TikTok + Instagram), 10M+ views.',
     },
 
     {
@@ -1058,7 +1058,7 @@ export const skills: Skill[] = [
         tags: ['Social'],
         xp: 'hobbyist',
         image: '/skill-images/public-speaking.webp',
-        description: 'Valedictorian. 20+ talks. Paid speaker. Government, universities, conferences.',
+        description: 'Valedictorian. 30+ talks. Paid speaker. Government, universities, conferences.',
     },
 
 

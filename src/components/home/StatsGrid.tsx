@@ -14,6 +14,8 @@ import confetti from 'canvas-confetti';
 
 import type { Metric } from '@data/achievements';
 import AnimatedCounter from '@components/animations/AnimatedCounter';
+import ClaimHover from '@components/claims/ClaimHover';
+import { hoverClaimsById } from '@data/claims';
 
 interface StatsGridProps {
     metrics: Metric[];
@@ -55,6 +57,8 @@ export default function StatsGrid({ metrics }: StatsGridProps) {
     const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
     const handleCardClick = (e: React.MouseEvent, metricId: string) => {
+        // A tap on the label opens its context card; don't also navigate or throw confetti.
+        if ((e.target as HTMLElement).closest('.claim-hover-trigger')) return;
         const link = metricLinkMap[metricId];
         if (link) {
             window.location.href = link;
@@ -141,17 +145,26 @@ export default function StatsGrid({ metrics }: StatsGridProps) {
                                             </motion.div>
                                         )}
                                         <h4 className="font-semibold text-neutral-900 text-[10px] md:text-sm leading-tight">
-                                            {metric.label}
+                                            {metric.claimId && hoverClaimsById[metric.claimId] ? (
+                                                <ClaimHover claim={hoverClaimsById[metric.claimId]}>{metric.label}</ClaimHover>
+                                            ) : (
+                                                metric.label
+                                            )}
                                         </h4>
                                     </div>
                                     <div className="text-xl md:text-3xl font-bold text-blue-600 mb-1">
                                         <AnimatedCounter value={formatNumber(metric.value)} />
+                                        {metric.plus && <span className="text-[0.6em] align-top">+</span>}
                                         {hasMax && (
                                             <span className="text-sm text-neutral-500 font-normal">
                                                 {' / '}{formatNumber(metric.maxValue!)}
                                             </span>
                                         )}
                                     </div>
+
+                                    {metric.note && (
+                                        <p className="text-[9px] md:text-xs leading-snug text-neutral-500">{metric.note}</p>
+                                    )}
 
                                     {hasMax && (
                                         <div className="w-full bg-neutral-200 rounded-full h-2 overflow-hidden">

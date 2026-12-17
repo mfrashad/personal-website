@@ -113,7 +113,7 @@ export const projects: Props[] = [
     {
         bgColor: '#3d9970',
         title: 'Aide Glass',
-        description: 'Smart glasses that transcribe surrounding voices to text on the lens. Helps hearing impaired people communicate using Raspberry Pi and React Native. Won Chairman\'s Award in 42nd Science & Engineering Design Exhibition out of 160 teams.',
+        description: 'Smart glasses that transcribe surrounding voices to text on the lens. Helps hearing impaired people communicate using Raspberry Pi and React Native. Won Chairman\'s Award in 42nd Science & Engineering Design Exhibition out of 170 teams.',
         labels: ['Hardware', 'IoT', 'Raspberry Pi', 'Award Winner'],
         logo: AideGlassLogo,
         logoWidth: '5rem',
@@ -174,7 +174,6 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#ea4335',
-        href: 'https://dscutp.com',
         title: 'DSC UTP',
         description: 'Official website for Developer Student Clubs UTP, a Google Developers program for university students. Built with Jekyll.',
         labels: ['Jekyll', 'Google', 'Community'],
@@ -184,7 +183,6 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#2ecc71',
-        href: 'https://mfrashad.github.io/quote-generator/',
         title: 'Quote Generator',
         description: 'Random quote generator using vanilla JavaScript and API calls. Project for FreeCodeCamp certification.',
         labels: ['JavaScript', 'API'],
@@ -194,7 +192,6 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#9b59b6',
-        href: 'https://mfrashad-merchant-portal.herokuapp.com',
         title: 'Merchant Portal',
         description: 'Merchant management portal developed during Can You Hack It Hackathon 2018 for CashBear app using Rails and PostgreSQL.',
         labels: ['Hackathon', 'Rails', 'PostgreSQL'],
@@ -204,7 +201,6 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#e74c3c',
-        href: 'https://mfrashad-urlshortener.herokuapp.com/',
         title: 'URL Shortener',
         description: 'Microservice API that returns shortened URLs in JSON format. Built with Express.js, Node.js, and MongoDB.',
         labels: ['Node.js', 'MongoDB', 'API'],
@@ -214,7 +210,6 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#6441a5',
-        href: 'https://mfrashad.github.io/twitchtv-online-tracker/',
         title: 'TwitchTV Tracker',
         description: 'Online status tracker for Twitch streamers using TwitchTV JSON API. Project for FreeCodeCamp with jQuery.',
         labels: ['JavaScript', 'jQuery', 'API'],
@@ -235,35 +230,29 @@ export const projects: Props[] = [
     },
     {
         bgColor: '#16a085',
-        href: 'https://play.google.com/store/apps/details?id=com.utp.ioasis&hl=en',
         title: 'iOASIS',
         description: 'UTP library mobile app for searching books, managing borrowing periods, and scheduling appointments. Built with React Native.',
         labels: ['React Native', 'University App'],
         logo: IOASISLogo,
         logoWidth: '5rem',
-        customOpenString: 'View on Play Store',
         year: '2018'
     },
     {
         bgColor: '#27ae60',
-        href: 'https://play.google.com/store/apps/details?id=com.RashadProduction.Dot&hl=en',
         title: 'Dot Hit!',
-        description: '2D Android game developed with Unity3D. Published on Play Store.',
+        description: '2D Android game developed with Unity3D. Published on the Play Store in 2017 (no longer listed).',
         labels: ['Unity3D', 'C#', 'Game'],
         logo: DotHitLogo,
         logoWidth: '5rem',
-        customOpenString: 'Download Game',
         year: '2017'
     },
     {
         bgColor: '#c0392b',
-        href: 'https://play.google.com/store/apps/details?id=com.RashadProduction.CubeRunner&hl=en',
         title: 'Cube Runner',
-        description: '3D endless runner arcade game for Android. Built with Unity3D using design patterns. Reached 1K+ installs on Play Store.',
+        description: '3D endless runner arcade game for Android. Built with Unity3D using design patterns. Reached 1K+ installs on the Play Store (no longer listed).',
         labels: ['Unity3D', 'C#', 'Game', '1K+ Downloads'],
         logo: CubeRunnerLogo,
         logoWidth: '5rem',
-        customOpenString: 'Download Game',
         year: '2017'
     }
 ];

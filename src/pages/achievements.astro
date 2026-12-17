@@ -3,19 +3,14 @@ import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
 import SectionContent from '@components/SectionContent.astro';
-import AchievementGrid from '@components/home/AchievementGrid';
-import { achievements, metrics } from '@data/achievements';
-import { skills } from '@data/skills';
-
-const skillImages: Record<string, string> = {};
-for (const skill of skills) {
-    if (skill.image) skillImages[skill.id] = skill.image;
-}
+import StatsGrid from '@components/home/StatsGrid';
+import ClaimRef from '@components/claims/ClaimRef.astro';
+import { metrics } from '@data/achievements';
 ---
 
 <Layout
     title="Achievements | Fathy Rashad"
-    description="Fathy Rashad's achievements, milestones, and bucket list — from hacking at 11 to co-founding startups, speaking at 20+ events, and diving with sharks."
+    description="Fathy Rashad's awards and milestones: research with MIT, university awards, hackathon wins, 30+ talks, and co-founding Cleve."
 >
     <Grid classes="py-40">
         <GridBox desktopFull>
@@ -25,9 +20,9 @@ for (const skill of skills) {
                 </p>
             </SectionContent>
 
-            <!-- Stats (metrics only) -->
+            <!-- Stats: the same cards as the homepage, each with what it counts and a hover card to /verify -->
             <div class="mb-12">
-                <AchievementGrid achievements={achievements} metrics={metrics} showBadges={false} skillImages={skillImages} client:load />
+                <StatsGrid metrics={metrics} client:load />
             </div>
 
             <!-- Awards & Honors -->
@@ -40,7 +35,7 @@ for (const skill of skills) {
                         <li>
                             <span class="font-semibold text-content-headings">Gold Vice Chancellor Award</span>
                             <span class="text-content-muted text-xs ml-1">2021</span>
-                            <p class="text-xs text-content-muted mt-0.5">Overall excellence in grades, leadership, and achievements. Valedictorian.</p>
+                            <p class="text-xs text-content-muted mt-0.5">Overall excellence in grades, leadership, and achievements. <ClaimRef id="valedictorian">Valedictorian</ClaimRef>.</p>
                         </li>
                         <li>
                             <span class="font-semibold text-content-headings">Gold Final Year Project Award</span>
@@ -99,7 +94,7 @@ for (const skill of skills) {
                             <p class="text-xs text-content-muted mt-0.5">Major League Hacking Local Hack Day — PhotoSketch.</p>
                         </li>
                         <li>
-                            <span class="font-semibold text-content-headings">Winner — DSC Kita Hack</span>
+                            <span class="font-semibold text-content-headings">Winner (top 3 team) — DSC Kita Hack</span>
                             <span class="text-content-muted text-xs ml-1">2020</span>
                             <p class="text-xs text-content-muted mt-0.5">Google Developers — Food aid management system.</p>
                         </li>
@@ -142,13 +137,6 @@ for (const skill of skills) {
                 </div>
             </div>
 
-            <!-- Achievement Badges Wall -->
-            <h3 class="text-lg font-bold text-content-headings mb-2">Achievement Badges</h3>
-            <p class="text-sm text-content-muted mb-6">Fun AI-generated badges based on milestones throughout my journey.</p>
-
-            <div class="mb-12">
-                <AchievementGrid achievements={achievements} showMetrics={false} skillImages={skillImages} client:load />
-            </div>
         </GridBox>
     </Grid>
 </Layout>

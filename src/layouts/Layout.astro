@@ -19,8 +19,9 @@ interface Props {
 }
 
 const { title, description, ogimageName, showLoader = false } = Astro.props;
-const adjustedTitle = title ? 'Rashad' + ' – ' + title : 'Rashad';
-const adjustedDescription = description ? description : 'Fathy Rashad (Rashadventure) — AI engineer, entrepreneur, and speaker. Co-founder & CTO at Cleve (Antler-backed, 40K+ users), AI researcher, founder of Build for Public, and creator with 40K followers. Delivered 30+ talks on AI, technology, and career development.';
+// Pages that already name me keep their title as is; the rest get my name after it.
+const adjustedTitle = !title ? 'Muhammad Fathy Rashad' : /rashad/i.test(title) ? title : `${title} | Fathy Rashad`;
+const adjustedDescription = description ? description : 'Muhammad Fathy Rashad (Rashad, @rashadventure, mfrashad): AI engineer, entrepreneur and speaker. Co-founder & CTO at Cleve (Antler-backed, 40K+ users), co-author of CreativeGAN with MIT, founder of Build for Public, and creator with 40K followers. 30+ talks on AI, technology and careers.';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const imageFileName = ogimageName ? `/opengraph/${ogimageName}` : '/opengraph.png';
@@ -29,8 +30,10 @@ const resolvedImageWithDomain = new URL(imageFileName, Astro.site).toString();
 const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Fathy Rashad",
-    "alternateName": ["Rashad", "Rashadventure", "mfrashad"],
+    "name": "Muhammad Fathy Rashad",
+    "givenName": "Muhammad Fathy",
+    "familyName": "Rashad",
+    "alternateName": ["Fathy Rashad", "Rashad", "Rashadventure", "@rashadventure", "mfrashad", "mfathyrashad"],
     "url": "https://www.mfrashad.com",
     "image": "https://www.mfrashad.com/opengraph.png",
     "sameAs": [
@@ -39,8 +42,15 @@ const personSchema = {
         "https://instagram.com/rashadventure",
         "https://github.com/mfrashad",
         "https://linkedin.com/in/mfathyrashad",
-        "https://medium.com/@mfrashad"
+        "https://x.com/rashadventure",
+        "https://medium.com/@mfrashad",
+        "https://scholar.google.com/citations?user=XW8ymIgAAAAJ"
     ],
+    "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universiti Teknologi PETRONAS",
+        "url": "https://www.utp.edu.my"
+    },
     // Points crawlers and AI agents at the sourced, up-to-date version of every claim.
     "subjectOf": {
         "@type": "WebPage",
@@ -67,7 +77,6 @@ const personSchema = {
         <link rel="icon" type="image/png" href="/rashadcodes.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="generator" content={Astro.generator} />
-        <title>{adjustedTitle}</title>
 
         <!-- Analytics -->
         <script defer src="https://plausible.io/js/script.js" data-domain="mfrashad.com"
@@ -89,11 +98,11 @@ const personSchema = {
                 basic: {
                     url: canonicalURL,
                     type: 'website',
-                    title: title,
+                    title: adjustedTitle,
                     image: resolvedImageWithDomain
                 },
                 image: {
-                    alt: 'Fathy Rashad (Rashadventure) - AI engineer, entrepreneur, and speaker'
+                    alt: 'Muhammad Fathy Rashad (Rashadventure) - AI engineer, entrepreneur, and speaker'
                 }
             }}
         />
