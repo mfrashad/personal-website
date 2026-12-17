@@ -549,10 +549,10 @@ export const claims: Claim[] = [
         title: 'Low-income household',
         patterns: [],
         tooltip:
-            "Six of us lived in Kuala Lumpur on my dad's salary plus what my mum made selling snacks. I first learned the figure at 15 or 16, when we applied for aid for my education: around RM5,000 (about US$1,200) a month, and it had been lower when I was younger. That put us in the bottom 40% of Kuala Lumpur households, the group Malaysia calls **B40** and aims most of its aid at.",
+            "Six of us lived in Kuala Lumpur mostly on my dad's salary. My mum was a housewife who sometimes earned a little extra selling snacks or giving Quran lessons. I first learned the figure at 15 or 16, when we applied for aid for my education: around RM5,000 (about US$1,200) a month, and it had been lower when I was younger. That put us in the bottom 40% of Kuala Lumpur households, the group Malaysia calls **B40** and aims most of its aid at.",
         strength: 'partial',
         story: [
-            "Six of us lived in Kuala Lumpur, Malaysia's most expensive city, on my dad's salary plus what my mum made selling snacks.",
+            "Six of us lived in Kuala Lumpur, Malaysia's most expensive city, mostly on my dad's salary. My mum was a housewife who sometimes earned a little extra selling snacks or giving Quran lessons.",
             "I only learned the actual number at 15 or 16, when we applied for welfare aid for my education: around RM5,000 a month. That was after years of it slowly going up. When I was small, up to about 8, I believe it was under RM3,000 (about US$720), and at some point between 8 and 15 it rose to somewhere around RM3,000–5,000. Our situation kept improving as we grew up.",
             "For scale: Malaysia sorts households by income into B40 (the bottom 40%, the group most government aid is aimed at), M40 (the middle 40%) and T20 (the top 20%). In 2016, the year I turned 15, a Kuala Lumpur household earning under RM7,640 a month (about US$1,840) was in the city's bottom 40%, and the median household earned RM9,073 (about US$2,190). Our RM5,000 was well below that line, and it was split six ways. We had no inherited house, no savings and no safety net.",
         ],
@@ -630,7 +630,7 @@ export const claims: Claim[] = [
             "My mum was a housewife most of her life, then went back to study in her fifties and earned a degree in education. With money pooled from relatives and donors, my parents opened fee-free schools for underprivileged children in rural Aceh, Indonesia.",
         strength: 'word',
         story: [
-            "My mum spent most of her life as a housewife, selling snacks to help support us. In her fifties she went back to study and earned a degree in education.",
+            "My mum spent most of her life as a housewife. Now and then she earned a little extra, selling snacks or giving Quran lessons. In her fifties she went back to study and earned a degree in education.",
             "She opened a school in her late mother's village in rural Aceh, which had been my grandmother's wish, and now runs another in my dad's village full time. The schools charge no fees: my parents cover the children's food, housing and education with money pooled from relatives and donors. Almost all the children come from poor families.",
         ],
         proof: [],
