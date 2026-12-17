@@ -390,5 +390,29 @@
   "unicef-unhcr-collab": {
     "content": "/content-images/advocacy/unicef-unhcr-collab/content.jpg",
     "analytics": "/content-images/advocacy/unicef-unhcr-collab/analytics.jpg"
+  },
+  "uncover-ep1-how-trafficking-happens": {
+    "content": "/content-images/advocacy/uncover-ep1-how-trafficking-happens/content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep1-how-trafficking-happens/analytics.jpg"
+  },
+  "uncover-ep2-ai-recruiter": {
+    "content": "/content-images/advocacy/uncover-ep2-ai-recruiter/content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep2-ai-recruiter/analytics.jpg"
+  },
+  "uncover-ep3-silent-call": {
+    "content": "/content-images/advocacy/uncover-ep3-silent-call/content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep3-silent-call/analytics.jpg"
+  },
+  "uncover-ep4-ai-job-interview": {
+    "content": "/content-images/advocacy/uncover-ep4-ai-job-interview/content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep4-ai-job-interview/analytics.jpg"
+  },
+  "uncover-ep5-friend-trafficker": {
+    "content": "/content-images/advocacy/uncover-ep5-friend-trafficker/content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep5-friend-trafficker/analytics.jpg"
+  },
+  "uncover-ep1-how-trafficking-happens@tiktok": {
+    "content": "/content-images/advocacy/uncover-ep1-how-trafficking-happens/tiktok-content.jpg",
+    "analytics": "/content-images/advocacy/uncover-ep1-how-trafficking-happens/tiktok-analytics.jpg"
   }
 }
