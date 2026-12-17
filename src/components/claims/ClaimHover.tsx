@@ -194,8 +194,9 @@ export default function ClaimHover({ claim, children }: Props) {
                             )}
                             <span className="font-semibold text-[15px] leading-tight text-content-headings">{claim.title}</span>
                         </div>
+                        <p className="text-[14px] leading-relaxed text-content-body">{renderRich(claim.tooltip)}</p>
                         {claim.image && (
-                            <figure className="my-2">
+                            <figure className="mt-2.5 mb-0">
                                 <img
                                     src={claim.image.src}
                                     alt={claim.image.alt}
@@ -208,7 +209,6 @@ export default function ClaimHover({ claim, children }: Props) {
                                 )}
                             </figure>
                         )}
-                        <p className="text-[14px] leading-relaxed text-content-body">{renderRich(claim.tooltip)}</p>
                         <div className="mt-3 pt-2.5 border-t border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-3">
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-content-muted">
                                 <span className={`w-1.5 h-1.5 rounded-full ${STRENGTH_DOT[claim.strength]}`} />
