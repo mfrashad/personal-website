@@ -1,0 +1,16 @@
+---
+// Wrap a phrase in prose with the hover card for one claim from src/data/claims.ts.
+//   <ClaimRef id="hacking-at-11">hack half of my classmates' accounts</ClaimRef>
+// The card links to that claim's section on /verify.
+import ClaimHover from './ClaimHover';
+import { hoverClaimsById } from '@data/claims';
+
+interface Props {
+    id: string;
+}
+const { id } = Astro.props;
+const claim = hoverClaimsById[id];
+if (!claim) throw new Error(`ClaimRef: no claim with id "${id}" in src/data/claims.ts`);
+---
+
+<ClaimHover client:visible claim={claim}><slot /></ClaimHover>

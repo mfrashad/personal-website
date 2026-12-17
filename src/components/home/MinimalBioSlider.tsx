@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import ClaimHover, { splitClaims } from '@components/claims/ClaimHover';
+import type { HoverClaim } from '@data/claims';
 
 const LINK_HOVER_MESSAGES: Record<string, string> = {
     '/diving': 'Wanna see my dive log?',
@@ -22,10 +24,13 @@ function dispatchSpriteSpeak(href: string, clear = false) {
 
 interface MinimalBioSliderProps {
     bios: string[];
+    claims?: HoverClaim[];
 }
 
 // Strip annotation syntax and render markdown links and bold
-function renderBio(text: string) {
+function renderBio(text: string, claims: HoverClaim[]) {
+    // One hover card per claim per bio (the first mention gets it).
+    const used = new Set<string>();
     // First, strip all annotation syntax {type:content} -> content
     let cleaned = text.replace(/\{(?:highlight|underline|circle|box):([^}]*)\}/g, '$1');
 
@@ -41,7 +46,7 @@ function renderBio(text: string) {
                 {lines.map((line, lIndex) => (
                     <span key={lIndex}>
                         {lIndex > 0 && <br />}
-                        {renderLine(line, `${pIndex}-${lIndex}`)}
+                        {renderLine(line, `${pIndex}-${lIndex}`, claims, used)}
                     </span>
                 ))}
             </p>
@@ -49,8 +54,20 @@ function renderBio(text: string) {
     });
 }
 
+// Wrap phrases that match a claim (hacking at 11, 40,000+ users...) in a hover card.
+function annotate(text: string, keyPrefix: string, claims: HoverClaim[], used: Set<string>): ReactNode {
+    if (!claims.length) return text;
+    const parts = splitClaims(text, claims, used);
+    if (parts.length === 1 && typeof parts[0] === 'string') return text;
+    return parts.map((p, i) =>
+        typeof p === 'string' ? p : (
+            <ClaimHover key={`${keyPrefix}-c${i}`} claim={p.claim}>{p.text}</ClaimHover>
+        )
+    );
+}
+
 // Render a single line with bold and links
-function renderLine(text: string, keyPrefix: string) {
+function renderLine(text: string, keyPrefix: string, claims: HoverClaim[], used: Set<string>) {
     // Match **bold** and [links](url)
     const parts = text.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\))/g);
 
@@ -59,7 +76,7 @@ function renderLine(text: string, keyPrefix: string) {
 
         // Bold
         if (part.startsWith('**') && part.endsWith('**')) {
-            return <strong key={key}>{part.slice(2, -2)}</strong>;
+            return <strong key={key}>{annotate(part.slice(2, -2), key, claims, used)}</strong>;
         }
 
         // Link
@@ -67,6 +84,9 @@ function renderLine(text: string, keyPrefix: string) {
         if (linkMatch) {
             const [, linkText, url] = linkMatch;
             const isExternal = url.startsWith('http://') || url.startsWith('https://');
+            // Links like [dive](/diving) get their claim's card on the whole link text.
+            const linkClaim = claims.find((c) => !used.has(c.id) && c.links?.includes(url));
+            if (linkClaim) used.add(linkClaim.id);
             return (
                 <a
                     key={key}
@@ -76,16 +96,16 @@ function renderLine(text: string, keyPrefix: string) {
                     onMouseEnter={() => dispatchSpriteSpeak(url)}
                     onMouseLeave={() => dispatchSpriteSpeak(url, true)}
                 >
-                    {linkText}
+                    {linkClaim ? <ClaimHover claim={linkClaim}>{linkText}</ClaimHover> : annotate(linkText, key, claims, used)}
                 </a>
             );
         }
 
-        return <span key={key}>{part}</span>;
+        return <span key={key}>{annotate(part, key, claims, used)}</span>;
     });
 }
 
-export default function MinimalBioSlider({ bios }: MinimalBioSliderProps) {
+export default function MinimalBioSlider({ bios, claims = [] }: MinimalBioSliderProps) {
     const [level, setLevel] = useState(14);
 
     return (
@@ -107,7 +127,7 @@ export default function MinimalBioSlider({ bios }: MinimalBioSliderProps) {
 
             {/* Bio Text */}
             <div className="text-content-body leading-relaxed text-center">
-                {renderBio(bios[level])}
+                {renderBio(bios[level], claims)}
             </div>
 
             <style>{`

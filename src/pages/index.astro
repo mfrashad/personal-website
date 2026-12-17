@@ -44,6 +44,7 @@ import speaking4Img from '@assets/polaroids/speaking4.webp';
 import { achievements, metrics } from '@data/achievements';
 import { skills } from '@data/skills';
 import { brandKit } from '@data/brand-kit';
+import { hoverClaims } from '@data/claims';
 
 const skillImages: Record<string, string> = {};
 for (const skill of skills) {
@@ -294,7 +295,7 @@ import BookSection from '@components/books/BookSection.astro';
 
                     <!-- Minimal Bio Slider + CTA -->
                     <div class="relative z-[120] min-h-[180px]">
-                        <MinimalBioSlider bios={brandKit.bios} client:idle />
+                        <MinimalBioSlider bios={brandKit.bios} claims={hoverClaims} client:idle />
                         <div class="text-center mt-4">
                             <a
                                 href="/about"
@@ -304,6 +305,9 @@ import BookSection from '@components/books/BookSection.astro';
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
                         </div>
+                        <p class="text-center mt-3 text-xs text-content-muted">
+                            Hover the dotted phrases for context. Doing a background check? <a href="/verify" class="underline hover:text-content-body transition-colors">See the proof for every claim</a>.
+                        </p>
                     </div>
                 </div>
             </GridBox>
@@ -317,7 +321,7 @@ import BookSection from '@components/books/BookSection.astro';
                 <h2 class="text-lg sm:text-xl font-bold text-neutral-900 mb-2 text-center">Work With Me</h2>
                 <p class="text-sm text-neutral-500 text-center mb-6 sm:mb-8">Here's what I can do for you</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <a href="mailto:m.fathyrashad@gmail.com" class="group rounded-xl border border-neutral-200 hover:border-neutral-400 hover:shadow-md transition-all duration-200 overflow-hidden">
+                    <a href="mailto:hi@rashadventure.com" class="group rounded-xl border border-neutral-200 hover:border-neutral-400 hover:shadow-md transition-all duration-200 overflow-hidden">
                         <div class="h-44 sm:h-52 overflow-hidden">
                             <img src={talkImg.src} alt="Fathy Rashad giving a tech talk" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         </div>

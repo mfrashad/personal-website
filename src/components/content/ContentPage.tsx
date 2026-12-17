@@ -68,7 +68,7 @@ function ContactCTA() {
             </div>
             <div className="flex items-center gap-2.5">
                 <a
-                    href="mailto:m.fathyrashad@gmail.com"
+                    href="mailto:hi@rashadventure.com"
                     className="inline-flex items-center gap-1.5 px-4 py-2 bg-neutral-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-neutral-700 transition-colors"
                 >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
