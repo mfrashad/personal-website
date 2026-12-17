@@ -199,7 +199,7 @@ export const claims: Claim[] = [
             { label: 'Code on GitHub (my account)', href: 'https://github.com/mfrashad/creativegan' },
             { label: 'The article that started it (Towards Data Science, 25 Sep 2020)', href: 'https://medium.com/data-science/generating-novel-content-without-dataset-544107da4cc8' },
             { label: 'Citations on Semantic Scholar', href: 'https://www.semanticscholar.org/paper/998e84f59f9774348a8826b5ff39ab7d89a38be3' },
-            { label: 'My second paper, first author: ISIE 2021 proceedings, pp. 100–106', href: 'https://heyzine.com/flip-book/2928a5fd83.html#page/130' },
+            { label: 'My second paper, first author (ISIE 2021, UTP Press, pp. 100–106): DOI 10.5281/zenodo.25332332', href: 'https://doi.org/10.5281/zenodo.25332332' },
             { label: 'Bernama (Sep 2021)', href: 'https://www.bernama.com/en/general/news.php?id=2008546' },
         ],
         gallery: [
@@ -227,6 +227,7 @@ export const claims: Claim[] = [
         proof: [
             { label: 'ISIE 2021 Gold Award certificate', href: '/awards/isie-2021-gold-certificate.webp' },
             { label: 'SEDEX 47 Bronze certificate', href: '/awards/sedex47-fyp-bronze-certificate.webp' },
+            { label: 'The ISIE 2021 paper: DOI 10.5281/zenodo.25332332', href: 'https://doi.org/10.5281/zenodo.25332332' },
             { label: 'ISIE 2021 proceedings, UTP Press, pp. 100–106', href: 'https://heyzine.com/flip-book/2928a5fd83.html#page/130' },
             { label: 'The Star (Oct 2021)', href: 'https://www.thestar.com.my/news/nation/2021/10/11/hard-work-pays-off' },
         ],
