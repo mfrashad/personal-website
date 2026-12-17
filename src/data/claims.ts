@@ -295,9 +295,9 @@ export const claims: Claim[] = [
     {
         id: 'users',
         group: 'work',
-        title: '40,000+ users',
+        title: '40,000 Cleve users; 100,000+ reached',
         patterns: ['(?:over )?\\d[\\d,.]*K?\\+? (?:users|people)(?: reached)?'],
-        tooltip: 'Cleve has 40,000 users. You can see the number on the cleve.ai homepage: "Loved by 40,000 users globally".',
+        tooltip: 'Two numbers, two things. **40,000** is Cleve\'s user count, shown on the cleve.ai homepage ("Loved by 40,000 users globally"). **100,000+** is LinkedIn Unwrapped, Cleve\'s free year-in-review tool, which about 110,000 people used in 2024. "Users impacted" counts the second.',
         image: { src: '/proof/cleve-users.webp', alt: 'cleve.ai homepage: Loved by 40,000 users globally', caption: 'cleve.ai homepage, Dec 2026' },
         strength: 'public',
         story: ['The 40,000 figure is Cleve\'s user count, shown on its homepage. Separately, our "LinkedIn Unwrapped" campaign was used by more than 100,000 people.'],
@@ -326,7 +326,7 @@ export const claims: Claim[] = [
         title: 'Content creator',
         patterns: ['\\d[\\d,.]*(?:K|M)?\\+? (?:views|followers)', '\\d+ million\\+? views'],
         tooltip:
-            'About 40K followers across TikTok, Instagram, LinkedIn and X, and over 10 million views across my videos. My portfolio shows the numbers per video.',
+            'About **40K followers** across TikTok, Instagram, LinkedIn and X (about **30K** on TikTok and Instagram alone, which is the number some older posts use), and **over 10 million views** across my videos. My portfolio shows the numbers per video.',
         strength: 'public',
         story: [
             'I make videos on AI, online safety and public-interest issues, plus brand work. Follower counts are visible on each profile; per-video numbers are on my portfolio page.',
@@ -344,7 +344,7 @@ export const claims: Claim[] = [
         title: 'Hackathons: judged 15+, won 5',
         patterns: ['judges hackathons', 'won \\d+ hackathons'],
         tooltip:
-            "I've judged or mentored at 15+ hackathons, including Malaysia's 2026 National AI Competition. As a student I won prizes at 5, including the US$2,000 Prize for Advanced AI at the SAAI Factory Hackathon on Art and AI (2021).",
+            "I've judged or mentored at 15+ hackathons, including Malaysia's 2026 National AI Competition. As a student I won prizes at 5, including the US$2,000 Prize for Advanced AI at the SAAI Factory Hackathon on Art and AI (2021). I count a placing as a win: the 5 are three awards, a first runner-up and a top-3 finish.",
         image: { src: '/proof/saai-prize-cert.webp', alt: 'SAAI Factory certificate: Prize for Advanced AI, GANCreate', caption: 'SAAI Factory, Prize for Advanced AI (2021)' },
         strength: 'public',
         story: [
@@ -602,7 +602,7 @@ export const claims: Claim[] = [
         image: { src: '/proof/frc-2013-medal-card.webp', alt: 'Rashad, aged 12, receiving a medal at the Fakhruddin ArRazi Competition 2013 final', caption: 'Fakhruddin ArRazi Competition final, Nov 2013' },
         strength: 'partial',
         story: [
-            'My school, Sekolah Indonesia Kuala Lumpur, is the Indonesian government\'s school in Kuala Lumpur, set up in 1969 under the embassy for Indonesian families living here. It teaches Indonesia\'s national curriculum, not an international one, and the fees were tiny, around RM300 (under US$100) a year as I remember. It was small and had no olympiad programme. In May 2012, at 11, I won first place in primary-school maths at SILN in Bali, a competition between Indonesia\'s schools abroad. My school\'s own Facebook album lists the result.',
+            'My school, Sekolah Indonesia Kuala Lumpur, is the Indonesian government\'s school in Kuala Lumpur, set up in 1969 under the embassy for Indonesian families living here. It teaches Indonesia\'s national curriculum, not an international one. It was small and had no olympiad programme. In May 2012, at 11, I won first place in primary-school maths at SILN in Bali, a competition between Indonesia\'s schools abroad. My school\'s own Facebook album lists the result.',
             'In November 2012, in sixth grade, I represented the school at the Fakhruddin ArRazi Competition (maths and Islamic studies) in Jakarta and placed in its national top 10. That year it drew 5,140 students from 530 schools across 18 Indonesian cities, 3,360 of them from primary schools like me. That got me invited, for free, to an intensive maths olympiad training camp in Jakarta. I believe it was run by Klinik Pendidikan MIPA (KPM), which organised the competition with Majalah Gontor. In 2013, when its rounds ran in 30 cities, I qualified for the national final in Depok, one of six students from my school.',
             "That camp is where I first saw inequality up close. I'd been top of my class without trying, and there I sat next to kids who'd had years of coaching and paid academies. In 2016 I also sat ASMO, an international maths olympiad held in Malaysia. I placed in its top 100, and I believe in the top 50; my teacher posted that my result had improved on the year before.",
         ],
@@ -619,7 +619,7 @@ export const claims: Claim[] = [
             { src: '/proof/frc-2013-medals.webp', caption: 'Nov 2013: medals and certificates at the final' },
             { fit: 'contain', src: '/proof/asmo-2016-post.webp', caption: 'Jul 2016: ASMO result post from my teacher' },
         ],
-        note: "These are posts and photos from my school, teachers and family at the time. The competitions' rank lists from 2012–13 aren't online, so the exact top-10 placing rests on my word (the 5,140 figure covers every grade that year; I don't know how many sat mine), and so does the camp: I have no papers from it, and I'm fairly but not fully sure KPM ran it. The same goes for my ASMO 2016 rank: ASMO's ranking page from that year wasn't archived. On the school itself: Indonesian news describes it as government-owned, but Indonesia's school registry lists its junior high as private and Wikipedia calls it a \"private, international school\", so its formal status is muddled. It isn't an international school in the usual sense: there's no IB or British curriculum, its pupils are mostly Indonesian families in Malaysia, and its fees (about RM300 a year) were a tiny fraction of the tens of thousands international schools in Kuala Lumpur charge.",
+        note: "These are posts and photos from my school, teachers and family at the time. The competitions' rank lists from 2012–13 aren't online, so the exact top-10 placing rests on my word (the 5,140 figure covers every grade that year; I don't know how many sat mine), and so does the camp: I have no papers from it, and I'm fairly but not fully sure KPM ran it. The same goes for my ASMO 2016 rank: ASMO's ranking page from that year wasn't archived. On the school itself: Indonesian news describes it as government-owned, but Indonesia's school registry lists its junior high as private and Wikipedia calls it a \"private, international school\", so its formal status is muddled. It isn't an international school in the usual sense: there's no IB or British curriculum, and its pupils are mostly Indonesian families in Malaysia.",
     },
     {
         id: 'parents-school',
