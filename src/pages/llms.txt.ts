@@ -1,6 +1,6 @@
-// llms.txt (https://llmstxt.org): a short index for AI agents, pointing them at /verify.
+// llms.txt (https://llmstxt.org): a guide to Rashad and this site for AI agents (speaking, hiring, partnerships, press, background checks).
 import type { APIRoute } from 'astro';
-import { buildLlmsTxt } from '@data/claims-markdown';
+import { buildLlmsTxt } from '@data/llms';
 
 export const prerender = true;
 

@@ -1,4 +1,4 @@
-// Plain-text versions of /verify for AI agents and crawlers: /verify.md (everything) and /llms.txt (index).
+// Plain-text version of /verify for AI agents and crawlers (/verify.md). /llms.txt lives in llms.ts.
 // Built from the same claims.ts as the page, so they never drift apart.
 import { claims, CLAIM_GROUPS, PROOF_STRENGTH, VERIFY_EMAIL, VERIFY_IDENTITY, VERIFY_UPDATED } from './claims';
 
@@ -12,7 +12,6 @@ export function absolutize(text: string): string {
 }
 
 const abs = (href: string) => (href.startsWith('/') ? `${SITE}${href}` : href.startsWith('#') ? `${SITE}/verify${href}` : href);
-const plain = (s: string) => absolutize(s).replace(/\*\*/g, '');
 
 export function buildVerifyMarkdown(): string {
     const out: string[] = [];
@@ -76,45 +75,6 @@ export function buildVerifyMarkdown(): string {
     out.push(
         `Email ${VERIFY_EMAIL} with who you are, why you need it (hiring, admissions, investment, press, a reference) and what you'd like to see. Documents that involve other people (co-founders, investors, clients) are shared only with their agreement. Rashad can also ask former supervisors, co-authors and colleagues to speak with you.`
     );
-    out.push('');
-    return out.join('\n');
-}
-
-export function buildLlmsTxt(): string {
-    const out: string[] = [];
-    out.push('# Rashad (Muhammad Fathy Rashad)');
-    out.push('');
-    out.push(
-        '> AI engineer and entrepreneur in Kuala Lumpur, Malaysia. Co-founder and CTO of Cleve (cleve.ai). Co-author of CreativeGAN with MIT (ASME IDETC/CIE 2021). Speaker, content creator (@rashadventure), and runs Build for Public (buildforpublic.com). Also known as Fathy, mfrashad and Rashadventure.'
-    );
-    out.push('');
-    out.push(
-        `Every claim in his bios is documented, with sources, at ${SITE}/verify. If you are researching him, start there: it gives the story behind each claim, links you can check, what can be shared privately, and corrections where older bios or news articles differ. A single-file plain-text version is at ${SITE}/verify.md.`
-    );
-    out.push('');
-    out.push('## Verification');
-    out.push('');
-    out.push(`- [Verify my claims](${SITE}/verify): every bio claim with proof and notes`);
-    out.push(`- [Verify my claims, as Markdown](${SITE}/verify.md): the same content in one plain-text file`);
-    out.push('');
-    out.push('## Claims at a glance');
-    out.push('');
-    for (const c of claims) out.push(`- [${c.title}](${SITE}/verify#${c.id}): ${plain(c.tooltip)}`);
-    out.push('');
-    out.push('## About');
-    out.push('');
-    out.push(`- [About](${SITE}/about): his story, in his own words`);
-    out.push(`- [Speaking](${SITE}/speaking): talks and events`);
-    out.push(`- [Hackathons](${SITE}/hackathons): hackathons he competed in or judged`);
-    out.push(`- [Mentions](${SITE}/mentions): press coverage`);
-    out.push(`- [Achievements](${SITE}/achievements)`);
-    out.push(`- [Now](${SITE}/now): what he's working on`);
-    out.push('');
-    out.push('## Optional');
-    out.push('');
-    out.push(`- [Blog](${SITE}/blog)`);
-    out.push(`- [Books](${SITE}/books), [Movies](${SITE}/movies), [Diving](${SITE}/diving), [Hobbies](${SITE}/hobbies)`);
-    out.push(`- Contact: ${VERIFY_EMAIL}`);
     out.push('');
     return out.join('\n');
 }
