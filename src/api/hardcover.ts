@@ -1,3 +1,5 @@
+import { isHiddenBook } from '../data/hidden-books';
+
 export interface HardcoverBook {
     id: string;
     title: string;
@@ -174,6 +176,9 @@ export const getReadBooks = async () => {
                 } : null
             };
 
+            // LitRPG and other web serials I leave off the site (src/data/hidden-books.ts).
+            if (isHiddenBook(transformedBook)) return;
+
             if (!booksByYear.has(year)) {
                 booksByYear.set(year, []);
             }
@@ -285,7 +290,7 @@ export const getCurrentlyReading = async () => {
             currentlyReading: true
         }));
 
-        return transformedBooks;
+        return transformedBooks.filter((book) => !isHiddenBook(book));
     } catch (error) {
         console.error('Error fetching currently reading books from Hardcover:', error);
         return [];

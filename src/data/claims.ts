@@ -466,10 +466,10 @@ export const claims: Claim[] = [
         patterns: [],
         links: ['/books'],
         tooltip:
-            'I log every book I finish on Hardcover: **about 100 so far**. My [books page](/books) pulls them in live, grouped by the year I read them.',
+            'I log every book I finish on Hardcover: **about 100 so far**, all on my [Hardcover profile](https://hardcover.app/@mfrashad). My [books page](/books) pulls in most of them, grouped by the year I read them.',
         strength: 'public',
         story: [
-            'I log every book I finish on Hardcover, and my [books page](/books) pulls the list in from its API, grouped by year. That comes to about 100 books so far.',
+            'I log every book I finish on Hardcover: about 100 so far, all listed on my Hardcover profile. My [books page](/books) pulls most of them in from its API, grouped by year; it leaves out the light web-serial fiction I read for fun.',
         ],
         proof: [
             { label: 'My books page', href: '/books' },
