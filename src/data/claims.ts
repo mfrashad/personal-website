@@ -190,7 +190,7 @@ export const claims: Claim[] = [
             'I was writing AI tutorials on Medium to learn in public. On 25 Sep 2020, Towards Data Science published my article "Generating Novel Content without Dataset". Two days later, Prof. Faez Ahmed from MIT emailed me about it and invited me to a call.',
             'He gave me his lab\'s bicycle design dataset and one goal: generate novel bike designs. I sent back my first results ten days later. For the next eight months I joined the lab meetings across a 12-hour time difference, trained the generative, segmentation and novelty-detection models, ran the experiments on MIT SuperCloud and made the figures, alongside my final year and an internship.',
             'The work became "CreativeGAN: Editing Generative Adversarial Networks for Creative Design Synthesis", published at ASME IDETC-CIE 2021, with me as second author. I released the code and a demo notebook on GitHub.',
-            'It\'s my first paper but not my only one. Later in 2021 my final-year project, on editing and generating videos with GANs, became a paper with my supervisor Dr Ho Tatt Wei, with me as first author: "Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis", in the proceedings of the International Symposium on Innovative Engineering 2021 (UTP Press, pp. 100–106). It won a Gold Award there (see [valedictorian](#valedictorian)).',
+            'It\'s my first paper but not my only one. Later in 2021 my final-year project, on editing and generating videos with GANs, became a paper with my supervisor Dr Ho Tatt Wei, with me as first author: "Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis", in the proceedings of the International Symposium on Innovative Engineering 2021 (UTP Press, pp. 100–106). I presented it at the symposium, which UTP ran online with nine KOSEN colleges in Japan on 21–22 December 2021, as one of 34 papers, and it won a Gold Award (see [valedictorian](#valedictorian)).',
         ],
         proof: [
             { label: 'arXiv: 2103.06242', href: 'https://arxiv.org/abs/2103.06242' },
@@ -200,6 +200,9 @@ export const claims: Claim[] = [
             { label: 'The article that started it (Towards Data Science, 25 Sep 2020)', href: 'https://medium.com/data-science/generating-novel-content-without-dataset-544107da4cc8' },
             { label: 'Citations on Semantic Scholar', href: 'https://www.semanticscholar.org/paper/998e84f59f9774348a8826b5ff39ab7d89a38be3' },
             { label: 'My second paper, first author (ISIE 2021, UTP Press, pp. 100–106): DOI 10.5281/zenodo.25332332', href: 'https://doi.org/10.5281/zenodo.25332332' },
+            { label: 'UTP Press: ISIE 2021 proceedings page', href: 'http://press.utp.edu.my/index.php/isie2021/', note: 'the link the organisers emailed us; it no longer loads' },
+            { label: 'ISIE 2021 Gold Award certificate', href: '/awards/isie-2021-gold-certificate.webp' },
+            { label: 'ISIE 2021 paper presenter certificate', href: '/awards/isie-2021-presenter-certificate.webp' },
             { label: 'Bernama (Sep 2021)', href: 'https://www.bernama.com/en/general/news.php?id=2008546' },
         ],
         gallery: [
@@ -222,19 +225,22 @@ export const claims: Claim[] = [
         strength: 'partial',
         story: [
             "I finished my degree in August 2021 (the Senate's completion date) with First Class Honours in Computer Engineering, CGPA 3.72/4.00. At the 21st convocation in January 2022, the committee asked me to give the speech representing the graduates in the hall. I was still 20.",
-            'My final-year project, on GAN-based video synthesis and supervised by Dr Ho Tatt Wei, won three separate awards: the Gold FYP Award (Computer Engineering), a Bronze Award at SEDEX 47 (university-wide), and a Gold Award at the International Symposium on Innovative Engineering (ISIE) 2021, held by UTP and KOSEN Japan, for the paper we wrote together.',
+            'My final-year project, on GAN-based video synthesis and supervised by Dr Ho Tatt Wei, won three separate awards: the Gold FYP Award (Computer Engineering), a Bronze Award at SEDEX 47 (university-wide), and a Gold Award at the International Symposium on Innovative Engineering (ISIE) 2021 for the paper we wrote together. UTP ran the symposium online with nine KOSEN colleges in Japan on 21–22 December 2021; I presented our paper as one of 34, and it\'s now [on Zenodo](https://doi.org/10.5281/zenodo.25332332).',
         ],
         proof: [
             { label: 'ISIE 2021 Gold Award certificate', href: '/awards/isie-2021-gold-certificate.webp' },
+            { label: 'ISIE 2021 paper presenter certificate', href: '/awards/isie-2021-presenter-certificate.webp' },
             { label: 'SEDEX 47 Bronze certificate', href: '/awards/sedex47-fyp-bronze-certificate.webp' },
             { label: 'The ISIE 2021 paper: DOI 10.5281/zenodo.25332332', href: 'https://doi.org/10.5281/zenodo.25332332' },
-            { label: 'ISIE 2021 proceedings, UTP Press, pp. 100–106', href: 'https://heyzine.com/flip-book/2928a5fd83.html#page/130' },
+            { label: 'ISIE 2021 proceedings, UTP Press, pp. 100–106 (flipbook)', href: 'https://heyzine.com/flip-book/2928a5fd83.html#page/130' },
+            { label: 'UTP Press: ISIE 2021 proceedings page', href: 'http://press.utp.edu.my/index.php/isie2021/', note: 'the link the organisers emailed us; it no longer loads' },
             { label: 'The Star (Oct 2021)', href: 'https://www.thestar.com.my/news/nation/2021/10/11/hard-work-pays-off' },
         ],
         gallery: [
             { src: '/proof/valedictory-speech.webp', caption: 'The valedictory speech, 21st convocation (UTP livestream)' },
             { src: '/proof/vc-award-stage.webp', caption: "On stage for the Gold Vice-Chancellor's Award and Best International Bachelor's Student" },
             { src: '/awards/isie-2021-gold-certificate.webp', caption: 'ISIE 2021 Gold Award' },
+            { src: '/awards/isie-2021-presenter-certificate.webp', caption: 'ISIE 2021 paper presenter certificate' },
             { src: '/awards/sedex47-fyp-bronze-certificate.webp', caption: 'SEDEX 47 Bronze (FYP)' },
         ],
         onRequest: ['Degree certificate and transcript.', 'The convocation committee\'s email asking for the speech (31 Dec 2021).', "UTP's invitation to the Vice-Chancellor's Award Ceremony (1 Dec 2021).", "UTP's Best International Student certificate (21st convocation)."],
