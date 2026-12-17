@@ -38,6 +38,8 @@ export interface Claim {
     onRequest?: string[];
     // Explains something a checker might trip over (a different age in the press, a date gap).
     note?: string;
+    // A link to the full list behind a count (every talk, every hackathon), shown in the hover card.
+    more?: ProofLink;
 }
 
 export const PROOF_STRENGTH: Record<ProofStrength, { label: string; hint: string }> = {
@@ -312,6 +314,7 @@ export const claims: Claim[] = [
         tooltip:
             'Talks and panels at universities, companies and government bodies since 2019, including an AI briefing for diplomats at IDFR, Malaysia\'s Institute of Diplomacy and Foreign Relations (Nov 2025). Every one is listed with photos.',
         image: { src: '/speaking-images/idfr-ai-work-2025/02.webp', alt: 'Rashad speaking at IDFR', caption: 'IDFR, 25 Nov 2025' },
+        more: { label: 'See every talk', href: '/speaking' },
         strength: 'public',
         story: [
             'I started with free workshops for other students in 2019 because I was scared of speaking and wanted the practice. Since then I\'ve given 30+ talks and panels, including "AI@Work: Innovating Diplomacy" for about 50–100 diplomats at IDFR on 25 Nov 2025.',
@@ -346,6 +349,7 @@ export const claims: Claim[] = [
         tooltip:
             "I've judged or mentored at 15+ hackathons, including Malaysia's 2026 National AI Competition. As a student I won prizes at 5, including the US$2,000 Prize for Advanced AI at the SAAI Factory Hackathon on Art and AI (2021). I count a placing as a win: the 5 are three awards, a first runner-up and a top-3 finish.",
         image: { src: '/proof/saai-prize-cert.webp', alt: 'SAAI Factory certificate: Prize for Advanced AI, GANCreate', caption: 'SAAI Factory, Prize for Advanced AI (2021)' },
+        more: { label: 'See every hackathon', href: '/hackathons' },
         strength: 'public',
         story: [
             'As a student I won at five hackathons and build competitions, plus a consolation prize at a sixth:',
@@ -641,6 +645,6 @@ export const claims: Claim[] = [
 export const claimsById: Record<string, Claim> = Object.fromEntries(claims.map((c) => [c.id, c]));
 
 // The slim version the homepage bio ships to the browser.
-export type HoverClaim = Pick<Claim, 'id' | 'age' | 'title' | 'patterns' | 'links' | 'tooltip' | 'image' | 'strength'>;
-export const hoverClaims: HoverClaim[] = claims.map(({ id, age, title, patterns, links, tooltip, image, strength }) => ({ id, age, title, patterns, links, tooltip, image, strength }));
+export type HoverClaim = Pick<Claim, 'id' | 'age' | 'title' | 'patterns' | 'links' | 'tooltip' | 'image' | 'strength' | 'more'>;
+export const hoverClaims: HoverClaim[] = claims.map(({ id, age, title, patterns, links, tooltip, image, strength, more }) => ({ id, age, title, patterns, links, tooltip, image, strength, more }));
 export const hoverClaimsById: Record<string, HoverClaim> = Object.fromEntries(hoverClaims.map((c) => [c.id, c]));

@@ -213,6 +213,14 @@ export default function ClaimHover({ claim, children }: Props) {
                         {/* The text sits next to the phrase: below it, text then image; above it, image then text. */}
                         {pos?.above && figure('mb-2.5')}
                         <p className="text-[14px] leading-relaxed text-content-body">{renderRich(claim.tooltip)}</p>
+                        {claim.more && (
+                            <a
+                                href={claim.more.href}
+                                className="mt-2 inline-block text-[14px] font-medium text-content-link hover:text-content-link-hover underline underline-offset-2"
+                            >
+                                {claim.more.label} &rarr;
+                            </a>
+                        )}
                         {!pos?.above && figure('mt-2.5')}
                         <div className="mt-3 pt-2.5 border-t border-neutral-200 dark:border-neutral-700 flex items-center justify-between gap-3">
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-content-muted">
