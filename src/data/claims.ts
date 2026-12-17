@@ -587,7 +587,7 @@ export const claims: Claim[] = [
         strength: 'word',
         story: [
             "The hardest stretch for my family wasn't when I was a kid. It's now. In January 2026, when I was 24, my dad had a stroke and had to stop working. Neither of my parents had health insurance.",
-            "I paid for the initial costs: the diagnosis and the hospital visits. Since then the household has run on two incomes, my brother's (about RM5,000 a month) and mine, and mine is the larger. Those cover the house and everyday costs, plus university fees for both my sister and my brother.",
+            "I paid for the initial costs: the diagnosis and the hospital visits. Since then the household has run on two incomes, my brother's and mine, and mine is the larger. Those cover the house and everyday costs, plus university fees for both my sister and my brother.",
         ],
         proof: [],
         note: "I won't publish my dad's medical records or our bills. If this is relevant to a decision about me, ask and I'll share what's appropriate.",
