@@ -79,7 +79,7 @@ export const claims: Claim[] = [
         title: 'Hacking at 11',
         patterns: ['hacking at (?:age )?11'],
         tooltip:
-            "At 11, before I could really code, I hacked into about half my classmates' Facebook accounts with phishing pages I made and some social engineering. Then I told each of them, so they could secure their accounts. I didn't use any of them for anything.",
+            "At 11, I taught myself to hack. Before I could really code, I hacked into about half my classmates' Facebook accounts with phishing pages I made and some social engineering. Then I told each of them, so they could secure their accounts. I didn't use any of them for anything.",
         strength: 'word',
         story: [
             'I got proper internet access when I was around 11. I read everything I could find about teenage hackers and kids who built companies from their bedrooms, and I wanted to be one of them.',
