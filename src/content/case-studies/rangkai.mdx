@@ -1,0 +1,182 @@
+---
+name: Rangkai
+title: Helping BASAibu's juries, staff and writers make sense of 3,097 Wikithon entries
+tagline: An open-source prototype that sets aside off-topic entries, groups the rest into shared asks, and shows what young people in four provinces want, in their own languages.
+year: '2026'
+order: 5.5
+status: Prototype
+category: impact
+role: Solo, from scraping to the AI pipeline to the site
+team: Solo. An independent prototype, not made by or with BASAibu
+duration: 1 day (18 Dec 2026)
+labels: ['Civic tech', 'AI for public good', 'Local languages', 'Indonesia', 'Open source']
+stack: ['Python', 'Gemini 2.5 Flash (swappable for a local model)', 'Gemini embeddings', 'force-graph + 3d-force-graph', 'Vanilla JS', 'MediaWiki API', 'Vercel']
+thumb: /case-studies/rangkai/thumb-v4.webp
+links:
+  - { label: 'Try Rangkai', href: 'https://rangkai-id.vercel.app' }
+  - { label: 'The jury desk', href: 'https://rangkai-id.vercel.app/jury.html' }
+  - { label: 'Writer view', href: 'https://rangkai-id.vercel.app/wikithon.html' }
+  - { label: 'GitHub (MIT)', href: 'https://github.com/mfrashad/rangkai' }
+theme: { accent: '#2f7d4f', accentDark: '#1f4d33', soft: '#e6f2e8', cream: '#fffdf0', nav: '#379f65' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Plan }
+  - { id: result, label: What it gives you }
+  - { id: findings, label: Findings }
+  - { id: fellowship, label: Fellowship }
+  - { id: final, label: Final }
+  - { id: reflection, label: Reflection }
+intro:
+  - '[BASAibu](https://basaibubali.org) runs **Wikithons**: young people answer a policy question in their local language, and the best ideas go to government. One Wikithon can get ==700+ entries==.'
+  - 'Rangkai ("to weave together") helps the people who read them. Juries start with the entries that answer the question. Staff see what a whole Wikithon asks for. Writers see where their idea fits. I built it in a day as the prototype for my **Mozilla Fellowship** proposal (Track I, host: BASAibu).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/rangkai/v4-graph-all.webp }, { type: phone, src: /case-studies/rangkai/v4-graph-m.webp }, { type: laptop, src: /case-studies/rangkai/loop-3d.mp4 }, { type: laptop, src: /case-studies/rangkai/v4-jury-open.webp }]
+    - [{ type: laptop, src: /case-studies/rangkai/v4-writer.webp }, { type: phone, src: /case-studies/rangkai/v4-writer-m.webp }, { type: laptop, src: /case-studies/rangkai/loop-graph.mp4 }, { type: tablet, src: /case-studies/rangkai/v4-basaibu.webp }]
+    - [{ type: laptop, src: /case-studies/rangkai/v4-graph-entry.webp }, { type: phone, src: /case-studies/rangkai/v4-basaibu-m.webp }, { type: laptop, src: /case-studies/rangkai/v4-jury.webp }, { type: laptop, src: /case-studies/rangkai/v4-graph-bali.webp }]
+---
+
+<Stats items={['**3,097 entries** read', '**10 Wikithons** in **4 provinces**', '**5 languages**', 'Built in **one day**']} icon="/case-studies/rangkai/icon-basaibu.webp" />
+
+<Section label="Backstory" id="problem">
+  <p>Each Wikithon asks one question, like how to cut smoking among young people in Bali. Juries score every entry: <Hl>originality 25%, creativity 25%, applicability 50%</Hl>. The top 20 writers turn their idea into a policy brief.</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
+    <figure style={{ margin: 0 }}><img src="/case-studies/rangkai/photo-bali.webp" alt="Bali" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '12px', display: 'block' }} /><figcaption style={{ fontSize: '14px', marginTop: '4px' }}>Bali</figcaption></figure>
+    <figure style={{ margin: 0 }}><img src="/case-studies/rangkai/photo-kalsel.webp" alt="South Kalimantan" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '12px', display: 'block' }} /><figcaption style={{ fontSize: '14px', marginTop: '4px' }}>South Kalimantan</figcaption></figure>
+    <figure style={{ margin: 0 }}><img src="/case-studies/rangkai/photo-ntb.webp" alt="West Nusa Tenggara" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '12px', display: 'block' }} /><figcaption style={{ fontSize: '14px', marginTop: '4px' }}>West Nusa Tenggara</figcaption></figure>
+    <figure style={{ margin: 0 }}><img src="/case-studies/rangkai/photo-sulsel.webp" alt="South Sulawesi" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '12px', display: 'block' }} /><figcaption style={{ fontSize: '14px', marginTop: '4px' }}>South Sulawesi</figcaption></figure>
+  </div>
+  <p style={{ fontSize: '13px', opacity: 0.7 }}>Photos: LukeTriton, Halim Drone, Paxson Woelber, Michellewinardi. Wikimedia Commons, CC BY-SA.</p>
+  <Quote pose="reading_a_book">I'd already mapped young Malaysians' demands for <a href="/projects/jomjelas">Jom Jelas</a>, and <a href="/projects/cleve">Cleve</a> already sorts and links people's notes. Same problem, different country.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="what happens after the entries arrive">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>700 entries, often in a language the jury doesn't read fluently.</Bubble>
+  <Checklist intro="What makes it hard today" items={['Juries read **every** entry, even the ones that answer another question', 'Copies get **read twice**', 'Jurors who don\'t read the language rely on the **translation**', { text: 'Nobody sees the big picture', branches: ['what most young people want', 'which rare idea deserves a look'] }]} />
+</Block>
+
+<Card intro="First I had to get the data" pose="coding_at_computer" variant="soft">
+  <Row title="Cloudflare said no" stack>
+    <p>All four wikis block scripts, and the Internet Archive rate-limited me. So I wrote a console script that pulls <Hl>50 pages per request</Hl> from MediaWiki's own API.</p>
+    <div style={{ display: 'flex', gap: '28px', alignItems: 'center', flexWrap: 'wrap', margin: '8px 0 4px' }}>
+      <img src="/case-studies/rangkai/logo-cloudflare.webp" alt="Cloudflare" style={{ height: '40px', width: 'auto' }} />
+      <img src="/case-studies/rangkai/logo-archive.webp" alt="Internet Archive" style={{ height: '52px', width: 'auto' }} />
+      <img src="/case-studies/rangkai/logo-mediawiki.webp" alt="MediaWiki" style={{ height: '48px', width: 'auto' }} />
+    </div>
+    <ul><li>Bali: 817 pages</li><li>South Kalimantan: 808</li><li>West Nusa Tenggara: 812</li><li>South Sulawesi: 1,005</li></ul>
+  </Row>
+</Card>
+
+<Goals title="So the main goals were ⭐" items={['Juries read the entries that ==answer the question== first', 'Staff see the **shared asks** at a glance', 'Writers see where __their idea__ fits', 'The AI **suggests**, people decide']} id="process" />
+
+<Block>
+  <Big eyebrow="from question to report">How a Wikithon <Hl kind="mogra">runs</Hl></Big>
+  <Pipeline steps={[{ title: '1. Admin', note: 'creates the Wikithon: question, languages, rubric', icon: '/case-studies/rangkai/flow-admin.webp' }, { title: '2. Writers', note: 'see the crowded and rare asks, then submit', icon: '/case-studies/rangkai/flow-writer.webp' }, { title: '3. Rangkai', note: 'sets aside off-topic and copies, groups the rest', icon: '/case-studies/rangkai/pipe-group.webp', accent: true }, { title: '4. Juries filter', note: 'by ask, queue, province or search', icon: '/case-studies/rangkai/flow-filter.webp' }, { title: '5. Juries rate', note: 'rubric with a suggested score, then shortlist', icon: '/case-studies/rangkai/pipe-score.webp' }, { title: '6. Staff report', note: 'shared asks, with every entry behind them', icon: '/case-studies/rangkai/flow-report.webp' }]} caption="Steps 2 to 6 work in the prototype on real entries. Creating a Wikithon and submitting still happen on BASAibu's wiki today." />
+</Block>
+
+<Block>
+  <Big size="mid">Under the <Hl kind="script">hood</Hl></Big>
+  <Pipeline steps={[{ title: 'Parse', note: 'one entry per writer', icon: '/case-studies/rangkai/pipe-mediawiki.webp' }, { title: 'Tag', note: 'summary, asks, who should act', icon: '/case-studies/rangkai/pipe-gemini.webp' }, { title: 'Check', note: 'does it answer the question?', icon: '/case-studies/rangkai/pipe-check.webp', accent: true }, { title: 'Group', note: 'shared asks', icon: '/case-studies/rangkai/pipe-group.webp' }, { title: 'Link', note: 'nearest neighbours', icon: '/case-studies/rangkai/pipe-link.webp' }, { title: 'Score', note: 'BASAibu\'s rubric, as a suggestion', icon: '/case-studies/rangkai/pipe-score.webp' }]} caption="Gemini for now. Any OpenAI-compatible model works, so it can run on BASAibu's own machine." />
+</Block>
+
+<Card intro="What it gives each person in a Wikithon" pose="coding_at_computer" variant="cream" id="result">
+  <Row title="Writers: see where your idea fits" stack>
+    <p>Before writing, a young person sees which asks are crowded and which are rare. It's mocked up in BASAibu's own page style.</p>
+    <Media slot="media" src="/case-studies/rangkai/v4-basaibu-2.webp" frame="shot" caption="A concept, not their real page" />
+  </Row>
+  <Row title="Juries: start with the 74% that count" stack>
+    <p>Off-topic entries and near-copies go to their own pile. Filter by ask, queue or search, rate on the rubric from a suggested score, then shortlist or set aside. The original text is one click away.</p>
+    <Media slot="media" src="/case-studies/rangkai/v4-jury-open.webp" frame="shot" caption="Scored on BASAibu's own rubric" />
+  </Row>
+  <Row title="Staff: a whole Wikithon at a glance" stack>
+    <p>Bali's 568 on-topic smoking entries become <Hl>8 clear asks</Hl>, each with a count. That's the summary for officials, with every entry behind it.</p>
+    <Media slot="media" src="/case-studies/rangkai/loop-graph.mp4" frame="shot" caption="Bali's smoking Wikithon" />
+  </Row>
+  <Row title="Staff: see what provinces share" stack>
+    <p><Hl>568 links</Hl> join similar ideas across provinces, so a Kalimantan answer on jobless youth sits next to Sulawesi's jobs Wikithon.</p>
+    <Media slot="media" src="/case-studies/rangkai/v4-graph-entry.webp" frame="shot" caption="An entry and its closest ideas" />
+  </Row>
+</Card>
+
+<Block id="findings">
+  <Big eyebrow="from 3,097 entries">What the data <Hl kind="mogra">says</Hl></Big>
+  <p>AI groupings, so a first read.</p>
+</Block>
+
+<Features items={[
+  { icon: '/case-studies/rangkai/icon-kalsel.webp', title: '26% off-topic', text: '793 entries. 44% in South Kalimantan.' },
+  { icon: '/case-studies/rangkai/icon-bali.webp', title: '95 near-copies', text: '52 in Bali\'s smoking Wikithon.' },
+  { icon: '/case-studies/rangkai/icon-kalsel.webp', title: 'Free skills training', text: '56% of Kalimantan\'s jobless-youth ideas.' },
+  { icon: '/case-studies/rangkai/icon-sulsel.webp', title: 'School bullying', text: '52% of South Sulawesi\'s open Wikithon.' },
+  { icon: '/case-studies/rangkai/icon-editathon-group.webp', title: 'Few need a new law', text: '62% are things people can do themselves.' },
+  { icon: '/case-studies/rangkai/icon-lontar.webp', title: '82 translations', text: 'Flagged for a fluent reader.' }
+]} />
+
+<Block>
+  <Row title="And casino spam" reverse>
+    <p>basaibu.org's homepage had hidden gambling links. The 3,442 wiki pages were clean.</p>
+    <Media slot="media" src="/case-studies/rangkai/v4-finds.webp" frame="shot" caption="Findings and the health check" />
+  </Row>
+</Block>
+
+<Block id="fellowship">
+  <img src="/case-studies/rangkai/logo-mozilla.webp" alt="Mozilla" style={{ height: '34px', width: 'auto', display: 'block', margin: '0 auto 18px' }} />
+  <Big eyebrow="the Mozilla Fellowship proposal">What I'd build <Hl kind="mogra">with BASAibu</Hl></Big>
+  <p>This prototype is a one-day test. The fellowship year turns it into a tool BASAibu runs and owns. Which form it takes, we decide together:</p>
+</Block>
+
+<Features items={[
+  { icon: '/case-studies/rangkai/icon-basaibu.webp', title: 'A revamped Wikithon site', text: 'Priorities and "before you write" built into the page writers already use.' },
+  { icon: '/case-studies/rangkai/icon-chrome.webp', title: 'A Chrome extension', text: 'Summaries and scores on top of the current wiki, nothing to migrate.' },
+  { icon: '/case-studies/rangkai/icon-admin.webp', title: 'A separate admin', text: 'A jury desk and staff dashboard next to the wiki.' }
+]} />
+
+<Block>
+  <Big size="mid">Whichever form, it <Hl kind="script">works the same way</Hl></Big>
+</Block>
+
+<Features items={[
+  { icon: '/case-studies/rangkai/icon-basaibu.webp', title: 'Your data stays with you', text: 'A small open model (Gemma, Qwen or SEA-LION) on BASAibu\'s own server.' },
+  { icon: '/case-studies/rangkai/icon-lontar.webp', title: 'Local languages count', text: 'Entries are read in the original, not only the translation.' },
+  { icon: '/case-studies/rangkai/icon-editathon.webp', title: 'People decide', text: 'Scores and groupings are suggestions a juror can change.' },
+  { icon: '/case-studies/rangkai/icon-sulsel.webp', title: 'Every number is checkable', text: 'Each count links back to the original entries.' },
+  { icon: '/case-studies/rangkai/icon-editathon-group.webp', title: 'Built with your community', text: 'Writers check their own tags. That becomes an open dataset for local-language AI.' },
+  { icon: '/case-studies/rangkai/icon-github.webp', title: 'Free and open', text: 'MIT code and a setup guide other community wikis can use.' }
+]} />
+
+<Timeline eyebrow="June 2027 to May 2028" title="The fellowship year" items={[
+  { date: 'Q1', title: 'Co-design', detail: 'With staff, juries and writers in two regions. Pick the form.', big: true },
+  { date: 'Q2', title: 'Build + first pilot', detail: 'On one live Wikithon.' },
+  { date: 'Q3', title: 'Open model on your server', detail: 'Plus a second pilot in another region.' },
+  { date: 'Q4', title: 'Publish and hand over', detail: 'Code, dataset (with consent) and guide.', big: true }
+]} />
+
+<Gallery title="Final designs" main="/case-studies/rangkai/v4-graph-all.webp" rows={[{ desc: 'One Wikithon, and in 3D', items: ['/case-studies/rangkai/v4-graph-bali.webp', '/case-studies/rangkai/v4-3d.webp'], cols: 2 }, { desc: 'Jury desk', items: ['/case-studies/rangkai/v4-jury.webp', '/case-studies/rangkai/v4-jury-open.webp'], cols: 2 }, { desc: 'Writer view', items: ['/case-studies/rangkai/v4-writer.webp', '/case-studies/rangkai/v4-basaibu.webp'], cols: 2 }, { desc: 'On a phone', items: ['/case-studies/rangkai/v4-graph-m.webp', '/case-studies/rangkai/v4-writer-m.webp', '/case-studies/rangkai/v4-basaibu-m.webp'], cols: 3 }]} />
+
+<Final title="The final product!" src="/case-studies/rangkai/walkthrough-v4.mp4" poster="/case-studies/rangkai/walkthrough-v4-poster.webp" id="final">
+  <p>Live at <a href="https://rangkai-id.vercel.app">rangkai-id.vercel.app</a>, MIT on GitHub.</p>
+</Final>
+
+<Timeline eyebrow="all on 18 Dec 2026" title="How it came together" items={[
+  { date: 'Morning', title: 'Picked the idea', big: true },
+  { date: 'Then', title: 'Beat Cloudflare' },
+  { date: '08:44', title: 'Bali + Kalimantan data' },
+  { date: '08:50', title: 'Pipeline on live data' },
+  { date: '09:13', title: 'Found the spam' },
+  { date: '09:40', title: 'NTB + South Sulawesi' },
+  { date: '11:17', title: 'The idea graph', big: true },
+  { date: '11:32', title: 'Jury desk + writer view' }
+]} />
+
+<Learned title="What it taught me" image="/case-studies/rangkai/v4-graph-all.webp" imageCaption="All four provinces" happy="Thousands of young Indonesians' ideas, five languages, one day.">
+  <ul>
+    <li><strong>Getting the data was most of the work.</strong></li>
+    <li><strong>Pictures and counts beat paragraphs.</strong></li>
+    <li><strong>The AI suggests, the jury decides.</strong></li>
+  </ul>
+  <p>The real version has to be designed with BASAibu's writers and juries, not for them. That's what the fellowship is for.</p>
+</Learned>
