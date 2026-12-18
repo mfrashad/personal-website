@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import CaseStudyLayout from '@layouts/CaseStudyLayout.astro';
 import Me from '@components/case-study/Me.astro';
+import ProjectCard from '@components/ProjectCard.astro';
 
 export const prerender = true;
 
@@ -45,21 +46,17 @@ const groups: { key: string; title: string; blurb: string }[] = [
                     <p class="cs-script" style="font-size:18px;color:#6a675e;margin-bottom:26px">{g.blurb}</p>
                     <div class="pj-grid">
                         {items.map((e) => (
-                            <a class="pj-card" href={`/projects/${e.slug}`}>
-                                <div class="pj-thumb">
-                                    <img src={e.data.thumb} alt="" loading="lazy" />
-                                    <span class="pj-year">{e.data.year}</span>
-                                </div>
-                                <div class="pj-body">
-                                    <div class="pj-name">
-                                        {e.data.icon && <img src={e.data.icon} alt="" />}
-                                        {e.data.name}
-                                    </div>
-                                    <h3>{e.data.title}</h3>
-                                    <p>{e.data.tagline}</p>
-                                    <div class="pj-labels">{e.data.labels.slice(0, 3).map((l) => <span>{l}</span>)}</div>
-                                </div>
-                            </a>
+                            <ProjectCard
+                                href={`/projects/${e.slug}`}
+                                name={e.data.name}
+                                title={e.data.title}
+                                tagline={e.data.tagline}
+                                labels={e.data.labels}
+                                year={e.data.year}
+                                thumb={e.data.thumb}
+                                thumbVideo={e.data.thumbVideo}
+                                icon={e.data.icon}
+                            />
                         ))}
                     </div>
                 </section>
@@ -74,19 +71,6 @@ const groups: { key: string; title: string; blurb: string }[] = [
     .pj-jump a:hover { background: var(--cs-soft); }
     .pj-group { margin-top: 80px; scroll-margin-top: 80px; }
     .pj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .pj-card { display: flex; flex-direction: column; border-radius: 22px; background: var(--cs-paper); overflow: hidden; text-decoration: none; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px rgba(80,70,30,.06); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
-    .pj-card:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 16px 40px rgba(80,70,30,.14); }
-    .pj-thumb { position: relative; aspect-ratio: 16 / 10; background: #ebe6d2; overflow: hidden; }
-    .pj-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-    .pj-card:hover .pj-thumb img { transform: scale(1.04); }
-    .pj-year { position: absolute; right: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.85); font-size: 12px; font-weight: 700; }
-    .pj-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
-    .pj-name { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--cs-ink-3); text-transform: uppercase; letter-spacing: .05em; }
-    .pj-name img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
-    .pj-body h3 { font-size: 18px; font-weight: 800; line-height: 1.3; }
-    .pj-body p { font-size: 15px; line-height: 1.5; color: var(--cs-ink-2); }
-    .pj-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .pj-labels span { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--cs-soft); }
     @media (max-width: 1024px) { .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .pj-grid { grid-template-columns: minmax(0, 1fr); } .pj-group { margin-top: 56px; } }
 </style>

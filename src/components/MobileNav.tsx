@@ -3,6 +3,7 @@ import React, { useState, useEffect, memo } from 'react';
 const NAV_ITEMS = [
   { label: 'Home', href: '/', emoji: '👋' },
   { label: 'About', href: '/about', emoji: '🙂' },
+  { label: 'Projects', href: '/projects', emoji: '🚀' },
   { label: 'Blog', href: '/blog', emoji: '💡' },
   { label: 'Books', href: '/books', emoji: '📚' },
   { label: 'Movies', href: '/movies', emoji: '🎬' },
@@ -77,7 +78,7 @@ export default function MobileNav() {
       )}
 
       <div className="pointer-events-auto relative w-full rounded-3xl shadow-lg" style={{ backgroundColor: '#141923', zIndex: 1 }}>
-        <div className="grid grid-cols-7 py-1 px-1">
+        <div className="grid grid-cols-8 py-1 px-1">
           {NAV_ITEMS.map((item) => (
             <NavItem key={item.href} item={item} active={matchesRoute(pathname, item.href)} />
           ))}

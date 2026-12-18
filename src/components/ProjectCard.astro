@@ -1,0 +1,164 @@
+---
+// One project card: thumbnail on top, then name, headline, tagline and labels.
+// Used on the homepage project grid and on /projects.
+// The image always loads first. A short muted loop (thumbVideo) only starts once the card is on
+// screen, the image has loaded, and the connection looks fast enough; if it hasn't started playing
+// within a few seconds, the download is cancelled and the image stays.
+import { getImage } from 'astro:assets';
+
+export interface Props {
+    href?: string;
+    name: string;
+    title?: string;
+    tagline?: string;
+    labels?: string[];
+    year?: string;
+    thumb: ImageMetadata | string;
+    thumbVideo?: string;
+    icon?: string;
+    comingSoon?: boolean;
+    compact?: boolean; // clamp the text so a grid of cards stays even (homepage)
+}
+
+const { href, name, title, tagline, labels = [], year, thumb, thumbVideo, icon, comingSoon = false, compact = false } = Astro.props as Props;
+const thumbSrc = typeof thumb === 'string' ? thumb : (await getImage({ src: thumb, width: 640, format: 'webp' })).src;
+---
+
+<a class:list={['pc-card', { 'pc-compact': compact }]} href={comingSoon ? undefined : href} aria-disabled={comingSoon ? 'true' : undefined}>
+    <div class="pc-thumb" data-thumb-video={thumbVideo ? '' : undefined}>
+        <img src={thumbSrc} alt="" loading="lazy" decoding="async" />
+        {thumbVideo && <video data-src={thumbVideo} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />}
+        {year && <span class="pc-year">{year}</span>}
+    </div>
+    <div class="pc-body">
+        <div class="pc-name">
+            {icon && <img src={icon} alt="" loading="lazy" />}
+            <span>{name}</span>
+        </div>
+        {title && <h3>{title}</h3>}
+        {tagline && <p>{tagline}</p>}
+        {labels.length > 0 && <div class="pc-labels">{labels.slice(0, 3).map((l) => <span>{l}</span>)}</div>}
+        {comingSoon && <span class="pc-soon">Coming soon</span>}
+    </div>
+</a>
+
+<style>
+    .pc-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border-radius: 22px;
+        background: #fbfaef;
+        overflow: hidden;
+        text-decoration: none;
+        color: #1b1a17;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 10px 30px rgba(80, 70, 30, 0.06);
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+    .pc-card:hover { transform: translateY(-4px) rotate(-0.3deg); box-shadow: 0 16px 40px rgba(80, 70, 30, 0.14); }
+    .pc-card[aria-disabled='true'] { cursor: not-allowed; }
+    .pc-thumb { position: relative; aspect-ratio: 16 / 10; background: #ebe6d2; overflow: hidden; }
+    .pc-thumb img,
+    .pc-thumb video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease, opacity 0.6s ease;
+    }
+    .pc-thumb video { opacity: 0; }
+    .pc-thumb video.is-on { opacity: 1; }
+    /* Hover shows the designed thumbnail again (the video keeps playing underneath). */
+    @media (hover: hover) {
+        .pc-card:hover .pc-thumb video.is-on { opacity: 0; }
+    }
+    .pc-card:hover .pc-thumb img,
+    .pc-card:hover .pc-thumb video { transform: scale(1.04); }
+    .pc-year {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        z-index: 1;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        font-size: 12px;
+        font-weight: 700;
+        color: #1b1a17;
+    }
+    .pc-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .pc-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #8a877d;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    .pc-name img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+    .pc-body h3 { font-size: 18px; font-weight: 800; line-height: 1.3; margin: 0; }
+    .pc-body p { font-size: 15px; line-height: 1.5; color: #55524a; margin: 0; }
+    .pc-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pc-labels span { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e6eac4; }
+    .pc-compact h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pc-compact p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; }
+    .pc-compact .pc-labels { max-height: 24px; overflow: hidden; }
+    .pc-soon { font-size: 12px; font-weight: 700; color: #8a877d; }
+    @media (prefers-reduced-motion: reduce) {
+        .pc-card, .pc-thumb img, .pc-thumb video { transition: none; }
+        .pc-card:hover { transform: none; }
+    }
+</style>
+
+<script>
+    type Conn = { saveData?: boolean; effectiveType?: string; downlink?: number };
+    const conn = (navigator as Navigator & { connection?: Conn }).connection;
+    const slowNet = !!conn && (conn.saveData === true || /2g|3g/.test(conn.effectiveType ?? '') || (conn.downlink ?? 10) < 0.8);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const START_TIMEOUT = 5000; // give up on a video that hasn't started by then
+    let giveUp = slowNet || reduceMotion;
+
+    function stop(v: HTMLVideoElement) {
+        v.dataset.state = 'off';
+        v.classList.remove('is-on');
+        v.removeAttribute('src');
+        v.load(); // cancels the download
+    }
+
+    function start(v: HTMLVideoElement) {
+        if (giveUp || v.dataset.state === 'off') return;
+        if (v.dataset.state === 'on') { v.play().catch(() => {}); return; }
+        if (v.dataset.state === 'loading') return;
+        // Wait for the image first, so the video never competes with it.
+        const img = v.parentElement?.querySelector('img');
+        if (img && !img.complete) { img.addEventListener('load', () => start(v), { once: true }); return; }
+        v.dataset.state = 'loading';
+        v.muted = true;
+        const timer = setTimeout(() => {
+            if (v.dataset.state === 'loading') { stop(v); giveUp = true; } // slow connection: keep images everywhere
+        }, START_TIMEOUT);
+        v.addEventListener('playing', () => { clearTimeout(timer); v.dataset.state = 'on'; v.classList.add('is-on'); }, { once: true });
+        v.addEventListener('error', () => { clearTimeout(timer); stop(v); }, { once: true });
+        v.src = v.dataset.src!;
+        v.play().catch(() => { clearTimeout(timer); stop(v); }); // e.g. autoplay blocked in low power mode
+    }
+
+    if (!giveUp && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const e of entries) {
+                    const v = e.target.querySelector('video');
+                    if (!v) continue;
+                    if (e.isIntersecting) start(v);
+                    else if (v.dataset.state === 'on') v.pause();
+                }
+            },
+            { threshold: 0.35 },
+        );
+        document.querySelectorAll('[data-thumb-video]').forEach((el) => io.observe(el));
+    }
+</script>

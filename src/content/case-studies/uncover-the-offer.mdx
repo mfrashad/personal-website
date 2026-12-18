@@ -12,6 +12,7 @@ duration: 3 Oct to 9 Dec 2026
 labels: ['Anti-trafficking', 'AI agent', 'Pixel game', 'Video series', 'Open source']
 stack: ['Next.js 16', 'React 19', 'Claude + Gemini', 'WhatsApp Cloud API', 'Telegram Bot API', 'SQLite', 'Remotion', 'ElevenLabs', 'HeyGen', 'LimeZu pixel art']
 thumb: /case-studies/uncover-the-offer/thumb.webp
+thumbVideo: /case-studies/uncover-the-offer/thumb.mp4
 links:
   - { label: 'Play The Layover', href: 'https://tervaxa.com/layover' }
   - { label: 'tervaxa.com', href: 'https://tervaxa.com' }
@@ -40,7 +41,18 @@ banner:
 
 import MiraMini from '../../components/case-study/demos/MiraMini';
 
-<Stats items={['**270K+ organic views** across five episodes', '**14,230 shares** of the warnings', '**1 night** from forum to a working AI recruiter', '**8 endings** in an hour-long pixel game']} icon="🚩" />
+<Stats items={['**270K+ organic views** across five episodes', '**14,230 shares** of the warnings', '**1 night** from forum to a working AI recruiter', '**8 endings** in an hour-long pixel game', '**RM10,000** grant as one of three winning teams']} icon="🚩" />
+
+<div className="cs-wrap" style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '28px 56px' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}>
+    <figcaption style={{ fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: '#6a675e', marginBottom: '10px' }}>Organised by</figcaption>
+    <img src="/case-studies/uncover-the-offer/logo-liber8.webp" alt="Project Liber8" style={{ height: '54px', width: 'auto', display: 'block', margin: '0 auto' }} />
+  </figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}>
+    <figcaption style={{ fontSize: '12px', letterSpacing: '.08em', textTransform: 'uppercase', color: '#6a675e', marginBottom: '10px' }}>In partnership with</figcaption>
+    <img src="/case-studies/uncover-the-offer/logo-unodc.webp" alt="United Nations Office on Drugs and Crime (UNODC)" style={{ height: '54px', width: 'auto', display: 'block', margin: '0 auto' }} />
+  </figure>
+</div>
 
 <Section label="The problem" id="problem">
   <p>On 2 October I sat in a forum run by Project Liber8, with speakers from UNODC, the police, the ILO, Meta and UNICEF. One PDRM slide stayed with me: from September 2021 to March 2026, <Hl>735 Malaysians</Hl> were trafficked abroad through job scams, and 131 were still stranded.</p>
@@ -53,7 +65,7 @@ import MiraMini from '../../components/case-study/demos/MiraMini';
   <Big eyebrow="day 1 → day 2">The <Hl kind="mogra">One-night</Hl> build</Big>
   <Bubble>Companies train staff with fake phishing emails. We'd do it with a fake job ad.</Bubble>
   <p>Day 2 was the Creators Innovation Lab. Teams formed that morning, sprinted on a campaign and pitched at 3:15pm. I didn't want to pitch a slide of a chatbot, so the night between the two days I built one. The first commit of Mira's engine went in at <Hl>4:40am</Hl>.</p>
-  <p>By the pitch she was live: the fake ad, an apply form, a chat that behaved like WhatsApp, and a big STOP screen. Team Enlighten was selected as one of the three winning teams, with a grant and six weeks to run the campaign for real.</p>
+  <p>By the pitch she was live: the fake ad, an apply form, a chat that behaved like WhatsApp, and a big STOP screen. Team Enlighten was selected as one of the three winning teams, with an <Hl>RM10,000 grant</Hl> and six weeks to run the campaign for real.</p>
   <Shots items={[{ src: '/case-studies/uncover-the-offer/pitch-job-ad.webp' }, { src: '/case-studies/uncover-the-offer/pitch-chat.webp' }]} caption="Pitching on Day 2 with the overnight build on the big screen: first the fake ad, then a live chat with Mira. Photos: Project Liber8" fit />
   <p>There were five of us. I was the director and built the tech and the videos. Serra kept us organised and spoke for the team with the organisers, our co-director chased job platforms, and our media lead made the #UncoverTheOffer brand kit and found the pixel art packs.</p>
 </Block>
@@ -136,7 +148,7 @@ import MiraMini from '../../components/case-study/demos/MiraMini';
 <Timeline eyebrow="from the git history and the team chat" title="How it came together" items={[
   { date: '2 Oct', title: 'Forum day', detail: 'UNODC, PDRM, ILO, Meta and UNICEF on how job scams turn into trafficking.' },
   { date: '3 Oct, 4:40am', title: 'Mira\'s first commit', detail: 'Stage machine, stop triggers, and the Claude to Gemini to script chain, built overnight.', big: true },
-  { date: '3 Oct', title: 'Pitch', detail: 'Team Enlighten is selected as one of three winning teams.' },
+  { date: '3 Oct', title: 'Pitch', detail: 'Team Enlighten is selected as one of three winning teams, with an RM10,000 grant.' },
   { date: '31 Oct', title: 'Veltrix becomes Tervaxa', detail: 'tervaxa.com registered, plus a Telegram bot.' },
   { date: '3 Nov', title: 'The simulation goes live', detail: 'Ad, chat and reveal at tervaxa.com.', big: true },
   { date: '6 Nov', title: 'Episode 1', detail: 'Posted with UNODC Southeast Asia Pacific and Project Liber8.' },

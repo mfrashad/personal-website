@@ -97,6 +97,7 @@ const caseStudiesCollection = defineCollection({
         stack: z.array(z.string()).default([]),
         icon: z.string().optional(), // small icon/logo next to the name
         thumb: z.string(), // card image (16:10-ish)
+        thumbVideo: z.string().optional(), // short muted 16:10 loop, played over the thumb on fast connections
         ogImage: z.string().optional(),
         links: z
             .array(z.object({ label: z.string(), href: z.string() }))

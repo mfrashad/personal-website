@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { projects as legacyProjects } from 'src/content/projects';
-import ProjectItem from './ProjectItem.astro';
+import ProjectCard from './ProjectCard.astro';
 import SectionContent from './SectionContent.astro';
 import Grid from './Grid.astro';
 import GridBox from './GridBox.astro';
@@ -10,7 +10,8 @@ import SpriteCharacter from './animations/SpriteCharacter';
 import { SPRITES } from '../data/sprites';
 
 // Case studies first (they link to /projects/<slug>), then any older entry without one yet.
-const allStudies = (await getCollection('case-studies')).filter((e) => !e.data.draft).sort((a, b) => a.data.order - b.data.order);
+const everyStudy = await getCollection('case-studies');
+const allStudies = everyStudy.filter((e) => !e.data.draft).sort((a, b) => a.data.order - b.data.order);
 // Some case studies stay off the homepage slider (homepage: false) but still hide their legacy card.
 const studies = allStudies.filter((e) => e.data.homepage);
 // Older titles that differ from their case-study slug.
@@ -21,23 +22,38 @@ const legacyAlias: Record<string, string> = {
     'istaid center': 'istaid',
 };
 const slugOf = (t: string) => legacyAlias[t.toLowerCase()] ?? t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const covered = new Set([...allStudies.map((e) => e.data.name.toLowerCase()), ...allStudies.map((e) => e.slug)]);
+// Drafts count too, so a hidden project doesn't come back as its old card.
+const covered = new Set([...everyStudy.map((e) => e.data.name.toLowerCase()), ...everyStudy.map((e) => e.slug)]);
 const isCovered = (title: string) => covered.has(title.toLowerCase()) || covered.has(slugOf(title));
 const projects = [
     ...studies.map((e) => ({
-        bgColor: '#000',
         href: `/projects/${e.slug}`,
-        title: e.data.name,
-        description: e.data.tagline,
+        name: e.data.name,
+        title: e.data.title as string | undefined,
+        tagline: e.data.tagline,
         labels: e.data.labels,
         year: e.data.year,
-        logo: e.data.thumb,
-        logoWidth: '5rem',
-        customOpenString: undefined,
+        thumb: e.data.thumb as ImageMetadata | string,
+        thumbVideo: e.data.thumbVideo,
+        icon: e.data.icon,
         comingSoon: false,
         category: e.data.category as string,
     })),
-    ...legacyProjects.filter((p) => !isCovered(p.title)).map((p) => ({ ...p, category: 'other' })),
+    ...legacyProjects
+        .filter((p) => !isCovered(p.title))
+        .map((p) => ({
+            href: p.href,
+            name: p.title,
+            title: undefined,
+            tagline: p.description,
+            labels: p.labels,
+            year: p.year,
+            thumb: p.logo,
+            thumbVideo: undefined,
+            icon: undefined,
+            comingSoon: p.comingSoon ?? false,
+            category: 'other',
+        })),
 ];
 // Filter pills, in the same order as /projects. Only categories with a project show.
 const categoryLabels: Record<string, string> = {
@@ -74,17 +90,18 @@ const categories = Object.keys(categoryLabels).filter((c) => projects.some((p) =
                 {
                     projects.map((project) => (
                         <li class="project-cell" data-cat={project.category}>
-                            <ProjectItem
-                                bgColor={project.bgColor}
+                            <ProjectCard
                                 href={project.href}
+                                name={project.name}
                                 title={project.title}
-                                description={project.description}
+                                tagline={project.tagline}
                                 labels={project.labels}
                                 year={project.year}
-                                logo={project.logo}
-                                logoWidth={project.logoWidth}
-                                customOpenString={project.customOpenString}
+                                thumb={project.thumb}
+                                thumbVideo={project.thumbVideo}
+                                icon={project.icon}
                                 comingSoon={project.comingSoon}
+                                compact
                             />
                         </li>
                     ))
@@ -92,6 +109,16 @@ const categories = Object.keys(categoryLabels).filter((c) => projects.some((p) =
             </ul>
         </li>
     </NewSlider>
+    <Grid classes="mt-6">
+        <GridBox desktopFull>
+            <div class="flex justify-center">
+                <a href="/projects" class="read-studies group">
+                    Read case studies
+                    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </a>
+            </div>
+        </GridBox>
+    </Grid>
 </div>
 
 <style>
@@ -130,6 +157,19 @@ const categories = Object.keys(categoryLabels).filter((c) => projects.some((p) =
         color: rgb(82 82 82);
     }
     .project-pill:hover { background: rgb(229 229 229); }
+    .read-studies {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.4rem;
+        border-radius: 9999px;
+        background: rgb(23 23 23);
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .read-studies:hover { background: rgb(64 64 64); transform: translateY(-1px); }
     .project-pill[aria-pressed='true'] { background: rgb(23 23 23); color: #fff; }
 </style>
 
