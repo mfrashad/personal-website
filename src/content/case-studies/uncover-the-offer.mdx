@@ -1,0 +1,164 @@
+---
+name: Uncover the Offer
+title: Showing how human trafficking starts, with a fake job people can fall for safely
+tagline: A campaign against human trafficking through fake overseas job offers. A fake company, an AI recruiter that stops you before you send your passport, an hour-long pixel game and five videos with 270K+ views.
+year: '2026'
+order: 0.5
+status: Open source
+category: impact
+role: Director. I built the site, the AI recruiter and the game, and wrote, voiced and produced the videos
+team: Team Enlighten (five of us)
+duration: 3 Oct to 9 Dec 2026
+labels: ['Anti-trafficking', 'AI agent', 'Pixel game', 'Video series', 'Open source']
+stack: ['Next.js 16', 'React 19', 'Claude + Gemini', 'WhatsApp Cloud API', 'Telegram Bot API', 'SQLite', 'Remotion', 'ElevenLabs', 'HeyGen', 'LimeZu pixel art']
+thumb: /case-studies/uncover-the-offer/thumb.webp
+links:
+  - { label: 'Play The Layover', href: 'https://tervaxa.com/layover' }
+  - { label: 'tervaxa.com', href: 'https://tervaxa.com' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/uncover-the-offer' }
+  - { label: 'Watch Ep 1', href: 'https://www.instagram.com/reel/DfVf8R6yX_o/' }
+theme: { accent: '#b3401f', accentDark: '#12141a', soft: '#fff4e2', cream: '#fde7c4', nav: '#d9534f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Mira }
+  - { id: game, label: The game }
+  - { id: videos, label: Videos }
+  - { id: result, label: Results }
+  - { id: reflection, label: Reflection }
+intro:
+  - '#UncoverTheOffer is a campaign against **human trafficking**. For many young Malaysians it starts with a fake overseas job offer and ends in forced work at a scam compound in Myanmar, Cambodia or Laos. We made it as Team Enlighten for the UNODC St@y Safe in Digital Space Creators Innovation Lab, organised by Project Liber8.'
+  - 'Instead of another poster telling people to be careful, we let them ==apply to a fake job==. Tervaxa, the company, doesn''t exist. Mira, its friendly HR recruiter, is an AI running a real recruiter''s script, and the moment you''d send your passport she stops and shows you every red flag you walked past. Around her I made an hour-long pixel game and five short videos.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/uncover-the-offer/tervaxa-job-ad-desktop.webp }, { type: phone, src: /case-studies/uncover-the-offer/mira-chat-offer.webp }, { type: laptop, src: /case-studies/uncover-the-offer/tervaxa-company-site.webp }, { type: phone, src: /case-studies/uncover-the-offer/layover-scene-klia.webp }]
+    - [{ type: phone, src: /case-studies/uncover-the-offer/ep1-hook.webp }, { type: laptop, src: /case-studies/uncover-the-offer/mira-reveal-stop-desktop.webp }, { type: phone, src: /case-studies/uncover-the-offer/layover-scene-script.webp }, { type: photo, src: /case-studies/uncover-the-offer/pitch-chat.webp }, { type: phone, src: /case-studies/uncover-the-offer/ep3-hook.webp }]
+    - [{ type: phone, src: /case-studies/uncover-the-offer/mira-chat-stop.webp }, { type: laptop, src: /case-studies/uncover-the-offer/tervaxa-home-desktop.webp }, { type: phone, src: /case-studies/uncover-the-offer/layover-scene-offer.webp }, { type: laptop, src: /case-studies/uncover-the-offer/mira-report-card-desktop.webp }, { type: phone, src: /case-studies/uncover-the-offer/ep5-hook.webp }]
+---
+
+import MiraMini from '../../components/case-study/demos/MiraMini';
+
+<Stats items={['**270K+ organic views** across five episodes', '**14,230 shares** of the warnings', '**1 night** from forum to a working AI recruiter', '**8 endings** in an hour-long pixel game']} icon="🚩" />
+
+<Section label="The problem" id="problem">
+  <p>On 2 October I sat in a forum run by Project Liber8, with speakers from UNODC, the police, the ILO, Meta and UNICEF. One PDRM slide stayed with me: from September 2021 to March 2026, <Hl>735 Malaysians</Hl> were trafficked abroad through job scams, and 131 were still stranded.</p>
+  <p>Almost none of them were kidnapped. It usually starts with an ad. Customer service in Bangkok, big pay, free flight. Then a friendly recruiter on WhatsApp, a passport photo "for the visa", and a driver to "our office near the border".</p>
+  <p>Our bet was that <Hl>overconfidence, not ignorance</Hl>, is what leaves people exposed. A small OHCHR survey of 19 survivors found 58% had a graduate degree, and 79% didn't know scam compounds existed. Telling smart people "be careful" doesn't land. They're sure they'd spot it.</p>
+  <Quote pose="reading_a_book">So what if they could try, and find out, somewhere safe?</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="day 1 → day 2">The <Hl kind="mogra">One-night</Hl> build</Big>
+  <Bubble>Companies train staff with fake phishing emails. We'd do it with a fake job ad.</Bubble>
+  <p>Day 2 was the Creators Innovation Lab. Teams formed that morning, sprinted on a campaign and pitched at 3:15pm. I didn't want to pitch a slide of a chatbot, so the night between the two days I built one. The first commit of Mira's engine went in at <Hl>4:40am</Hl>.</p>
+  <p>By the pitch she was live: the fake ad, an apply form, a chat that behaved like WhatsApp, and a big STOP screen. Team Enlighten was selected as one of the three winning teams, with a grant and six weeks to run the campaign for real.</p>
+  <Shots items={[{ src: '/case-studies/uncover-the-offer/pitch-job-ad.webp' }, { src: '/case-studies/uncover-the-offer/pitch-chat.webp' }]} caption="Pitching on Day 2 with the overnight build on the big screen: first the fake ad, then a live chat with Mira. Photos: Project Liber8" fit />
+  <p>There were five of us. I was the director and built the tech and the videos. Serra kept us organised and spoke for the team with the organisers, our co-director chased job platforms, and our media lead made the #UncoverTheOffer brand kit and found the pixel art packs.</p>
+</Block>
+
+<Goals title="So it had to ⭐" items={['Feel like a __real__ offer, built only from documented tactics', 'Stop people ==before== the harm, every single time', 'Collect **nothing** a scammer would want', 'Teach specific red flags, not just "be careful"']} id="process" />
+
+<Card intro="First, the company that doesn't exist" pose="taking_photos" variant="soft">
+  <Row title="Tervaxa Global Services" stack>
+    <p>A fake job needs a fake employer with a website, a careers page and a team photo. The first name I picked, Veltrix, turned out to belong to real trading firms, so on 31 October it became <Hl>Tervaxa</Hl>, after checking that no company used the name and the domains were free.</p>
+    <p>The ad copies the red flags real ones use. The team photos are AI-generated, so no real person is attached to a scam. There are variants for other pay, cities and roles, and a Malay version.</p>
+    <Annotated slot="media" ratio={1.45} bg="#fdf1d2" images={[{ src: '/case-studies/uncover-the-offer/tervaxa-job-ad-desktop.webp', x: 3, y: 19, w: 62, h: 56.2 }]} notes={[{ x: 3, y: 2, w: 24, text: 'URGENT HIRING\nso you decide\nbefore you check', color: 'yellow', rot: -2 }, { x: 33, y: 1, w: 30, text: 'RM7,500 to 9,000 for entry-level\ncustomer service, no experience', color: 'pink', rot: 1.5 }, { x: 69, y: 28, w: 28, text: 'HR on WhatsApp only.\nNo office or email\nyou could check', color: 'green', rot: 2 }, { x: 69, y: 55, w: 28, text: 'AI-generated team.\nNo real people', color: 'blue', rot: -1.5 }, { x: 6, y: 80, w: 34, text: 'free flight + housing:\nreal employers rarely pay for\neverything before you start', color: 'yellow', rot: 1 }]} arrows={[{ from: [14, 14], to: [15, 27], bend: 0.2 }, { from: [46, 12], to: [37, 37], bend: -0.2 }, { from: [70, 38], to: [56, 59], bend: 0.25 }, { from: [70, 61], to: [59, 66], bend: -0.2 }, { from: [22, 80], to: [20, 69], bend: 0.2 }]} caption="Tervaxa's job ad, with the red flags we baked in" />
+  </Row>
+</Card>
+
+<Block>
+  <Big eyebrow="the AI recruiter">Meet <Hl kind="mogra">Mira</Hl></Big>
+  <p>Mira works through the same seven steps that survivors and NGO reports describe. Every tactic she uses is copied from a documented case.</p>
+  <Pipeline steps={[{ title: 'Welcome', note: 'why do you need a job?', icon: '👋' }, { title: 'The offer', note: 'big pay, no experience', icon: '💰' }, { title: 'Urgency', note: '2 slots, 24 hours', icon: '⏳' }, { title: 'Telegram', note: '"more secure there"', icon: '📲' }, { title: 'Passport', note: 'photo at a "visa" link', icon: '🛂' }, { title: 'The route', note: 'driver to the border', icon: '🚐' }, { title: 'Reply YES', note: 'lock your seat', icon: '✍️' }]} caption="Mira's seven stages, from the engine's script" />
+  <p>The important design choice: <Hl>the server owns the stage machine, and the model only writes her lines</Hl>. Whether to stop someone is never left to an AI. It's a plain check in code, so it fires the same way every time. Lines come from Claude, then Gemini, then scripted fallbacks, so a chat never stalls. She talks in Malaysian English, with "ya" and "jangan risau", in short WhatsApp bursts.</p>
+  <Shots items={[{ src: '/case-studies/uncover-the-offer/mira-chat-welcome.webp', phone: true }, { src: '/case-studies/uncover-the-offer/mira-chat-offer.webp', phone: true }, { src: '/case-studies/uncover-the-offer/mira-chat-stop.webp', phone: true }]} caption="Mira in the web chat: the welcome, the offer, and the stop the moment a passport photo goes out" fit />
+</Block>
+
+<Block>
+  <Features items={[
+    { icon: '🛑', title: 'Send a file at the passport step', text: '"Stop. You were about to send your passport to a stranger." On the web there is no file picker at all: tapping Upload is the stop.' },
+    { icon: '✍️', title: 'Reply YES at the last step', text: '"Stop. You just said yes to a job you can\'t verify."' },
+    { icon: '🕵️', title: 'Challenge her twice', text: 'The first "is this a scam?" gets a smooth pushback, like a real recruiter. The second gets "You spotted it. Well done."' },
+    { icon: '🚶', title: 'Refuse the same ask twice', text: '"You walked away. That\'s exactly the right move."' },
+    { icon: '👮', title: 'Mention the police', text: '"Good call. If a recruiter ever makes you think of the police, trust that feeling."' },
+    { icon: '🔞', title: 'Under 18, SOS, or in danger', text: 'She drops the act at once and gives help lines. Picking "Under 18" on the form ends it there, with nothing stored.' },
+  ]} />
+</Block>
+
+<Block>
+  <Demo title="Try to get through Mira" hint="A pocket version with her real scripted lines and the same stop rules. Nothing you tap is sent anywhere. Go along, ask questions, push back, and watch which red flags pile up on the right.">
+    <MiraMini client:visible />
+  </Demo>
+</Block>
+
+<Block>
+  <Checklist intro="Tricking people is only OK if it's safe, so Mira" items={['Never asks for a real name, IC, phone, email or address', 'Never downloads a file. On WhatsApp and Telegram she only records that one was sent', 'Stores phone numbers and Telegram IDs only as salted hashes', { text: 'Swaps any line of hers that contains', branches: ['money or bank details', 'ID numbers, links or phone numbers'] }, 'Asks for research consent only after the reveal, with an equal "delete my data" button']} />
+  <p>Everyone who starts a chat reaches a debrief. It shows the red flags they questioned or went along with, a report card, and help lines.</p>
+  <Shots items={[{ src: '/case-studies/uncover-the-offer/mira-reveal-stop-mobile.webp', phone: true }, { src: '/case-studies/uncover-the-offer/mira-reveal-chat-decoded.webp', phone: true }, { src: '/case-studies/uncover-the-offer/mira-report-card.webp', phone: true }]} caption="The reveal: the stop, the chat decoded step by step, and the report card" fit />
+</Block>
+
+<Block id="game">
+  <Big eyebrow="a side project that grew">The <Hl kind="mogra">Layover</Hl></Big>
+  <Row stack={false} mediaWidth="34%">
+    <p>For the videos I had already built a pixel world, so I used it to make a walk-around story game. It takes about an hour, runs in any browser, and needs no sign-up.</p>
+    <p>You play Faris or Farah, 26, head of engineering at a KL fintech that has just shut down. A recruiter from Tervaxa offers a job, "just a layover in Bangkok" on the way. At arrivals, "HR" collects everyone's passports.</p>
+    <p>Then comes the compound: a quota, a debt that only grows, and three moves an evening while you work out who to trust.</p>
+    <Media slot="media" src="/case-studies/uncover-the-offer/clip-layover-gameplay-klia.mp4" poster="/case-studies/uncover-the-offer/clip-layover-gameplay-klia-poster.webp" frame="phone" caption="Walking through arrivals in Bangkok" />
+  </Row>
+  <Shots items={[{ src: '/case-studies/uncover-the-offer/layover-scene-offer.webp', phone: true }, { src: '/case-studies/uncover-the-offer/layover-scene-checkpoint.webp', phone: true }, { src: '/case-studies/uncover-the-offer/layover-scene-gate.webp', phone: true }, { src: '/case-studies/uncover-the-offer/layover-scene-script.webp', phone: true }, { src: '/case-studies/uncover-the-offer/layover-scene-post.webp', phone: true }]} caption="Mira's offer in-game, a police checkpoint on the way, through the compound gate, the night-shift quota, and a police post on the river road" fit />
+  <p>Choices come in threes and fours, and the safe one is never first. Earlier choices echo later, and there are eight endings, from "Walked away" to "Still inside". Every scene has to point to a source or be marked as fiction, and an automated check plays every route to every ending as both characters before a release.</p>
+  <Note color="yellow">Pixel art: LimeZu (limezu.itch.io). Because the packs are paid, the open-source copy runs on placeholders.</Note>
+</Block>
+
+<Block>
+  <Big size="mid">Rewriting it after <Hl kind="script">review</Hl></Big>
+  <p>UNODC and Project Liber8 reviewed Mira and the game on 14 November, and I did a sensitivity pass the same day.</p>
+  <Checklist intro="What changed" items={['No real company shown in a bad light, so the apps got made-up names', 'The police aren\'t one-sidedly bad: the officer who hands someone back is one person, with an honest one in the same room', 'The engaged couple is never alone indoors and talks by phone, for a Malaysian Muslim audience', 'Violence is only implied, through effects']} />
+  <p>The reviewers also found it slightly laggy, so I added art caching, preloading and a 30 fps redraw cap.</p>
+</Block>
+
+<Block id="videos">
+  <Big eyebrow="the video campaign">Five <Hl kind="mogra">Episodes</Hl></Big>
+  <p>Each episode takes one way these scams use AI now and teaches one check. I wrote, voiced and produced all five. The AI parts use only my own likeness: my cloned voice plays "HR" on a call, and my HeyGen twin plays the interviewer. Every number has a source line on screen, and each episode was approved by UNODC and Project Liber8 before it went up. Episode 1 went through 22 versions.</p>
+  <Shots items={[{ src: '/case-studies/uncover-the-offer/ep1-hook.webp', phone: true }, { src: '/case-studies/uncover-the-offer/ep2-hook.webp', phone: true }, { src: '/case-studies/uncover-the-offer/ep3-hook.webp', phone: true }, { src: '/case-studies/uncover-the-offer/ep4-hook.webp', phone: true }, { src: '/case-studies/uncover-the-offer/ep5-hook.webp', phone: true }]} caption="The five opening frames. Ep 1 was posted in collaboration with UNODC Southeast Asia Pacific and Project Liber8" fit />
+  <Features items={[
+    { icon: '1️⃣', title: 'How human trafficking actually happens', text: 'Breaks the kidnapping myth: it usually starts with an ad. **245,896 views**, shared 13,605 times.' },
+    { icon: '2️⃣', title: 'How scam messages work', text: 'A "wrong number" text, and who is really typing on the other side. 5,673 views.' },
+    { icon: '3️⃣', title: 'Don\'t say "hello" to a silent call', text: 'A call from "HR" in my own cloned voice. 4,918 views.' },
+    { icon: '4️⃣', title: '9 things to do before an AI job interview', text: 'The interviewer is my AI twin, and I only reveal it at the end. 2,230 views.' },
+    { icon: '5️⃣', title: 'How your friend can become your trafficker', text: 'When the offer comes from someone you know. 12,894 views.' },
+  ]} />
+  <p>The views are organic Instagram figures from 28 November. Ep 1 was shared almost as often as it was liked, and nearly three quarters of its views came in its first week.</p>
+</Block>
+
+<Timeline eyebrow="from the git history and the team chat" title="How it came together" items={[
+  { date: '2 Oct', title: 'Forum day', detail: 'UNODC, PDRM, ILO, Meta and UNICEF on how job scams turn into trafficking.' },
+  { date: '3 Oct, 4:40am', title: 'Mira\'s first commit', detail: 'Stage machine, stop triggers, and the Claude to Gemini to script chain, built overnight.', big: true },
+  { date: '3 Oct', title: 'Pitch', detail: 'Team Enlighten is selected as one of three winning teams.' },
+  { date: '31 Oct', title: 'Veltrix becomes Tervaxa', detail: 'tervaxa.com registered, plus a Telegram bot.' },
+  { date: '3 Nov', title: 'The simulation goes live', detail: 'Ad, chat and reveal at tervaxa.com.', big: true },
+  { date: '6 Nov', title: 'Episode 1', detail: 'Posted with UNODC Southeast Asia Pacific and Project Liber8.' },
+  { date: '12 Nov', title: 'The Layover', detail: 'The game is built. Mira gets rate limits and 229 tests.' },
+  { date: '14 Nov', title: 'Partner review', detail: 'Sensitivity pass and performance fixes. The game goes public.' },
+  { date: '15 to 26 Nov', title: 'Episodes 2 to 5' },
+  { date: '30 Nov', title: 'Open source', detail: 'Mira and The Layover released: code MIT, story content CC BY 4.0.', big: true },
+  { date: '9 Dec', title: 'Simulation closed', detail: 'tervaxa.com becomes an explainer with the results.' },
+]} />
+
+<Section label="Results" id="result">
+  <p>The five episodes reached <Hl>271,611 organic views</Hl> and 14,230 shares by 28 November, plus 60,301 paid impressions from small boosts.</p>
+  <p>Mira's pilot was much smaller. 28 test sessions ran before launch, then 7 members of the public chatted with her between 12 and 26 November, and 5 under-18s were stopped at the form with nothing stored. Small, but the pattern was clear: <Hl>the passport request was the turning point</Hl>. One person paused, searched online and backed out. Another opened the upload link within a minute.</p>
+  <p>The people who resisted asked for things a scammer can't give: a live call, or a straight answer to "are you a bot?". So the one-line lesson we put on the results page is: <Hl kind="script">search it before you send it</Hl>.</p>
+  <Media src="/case-studies/uncover-the-offer/tervaxa-home-desktop.webp" frame="shot" caption="After the campaign, tervaxa.com became an explainer: the job ad stamped 'Not a real job', how it worked, and the results" maxWidth="900px" />
+</Section>
+
+<Learned title="What I learned from this" image="/case-studies/uncover-the-offer/after-pitch.webp" imageCaption="Right after the Day 2 pitch" happy="Mira and The Layover are open source, so another team can run them in their own country">
+  <p>Building was the easy part. Getting the fake ad in front of the right people was hard. We wouldn't run a deceptive ad on Meta, and every job platform we asked for permission said no. So the videos reached hundreds of thousands while only a handful of people actually met Mira.</p>
+  <ul>
+    <li>A stop rule written in code is worth more than a clever prompt. I never had to wonder whether the model would decide to let someone keep going.</li>
+    <li>Realism and honesty pull against each other. If I ran it again, Mira would admit she's an AI when someone asks her straight, even if that makes her less convincing.</li>
+    <li>Side projects can end up carrying a campaign. The game started because I had spare pixel art, and it ended up replacing a planned in-person event.</li>
+  </ul>
+</Learned>

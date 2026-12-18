@@ -139,6 +139,9 @@ html:has(.cs-body) {
     margin-top: 100px;
     margin-bottom: 80px;
 }
+/* Bare paragraphs inside a Block: space them from each other and from the components around them */
+.cs-block > * + p { margin-top: 16px; }
+.cs-block > p + :not(p) { margin-top: 28px; }
 /* Components dropped straight into the MDX (outside a Block) still get page padding */
 .cs-main > .cs-pipeline-fig,
 .cs-main > .cs-annot-figure {
@@ -1698,6 +1701,14 @@ html:has(.cs-body) {
     }
     .cs-shots > .cs-shot {
         scroll-snap-align: start;
+    }
+    /* Rows of phone screenshots keep a readable size and swipe instead of squeezing */
+    .cs-shots--fit {
+        flex-wrap: nowrap;
+    }
+    .cs-shots--fit > .cs-shot--phone {
+        flex: 0 0 auto;
+        width: 42vw;
     }
     .cs-shot {
         border-width: 5px;
