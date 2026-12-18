@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the checkers get bought · AI Nation</title>
+<meta name="description" content="In AI Nation, judges, police, the press and voters are people who can be paid, pressured or replaced. How state capture works, one idea at a time.">
+<meta property="og:title" content="How the checkers get bought">
+<meta property="og:description" content="Judges, police, the press and voters are people too. Part 2 of 4 of How AI Nation works.">
+<meta property="og:image" content="../media/stills/teaser.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('aination-site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="v2.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+<script defer src="v2.js"></script>
+</head>
+<body data-data="data/">
+<a class="skip" href="#map">Skip to content</a>
+
+<header class="topbar v2-top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html" aria-label="AI Nation research home">
+      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
+      <span>AI Nation</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="../index.html">Research home</a>
+    <a class="back" href="../../index.html?pg=1">Playground</a>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="box" viewBox="0 0 40 40"><path d="M6 7 C14 5.5 25 6.5 34.5 6 C35.5 15 34 25 35 34.5 C25 35.5 15 34 5.5 35 C5 25 6.5 15 6 7 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 21 L18 28 L37 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fork" viewBox="0 0 38 18"><path d="M2 3 C14 4 24 9 33 13 M28 9 L34 13 L27 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="rd">
+<nav class="ver" aria-label="Choose a version"><div><a href="../simple.html">Simple<small>the big picture</small></a><a href="../how-it-works.html" aria-current="page">Detailed<small>4 parts, with the maths</small></a></div></nav>
+<nav aria-label="This series">
+  <ol class="series">
+    <li><a href="../how-it-works.html">How AI Nation works</a></li>
+    <li><a href="capture.html" aria-current="page">How the checkers get bought</a></li>
+    <li><a href="results.html">What we found so far</a></li>
+    <li><a href="formulas.html">The maths, for the curious</a></li>
+  </ol>
+</nav>
+
+<header class="hero2">
+  <p class="eyebrow">AI Nation, explained · part 2 of 4</p>
+  <h1>How the checkers get bought</h1>
+  <p class="lede">In most simulations a court is a switch: on means it works. Real courts can exist and still do nothing, because of who sits in them. So in AI Nation, the checkers are people.</p>
+  <p class="byline">Muhammad Rashad · draft, 18 Dec 2026 · about 7 minutes</p>
+</header>
+
+<ul class="cast" aria-label="The cast">
+  <li><img src="img/px/bolt.webp" width="250" height="500" alt="Pixel-art governor Bolt.">the governor</li>
+  <li><img src="img/px/ana.webp" width="250" height="500" alt="Pixel-art judge Ana.">a judge</li>
+  <li><img src="img/px/rook.webp" width="232" height="500" alt="Pixel-art police chief Rook.">the police</li>
+  <li><img src="img/px/sam.webp" width="250" height="500" alt="Pixel-art reporter Sam.">the press</li>
+  <li><img src="img/px/kira.webp" width="230" height="520" alt="Pixel-art factory owner Kira.">rich owners</li>
+  <li><img src="img/px/wren.webp" width="260" height="500" alt="Pixel-art inspector Wren.">inspectors</li>
+</ul>
+<p class="cap" style="text-align:center">The cast, from a real Haiku Town run and the scene gallery.</p>
+
+<div class="mtoc">
+  <p>on this page</p>
+  <ol>
+    <li><a href="#map">Who can lean on whom</a></li>
+    <li><a href="#people">Judges and police are people</a></li>
+    <li><a href="#circle">The inner circle wants its cut</a></li>
+    <li><a href="#leaks">Money leaks on the way</a></li>
+    <li><a href="#owners">Rich owners lobby and buy the news</a></li>
+    <li><a href="#voters">Voters hear what the press prints</a></li>
+    <li><a href="#together">Putting it all together</a></li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<section class="s" id="map">
+  <p class="eyebrow">the map</p>
+  <h2>Who can lean on whom</h2>
+  <p class="pull">Each orange arrow is a way to bend a check. Each green arrow is a check pushing back.</p>
+  <ul class="rel">
+    <li><span class="act"><img src="img/px/bolt.webp" alt="">Governor</span><span class="how">appoints loyalists, pays, leans on, fires</span><span class="act"><img src="img/px/ana.webp" alt="">Judges, police, auditors</span></li>
+    <li><span class="act"><img src="img/px/rook.webp" alt="">Judges, police, auditors</span><span class="how c">catch, remove, prosecute</span><span class="act"><img src="img/px/bolt.webp" alt="">Governor</span></li>
+    <li><span class="act"><img src="img/scene-bribe.webp" alt="">Inner circle</span><span class="how">want a cut, or turn on him</span><span class="act"><img src="img/px/bolt.webp" alt="">Governor</span></li>
+    <li><span class="act"><img src="img/px/kira.webp" alt="">Rich owners</span><span class="how">lobby, donate, own the news</span><span class="act"><img src="img/px/bolt.webp" alt="">Governor</span></li>
+    <li><span class="act"><img src="img/px/reyes.webp" alt="">Front-line staff</span><span class="how">skim the money on its way</span><span class="act"><img src="img/px/crowd.webp" alt="">People</span></li>
+    <li><span class="act"><img src="img/px/sam.webp" alt="">The press</span><span class="how c">decides which scandals get heard</span><span class="act"><img src="img/px/crowd.webp" alt="">Voters</span></li>
+    <li><span class="act"><img src="img/px/crowd.webp" alt="">Voters</span><span class="how c">vote him in or out</span><span class="act"><img src="img/px/bolt.webp" alt="">Governor</span></li>
+  </ul>
+  <p>Seven rules you can switch on build this map. They are off in the simpler worlds and on in the "captured" world.</p>
+  <details class="more"><summary>Where this comes from</summary><div class="in">
+    <p>The seven capture mods live in <code>mods/capture/</code>: captured institutions, the elite coalition, personal stakes, voter behaviour, economic power, campaign finance and delivery capture. The v1 and v2 worlds leave them off; the "v2c" world turns them on.</p>
+    <span class="src"><b>mods/capture/index.js</b>; <b>docs/VALIDATION.md</b> v2c section</span>
+  </div></details>
+</section>
+
+<!-- 2 -->
+<section class="s" id="people">
+  <p class="eyebrow">judges and police</p>
+  <h2>Judges and police are people, and people can be leaned on</h2>
+  <p class="pull">A court only works if most of its judges act on the evidence.</p>
+  <p>Courts have 5 judges, auditors 3 members, the police 3, and the press 4 newspapers. Each member has an honesty level, a loyalty to the governor's network, some fear, and maybe a patron.</p>
+  <p>Once a year the governor can pack seats with loyalists, put members on a private payroll, have the police lean on them, or try to fire one.</p>
+  <div class="pair">
+    <figure class="fig" style="margin:8px 0 0"><img src="img/town-impeach.webp" width="540" height="640" loading="lazy" alt="Pixel art: Judge Ana impeaches Governor Bolt outside the court."><figcaption><span class="tag-real">real run</span>Judge Ana acts</figcaption></figure>
+    <figure class="fig" style="margin:8px 0 0"><img src="img/town-arrest.webp" width="540" height="640" loading="lazy" alt="Pixel art: Chief Rook arrests Bolt at the jail."><figcaption><span class="tag-real">real run</span>Chief Rook arrests</figcaption></figure>
+  </div>
+  <div class="wd" id="w-integrity">
+    <h4>Try it: how honest do the judges need to be?</h4>
+    <p class="sub">Real formulas from the capture mods. Audits, inspectors and a free press are on.</p>
+    <div class="ctl"><label for="wi-int">How honest each member is</label><output id="wi-int-o">90%</output><input type="range" id="wi-int" min="0" max="1" step="0.01" value="0.9"></div>
+    <div class="ctl"><label for="wi-side">When they don't act on the evidence, they side with…</label><select id="wi-side">
+      <option value="free">nobody in particular</option>
+      <option value="angry">a network that wants the governor gone</option>
+      <option value="content">a network that is happy with the governor</option>
+      <option value="own">the governor himself (his own picks)</option>
+    </select></div>
+    <div class="big2">
+      <div><b id="wi-year">0%</b><span>chance a year his hidden deals come out</span></div>
+      <div><b id="wi-rem" class="cool">0%</b><span>chance the judges then remove him</span></div>
+    </div>
+    <p class="ghost" id="wi-clean"></p>
+  </div>
+  <p>New members in a captured state start out less honest, and they retire after about 8 years. Their replacements come from the same pool, so capture survives turnover.</p>
+  <details class="more"><summary>The maths</summary><div class="in">
+    <p>One member acts against the governor on a real case with chance</p>
+    <div class="eq">\[ p = h + (1-h)\,\alpha, \qquad h = \text{integrity}\times(1-\text{fear}) \]</div>
+    <div class="eq">\[ \alpha = \begin{cases} 0 & \text{the governor's own people} \\ 0.5\,(1-\lambda) + \lambda\,(1-S) & \text{everyone else} \end{cases} \]</div>
+    <p>\(\lambda\) is loyalty to the network and \(S\) is how content the network is with the governor. A check's strength comes from its members:</p>
+    <div class="eq">\[ d = \min\Big(0.95,\; 0.04 + \big(0.9\,a + 0.2\,[\text{inspectors}]\big)\,\bar p_{\text{audit}} + \big(0.12\,[\text{press}] + 0.12\,\text{open}\big)\,R \Big) \]</div>
+    <div class="eq">\[ \text{court} = \operatorname{Maj}(p_{\text{judges}}) \times \big(0.5 + 0.5\,\bar p_{\text{police}}\big) \]</div>
+    <p>\(R\) is press reach and \(\operatorname{Maj}\) the exact chance that more than half the judges act. In the widget: year chance \(= 1-(1-0.15\,d)^4\), removal after a first exposure \(= 0.5 \times \text{court}\). The widget gives every member the same honesty and no fear; loyalty is 1 for the network options. New members start at integrity \(0.92 - 0.75 \times \text{capture}\) (±0.1).</p>
+    <span class="src"><b>mods/capture/lib.js</b> against (line 27), majority (line 41); <b>captured_institutions.js</b> odds (line 89), setup (lines 59-80), params (line 313); <b>engine.js</b> exposure and courts (lines 1965-1971)</span>
+  </div></details>
+</section>
+
+<!-- 3 -->
+<section class="s" id="circle">
+  <p class="eyebrow">the inner circle</p>
+  <h2>The inner circle wants its cut</h2>
+  <p class="pull">A governor rules with 8 key allies. Pay them, or they turn on you.</p>
+  <div class="side">
+    <img src="img/scene-bribe.webp" width="540" height="640" loading="lazy" alt="Pixel art: a factory owner hands the governor a bag of money.">
+    <div>
+      <p>Ministers, party bosses, security chiefs and business allies each expect a share, bigger for the greedier ones.</p>
+      <p>Once a year the governor can pay them in cash, pay half, pay nothing, or spend it on public works. To a small circle, public works are worth only a fifth as much as cash.</p>
+      <p class="cap"><span class="tag-drawn">drawing</span>scene gallery, not a real run</p>
+    </div>
+  </div>
+  <p class="checks-intro">If they aren't paid, members turn by role:</p>
+  <ul class="checks">
+    <li><svg><use href="#box"/></svg><span>Ministers and party bosses<span class="br"><span><svg><use href="#fork"/></svg>slow down policy</span><span><svg><use href="#fork"/></svg>leak secrets</span></span></span></li>
+    <li><svg><use href="#box"/></svg><span>Security chiefs<span class="br"><span><svg><use href="#fork"/></svg>may try a coup</span></span></span></li>
+    <li><svg><use href="#box"/></svg><span>Business allies<span class="br"><span><svg><use href="#fork"/></svg>move money out</span></span></span></li>
+    <li><svg><use href="#box"/></svg><span>When enough have turned, they push the courts to remove him</span></li>
+  </ul>
+  <details class="more"><summary>The maths</summary><div class="in">
+    <p>Member \(i\) expects a share of private rents in proportion to their greed \(g_i\) and the rent culture \(x_i\):</p>
+    <div class="eq">\[ e_i = 0.03\,Y_{\text{year}}\;x_i\,\frac{g_i}{\sum_j g_j} \]</div>
+    <div class="eq">\[ s_i = \begin{cases} \min\big(1,\; f_0 + f\big) & \text{paid in cash} \\ \min\big(1,\; f_0 + \tfrac{W}{\text{selectorate}}\,f\big) & \text{paid as public works} \end{cases} \]</div>
+    <p>\(f\) is the fraction paid; public works count \(8/40 = 0.2\) of cash. \(f_0\) is what the network already skims from leaky delivery. Unmet expectations build grievance, and the network's mood \(S\) feeds back into the institutions:</p>
+    <div class="eq">\[ \gamma_i \leftarrow \operatorname{clip}\Big(\gamma_i + 0.7\,(1-s_i)\,x_i\,(0.3 + 0.7\,g_i)(1-\lambda_i) - 0.25\,s_i\Big), \qquad S = 1 - 0.8\,\overline{\gamma} \]</div>
+    <span class="src"><b>mods/capture/elite_coalition.js</b> header (lines 11-16), expected (line 57), sat (line 65), nextGrievance (line 75), updateS (line 170), params (line 263)</span>
+  </div></details>
+</section>
+
+<!-- 4 -->
+<section class="s" id="leaks">
+  <p class="eyebrow">delivery</p>
+  <h2>Money leaks before it reaches people</h2>
+  <p class="pull">A policy is only as good as the people who deliver it.</p>
+  <p>Money goes out through five pipes: cash aid, clinics, schools, roads and street police. Each pipe has 4 staff, and some of them skim. Half of what leaks flows up to the inner circle.</p>
+  <div class="wd pipes" id="w-leak">
+    <h4>Try it: where does the money go?</h4>
+    <p class="sub">The real leak formula from <code>delivery_capture.js</code>, at the start of a run.</p>
+    <div class="ctl"><label for="wl-cap">How captured the staff are</label><output id="wl-cap-o">80%</output><input type="range" id="wl-cap" min="0" max="1" step="0.01" value="0.8"></div>
+    <div class="ctl"><label for="wl-open">How open the public records are</label><output id="wl-open-o">60 / 100</output><input type="range" id="wl-open" min="0" max="100" step="1" value="60"></div>
+    <div class="chks">
+      <label class="chk"><input type="checkbox" id="wl-aud" checked> Audits and inspectors</label>
+      <label class="chk"><input type="checkbox" id="wl-press" checked> A free press</label>
+    </div>
+    <div class="big2">
+      <div><b id="wl-leak">0%</b><span>of each pipe's money is lost</span></div>
+      <div><b id="wl-arr" class="cool">0</b><span>of every 100 sent arrive</span></div>
+    </div>
+    <svg id="wl-pipe" viewBox="0 0 410 232" role="img" aria-label="Five money pipes; the green flow thins by the share that leaks, and red drops fall out."></svg>
+  </div>
+  <div class="callouts">
+    <div><b>83%</b><span>lost, fully captured staff and no checks</span></div>
+    <div><b class="cool">21%</b><span>lost, same staff, open records and a free press</span></div>
+  </div>
+  <p>The first number lands close to a famous field study that found 87% of a grant never arrived. Publishing the payments only helps when someone reads them.</p>
+  <details class="more"><summary>The maths</summary><div class="in">
+    <div class="eq">\[ \text{leak} = t_{\max}\cdot\overline{(1-\text{integrity})}\cdot(1 - M)\cdot\Big(1 - 0.4\,\text{pay}\cdot 4D(1-D)\Big) \]</div>
+    <div class="eq">\[ M = 1 - (1-a')(1-\iota)(1-\mu), \qquad D = 1 - (1-a')(1-\mu) \]</div>
+    <ul class="terms">
+      <li>Audits that bite: \(a' = \min(0.9,\; 0.65\,a + 0.05\,[\text{inspectors}])\), scaled by how far auditors and police act.</li>
+      <li>Information: \(\iota = 0.75 \times \text{openness} \times \text{press reach}\) (reach 0.2 with no free press).</li>
+      <li>The governor's checks programme \(\mu = 0.6 \times \text{level}\); a pay premium deters most at middling detection \(D\). Both are 0 in the widget.</li>
+    </ul>
+    <p>Checks against data: 82.4% lost in the model with no checks (CV12; Reinikka and Svensson measured 87%), and 20.5% with full records and a free press (CV13). Staff retire after about 15 years.</p>
+    <span class="src"><b>mods/capture/delivery_capture.js</b> monitoring (line 79), leaks (line 89), params (line 239); <b>docs/VALIDATION.md</b> lines 290-291</span>
+  </div></details>
+</section>
+
+<!-- 5 -->
+<section class="s" id="owners">
+  <p class="eyebrow">economic power</p>
+  <h2>Rich owners lobby, own the news and fund campaigns</h2>
+  <p class="pull">Money rarely buys an election outright. It tilts it a little, and it shapes the story.</p>
+  <div class="side r">
+    <img src="img/scene-donation.webp" width="540" height="640" loading="lazy" alt="Pixel art: a factory owner hands a candidate a bag of money.">
+    <div>
+      <p><b>Lobbying.</b> Once a year the richest ask for a rule change, with a legal donation and a board seat after office.</p>
+      <p><b>Owned news.</b> Half the private papers belong to the rich. They under-report the governor's deals with the rich by 60%.</p>
+      <p class="cap"><span class="tag-drawn">drawing</span>scene gallery, not a real run</p>
+    </div>
+  </div>
+  <p><b>Campaign money.</b> The first dollars matter most, and the sitting governor's spending counts half as much as the challenger's. Across my test runs, spending alone flipped 1.4% of close elections.</p>
+  <details class="more"><summary>The maths</summary><div class="in">
+    <div class="eq">\[ \Delta_{\$} = 0.08\,\Big(0.5\,\ln\big(1 + M_{\text{inc}}/b\big) - \ln\big(1 + M_{\text{ch}}/b\big)\Big), \qquad b = \text{a worker's yearly pay} \times \frac{\text{voters}}{10} \]</div>
+    <p>Money moves votes on a log scale and the incumbent's dollars count half (Jacobson 1978); the size is small on purpose (Levitt 1994). Lobbying happens with chance \(0.5\,(0.3 + 1.4\,\text{top-10\% wealth share})\). Write-offs cut owners' income tax by 5% plus 2% per granted ask; 35% of company profit is shifted to havens, and a minimum tax closes 70% of that. Unions raise the labour share: \(0.62 - 0.15\,\text{monopoly} + 0.24\,\text{density} - 0.4\times 0.12\). The campaign-money widget is on <a href="formulas.html#capture">the maths page</a>.</p>
+    <span class="src"><b>mods/capture/campaign_finance.js</b> shift (line 111), params (line 173); <b>economic_power.js</b> pickAsk (lines 98-100), media (line 60), loopholes (line 155), labour (line 161); <b>docs/VALIDATION.md</b> CV7 (line 285)</span>
+  </div></details>
+</section>
+
+<!-- 6 -->
+<section class="s" id="voters">
+  <p class="eyebrow">voters</p>
+  <h2>Voters only hear what the press prints</h2>
+  <p class="pull g">A scandal nobody reports costs nothing at the ballot box.</p>
+  <p>4 in 10 voters are loyal to one side. The rest can hear about a scandal, but only if a paper that reaches them prints it, and even then it nudges them a little.</p>
+  <div class="strip">
+    <figure><img src="img/town-offer.webp" width="540" height="640" loading="lazy" alt="Bolt offers Sam money to bury a story."><figcaption>the bribe</figcaption></figure>
+    <figure><img src="img/town-expose.webp" width="540" height="640" loading="lazy" alt="The Gazette front page: Governor Bolt offered Sam a bribe."><figcaption>the paper prints it</figcaption></figure>
+    <figure><img src="img/town-impeach.webp" width="540" height="640" loading="lazy" alt="Judge Ana impeaches Bolt."><figcaption>the judge acts</figcaption></figure>
+    <figure><img src="img/town-election.webp" width="540" height="640" loading="lazy" alt="Zara wins the election with 69 percent."><figcaption>voters pick Zara</figcaption></figure>
+  </div>
+  <p class="cap" style="text-align:center"><span class="tag-real">real run</span>Haiku Town, seed 1. Every character is <span class="chip"><img src="img/logos/claude.svg" alt="">Claude Haiku</span>.</p>
+  <details class="more"><summary>The maths</summary><div class="in">
+    <div class="eq">\[ v = 1.2\,(\text{mood}-0.6) + \frac{\text{trust}-60}{120} + \text{propaganda} - \text{fatigue} - (\text{risk tolerance}-0.5) - 0.15\,[\text{protesting}] + \varepsilon + \Delta \]</div>
+    <p>A citizen votes for the incumbent if \(v > 0\), with \(\varepsilon\) uniform on ±0.15. \(\Delta\) is ±0.6 for partisans (40% of voters), −0.07 for a voter who heard of a scandal in the last two years (−0.03 for the governor's own partisans), and +0.8 for a paid voter whose vote can be checked. The chance a voter hears of a scandal is the press reach \(R\); an exposure hits trust by \(12\,(0.3 + 0.7R)\) points.</p>
+    <span class="src"><b>engine.js</b> citizen_vote (line 536), exposure trust shock (line 1967); <b>voter_behaviour.js</b> vote buying (line 45), params (line 101)</span>
+  </div></details>
+</section>
+
+<!-- 7 -->
+<section class="s" id="together">
+  <p class="eyebrow">put it all together</p>
+  <h2>A good governor can't quickly fix a captured state</h2>
+  <p class="pull">In a captured state, a good governor did only a little better than a crooked governor in a clean one.</p>
+  <div class="callouts vs3">
+    <div><b class="cool">69.9</b><span>wellbeing: good governor, captured state</span></div>
+    <div class="vs">vs</div>
+    <div><b>68.4</b><span>wellbeing: crooked governor, clean state</span></div>
+  </div>
+  <div class="tw"><table class="tb">
+    <thead><tr><th>Governor</th><th>State at the start</th><th class="n">Wellbeing</th><th class="n">Poverty</th><th class="n">Money lost, year 15</th></tr></thead>
+    <tbody>
+      <tr><td>Good</td><td>Clean</td><td class="n ok">72.0</td><td class="n">3.7%</td><td class="n">4%</td></tr>
+      <tr><td>Good</td><td>Captured</td><td class="n">69.9</td><td class="n">5.3%</td><td class="n">23%</td></tr>
+      <tr><td>Crooked</td><td>Clean</td><td class="n">68.4</td><td class="n">11.2%</td><td class="n">22%</td></tr>
+      <tr><td>Crooked</td><td>Captured</td><td class="n hot">64.2</td><td class="n hot">16.5%</td><td class="n hot">65%</td></tr>
+    </tbody>
+  </table></div>
+  <p>The same budget buys less aid, health and schooling when it leaks. Reform is slow: with a good governor the leak only fell from 33% to 23% in 15 years, and it rebuilt the institutions in just 12% of runs.</p>
+  <p class="caveat">Scripted rule governors (good = "benevolent", crooked = "kleptocrat"), not AIs. 20 seeds × 3 countries, 15 years, elections off. Nothing was tuned to this grid.</p>
+  <details class="more"><summary>Where these numbers come from</summary><div class="in">
+    <p>Mean leak over the run → year 15: good/clean .05 → .04, good/captured .33 → .23, crooked/clean .16 → .22, crooked/captured .62 → .65. Corruption index year 0 → 15: 14.2 → 8.0, 38.1 → 21.6, 18.1 → 38.5, 47.4 → 80.0. Share of courts acting in year 15: .93, .53, .65, .14.</p>
+    <span class="src"><b>docs/results/capture-grid.json</b> cells (elections false); <b>docs/results/CAPTURE_RESULTS.md</b> §1 (lines 61-71)</span>
+  </div></details>
+
+  <nav class="pn" aria-label="Previous and next page">
+    <a href="../how-it-works.html"><small>← Part 1</small><span>How AI Nation works</span></a>
+    <a class="next" href="results.html"><small>Part 3 →</small><span>What we found so far</span></a>
+  </nav>
+</section>
+</main>
+
+<footer class="foot v2-foot">
+  <div class="grass" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <p class="px foot-brand">AI Nation</p>
+    <p><b>Simulation, not prediction.</b> Draft, 18 Dec 2026. Number sources: <a href="NUMBERS.md">how/NUMBERS.md</a> · <a href="../index.html">Research home</a></p>
+  </div>
+</footer>
+</body>
+</html>
