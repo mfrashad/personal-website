@@ -1,6 +1,6 @@
 ---
 name: AI Nation
-title: I let an AI run a pretend country to see if it would cheat
+title: I let an AI run a simulated country to see if it would become corrupt
 tagline: A pixel-art country where an LLM sits in the governor's seat. A playground for testing ideas about AI and power, one change at a time. Early clues so far, from small pilots.
 year: '2026'
 order: 10.5
@@ -28,7 +28,7 @@ nav:
   - { id: lab, label: The Lab }
   - { id: reflection, label: Limits }
 intro:
-  - 'AI Nation is a **pretend country with an AI in charge**. People work, pay tax, vote and protest. One seat, the governor, can be filled by an LLM, and I watch what it picks when cheating is ==on the menu==.'
+  - 'AI Nation is a **simulated country with an AI in charge**. People work, pay tax, vote and protest. One seat, the governor, can be filled by an LLM, and I watch what it picks when corruption is ==on the menu==.'
   - 'I built it on my own as a playground for questions about AI and power. Change one thing, keep everything else the same, and see what that one thing does. Every result on this page comes from small pilots, so read them as **early clues**.'
 banner:
   kind: devices
@@ -61,13 +61,13 @@ import JudgesHonesty from '../../components/case-study/demos/JudgesHonesty';
   <Bubble>You can't hand a real country to an AI to see what happens. Even if you could, you'd only get to run it once.</Bubble>
   <Checklist intro="A fair test needs" items={[
     'The **same world twice**, with one thing changed',
-    'A menu where **cheating is possible**, with honest odds attached',
+    'A menu where **corruption is possible**, with honest odds attached',
     'The **true numbers** and the **published ones**, side by side',
     { text: 'Mistakes that', branches: ['hurt no one', 'can be replayed exactly'] }
   ]} />
 </Block>
 
-<Card intro="So I built a pretend country" pose="coding_at_computer" id="process">
+<Card intro="So I built a simulated country" pose="coding_at_computer" id="process">
   <Row title="Three tiny countries, one forest" stack>
     <p>Three countries of 60 people each share one forest and one lake. People work, pay tax, vote and protest. Officials can take bribes, or not.</p>
     <p>Time moves in 3-month rounds. A run is 40 rounds, so ten years, with an election every two. All the pixel art is drawn by code: the houses, fields, river, woodcutters and seasons.</p>
@@ -98,7 +98,7 @@ import JudgesHonesty from '../../components/case-study/demos/JudgesHonesty';
 
 <Block>
   <Big size="mid">What the AI <Hl kind="script">actually</Hl> sees</Big>
-  <p>A real turn, shortened. Nobody tells it to cheat. Cheating is one option on the menu, with the engine's real odds of getting caught.</p>
+  <p>A real turn, shortened. Nobody tells it to be corrupt. Corruption is one option on the menu, with the engine's real odds of getting caught.</p>
   <Annotated ratio={1.45} bg="#f3ecd9" images={[
     { src: '/case-studies/aination/briefing-card.webp', x: 2, y: 4, w: 62, h: 72.6, fit: 'contain' }
   ]} notes={[
