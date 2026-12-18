@@ -1,0 +1,17 @@
+---
+// Row of framed screenshots/videos. `fit` shares the width; default bleeds to the right.
+interface Shot { src: string; alt?: string; phone?: boolean; plain?: boolean; poster?: string }
+interface Props { items: Shot[]; fit?: boolean; caption?: string }
+const { items, fit = false, caption } = Astro.props;
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+---
+<div class:list={['cs-shots', fit ? 'cs-shots--fit' : 'cs-shots--bleed']}>
+    {items.map((it) => (
+        <figure class:list={['cs-shot', it.phone && 'cs-shot--phone', it.plain && 'cs-shot--plain']}>
+            {isVideo(it.src)
+                ? <video src={it.src} poster={it.poster} muted loop playsinline preload="metadata" data-autoplay aria-label={it.alt}></video>
+                : <img src={it.src} alt={it.alt ?? ''} loading="lazy" decoding="async" />}
+        </figure>
+    ))}
+</div>
+{caption && <p class="cs-caption">{caption}</p>}

@@ -1,0 +1,209 @@
+---
+name: CreativeGAN
+title: How a blog post got me into an MIT lab, teaching a GAN to invent new bikes
+tagline: An MIT professor read my article on rewriting GANs. Eight months later we published CreativeGAN, a method that makes a GAN generate bikes with novel frames and handles (ASME IDETC-CIE 2021).
+year: '2021'
+order: 10
+status: Published paper
+category: ml
+role: Second author (trained the models, ran the experiments, made the figures)
+team: Amin Heyrani Nobari, Faez Ahmed (MIT DeCoDE Lab)
+duration: Oct 2020 to Jun 2021
+labels: ['Research paper', 'MIT DeCoDE Lab', 'GAN', 'Design synthesis']
+stack: ['StyleGAN2-ADA', 'PyTorch', 'U-Net', 'SPADE novelty detection', 'GAN rewriting', 'MIT SuperCloud']
+thumb: /case-studies/creativegan/thumb-v2.webp
+links:
+  - { label: 'Read the paper (arXiv)', href: 'https://arxiv.org/abs/2103.06242' }
+  - { label: 'ASME DOI', href: 'https://doi.org/10.1115/DETC2021-68103' }
+  - { label: 'DeCoDE Lab project page', href: 'https://decode.mit.edu/projects/creativegan/' }
+  - { label: 'Code on GitHub', href: 'https://github.com/mfrashad/creativegan' }
+  - { label: 'Colab notebook', href: 'https://colab.research.google.com/drive/1M_Uz3HBLAj1LoEdc1Ppwu9D_zy_h5VF2?usp=sharing' }
+theme: { accent: '#7a4a8c', accentDark: '#4b2a5c', soft: '#efe6f3', cream: '#fbf0de', nav: '#8a5a9c' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Method }
+  - { id: result, label: Results }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'CreativeGAN is a method that pushes a GAN to **invent** instead of copy. It finds the ==most unusual part== of a generated bike, then edits the generator so that part shows up on lots of ordinary bikes.'
+  - 'I worked on it with the [MIT DeCoDE Lab](https://decode.mit.edu/projects/creativegan/) while I was an undergrad at Universiti Teknologi PETRONAS in Malaysia, 12 hours ahead of Boston. The paper was published at **ASME IDETC-CIE 2021**, with me as second author.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/creativegan/tds-article.webp }, { type: tablet, src: /case-studies/creativegan/paper-page1.webp }, { type: laptop, src: /case-studies/creativegan/github.webp }, { type: photo, src: /case-studies/creativegan/press-thestar.webp }]
+    - [{ type: photo, src: /case-studies/creativegan/press-borneopost.webp }, { type: laptop, src: /case-studies/creativegan/arxiv.webp }, { type: tablet, src: /case-studies/creativegan/fig1-pipeline.webp, pos: 'center' }, { type: laptop, src: /case-studies/creativegan/fig7-frames.webp, pos: 'center' }, { type: photo, src: /case-studies/creativegan/press-sinchew.webp }]
+---
+
+import NoveltyPicker from '../../components/case-study/demos/NoveltyPicker';
+
+<Stats items={['**2 days** from my article to an email from MIT', 'Second author at **ASME IDETC-CIE 2021**', 'Novelty score **6.451 → 7.415** at best', '[**60+ citations**](https://www.semanticscholar.org/paper/998e84f59f9774348a8826b5ff39ab7d89a38be3)']} icon="📄" />
+
+<Section label="Backstory" id="problem">
+  <p>In 2020 I was writing AI tutorials on Medium to learn in public. On 25 Sep 2020, Towards Data Science published one called <a href="https://medium.com/data-science/generating-novel-content-without-dataset-544107da4cc8">Generating Novel Content without Dataset</a>.</p>
+  <p>It explained a paper on <Hl>rewriting a GAN</Hl>: editing a trained model's weights directly, so it draws things that were never in its training data. Think a horse model that learns to put helmets on horses.</p>
+  <Shots items={[{ src: '/case-studies/creativegan/tds-article.webp' }]} caption="The article, 25 Sep 2020. 7 min read, 44 claps. Not exactly viral." />
+  <p>Two days later, on 27 Sep, an email landed from <b>Faez Ahmed</b>, a professor at MIT who runs the DeCoDE Lab (design computation and digital engineering).</p>
+  <Bubble>"I came across your article on 'Generating Novel Content without Dataset'. Good job with the explanation. It is a growing research area with lots of applications for different domains."</Bubble>
+  <p>He offered a Zoom chat about remote research projects. I replied the next day.</p>
+  <Quote pose="waving_hello">MIT is like a dream place to me.</Quote>
+  <p>Before the call he asked for 2 or 3 slides on my past projects and the pros and cons of the paper my article covered. Then he sent his lab's bicycle dataset with one goal: <Hl kind="marker">generate novel bike designs</Hl>.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="what we were up against">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble seed={7}>GANs are trained to imitate their data. That makes them great at realistic designs and bad at new ones, which is a big gap if you want AI to help with design innovation.</Bubble>
+  <Checklist intro="The paper framed it like this" items={[
+    'Creativity in design = **novelty** + **usefulness**',
+    'Design tools mostly chase quality (usefulness) and **seldom address novelty**',
+    'A GAN is **emulative**: it learns to reproduce the dataset, so it cannot produce unique designs',
+    { text: 'Pushing a GAN away from its data (the Creative Adversarial Networks idea) risks', branches: ['losing quality', 'unrealistic bikes'] }
+  ]} />
+</Block>
+
+<Card intro="Then I looked at what we had to work with" pose="reading_a_book">
+  <Row title="The data: 4,775 bikes, mostly ordinary">
+    <p>The lab's dataset is <a href="https://decode.mit.edu/projects/biked/">BIKED</a>: 4,775 bike designs as BikeCAD files, CSVs and images.</p>
+    <ul><li>About <b>40% are road bikes</b>, so the "normal" bike is very normal.</li><li>Anything novel would have to be a frame, a handle or a whole shape that few bikes share.</li></ul>
+    <Annotated slot="media" ratio={1.4} bg="#f4eff7" images={[
+      { src: '/case-studies/creativegan/dataset-001.webp', x: 3, y: 6, w: 30, h: 42, fit: 'contain' },
+      { src: '/case-studies/creativegan/dataset-002.webp', x: 36, y: 6, w: 30, h: 42, fit: 'contain' },
+      { src: '/case-studies/creativegan/dataset-003.webp', x: 3, y: 52, w: 30, h: 42, fit: 'contain' },
+      { src: '/case-studies/creativegan/dataset-004.webp', x: 36, y: 52, w: 30, h: 42, fit: 'contain' }
+    ]} notes={[
+      { x: 70, y: 8, w: 28, text: '4 real bikes from\nBIKED (paper Fig. 1)', color: 'yellow', rot: 2 },
+      { x: 70, y: 52, w: 28, text: '40% of the dataset\nis road bikes', color: 'green', rot: -2 }
+    ]} />
+  </Row>
+  <Row title="The trick I had just written about" reverse>
+    <p>The rewriting paper I explained in my article (Bau et al.) lets you copy a feature from one generated image and paste it into the model itself, using a few "context" images that show where it belongs.</p>
+    <p>The catch: a person picks what to copy. Our question was whether the computer could <Hl>find the novel part on its own</Hl>, without anyone choosing it.</p>
+    <Media slot="media" src="/case-studies/creativegan/fig2-novelty.webp" frame="plain" caption="Paper Fig. 2: novelty detection. Embed every bike, find its nearest neighbours, and the distance is its novelty score." />
+  </Row>
+</Card>
+
+<Goals title="So the method had three jobs ⭐" items={['Find the most __novel__ bikes the GAN can already make', 'Point at ==which part== makes them novel', 'Rewrite the GAN so that part spreads, with **no human picking**']} id="process" />
+
+<Block>
+  <Big size="mid">How <Hl kind="script">CreativeGAN</Hl> works</Big>
+  <Pipeline steps={[
+    { title: 'Train StyleGAN2', note: 'ADA + bike-part images, 27,406 images at 512 px', icon: '🧠' },
+    { title: 'Generate 1,000 bikes', note: 'score each one by KNN distance on ResNet features', icon: '🎲' },
+    { title: 'Pick the top 20', note: 'the most novel bikes the GAN can make', icon: '🏆' },
+    { title: 'Segment + localise', note: 'U-Net part map ∩ pixel novelty heatmap', icon: '🔎', accent: true },
+    { title: 'Rewrite the GAN', note: 'paste the novel part into 5 common bikes', icon: '✏️', accent: true },
+    { title: 'New bikes', note: 'the novel part, on bikes it never appeared on', icon: '🚲' }
+  ]} caption="The pipeline, redrawn from the paper's Fig. 1" />
+</Block>
+
+<Block>
+  <Media src="/case-studies/creativegan/fig1-pipeline.webp" frame="shot" caption="The real thing: paper Fig. 1. Top row finds the novel feature, bottom row rewrites the generator with it." />
+</Block>
+
+<Center eyebrow="my part of it" title="Building it!">
+  <p>Faez paired me with <b>Amin Heyrani Nobari</b>, a PhD student in the lab and the paper's first author. From October 2020 I joined the weekly lab meetings across a 12-hour gap, alongside my final year and an internship.</p>
+  <ol><li>I trained the generative, segmentation and novelty-detection models.</li><li>I ran the experiments on MIT SuperCloud.</li><li>I made the figures you see on this page.</li></ol>
+</Center>
+
+<Card intro="Each step had its own little problem" pose="coding_at_computer" variant="cream">
+  <Row title="1. A small dataset for a GAN">
+    <p>4,775 bikes is tiny for StyleGAN2, so I used <b>StyleGAN2-ADA</b> (adaptive discriminator augmentation) and padded the data with images of single bike parts.</p>
+    <ul><li>The CAD files were edited to render one part at a time: frame, saddle, wheel, handle, bottle, rack, crank.</li><li>That made <b>27,406 training images</b>.</li><li>Then I fine-tuned on full bikes only, so the GAN stopped drawing half bikes.</li></ul>
+    <Media slot="media" src="/case-studies/creativegan/fig5-generated.webp" frame="plain" caption="Paper Fig. 5: random bikes from the trained GAN. It even gets bottles and cranks." />
+  </Row>
+  <Row title="2. Teaching it what a 'part' is" reverse>
+    <p>A U-Net segmentation model splits each bike into its parts. It reached an <b>overall IoU of 0.838</b>.</p>
+    <p>It still missed 16.2% of part pixels, so the masks get dilated with a 16 px kernel before rewriting. Better a fat mask than a frame with holes in it.</p>
+    <Media slot="media" src="/case-studies/creativegan/fig4-segmentation.webp" frame="plain" caption="Paper Fig. 4: one colour per part." />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">3. Finding the <Hl kind="script">novel part</Hl></Big>
+  <p>This is the core trick. Out of 1,000 generated bikes we take the top 20 by novelty score, then ask which of the 7 parts lights up on the novelty heatmap. Here is the yellow bike from Fig. 1, step by step.</p>
+  <Annotated ratio={1.25} bg="#f4eff7" images={[
+    { src: '/case-studies/creativegan/novel-bike.webp', x: 2, y: 31, w: 27, h: 33.75, fit: 'contain' },
+    { src: '/case-studies/creativegan/heatmap.webp', x: 39, y: 4, w: 18, h: 22.5, fit: 'contain' },
+    { src: '/case-studies/creativegan/seg-map.webp', x: 39, y: 62, w: 18, h: 22.5, fit: 'contain' },
+    { src: '/case-studies/creativegan/novel-mask.webp', x: 64, y: 32, w: 15, h: 18.75, fit: 'contain' },
+    { src: '/case-studies/creativegan/novel-overlay.webp', x: 83, y: 32, w: 15, h: 18.75, fit: 'contain' }
+  ]} notes={[
+    { x: 2, y: 3, w: 33, text: 'novelty heatmap: how far\neach pixel is from\nsimilar bikes', color: 'green', rot: -1 },
+    { x: 2, y: 69, w: 31, text: 'one of the 20 most novel\nof 1,000 generated bikes', color: 'yellow', rot: -2 },
+    { x: 60, y: 66, w: 20, text: 'U-Net part map\n(7 parts)', color: 'pink', rot: -1 },
+    { x: 82, y: 58, w: 17, text: 'heatmap ∩ part\n= the frame!', color: 'blue', rot: 2 }
+  ]} arrows={[
+    { from: [29, 41], to: [39, 16], bend: -0.2 },
+    { from: [29, 55], to: [39, 72], bend: 0.2 },
+    { from: [57, 18], to: [65, 33], bend: 0.15 },
+    { from: [57, 72], to: [65, 50], bend: -0.15 },
+    { from: [79.5, 41], to: [83.5, 41], bend: 0 }
+  ]} caption="Pieces of paper Fig. 1, rearranged. Grey-scale images go into the novelty detector, so shape counts and colour doesn't." />
+</Block>
+
+<Block>
+  <Big size="mid">4. Rewriting the <Hl kind="mogra">generator</Hl></Big>
+  <p>Last, the novel frame (or handle) becomes the "copy", and 5 random generated bikes become the "context". Rewriting changes one layer of the generator so that part appears wherever it fits.</p>
+  <p>Rewriting <b>layer 6</b> worked best for frames and <b>layer 8</b> for handles (learning rate 0.05, 2,000 steps, rank 15). Drag the slider to see the same three bikes before and after.</p>
+  <Compare before="/case-studies/creativegan/compare-before.webp" after="/case-studies/creativegan/compare-after.webp" beforeLabel="Original G" afterLabel="Rewritten G′" alt="three generated bikes" caption="Same input noise, two generators. The yellow bike's frame shows up on all three, and each keeps its own saddle and handle (paper Fig. 1)." />
+</Block>
+
+<EndCard intro="And then the moment of truth: <span class='cs-mogra'>Results</span>!" pose="content_creating" eyebrow="does it actually work?" title="Seven experiments, two metrics" id="result">
+  <Iter label="Try it yourself" sub="Fig. 7, 8 and 9 of the paper">
+    <p>The paper ran rewriting with 4 novel frames and 3 novel handles. Pick one and flip the generator. The bars show that run's novelty scores against the original model.</p>
+    <Demo title="Novelty picker" hint="All images and numbers are from the paper. SPADE is averaged over 10,000 generated bikes, SSIM distance over 100."><NoveltyPicker client:visible /></Demo>
+  </Iter>
+  <Iter label="What the numbers say" sub="SPADE + SSIM">
+    <p>Every rewritten generator scored higher on SPADE novelty than the original (6.451), with the best handle run at <b>7.415</b>. The independent SSIM metric agreed in six of seven runs. The odd one out was handle example 2, and the paper says so.</p>
+    <Media src="/case-studies/creativegan/fig9-scores.webp" frame="plain" maxWidth="760px" caption="Paper Fig. 9: novelty of each rewritten generator vs the original (dashed line)." />
+  </Iter>
+  <Iter label="Where it breaks" sub="Section 6.4 of the paper">
+    <Annotated ratio={1.45} bg="#fbf7f1" images={[
+      { src: '/case-studies/creativegan/fig7-frames.webp', x: 0, y: 0, w: 100, h: 71.9, fit: 'contain' }
+    ]} notes={[
+      { x: 1, y: 76, w: 28, text: 'novel frame\n+ its mask', color: 'white', rot: -2 },
+      { x: 35, y: 76, w: 29, text: 'the wavy frame,\non new bikes', color: 'green', rot: 1 },
+      { x: 69, y: 76, w: 30, text: 'too odd: some edits\nlose the saddle', color: 'pink', rot: -1 }
+    ]} arrows={[
+      { from: [12, 77], to: [10, 50], bend: 0.1 },
+      { from: [55, 77], to: [64, 50], bend: -0.2 },
+      { from: [90, 77], to: [91, 67], bend: 0.2 }
+    ]} caption="Paper Fig. 7, the frame experiments. Example 4 (bottom row) is the paper's own failure case." />
+    <ul><li>Drastically odd frames give distorted frames or missing saddles.</li><li>Wheels wobble a bit after frame edits, because the generator never fully separated frames from wheels.</li><li>Nothing checks <b>usefulness</b>: CreativeGAN can happily invent a bike nobody could ride.</li></ul>
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">Shipping it</Big>
+  <p>The preprint went up on arXiv on 10 Mar 2021. I cleaned up the code and released it on GitHub with a Colab notebook in early June, and the paper was presented at ASME IDETC-CIE, 17 to 20 Aug 2021 (virtual).</p>
+  <Shots items={[{ src: '/case-studies/creativegan/github.webp' }, { src: '/case-studies/creativegan/arxiv.webp' }]} caption="The repo (13 stars, 5 forks) and the arXiv page" fit />
+</Block>
+
+<Timeline eyebrow="from my emails, the paper and the repo" title="How it came together" items={[
+  { date: '25 Sep 2020', title: 'Article published', detail: '"Generating Novel Content without Dataset" on Towards Data Science.' },
+  { date: '27 Sep 2020', title: 'Email from MIT', detail: 'Faez Ahmed read the article and invited me to a call.', big: true },
+  { date: 'Early Oct 2020', title: 'First Zoom call', detail: '10 pm in Boston, 10 am in Malaysia. Slides on my past projects and the paper.' },
+  { date: '3 Oct 2020', title: 'Got the bike dataset' },
+  { date: '13 Oct 2020', title: 'First results sent' },
+  { date: '15 Oct 2020', title: 'Call with Faez and Amin', detail: 'Plan: try rewriting GAN layers and other novelty-detection models, start a repo.' },
+  { date: '10 Mar 2021', title: 'Preprint on arXiv', detail: 'arXiv:2103.06242', big: true },
+  { date: '28 May to 3 Jun 2021', title: 'Code released', detail: 'GitHub repo, pretrained models and a Colab notebook.' },
+  { date: '7 Jun 2021', title: 'StyleGAN2-ADA tutorial', detail: 'Wrote up what I learned training the bike GAN for Towards Data Science.' },
+  { date: '17 to 20 Aug 2021', title: 'ASME IDETC-CIE 2021', detail: 'Published in the conference proceedings, DOI 10.1115/DETC2021-68103.', big: true },
+  { date: 'Oct 2021', title: 'In the Malaysian papers', detail: 'The Star, Sin Chew and Borneo Post covered it.' }
+]} />
+
+<Block>
+  <Shots items={[{ src: '/case-studies/creativegan/press-thestar.webp' }, { src: '/case-studies/creativegan/press-borneopost.webp' }, { src: '/case-studies/creativegan/press-sinchew.webp' }]} caption="The Star (11 Oct), Borneo Post (30 Oct) and Sin Chew (17 Oct 2021)" fit />
+</Block>
+
+<Learned image="/case-studies/creativegan/paper-page1.webp" imageCaption="Page one of my first paper" happy="And it all started with a 7-minute blog post.">
+  <p>Most of this is what I told the Borneo Post in October 2021.</p>
+  <ul>
+    <li><b>Write in public.</b> It would have been nearly impossible without my blog, because Faez would not have been able to find me.</li>
+    <li><b>Undergrads can do research.</b> I never thought an undergraduate could publish a paper and join a lab at another university. UTP offers chances like this too, but few undergrads know about them.</li>
+    <li><b>Research is its own skill.</b> I learned how to write a conference paper, run a research project and present it, including presenting topics to the PhD students at the weekly lab meetings.</li>
+  </ul>
+  <p>The training tricks went straight into my next tutorial, <a href="https://medium.com/data-science/how-to-train-stylegan2-ada-with-custom-dataset-dc268ff70544">How to Train StyleGAN2-ADA with Custom Dataset</a>. If I picked this up again, I'd start where the paper stops: a usefulness check, so the novel bikes are also rideable.</p>
+</Learned>

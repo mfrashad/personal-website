@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyLayout from '@layouts/CaseStudyLayout.astro';
+import Me from '@components/case-study/Me.astro';
+
+export const prerender = true;
+
+const all = (await getCollection('case-studies')).filter((e) => !e.data.draft).sort((a, b) => a.data.order - b.data.order);
+const groups: { key: string; title: string; blurb: string }[] = [
+    { key: 'startup', title: 'Startup', blurb: 'The company I co-founded and still build every day.' },
+    { key: 'impact', title: 'Tech for good', blurb: 'Free websites and open tools for NGOs and communities, mostly under Build for Public.' },
+    { key: 'ml', title: 'Machine learning', blurb: 'GANs, text-to-art and a research paper with MIT.' },
+    { key: 'hardware', title: 'Hardware & hackathons', blurb: 'Robots, smart glasses and 48-hour builds.' },
+    { key: 'web', title: 'Web', blurb: 'Client sites, club sites and my first web apps.' },
+    { key: 'mobile', title: 'Mobile', blurb: 'Apps for buses, libraries and more.' },
+    { key: 'games', title: 'Games', blurb: 'The Unity games I made at 17.' },
+];
+---
+
+<CaseStudyLayout title="Projects and case studies" description="Case studies of things Fathy Rashad has built: tech-for-good sites, GAN tools, an MIT research paper, robots, apps and games." backHref="/">
+    <section class="cs-wrap" style="padding-top:110px">
+        <div style="display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap">
+            <Me pose="coding_at_computer" scale={0.6} />
+            <div>
+                <p class="cs-eyebrow">Things I've built</p>
+                <h1 class="cs-big" style="margin:0">Projects &amp; case studies</h1>
+            </div>
+        </div>
+        <p class="cs-p" style="margin-top:20px;max-width:62ch">
+            Each one has the story behind it: why it existed, what I tried, what broke, and what I learned. Newest and most
+            meaningful first.
+        </p>
+        <nav class="pj-jump" aria-label="Jump to category">
+            {groups.filter((g) => all.some((e) => e.data.category === g.key)).map((g) => <a href={`#${g.key}`}>{g.title}</a>)}
+        </nav>
+    </section>
+
+    {
+        groups.map((g) => {
+            const items = all.filter((e) => e.data.category === g.key);
+            if (!items.length) return null;
+            return (
+                <section class="cs-wrap pj-group" id={g.key}>
+                    <h2 class="cs-mid" style="margin-bottom:6px">{g.title}</h2>
+                    <p class="cs-script" style="font-size:18px;color:#6a675e;margin-bottom:26px">{g.blurb}</p>
+                    <div class="pj-grid">
+                        {items.map((e) => (
+                            <a class="pj-card" href={`/projects/${e.slug}`}>
+                                <div class="pj-thumb">
+                                    <img src={e.data.thumb} alt="" loading="lazy" />
+                                    <span class="pj-year">{e.data.year}</span>
+                                </div>
+                                <div class="pj-body">
+                                    <div class="pj-name">
+                                        {e.data.icon && <img src={e.data.icon} alt="" />}
+                                        {e.data.name}
+                                    </div>
+                                    <h3>{e.data.title}</h3>
+                                    <p>{e.data.tagline}</p>
+                                    <div class="pj-labels">{e.data.labels.slice(0, 3).map((l) => <span>{l}</span>)}</div>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </section>
+            );
+        })
+    }
+</CaseStudyLayout>
+
+<style>
+    .pj-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .pj-jump a { padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.7); font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.08); }
+    .pj-jump a:hover { background: var(--cs-soft); }
+    .pj-group { margin-top: 80px; scroll-margin-top: 80px; }
+    .pj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .pj-card { display: flex; flex-direction: column; border-radius: 22px; background: var(--cs-paper); overflow: hidden; text-decoration: none; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px rgba(80,70,30,.06); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+    .pj-card:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 16px 40px rgba(80,70,30,.14); }
+    .pj-thumb { position: relative; aspect-ratio: 16 / 10; background: #ebe6d2; overflow: hidden; }
+    .pj-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .pj-card:hover .pj-thumb img { transform: scale(1.04); }
+    .pj-year { position: absolute; right: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.85); font-size: 12px; font-weight: 700; }
+    .pj-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .pj-name { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--cs-ink-3); text-transform: uppercase; letter-spacing: .05em; }
+    .pj-name img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+    .pj-body h3 { font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .pj-body p { font-size: 15px; line-height: 1.5; color: var(--cs-ink-2); }
+    .pj-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pj-labels span { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--cs-soft); }
+    @media (max-width: 1024px) { .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .pj-grid { grid-template-columns: minmax(0, 1fr); } .pj-group { margin-top: 56px; } }
+</style>

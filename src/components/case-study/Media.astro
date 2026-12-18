@@ -1,0 +1,15 @@
+---
+// One image or looping video, optionally framed (shot/phone) with a caption.
+interface Props { src: string; alt?: string; frame?: 'shot' | 'phone' | 'plain' | 'none'; caption?: string; poster?: string; maxWidth?: string; controls?: boolean; class?: string }
+const { src, alt = '', frame = 'plain', caption, poster, maxWidth, controls = false, class: cls } = Astro.props;
+const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+const frameCls = frame === 'shot' ? 'cs-shot' : frame === 'phone' ? 'cs-shot cs-shot--phone' : frame === 'plain' ? 'cs-shot cs-shot--plain' : '';
+---
+<figure class:list={[cls, 'cs-fade']} data-reveal style={maxWidth ? `max-width:${maxWidth};margin-inline:auto;width:100%` : undefined}>
+    <div class={frameCls}>
+        {isVideo
+            ? <video src={src} poster={poster} muted loop playsinline preload="metadata" data-autoplay={controls ? undefined : true} controls={controls} aria-label={alt} style="width:100%;display:block"></video>
+            : <img src={src} alt={alt} loading="lazy" decoding="async" style="width:100%;display:block" />}
+    </div>
+    {caption && <figcaption class="cs-caption" style="margin-top:10px">{caption}</figcaption>}
+</figure>

@@ -1,0 +1,96 @@
+---
+// Hand-drawn wireframe / diagram on dotted paper, generated from simple shapes.
+// Coordinates are in viewBox units (default 1000 x 625).
+import { rng, roughRect, roughLine, roughEllipse, roughArrow, type Pt } from '../../lib/sketch';
+
+type Shape =
+    | { t: 'rect'; x: number; y: number; w: number; h: number; label?: string; accent?: boolean; hatch?: boolean; size?: number }
+    | { t: 'img'; x: number; y: number; w: number; h: number }
+    | { t: 'lines'; x: number; y: number; w: number; n?: number; gap?: number }
+    | { t: 'circle'; cx: number; cy: number; r: number; accent?: boolean; label?: string }
+    | { t: 'text'; x: number; y: number; text: string; size?: number; anchor?: 'start' | 'middle' | 'end'; accent?: boolean; rot?: number }
+    | { t: 'arrow'; from: [number, number]; to: [number, number]; bend?: number; accent?: boolean }
+    | { t: 'line'; from: [number, number]; to: [number, number]; accent?: boolean }
+    | { t: 'pill'; x: number; y: number; w: number; h: number; label?: string; accent?: boolean };
+
+interface Props { shapes: Shape[]; w?: number; h?: number; seed?: number; caption?: string; rot?: number; maxWidth?: string }
+const { shapes, w = 1000, h = 625, seed = 21, caption, rot = -0.6, maxWidth } = Astro.props;
+const r = rng(seed);
+
+type Out = { d?: string; cls: string; clip?: { x: number; y: number; w: number; h: number }; text?: { x: number; y: number; s: string; size: number; anchor: string; accent?: boolean; rot?: number } };
+const out: Out[] = [];
+const label = (x: number, y: number, s: string, size = 26, anchor = 'middle', accent = false, rot = 0) =>
+    out.push({ cls: '', text: { x, y, s, size, anchor, accent, rot } });
+
+for (const sh of shapes) {
+    switch (sh.t) {
+        case 'rect': {
+            out.push({ d: roughRect(sh.x, sh.y, sh.w, sh.h, r, 2, 2), cls: sh.accent ? 'ink-accent' : 'ink' });
+            if (sh.hatch) {
+                let d = '';
+                for (let k = 0; k < sh.w + sh.h; k += 18) {
+                    d += roughLine([sh.x + k, sh.y], [sh.x + k - sh.h, sh.y + sh.h], r, 1) + ' ';
+                }
+                out.push({ d, cls: 'hatch', clip: { x: sh.x, y: sh.y, w: sh.w, h: sh.h } });
+            }
+            if (sh.label) label(sh.x + sh.w / 2, sh.y + sh.h / 2 + (sh.size ?? 26) / 3, sh.label, sh.size ?? 26, 'middle', !!sh.accent);
+            break;
+        }
+        case 'img': {
+            out.push({ d: roughRect(sh.x, sh.y, sh.w, sh.h, r, 2, 1), cls: 'ink' });
+            out.push({ d: roughLine([sh.x, sh.y], [sh.x + sh.w, sh.y + sh.h], r, 2) + ' ' + roughLine([sh.x + sh.w, sh.y], [sh.x, sh.y + sh.h], r, 2), cls: 'ink' });
+            break;
+        }
+        case 'lines': {
+            const n = sh.n ?? 3, gap = sh.gap ?? 18;
+            let d = '';
+            for (let k = 0; k < n; k++) {
+                const len = k === n - 1 ? sh.w * (0.45 + r() * 0.3) : sh.w * (0.85 + r() * 0.15);
+                d += roughLine([sh.x, sh.y + k * gap], [sh.x + len, sh.y + k * gap], r, 1.5) + ' ';
+            }
+            out.push({ d, cls: 'ink' });
+            break;
+        }
+        case 'circle': {
+            out.push({ d: roughEllipse(sh.cx, sh.cy, sh.r, sh.r, r, 2), cls: sh.accent ? 'ink-accent' : 'ink' });
+            if (sh.label) label(sh.cx, sh.cy + 8, sh.label, 22, 'middle', !!sh.accent);
+            break;
+        }
+        case 'pill': {
+            out.push({ d: roughRect(sh.x, sh.y, sh.w, sh.h, r, 1.6, 1), cls: sh.accent ? 'ink-accent' : 'ink' });
+            if (sh.label) label(sh.x + sh.w / 2, sh.y + sh.h / 2 + 8, sh.label, 22, 'middle', !!sh.accent);
+            break;
+        }
+        case 'text':
+            label(sh.x, sh.y, sh.text, sh.size ?? 26, sh.anchor ?? 'start', !!sh.accent, sh.rot ?? 0);
+            break;
+        case 'arrow': {
+            const a = roughArrow(sh.from, sh.to, r, sh.bend ?? 0.2, 16);
+            out.push({ d: a.shaft + ' ' + a.head, cls: sh.accent ? 'ink-accent' : 'ink' });
+            break;
+        }
+        case 'line':
+            out.push({ d: roughLine(sh.from, sh.to, r, 1.5), cls: sh.accent ? 'ink-accent' : 'ink' });
+            break;
+    }
+}
+---
+<figure class="cs-fade" data-reveal style={maxWidth ? `max-width:${maxWidth};margin-inline:auto` : undefined}>
+    <div class="cs-sketch" data-reveal style={`--rot:${rot}deg`}>
+        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={caption ?? 'Hand-drawn sketch'}>
+            {out.map((o) =>
+                o.text ? (
+                    <text x={o.text.x} y={o.text.y} font-size={o.text.size} text-anchor={o.text.anchor} fill={o.text.accent ? 'var(--cs-accent)' : '#2b2b2b'} transform={o.text.rot ? `rotate(${o.text.rot} ${o.text.x} ${o.text.y})` : undefined}>{o.text.s}</text>
+                ) : o.clip ? (
+                    <g>
+                        <clipPath id={`clip-${seed}-${o.clip.x}-${o.clip.y}`}><rect x={o.clip.x} y={o.clip.y} width={o.clip.w} height={o.clip.h} /></clipPath>
+                        <path d={o.d} class={o.cls} clip-path={`url(#clip-${seed}-${o.clip.x}-${o.clip.y})`} />
+                    </g>
+                ) : (
+                    <path d={o.d} class={o.cls} />
+                ),
+            )}
+        </svg>
+    </div>
+    {caption && <figcaption class="cs-sketch-caption">{caption}</figcaption>}
+</figure>

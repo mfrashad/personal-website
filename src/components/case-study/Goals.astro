@@ -1,0 +1,11 @@
+---
+import { rich } from '../../lib/rich';
+interface Props { title?: string; items: string[]; id?: string }
+const { title, items, id } = Astro.props;
+---
+<section class="cs-block" id={id}>
+    {title && <h2 class="cs-mid" style="max-width:40ch" set:html={rich(title)} />}
+    <ol class="cs-goals">
+        {items.map((t) => <li set:html={rich(t)} />)}
+    </ol>
+</section>

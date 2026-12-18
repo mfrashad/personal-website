@@ -1,0 +1,242 @@
+---
+name: Bookshelf
+title: Turning a reading list into a poster you'd actually want to share
+tagline: A free, open-source tool that turns your Hardcover or Goodreads library into a shareable poster (grid, stack or mosaic), with a quiet reminder that 773 million adults can't read.
+year: '2026'
+order: 6
+status: Live
+category: impact
+role: Solo builder (design + code)
+team: Solo, released as a Build for Public project
+duration: 7 weeks (4 May to 25 Jun 2026)
+labels: ['Build for Public', 'Literacy', 'Open source', 'Data viz']
+stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind 4', 'Clerk', 'Convex', 'Hardcover API', 'html-to-image', 'Vercel']
+thumb: /case-studies/bookshelf/thumb.webp
+links:
+  - { label: 'Make your poster', href: 'https://bookshelf.aiforgood.my' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/bookshelf' }
+  - { label: 'Build for Public', href: 'https://www.buildforpublic.com' }
+theme: { accent: '#0a6f8e', accentDark: '#063f52', soft: '#e3f8ff', cream: '#fff8c9', nav: '#1593b8' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Plan }
+  - { id: try, label: Try it }
+  - { id: result, label: Building }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Bookshelf turns your **reading library into a poster**. Connect Hardcover or upload a Goodreads CSV, pick a style (==stack, grid, mosaic== and a few more), and download one image of every book you read.'
+  - 'It is free, [open source](https://github.com/mfrashad/bookshelf), and every share carries a small reminder that **773 million adults** in the world [can''t read at all](https://www.unesco.org/en/articles/international-literacy-day).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/bookshelf/home-d.webp }, { type: phone, src: /case-studies/bookshelf/home-m.webp }, { type: laptop, src: /case-studies/bookshelf/live-stack.webp }, { type: photo, src: /case-studies/bookshelf/charm-keychain.webp }]
+    - [{ type: laptop, src: /case-studies/bookshelf/live-mosaic.webp }, { type: photo, src: /case-studies/bookshelf/charm-in-hand.webp }, { type: laptop, src: /case-studies/bookshelf/live-wall.webp }, { type: laptop, src: /case-studies/bookshelf/live-spiral.webp }]
+    - [{ type: laptop, src: /case-studies/bookshelf/grid-d.webp }, { type: photo, src: /case-studies/bookshelf/charm-printed-sheet.webp }, { type: laptop, src: /case-studies/bookshelf/live-share.webp }, { type: laptop, src: /case-studies/bookshelf/stack-d.webp }]
+---
+
+import PosterLayouts from '../../components/case-study/demos/PosterLayouts';
+
+<Stats items={['**5 poster styles** plus printable Mini Books', '**49 commits**, 29 of them on one day', '**773M** adults who can\'t read (UNESCO)', '**Free**, AGPL v3 open source']} icon="📚" />
+
+<Section label="Backstory" id="problem">
+  <p>It started on my own website. On 11 April 2026 I added a <Hl>stack chart</Hl> to my /books page: one pile per year, each spine as tall as the book's page count, pulled live from Hardcover.</p>
+  <p>I even gave it a real-world scale. At 0.008 cm per page, the axis tells you when a year of reading is taller than a banana.</p>
+  <Media src="/case-studies/bookshelf/my-books-page.mp4" poster="/case-studies/bookshelf/my-books-page-poster.webp" frame="phone" maxWidth="300px" caption="My /books page, from a later tutorial reel I made about it" />
+  <p>Three weeks later, on 4 May, I started Bookshelf so anyone could make one without building a website first.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="why bother">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>People who read a lot have nowhere nice to show it. The places that hold your reading list are built for tracking, and a screenshot of a shelf page is not something you post.</Bubble>
+  <Checklist intro="What I kept running into" items={['Goodreads shelves look **dated**, and they are not made to be shared', 'Hardcover has a great **API**, but no poster', { text: 'A year of reading should look like', branches: ['a pile of books', 'a wall of covers'] }, 'Nothing linked all that sharing to **anyone who can\'t read**']} />
+</Block>
+
+<Section label="The cause">
+  <p>That last point became the second half of the project. UNESCO puts the number of adults who lack basic literacy skills at <Hl>773 million</Hl>, two thirds of them women (<a href="https://www.unesco.org/en/articles/international-literacy-day" style={{ textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}>UNESCO, International Literacy Day</a>). Their newest figure, from 2025, is <a href="https://www.unesco.org/en/literacy" style={{ textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}>739 million</a>. Still enormous.</p>
+  <Quote pose="reading_a_book">Every share is also a quiet reminder that 773 million adults can't read at all.</Quote>
+  <p>So the homepage has a "Reading is a privilege" section, an /impact page with the numbers and their sources, and a /give page that points people to two literacy charities: <a href="https://www.roomtoread.org" style={{ textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}>Room to Read</a> and <a href="https://www.bookaid.org" style={{ textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}>Book Aid International</a>. The poster is the hook. The link back is the point.</p>
+</Section>
+
+<Card intro="Then I looked at what I had and what I liked" pose="reading_a_book">
+  <Row title="My own stack chart was the starting point" mediaWidth="55%">
+    <p>The stack chart code came over from my site almost as-is: same spine colours hashed from the title, same random width and wobble per book, same guide lines every few hundred pages.</p>
+    <p>What changed was the job. On my site it only had to show my books. In Bookshelf it had to work for anyone's library and export cleanly as an image.</p>
+    <Media slot="media" src="/case-studies/bookshelf/stack-d.webp" frame="shot" caption="The stack chart inside Bookshelf, an early repo screenshot" />
+  </Row>
+  <Row title="The mosaic came from a CodePen" stack>
+    <p>For a bolder style I borrowed a diamond-grid pattern from a CodePen. The code still says so: the colour palette is labelled "from the pen", and the pink, yellow, blue, green and cream pairs follow the original's nth-child rules. Each book cover sits in its own diamond, nudged up so it overlaps the one above.</p>
+    <Annotated slot="media" ratio={1.9} bg="#cdeffb" images={[
+      { src: '/case-studies/bookshelf/mosaic-d.webp', x: 3, y: 4, w: 70, h: 75.5, fit: 'cover', pos: 'top' }
+    ]} notes={[
+      { x: 76, y: 6, w: 22, text: 'dark navy behind it:\n"Instagram-ready"', color: 'pink', rot: 1.5 },
+      { x: 76, y: 30, w: 22, text: 'cover = 43% of its\ndiamond, lifted 60%', color: 'green', rot: -1.5 },
+      { x: 76, y: 54, w: 22, text: 'colour pairs copied\nfrom the original pen', color: 'yellow', rot: 2 },
+      { x: 4, y: 84, w: 50, text: 'the README screenshot, from the first public version', color: 'plain', rot: 0 }
+    ]} arrows={[
+      { from: [77, 12], to: [70.5, 24], bend: 0.2 },
+      { from: [77, 37], to: [63.5, 41], bend: -0.2 },
+      { from: [77, 61], to: [65.5, 66.5], bend: 0.2 }
+    ]} />
+  </Row>
+  <Row title="A style guide I didn't use" mediaWidth="50%">
+    <p>The repo still has a DESIGN.md: a style reference I extracted from a site called Superr. It describes a "child's animated sketchbook" with warm parchment, handwritten headings and primary-school colours.</p>
+    <p>The finished site went the other way. It uses Build for Public's look: electric light blue, yellow highlights, thick black borders and hard shadows.</p>
+    <Media slot="media" src="/case-studies/bookshelf/home-d.webp" frame="shot" caption="Where it ended up: the homepage in December 2026" />
+  </Row>
+</Card>
+
+<Goals title="So the goals were ⭐" items={['Import a whole library in __seconds__', 'Make posters people ==want to post==', 'Keep it **free** and open source', 'Point every share at a __literacy cause__']} id="process" />
+
+<Block>
+  <Big size="mid">Planning the <Hl kind="script">editor</Hl></Big>
+  <p>Everything happens on one page, /library. Tabs across the top switch the style, a thin bar holds the options, and the poster fills the rest.</p>
+  <Sketch caption="Redrawn from the repo: the /library editor and its main pieces" w={1000} h={625} shapes={[
+    { t: 'rect', x: 30, y: 30, w: 940, h: 565 },
+    { t: 'rect', x: 30, y: 30, w: 940, h: 70, hatch: true },
+    { t: 'text', x: 55, y: 75, text: 'Bookshelf', size: 26 },
+    { t: 'rect', x: 190, y: 47, w: 90, h: 36, label: 'Stack', size: 16, accent: true },
+    { t: 'rect', x: 290, y: 47, w: 80, h: 36, label: 'Grid', size: 16 },
+    { t: 'rect', x: 380, y: 47, w: 90, h: 36, label: 'Mosaic', size: 16 },
+    { t: 'rect', x: 480, y: 47, w: 60, h: 36, label: '...', size: 16 },
+    { t: 'rect', x: 640, y: 47, w: 90, h: 36, label: 'Import', size: 16 },
+    { t: 'rect', x: 745, y: 47, w: 100, h: 36, label: 'Share', size: 16 },
+    { t: 'rect', x: 855, y: 47, w: 100, h: 36, label: 'Export', size: 16, accent: true },
+    { t: 'lines', x: 55, y: 122, w: 420, n: 1 },
+    { t: 'text', x: 500, y: 130, text: 'challenged books? · per-row slider', size: 17 },
+    { t: 'rect', x: 70, y: 380, w: 90, h: 170 },
+    { t: 'rect', x: 180, y: 300, w: 90, h: 250 },
+    { t: 'rect', x: 290, y: 420, w: 90, h: 130 },
+    { t: 'rect', x: 400, y: 340, w: 90, h: 210 },
+    { t: 'line', from: [55, 552], to: [520, 552] },
+    { t: 'text', x: 290, y: 584, text: 'one stack per year', size: 18, anchor: 'middle' },
+    { t: 'img', x: 570, y: 180, w: 80, h: 115 },
+    { t: 'img', x: 665, y: 180, w: 80, h: 115 },
+    { t: 'img', x: 760, y: 180, w: 80, h: 115 },
+    { t: 'img', x: 855, y: 180, w: 80, h: 115 },
+    { t: 'img', x: 570, y: 310, w: 80, h: 115 },
+    { t: 'img', x: 665, y: 310, w: 80, h: 115 },
+    { t: 'text', x: 760, y: 470, text: 'or a wall of covers', size: 18, anchor: 'middle' },
+    { t: 'arrow', from: [790, 500], to: [900, 92], bend: -0.25, accent: true },
+    { t: 'text', x: 830, y: 540, text: 'one PNG, any size', size: 20, accent: true, anchor: 'middle' }
+  ]} />
+</Block>
+
+<Block>
+  <Pipeline steps={[{ title: 'Import', note: 'Hardcover or Goodreads CSV, covers looked up', icon: '📥' }, { title: 'Curate', note: 'drag to reorder, hide books', icon: '✋' }, { title: 'Pick a style', note: 'stack, grid, mosaic...', icon: '🎨', accent: true }, { title: 'Share', note: 'PNG export, link or embed', icon: '📤' }]} caption="How a library becomes a poster" />
+</Block>
+
+<Block id="try">
+  <Big size="mid">Try the three <Hl kind="script">launch styles</Hl></Big>
+  <p>These are 16 books from my own shelves, laid out with the same rules as the real app. Cover Grid is a plain centred grid. Stack Chart groups by year and sizes each spine by page count. Mosaic drops each cover into the diamond pattern.</p>
+  <Demo title="bookshelf / library" hint="It switches on its own until you tap something. The colour swatches are extra for this page. The real app exports on white, with the mosaic on dark navy.">
+    <PosterLayouts client:visible />
+  </Demo>
+</Block>
+
+<Center eyebrow="Now the fun part" title="Building it!">
+  <ol><li>Ship the three styles and an export button.</li><li>Then try weirder ideas, and keep only the ones that earn their tab.</li></ol>
+</Center>
+
+<EndCard intro="With a plan and my old chart, I could start <span class='cs-mogra'>Building</span>!" pose="coding_at_computer" id="result">
+  <Iter label="Open-source release" sub="7 May 2026">
+    <p>Three days after the first commit, the first real version went up in one big commit: Hardcover and Goodreads import, drag-and-drop curation, three styles and PNG export. PostHog analytics and a Vercel build fix followed within hours.</p>
+    <Shots items={[{ src: '/case-studies/bookshelf/grid-d.webp' }, { src: '/case-studies/bookshelf/stack-d.webp' }, { src: '/case-studies/bookshelf/mosaic-d.webp' }]} caption="Cover Grid, Stack Chart and Mosaic, the screenshots in the README" fit />
+  </Iter>
+  <Iter label="Animated experiments" sub="28 May 2026">
+    <p>Then I tried making posters that move. <Hl>Spiral Drift</Hl> puts the books on a slowly spinning 3D helix you can drag. It stayed, and later got radius and spacing sliders and year labels.</p>
+    <Media src="/case-studies/bookshelf/spiral.mp4" poster="/case-studies/bookshelf/spiral-poster.webp" frame="shot" caption="Spiral Drift on the live site, dragging the radius and spacing sliders" />
+    <p>The second idea, <Hl>Turntable</Hl>, put the books on a disc seen from a low camera, fanning out towards a vanishing point. I rebuilt it twice in one afternoon: first as a proper CSS 3D ring, then with a flipped tilt and a much stronger perspective. Three days later I deleted it.</p>
+    <Sketch caption="Redrawn from the Turntable commit messages. The component was removed on 31 May, so no screenshot survives." w={1000} h={470} shapes={[
+      { t: 'rect', x: 489, y: 159, w: 21, h: 31 },
+      { t: 'rect', x: 276, y: 176, w: 24, h: 35 },
+      { t: 'rect', x: 700, y: 176, w: 24, h: 35 },
+      { t: 'rect', x: 141, y: 218, w: 33, h: 48 },
+      { t: 'rect', x: 826, y: 218, w: 33, h: 48 },
+      { t: 'rect', x: 136, y: 270, w: 43, h: 64 },
+      { t: 'rect', x: 821, y: 270, w: 43, h: 64 },
+      { t: 'rect', x: 262, y: 312, w: 52, h: 77 },
+      { t: 'rect', x: 686, y: 312, w: 52, h: 77 },
+      { t: 'rect', x: 472, y: 328, w: 55, h: 82, accent: true },
+      { t: 'circle', cx: 500, cy: 60, r: 8 },
+      { t: 'text', x: 520, y: 66, text: 'vanishing point', size: 18 },
+      { t: 'line', from: [500, 68], to: [499, 155] },
+      { t: 'text', x: 500, y: 445, text: 'front cards ~3.5x bigger than the back', size: 18, anchor: 'middle', accent: true },
+      { t: 'arrow', from: [880, 400], to: [760, 380], bend: 0.3 },
+      { t: 'text', x: 885, y: 410, text: 'drag to spin', size: 18 }
+    ]} />
+  </Iter>
+  <Iter label="Rebrand and book badges" sub="31 May to 1 Jun 2026">
+    <p>On 31 May the copy moved from "AI for Good" to <a href="https://www.buildforpublic.com" style={{ textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}>Build for Public</a>, the volunteer community I co-founded, and I cut the old Bookshelf and Pixel Art views along with Turntable.</p>
+    <p>1 June was the busiest day in the repo, with 29 commits. Books in the public domain got a badge and a link to Project Gutenberg, so you can read them free. A "Show challenged books" toggle marks titles from the American Library Association's most challenged lists (2020 to 2024), with the reason on hover. I also added per-row sliders, a Reset button, and Share with an embed code and a JSON API.</p>
+    <Media src="/case-studies/bookshelf/live-share.webp" frame="shot" caption="Share and Embed: an iframe for your own site, or your library as JSON" />
+  </Iter>
+  <Iter label="Mini Books" sub="20 to 25 Jun 2026">
+    <p>The last addition left the screen. The Mini Books tab prints your covers as A4 sheets of tiny wrap-around strips (back, spine, front). Cut them, fold them over a little core, add a jump ring, and you have a keychain about an inch tall.</p>
+    <Shots items={[{ src: '/case-studies/bookshelf/charm-printed-sheet.webp', phone: true }, { src: '/case-studies/bookshelf/charm-in-hand.webp', phone: true }, { src: '/case-studies/bookshelf/charm-on-laptop.webp', phone: true }]} caption="The printed sheet, the folded charms, and a charm next to the library it came from" fit />
+    <p>If you tuck a mini NFC tag into the spine before folding, a phone tap can open the book's page, a review or your whole library.</p>
+    <Media src="/case-studies/bookshelf/nfc.mp4" poster="/case-studies/bookshelf/nfc-poster.webp" frame="phone" maxWidth="300px" caption="The NFC demo from the Mini Books tab: tap the charm, the phone opens a link" />
+  </Iter>
+</EndCard>
+
+<Chat title="My pair programmer" subtitle="beep boop" user="47 of the 49 commits are co-authored with Claude: 43 with Sonnet 4.6, 4 with Opus." box="The commit messages read like design notes: 'negative rotateX + aggressive perspective for fan layout'.">
+  <p>I built Bookshelf with Claude Code. That is how Turntable could be rebuilt twice in one afternoon and still be cheap to throw away three days later.</p>
+</Chat>
+
+<Block>
+  <Big size="mid">The library <Hl kind="underline">today</Hl></Big>
+  <Annotated ratio={1.6} bg="#e3f8ff" images={[
+    { src: '/case-studies/bookshelf/live-stack.webp', x: 3, y: 18, w: 94, h: 78.7, fit: 'contain' }
+  ]} notes={[
+    { x: 3, y: 2, w: 28, text: '5 styles + Mini Books\n(no Turntable)', color: 'yellow', rot: -2 },
+    { x: 41, y: 2, w: 22, text: 'Share = embed code\n+ JSON API', color: 'green', rot: 1.5 },
+    { x: 73, y: 2, w: 24, text: 'one PNG, in four\nsizes', color: 'pink', rot: -1.5 },
+    { x: 63, y: 39, w: 22, text: 'free to read? links\nto Project Gutenberg', color: 'blue', rot: 1.5 },
+    { x: 63, y: 55, w: 22, text: '0.008 cm a page,\nso: banana for scale', color: 'yellow', rot: -1.5 },
+    { x: 7, y: 37, w: 14, text: 'toggle for\nchallenged\nbooks', color: 'white', rot: 2 }
+  ]} arrows={[
+    { from: [22, 9], to: [31, 20.5], bend: -0.2 },
+    { from: [63, 8], to: [79, 20.5], bend: -0.2 },
+    { from: [87, 11], to: [87.5, 20.5], bend: 0.2 },
+    { from: [85, 42], to: [90, 30], bend: -0.2 },
+    { from: [85, 60], to: [90.5, 76.5], bend: 0.2 },
+    { from: [9, 37], to: [5.5, 26], bend: 0.2 }
+  ]} titles={[]} caption="The Stack Chart tab on the live site with my own library, from a screen recording in September 2026" />
+</Block>
+
+<Gallery title="Around the app" main="/case-studies/bookshelf/live-wall.webp" mainAlt="The Wall Shelf style: covers standing on wooden shelves" rows={[
+  { desc: 'Every style on the live site', kind: 'marquee', items: ['/case-studies/bookshelf/live-mosaic.webp', '/case-studies/bookshelf/live-spiral.webp', '/case-studies/bookshelf/live-stack.webp', '/case-studies/bookshelf/grid-d.webp', '/case-studies/bookshelf/live-import.webp'], height: 260 },
+  { desc: 'The homepage, with the literacy section', items: ['/case-studies/bookshelf/home-full.webp'], cols: 1 },
+  { desc: 'Mini Books, printed and folded', items: ['/case-studies/bookshelf/charm-keychain.webp', '/case-studies/bookshelf/charm-in-hand.webp'], cols: 2 }
+]} />
+
+<Final title="The final product!" src="/case-studies/bookshelf/reel.mp4" poster="/case-studies/bookshelf/reel-poster.webp">
+  <p>Bookshelf is live at [bookshelf.aiforgood.my](https://bookshelf.aiforgood.my) and free to use without an account. Sign in only if you want your library synced across devices. The code is on [GitHub](https://github.com/mfrashad/bookshelf).</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="49 commits between 4 May and 25 Jun 2026, all mine" items={[
+  { date: '11 Apr', title: 'Stack chart on my own site', detail: 'Book spines grouped by year on my /books page, with a real-world scale axis added the same day.' },
+  { date: '4 May', title: 'Project starts', detail: 'Next.js scaffold, plus a first square poster export dated the same day.' },
+  { date: '7 May', title: 'Open-source release', detail: 'Import from Hardcover or Goodreads CSV, grid, stack and mosaic posters, PNG export.', big: true },
+  { date: '28 May', title: 'Spiral Drift and Turntable', detail: 'Two animated styles. Turntable is rebuilt twice the same afternoon.' },
+  { date: '31 May', title: 'Rebrand to Build for Public', detail: 'Turntable, Bookshelf and Pixel Art views removed. FREE badge for Open Library books.', big: true },
+  { date: '1 Jun', title: 'Badges, sliders, share and embed', detail: '29 commits: public-domain and challenged-book badges, per-row sliders, Spiral Drift controls, Share/Embed and a JSON API.', big: true },
+  { date: '4 Jun', title: 'Licence changed to AGPL v3', detail: 'Switched from MIT, docs updated the next day.' },
+  { date: '7 Jun', title: 'Share modal fixed', detail: 'URL encoding and payload-size bugs.' },
+  { date: '20 Jun', title: 'Mini Books tab', detail: 'Printable mini book-cover charm sheets.', big: true },
+  { date: '25 Jun', title: 'Samples, tutorial and NFC demo', detail: 'Photos of finished charms, an assembly guide and the NFC keychain video.' }
+]} />
+
+<Section label="Where it is">
+  <p>Bookshelf is live and the repo has 4 stars on GitHub. I added PostHog on launch day, but I don't have usage numbers to share here, so I won't guess.</p>
+  <p>I also used it as material for my own videos. The clip in "The final product" is from one of them.</p>
+</Section>
+
+<Learned image="/case-studies/bookshelf/charm-on-laptop.webp" imageCaption="A Mini Books charm in front of the library it came from" happy="It started as a chart on my own page, and now anyone can print theirs as a keychain.">
+  <p>The best part of Bookshelf came from <Hl>reusing something I already had</Hl>. The stack chart was three weeks old before the project even existed.</p>
+  <ul>
+    <li><b>Cheap experiments are worth it, and so is cutting them.</b> Turntable took an afternoon and two rebuilds. Spiral Drift took the same afternoon and is still there. Deleting one was easy because it was cheap to make.</li>
+    <li><b>Small, honest extras make it feel alive.</b> The banana on the scale, the Gutenberg links and the challenged-book reasons are tiny features, and they give people something to point at.</li>
+  </ul>
+</Learned>

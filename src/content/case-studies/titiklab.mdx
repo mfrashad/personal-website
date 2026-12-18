@@ -1,0 +1,231 @@
+---
+name: TitikLab
+title: Setting up a Bajau music site its founder could keep building herself
+tagline: A bilingual learning site for Tagunggu', the Bajau kulintangan music of Semporna, Sabah. I scaffolded it at the first Build for Public meetup, then its founder built it out.
+year: '2026'
+order: 3
+status: Live
+category: impact
+role: Scaffold, starter issues and first merge (Build for Public)
+team: Ayunee Mahammod (founder), with Build for Public
+duration: 1 day of setup, then 3 months of her building
+labels: ['Build for Public', 'Cultural heritage', 'Bilingual', 'Open source']
+stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4', 'Markdown + JSON content', 'Vercel']
+icon: /case-studies/titiklab/icon.svg
+thumb: /case-studies/titiklab/thumb.webp
+links:
+  - { label: 'Visit titiklab.org', href: 'https://www.titiklab.org' }
+  - { label: 'GitHub', href: 'https://github.com/buildforpublic/titiklab' }
+  - { label: 'Build for Public', href: 'https://www.buildforpublic.com' }
+theme: { accent: '#8a1408', accentDark: '#520000', soft: '#f8efe4', cream: '#fbe8d6', nav: '#a8401f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Setup }
+  - { id: result, label: Her build }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'TitikLab is a **bilingual learning site** for Tagunggu'', the traditional Bajau kulintangan music of Semporna, Sabah. It teaches the history, the ==five core titik== (rhythms), the instruments, and comes with recordings and a printable pamphlet.'
+  - 'I set the project up at the first [Build for Public](https://www.buildforpublic.com) meetup. Then its founder, Ayunee, took over and wrote **57 of its 62 commits**. So this is mostly her site, and that was the whole point.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/titiklab/home.webp }, { type: phone, src: /case-studies/titiklab/home-m.webp }, { type: laptop, src: /case-studies/titiklab/history-d.webp }, { type: phone, src: /case-studies/titiklab/tabawan-m.webp }]
+    - [{ type: laptop, src: /case-studies/titiklab/tabawan-d.webp }, { type: photo, src: /case-studies/titiklab/meetup-01.webp }, { type: laptop, src: /case-studies/titiklab/instruments-d.webp }, { type: phone, src: /case-studies/titiklab/history-m.webp }]
+    - [{ type: phone, src: /case-studies/titiklab/instruments-m.webp }, { type: laptop, src: /case-studies/titiklab/resources-d.webp }, { type: tablet, src: /case-studies/titiklab/titik-d.webp }, { type: phone, src: /case-studies/titiklab/resources-m.webp }]
+---
+
+import TitikFileEditor from '../../components/case-study/demos/TitikFileEditor';
+
+<Stats items={['**57 of 62** commits by the founder', '**14** starter issues on day one', '**5 core titik**, each with its own page', '**2 languages**, English and Malay']} icon="🥁" />
+
+<Section label="Backstory" id="problem">
+  <p>Tagunggu' is played on a <Hl>kulintangan</Hl> (a row of seven to nine small bossed gongs), two or three large hanging gongs called agung, and a double-headed drum called the tambul.</p>
+  <p>It's passed down by ear. You learn it in the family, by watching, repeating and playing along. The site itself lists the worry: fewer young people learning it, and fewer active players carrying it forward.</p>
+  <p>Ayunee wanted a simple place where Bajau youth in Sabah, students and anyone curious could learn it. She was working with <Hl>Cikgu Rosley</Hl>, a teacher in Semporna researching the rhythm codes, and <Hl>Sulimbag Jawtee</Hl>, a traditional music group from Semporna that checks the musical content.</p>
+  <Media src="/case-studies/titiklab/kulintangan.webp" frame="plain" caption="A kulintangan, from the site's instrument photos" maxWidth="760px" />
+</Section>
+
+<Block>
+  <Big eyebrow="where I came in">The <Hl kind="mogra">Meetup</Hl></Big>
+  <Bubble>Build for Public is a volunteer community I co-founded. We collect briefs from non-profits, builders turn up for a day, and everything is open source so the next person can pick up where the last one stopped.</Bubble>
+  <p>Two days before our first meetup I emailed everyone who registered and asked NGO owners to bring a short brief. Ayunee replied with hers the next day.</p>
+  <Shots items={[{ src: '/case-studies/titiklab/meetup-07.webp' }, { src: '/case-studies/titiklab/meetup-08.webp' }]} caption="The first Build for Public meetup, 28 June 2026, at The Ruai Room in KL" fit />
+</Block>
+
+<Block>
+  <Checklist intro="Her brief asked for" items={['The **history** and why Tagunggu\' matters', { text: 'The **five titik**, each with', branches: ['a write-up', 'a recording'] }, 'The **instruments** of the ensemble', 'Photos and video of **demonstrations**', 'A **pamphlet** to download', 'A page for the **partners**']} />
+  <p>There was no old site to redesign and no brand guide. The board just said to propose a culturally appropriate look or take one from the partners' materials.</p>
+</Block>
+
+<Goals title="So my job on the day was ⭐" items={['Get a real site __running__ that afternoon', 'Let Ayunee edit content ==without writing code==', 'Keep the project **hers**, with Build for Public helping', 'Never make up a musical fact']} id="process" />
+
+<Block>
+  <Big size="mid">Planning the <Hl kind="script">site map</Hl></Big>
+  <p>I kept the brief's list as the menu. Every page reads from one file in a <code>content/</code> folder, so "change the history" means "edit history.md" and nothing else.</p>
+  <Sketch caption="Redrawn from the repo and the live site: each page and the content file behind it" w={1000} h={625} shapes={[
+    { t: 'rect', x: 400, y: 24, w: 200, h: 62, label: 'Home', accent: true },
+    { t: 'line', from: [500, 86], to: [500, 120] },
+    { t: 'line', from: [90, 120], to: [915, 120] },
+    { t: 'line', from: [90, 120], to: [90, 150] },
+    { t: 'line', from: [255, 120], to: [255, 150] },
+    { t: 'line', from: [420, 120], to: [420, 150] },
+    { t: 'line', from: [585, 120], to: [585, 150] },
+    { t: 'line', from: [750, 120], to: [750, 150] },
+    { t: 'line', from: [915, 120], to: [915, 150] },
+    { t: 'rect', x: 25, y: 150, w: 130, h: 56, label: 'History' },
+    { t: 'rect', x: 190, y: 150, w: 130, h: 56, label: 'Five Titik', accent: true },
+    { t: 'rect', x: 355, y: 150, w: 130, h: 56, label: 'Instruments' },
+    { t: 'rect', x: 520, y: 150, w: 130, h: 56, label: 'Gallery' },
+    { t: 'rect', x: 685, y: 150, w: 130, h: 56, label: 'Resources' },
+    { t: 'rect', x: 850, y: 150, w: 130, h: 56, label: 'About' },
+    { t: 'text', x: 90, y: 236, text: 'history.md', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 255, y: 236, text: 'titik/*.md', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 420, y: 236, text: 'instruments.json', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 585, y: 236, text: 'gallery.json', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 750, y: 236, text: 'resources.json', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 915, y: 236, text: 'people.json', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 90, y: 290, text: '4-part', size: 17, anchor: 'middle' },
+    { t: 'text', x: 90, y: 314, text: 'mind map', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 290, text: 'Tabawan', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 314, text: 'Tarirai', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 338, text: 'Limbayan', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 362, text: 'Lellang', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 386, text: 'Luvak-luvak', size: 17, anchor: 'middle' },
+    { t: 'text', x: 255, y: 416, text: '+ Senai-senai', size: 16, anchor: 'middle', accent: true },
+    { t: 'text', x: 420, y: 290, text: 'kulintangan', size: 17, anchor: 'middle' },
+    { t: 'text', x: 420, y: 314, text: 'agung', size: 17, anchor: 'middle' },
+    { t: 'text', x: 420, y: 338, text: 'tambul', size: 17, anchor: 'middle' },
+    { t: 'text', x: 420, y: 362, text: '(click for sound)', size: 15, anchor: 'middle' },
+    { t: 'img', x: 535, y: 272, w: 100, h: 80 },
+    { t: 'text', x: 585, y: 380, text: 'photos + credits', size: 16, anchor: 'middle' },
+    { t: 'rect', x: 712, y: 270, w: 76, h: 96, hatch: true },
+    { t: 'text', x: 750, y: 392, text: 'pamphlet', size: 16, anchor: 'middle' },
+    { t: 'circle', cx: 915, cy: 300, r: 28 },
+    { t: 'text', x: 915, y: 356, text: 'people', size: 16, anchor: 'middle' },
+    { t: 'text', x: 915, y: 380, text: '+ feedback', size: 16, anchor: 'middle' },
+    { t: 'rect', x: 25, y: 470, w: 955, h: 110, hatch: true },
+    { t: 'text', x: 500, y: 516, text: 'EN + BM: titik, history and instruments files have a Malay twin', size: 24, anchor: 'middle' },
+    { t: 'text', x: 500, y: 552, text: 'tabawan.md  +  tabawan.ms.md', size: 18, anchor: 'middle', accent: true }
+  ]} />
+</Block>
+
+<Pipeline steps={[{ title: 'content/ files', note: 'markdown + JSON, English and Malay', icon: '📝' }, { title: 'lib/content.ts', note: 'reads the files', icon: '🧩' }, { title: 'Next.js build', note: 'renders static pages', icon: '⚙️' }, { title: 'Vercel', note: 'titiklab.org', icon: '🌐', accent: true }]} caption="How a text edit reaches the site. No database." />
+
+<Card intro="Then I set the repo up so anyone could pick up a piece" pose="coding_at_computer">
+  <Row title="14 starter issues, one per job" mediaWidth="52%">
+    <p>Before anyone sat down I opened 14 issues, each labelled <b>good first issue</b> and tagged content, audio, design or dev. A volunteer could grab "Fill in the titik: Lellang" without reading the whole codebase.</p>
+    <p>The README said it plainly: you don't need to be a programmer to help. The contributing guide walks through editing a file with GitHub's pencil icon.</p>
+    <Media slot="media" src="/case-studies/titiklab/issues.webp" frame="shot" />
+  </Row>
+  <Row title="Rules for the robots, too" reverse mediaWidth="52%">
+    <p>I wrote an <code>AGENTS.md</code> for any AI coding tool that touches the repo. Its main rule: <Hl>do not invent musical or historical facts</Hl>. Anything unverified gets marked as a placeholder until Cikgu Rosley or Sulimbag Jawtee confirm it.</p>
+    <p>I also set the licence to "TitikLab Contributors" and dropped a buildforpublic.com domain I had assumed. Build for Public supports the project. The community owns it.</p>
+    <Media slot="media" src="/case-studies/titiklab/early-hero.webp" frame="shot" caption="The kulintangan photo the first homepage used as its hero" />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">Try editing a <Hl kind="script">titik</Hl></Big>
+  <p>This is the actual idea behind the repo. A titik is one markdown file. Change the text on the left and the page on the right follows. The tabs are the real <code>tabawan.md</code> at three points in its history (trimmed a bit to fit).</p>
+  <Demo title="content/titik/tabawan.md" hint="My template had a made-up rhythm code clearly marked as a placeholder. Ayunee's version replaces it with sourced text and an honest 'KIV, notation pending'.">
+    <TitikFileEditor client:visible />
+  </Demo>
+</Block>
+
+<Center eyebrow="Now the best part" title="Ayunee builds it">
+  <ol><li>She opened her first pull request on the meetup day itself.</li><li>Then she kept going for three months, mostly on her own.</li></ol>
+</Center>
+
+<EndCard intro="From here on, most of the <span class='cs-mogra'>Building</span> was hers!" pose="content_creating" id="result">
+  <Iter label="Meetup day" sub="28 Jun 2026">
+    <p>Ayunee's first pull request added media and a maroon heritage theme. I merged it and applied her newer Malay homepage on top. By the end of the day TitikLab had its own domain, which she bought herself.</p>
+    <Media src="/case-studies/titiklab/early-home.webp" frame="shot" caption="An early version, still the thumbnail on the Build for Public site" />
+  </Iter>
+  <Iter label="The big redesign" sub="15 Aug 2026">
+    <p>In one day of commits she swapped the photo hero for ensemble artwork, added dancers drawn in the same style, trimmed the logo, added HD instrument photos, turned History into a mind map and added the English/Malay switch.</p>
+    <Compare before="/case-studies/titiklab/early-home.webp" after="/case-studies/titiklab/home-compare.webp" beforeLabel="Early" afterLabel="August" caption="Drag to compare. Somewhere along the way the spelling also moved from Tagungguk to Tagunggu'" />
+    <Media src="/case-studies/titiklab/dancers-art.webp" frame="shot" caption="The performance artwork with her added dancers, now the faded background behind every page" maxWidth="720px" />
+  </Iter>
+  <Iter label="Filling it with real content" sub="Sep 2026">
+    <p>September was content. Agung recordings and shapes, a tambul sound trimmed to one strike, a fold-out gallery of gong makers, portraits and profiles for the partners, the pamphlet as a page-turn book, a launch-ceremony interaction, and a fix to a school name.</p>
+    <Shots items={[{ src: '/case-studies/titiklab/instruments-d.webp' }, { src: '/case-studies/titiklab/resources-d.webp' }]} caption="Instruments and Resources pages, December 2026" fit />
+  </Iter>
+</EndCard>
+
+<Section label="Her pair programmer">
+  <p>The Build for Public recap says Ayunee picked up Codex, GitHub and hosting at the meetup. You can see it in the repo: her September pull requests come from branches like <code>codex/update-history-people</code> and <code>codex/fix-school-name</code>.</p>
+  <p>My merge commit on meetup day is co-authored by Claude. So two different AIs typed into this repo, and that's why the AGENTS.md rule mattered. Whoever was typing, the facts had to come from the partners.</p>
+  <Note color="green">AGENTS.md: "Do not invent musical or historical facts."</Note>
+</Section>
+
+<Block>
+  <Big size="mid">The site <Hl kind="underline">today</Hl></Big>
+  <Annotated ratio={1.25} bg="#f6eadb" images={[
+    { src: '/case-studies/titiklab/home-full.webp', x: 2, y: 7, w: 27, h: 59 },
+    { src: '/case-studies/titiklab/tabawan-d.webp', x: 56, y: 4, w: 42, h: 32.8 },
+    { src: '/case-studies/titiklab/home-m.webp', x: 60, y: 60, w: 14, h: 37.9 },
+    { src: '/case-studies/titiklab/pamphlet-1.webp', x: 3, y: 72, w: 26, h: 18.4, rot: -2 }
+  ]} notes={[
+    { x: 30.5, y: 2, w: 23, text: 'EN / BM switch\non every page', color: 'yellow', rot: -2 },
+    { x: 30.5, y: 13, w: 23, text: 'ensemble art,\nnew on 15 Aug', color: 'green', rot: 1.5 },
+    { x: 30.5, y: 24, w: 23, text: '"Rate this website"\n→ a feedback form', color: 'pink', rot: -1.5 },
+    { x: 30.5, y: 35, w: 23, text: 'a page + recording\nper titik', color: 'blue', rot: 2 },
+    { x: 30.5, y: 47, w: 23, text: 'partners credited\nby name', color: 'yellow', rot: -2 },
+    { x: 64, y: 41, w: 33, text: 'no confirmed rhythm code,\nso it says KIV. no guessing!', color: 'pink', rot: 1.5 },
+    { x: 33, y: 61, w: 22, text: 'every titik names\nits source', color: 'green', rot: -1.5 },
+    { x: 77, y: 67, w: 20, text: 'same site\non a phone', color: 'white', rot: 1 },
+    { x: 33, y: 84, w: 22, text: 'her pamphlet,\nmade in Canva', color: 'blue', rot: 2 }
+  ]} arrows={[
+    { from: [30.5, 5], to: [25, 7.8], bend: 0.2 },
+    { from: [30.5, 16], to: [22, 14], bend: -0.15 },
+    { from: [30.5, 27], to: [17, 18.6], bend: 0.2 },
+    { from: [30.5, 38], to: [25, 35], bend: -0.2 },
+    { from: [30.5, 50], to: [26.5, 46.5], bend: 0.2 },
+    { from: [86, 41], to: [88.5, 24], bend: -0.2 },
+    { from: [52, 61.5], to: [69, 34.5], bend: -0.2 },
+    { from: [77, 70], to: [73.5, 72], bend: 0.2 },
+    { from: [33, 87], to: [29, 83], bend: -0.2 }
+  ]} titles={[{ x: 2, y: 0.5, text: 'titiklab.org' }]} caption="The home page, the Tabawan page, the phone layout and page one of the pamphlet, captured December 2026" />
+</Block>
+
+<Gallery title="Around the site" main="/case-studies/titiklab/history-d.webp" mainAlt="History page laid out as a mind map" rows={[
+  { desc: 'Desktop pages', kind: 'marquee', items: ['/case-studies/titiklab/titik-d.webp', '/case-studies/titiklab/tabawan-d.webp', '/case-studies/titiklab/instruments-d.webp', '/case-studies/titiklab/resources-d.webp', '/case-studies/titiklab/gallery-d.webp', '/case-studies/titiklab/home.webp'], height: 260 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/titiklab/home-m.webp', '/case-studies/titiklab/history-m.webp', '/case-studies/titiklab/tabawan-m.webp', '/case-studies/titiklab/instruments-m.webp', '/case-studies/titiklab/resources-m.webp'], height: 380 },
+  { desc: 'The Malay learning pamphlet she made in Canva, also a page-turn book under Resources', items: ['/case-studies/titiklab/pamphlet-1.webp', '/case-studies/titiklab/pamphlet-2.webp'], cols: 2 }
+]} />
+
+<Final title="The final product!" src="/case-studies/titiklab/tour.mp4" poster="/case-studies/titiklab/tour-poster.webp">
+  <p>TitikLab is live at [titiklab.org](https://www.titiklab.org), in English and Malay. The code is open on [GitHub](https://github.com/buildforpublic/titiklab).</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="62 commits: 57 by Ayunee, 5 by me" items={[
+  { date: '26–27 Jun', title: 'The brief', detail: 'I ask meetup registrants to bring a short brief. Ayunee replies with the full scope: history, five titik, instruments, media, audio, pamphlet, partners.' },
+  { date: '28 Jun', title: 'Meetup day: repo scaffolded', detail: 'Next.js with content as files, a contributing guide for non-coders, and 14 labelled starter issues.', big: true },
+  { date: '28 Jun', title: 'Community-owned', detail: 'Licence set to TitikLab Contributors, README reframed so Build for Public supports the project and does not own it.' },
+  { date: '28 Jun', title: 'Her first pull request (#15)', detail: 'Media and a maroon heritage theme. I merge it and layer her latest Malay homepage on top.', big: true },
+  { date: '15 Aug', title: 'Ensemble artwork and a new logo', detail: 'New hero art, dancers in a matching style, HD instrument photos.' },
+  { date: '15 Aug', title: 'History mind map, EN/BM switch', detail: 'Interview content spread across the site, plus the English/Malay selector.', big: true },
+  { date: '5–13 Sep', title: 'Instruments and history reworked' },
+  { date: '14 Sep', title: 'Launch-ceremony interaction', detail: 'Refined into a three-finger ceremony on 26 Sep.' },
+  { date: '16 Sep', title: 'Gong-maker gallery', detail: 'Titik and kulintangan notes updated, instrument photos attached to their notes.' },
+  { date: '17 Sep', title: 'Agung and tambul sounds, people, pamphlet', detail: 'Portraits and profiles for the partners, and the pamphlet as a page-turn book.', big: true },
+  { date: '18 Sep', title: 'A school name corrected' },
+  { date: '26 Sep', title: 'Tabawan, Tarirai and Limbayan updated', detail: 'The latest commit so far.' }
+]} />
+
+<Section label="Where it is">
+  <p>The site is live with pages for all five core titik, recordings, an instruments section with sounds and the pamphlet. The repo has 1 star. I don't have any visitor numbers.</p>
+  <p>One honest loose end: all 14 starter issues are still open on GitHub, even though most of what they describe is done.</p>
+</Section>
+
+<Learned image="/case-studies/titiklab/meetup-03.webp" imageCaption="End of the first meetup" happy="Build for Public wants NGOs to leave able to run their own site. TitikLab does.">
+  <p>Most of my projects are things I build. With TitikLab my job was to <Hl>set things up so someone else could build</Hl>, and the commit count says it worked.</p>
+  <ul>
+    <li><b>Content as files was the right call.</b> Ayunee rewrote the history, titik and people content herself, one file at a time.</li>
+    <li><b>Write the fact rules down early.</b> The "don't invent facts" rule is why the rhythm codes still say KIV instead of a confident guess.</li>
+    <li><b>Hand over hosting on day one.</b> The previews ran under my Vercel account, so she had to ask me for access in August and again in September. Next time it goes in her account from the start.</li>
+    <li><b>Show how to close issues.</b> She shipped most of the 14 issues but none got closed. A "Closes #11" line in a pull request would have kept the board honest.</li>
+  </ul>
+</Learned>

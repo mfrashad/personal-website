@@ -1,0 +1,250 @@
+---
+name: Cleve
+title: Co-founding Cleve and building an AI that remembers what you know
+tagline: Cleve is an AI workspace that builds a working memory of your ideas, drafts and context. I co-founded it in 2024 and run engineering and the AI systems as CTO.
+year: '2024'
+order: 0
+status: Live
+category: startup
+role: Co-founder & CTO
+team: Co-founded with Ash and Liz
+duration: Jan 2024 to now
+labels: ['AI startup', 'Second brain', 'Backed by Antler', 'Web, mobile, Mac']
+stack: ['Convex', 'Next.js', 'Clerk', 'TipTap', 'Vercel AI SDK', 'Gemini', 'Claude', 'Expo', 'Electron', 'MCP', 'Deepgram', 'Supabase (2025)', 'Firebase (2024)']
+icon: /case-studies/cleve/icon.webp
+thumb: /case-studies/cleve/thumb.webp
+links:
+  - { label: 'Visit cleve.ai', href: 'https://cleve.ai' }
+  - { label: 'LinkedIn Wrapped', href: 'https://cleve.ai/unwrapped' }
+  - { label: 'The team', href: 'https://cleve.ai/about' }
+theme: { accent: '#c25e2f', accentDark: '#7a3516', soft: '#f6ead9', cream: '#fdf1d2', nav: '#d16e3f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: First product }
+  - { id: result, label: Year one }
+  - { id: unwrapped, label: Unwrapped }
+  - { id: rebuild, label: Rebuilds }
+  - { id: brain, label: The brain }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Cleve is an **AI workspace that builds a working memory** of your ideas, drafts and context, so every AI you use already knows you. It started life as a tool that turned quick notes into LinkedIn posts.'
+  - 'I co-founded it with Ash and Liz at the start of 2024 and I run ==engineering and the AI systems==. I coded the first prototype alone, built LinkedIn Unwrapped, and have worked on every version since: web, iOS, Android and now a Mac app. It is live at [cleve.ai](https://cleve.ai).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/cleve/home-now.webp }, { type: phone, src: /case-studies/cleve/m-scm-00.webp }, { type: laptop, src: /case-studies/cleve/brain-grow.mp4 }, { type: phone, src: /case-studies/cleve/extract.mp4 }]
+    - [{ type: laptop, src: /case-studies/cleve/unwrapped-2024.webp }, { type: phone, src: /case-studies/cleve/m-scm-03.webp }, { type: laptop, src: /case-studies/cleve/comments.webp }, { type: tablet, src: /case-studies/cleve/unwrapped-cards.webp }]
+    - [{ type: laptop, src: /case-studies/cleve/home-2024.webp }, { type: phone, src: /case-studies/cleve/m-scm-06.webp }, { type: laptop, src: /case-studies/cleve/collab.mp4 }, { type: laptop, src: /case-studies/cleve/widget.webp }]
+---
+
+import CleveBrainMini from '../../components/case-study/demos/CleveBrainMini';
+
+<Stats items={['**40,000 users** on cleve.ai', '**100,000+ people** used LinkedIn Unwrapped in 2024', 'Backed by **Antler** (Jan 2024)', '**700+ commits** of mine since May 2025']} icon="🦎" />
+
+<Section label="Backstory" id="problem">
+  <p>Posting online changed all three of our lives. For me, my tech blog led to AI research with MIT, and the free tutorials I posted brought in consulting clients. Ash and Liz felt the same.</p>
+  <p>So the idea was simple: <Hl>help anyone share what they know</Hl>, without staring at a blank page.</p>
+  <p>In early 2024 Ash posted that he was starting Cleve and was missing a CTO. I sent him a DM. We met at a networking event, clicked, and by the end of January I was in the founders' Discord. Antler's January 2024 announcement lists Cleve among the Malaysian startups it backed.</p>
+  <Quote pose="waving_hello">My work was already public. Ash could see what I had built before we ever met.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="what we were betting on">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>Most people who know a lot never post it. Writing takes time, a blank page is scary, and ChatGPT's drafts sound like everyone else.</Bubble>
+  <Checklist intro="In February 2024 the three of us wrote our bets down" items={['AI that has read **your** notes can write in your voice', 'A **notes app** is the right place to talk to that AI', 'People will **switch** notes apps to get it', 'People will **pay** for ideas and drafts', 'It can stand in for a **ghostwriter**']} />
+  <div class="cs-prose" style="margin-top:28px"><p>I had one worry from week one. An all-in-one content generator felt too generic. I argued for a narrower idea: a journal, a second brain for your own ideas, that posts could come out of later. Hold that thought, it comes back.</p></div>
+</Block>
+
+<Card intro="First, I had to turn the plan into something people could use" pose="coding_at_computer">
+  <Row title="Week one: one screen, two tabs" stack>
+    <p>On my first day I suggested we split the domain: cleve.ai stays a Framer site the others can edit themselves, and the app lives on its own subdomain. Then I wrote down how the app should move.</p>
+    <p>Every note has a <b>Notes</b> tab for your raw thoughts and a <b>Posts</b> tab for what the AI made from them. The same two tabs work on the home list and inside a single note.</p>
+    <Sketch slot="media" caption="Redrawn from my spec in the team's #tech channel, 19 Feb 2024" w={1000} h={625} shapes={[
+      { t: 'rect', x: 120, y: 40, w: 290, h: 545 },
+      { t: 'text', x: 265, y: 95, text: 'List mode (home)', size: 26, anchor: 'middle' },
+      { t: 'rect', x: 145, y: 125, w: 240, h: 70 }, { t: 'lines', x: 160, y: 150, w: 200, n: 2, gap: 22 },
+      { t: 'rect', x: 145, y: 210, w: 240, h: 70 }, { t: 'lines', x: 160, y: 235, w: 200, n: 2, gap: 22 },
+      { t: 'rect', x: 145, y: 295, w: 240, h: 70 }, { t: 'lines', x: 160, y: 320, w: 160, n: 2, gap: 22 },
+      { t: 'pill', x: 145, y: 505, w: 115, h: 50, label: 'Notes', accent: true },
+      { t: 'pill', x: 270, y: 505, w: 115, h: 50, label: 'Posts' },
+      { t: 'rect', x: 590, y: 40, w: 290, h: 545 },
+      { t: 'text', x: 735, y: 95, text: 'Page mode (a note)', size: 26, anchor: 'middle' },
+      { t: 'lines', x: 615, y: 140, w: 240, n: 9, gap: 36 },
+      { t: 'pill', x: 615, y: 505, w: 115, h: 50, label: 'Note' },
+      { t: 'pill', x: 740, y: 505, w: 115, h: 50, label: 'Posts', accent: true },
+      { t: 'arrow', from: [395, 230], to: [600, 230], bend: -0.25, accent: true },
+      { t: 'text', x: 500, y: 190, text: 'tap a note', size: 24, anchor: 'middle', accent: true },
+    ]} />
+  </Row>
+  <Row title="Then I built it, alone, in about three weeks" stack>
+    <p>By 20 February the note editor, the AI's follow-up questions, auto-tagging and post generation were all live. The prompt cast Cleve as a personal brand strategist that interviews you in short cycles, then drafts a post from your answers.</p>
+    <p>A day later the onboarding read your LinkedIn profile, so the questions fitted your career. That profile overflowed GPT-3.5's context window, so on 24 February I moved to GPT-4. My note to the team that day: GPT-4 was much easier to prompt.</p>
+    <Annotated slot="media" ratio={1.6} bg="#fdf1d2" images={[{ src: '/case-studies/cleve/early-ui.webp', x: 3, y: 5, w: 42, h: 42.4 }, { src: '/case-studies/cleve/idea-to-post.webp', x: 42, y: 52, w: 55, h: 34.2 }]} notes={[{ x: 52, y: 8, w: 22, text: 'the Notes / Posts tabs\nfrom the spec', color: 'yellow', rot: 2 }, { x: 78, y: 18, w: 18, text: 'voice memo in,\npost out', color: 'green', rot: -2 }, { x: 8, y: 62, w: 22, text: 'toggles for a CTA\nand one-liners', color: 'pink', rot: -2 }]} arrows={[{ from: [52, 14], to: [36, 16], bend: 0.2 }, { from: [86, 32], to: [80, 52], bend: 0.2 }, { from: [30, 70], to: [45, 78], bend: -0.2 }]} caption="The app as cleve.ai showed it in April 2024 (top) and September 2024 (bottom), from the Wayback Machine" />
+  </Row>
+</Card>
+
+<Goals title="So the first Cleve had four jobs ⭐" items={['Take a messy thought to a **post** in seconds', 'Sound like ==you==, not like ChatGPT', 'Ask the __questions__ a ghostwriter would', 'Let you capture ideas **on the go**']} id="process" />
+
+<Center eyebrow="then the real users arrived" title="Year one!">
+  <ol><li>Open the beta and watch what people actually do.</li><li>Fix the parts that break on real phones.</li><li>Keep finding ways for people to hear about us.</li></ol>
+</Center>
+
+<EndCard intro="We launched before it felt ready. Then came a year of <span class='cs-mogra'>Building</span>!" pose="coding_at_computer" id="result">
+  <Iter label="Beta day" sub="29 Mar 2024">
+    <p>The beta opened to our waitlist at notes.cleve.ai on 29 March. A few hours in, I looked at what people were writing and saw the problem: a lot of them used it like ChatGPT. They typed "write me a post" instead of writing notes.</p>
+    <p>So new accounts started with sample notes that showed the intended flow. People bring habits from the AI app they already know, and onboarding has to meet them there.</p>
+  </Iter>
+  <Iter label="Ideas when you have none" sub="Apr to Jul 2024">
+    <p>An empty notes app doesn't help on a slow day, so we added ways in: guided questions about your own note, and trending news in your topic. My first news version pulled ideas from the last 48 hours of news.</p>
+    <p>On 21 June I shipped a new voice recorder that worked on iPhones. It stops after a stretch of silence and cuts the silences out before transcribing, which made it faster and cheaper.</p>
+    <Annotated ratio={1.6} bg="#fdf1d2" images={[{ src: '/case-studies/cleve/writers-block.webp', x: 34, y: 4, w: 32, h: 73.1 }]} notes={[{ x: 70, y: 12, w: 24, text: 'Cleve asks about\nyour own note,\nlike an interviewer', color: 'yellow', rot: 2 }, { x: 6, y: 58, w: 24, text: 'news in your topic,\nas a prompt to post', color: 'green', rot: -2 }]} arrows={[{ from: [70, 18], to: [62, 16], bend: -0.2 }, { from: [30, 64], to: [38, 60], bend: 0.2 }]} caption="The 'End writer's block' section on cleve.ai, September 2024" />
+  </Iter>
+  <Iter label="Going viral, then going quiet" sub="Aug to Nov 2024">
+    <p>In August we went viral on X through an affiliate, then on LinkedIn. Then October went quiet.</p>
+    <p>I built a "Roast my profile" page as a growth experiment: paste your profile, get roasted by AI. It flopped.</p>
+  </Iter>
+</EndCard>
+
+<Block id="unwrapped">
+  <Big eyebrow="December 2024">LinkedIn <Hl kind="mogra">Unwrapped</Hl></Big>
+  <div class="cs-prose"><p>So we launched again, in Spotify Wrapped season, with a wrapped for LinkedIn. Paste your profile link and Cleve reads your whole year of posts, counts everything, and writes your year back to you.</p>
+  <p>I built it and deployed it on 16 December. Every report got its own page, made to be shared. <Hl>More than 100,000 people used it in 2024.</Hl></p></div>
+</Block>
+
+<Block>
+  <Pipeline steps={[{ title: 'Profile link', note: 'no sign-in needed', icon: '🔗' }, { title: 'Read the year', note: 'profile and every post', icon: '🗂️' }, { title: 'Count it', note: 'reactions, top posts, a posting heatmap', icon: '📊' }, { title: 'AI writes', note: 'a persona, 10 lessons, a letter', icon: '✍️', accent: true }, { title: 'Share', note: 'a page per profile and a PDF', icon: '📤' }]} caption="How Unwrapped worked. The 10 lessons came from each person's top 5 posts." />
+  <Media src="/case-studies/cleve/unwrapped-cards.webp" frame="plain" caption="The report, using Ash's own 2024 as the example. One of his monthly memories reads 'Welcoming Rashad, the CTO'." maxWidth="900px" />
+</Block>
+
+<Card intro="Then came the details that help a free tool spread" pose="coding_at_computer" variant="cream">
+  <Row title="The engineering choices" stack>
+    <ul>
+      <li><b>HTML, not images.</b> On 23 December I moved the report to real HTML so the text could be translated.</li>
+      <li><b>PDF after the page finishes.</b> The PDF is only made once the page has fully rendered.</li>
+      <li><b>Company pages and sharing.</b> By 20 December it handled company pages too, plus an FAQ, a WhatsApp share button and proper link previews.</li>
+    </ul>
+    <p>Then I asked the team a harder question: did anyone scroll past their report to the Cleve offer at all, and were these people even our market? I wanted to test it by locking part of the report, or by offering a monthly version.</p>
+    <Compare slot="media" before="/case-studies/cleve/unwrapped-2024.webp" after="/case-studies/cleve/wrapped-2026.webp" beforeLabel="Dec 2024" afterLabel="Dec 2026" alt="LinkedIn Unwrapped landing page" caption="Drag to compare: the first landing page and this year's edition" />
+  </Row>
+</Card>
+
+<Block id="rebuild">
+  <Big eyebrow="2025 and early 2026">Two <Hl kind="mogra">Rebuilds</Hl></Big>
+  <div class="cs-prose"><p>In February 2025 I wrote down my best guess about churn. Paying users liked the writing. The ones who left probably left because editing and note-taking in Cleve weren't good enough.</p>
+  <p>So we started over. I put up a v2 prototype on 20 February 2025, and the plan was more control over your writing, a mobile app, capture on the go, and a chat that knows you.</p></div>
+</Block>
+
+<Card intro="Version two went into the app stores in June 2025" pose="content_creating" variant="soft">
+  <Row title="Phones first" reverse mediaWidth="38%">
+    <p>We rebuilt the app in Expo with a Supabase backend. By late June 2025 Cleve was on iOS, Android and the Mac App Store.</p>
+    <p>After that I kept adding ways to get things in: text pulled out of Instagram and TikTok posts, shared folders, and a Chrome extension that saves posts as you browse.</p>
+    <Media slot="media" src="/case-studies/cleve/extract.mp4" poster="/case-studies/cleve/extract-poster.webp" frame="phone" caption="Paste a reel link, get the transcript, caption and on-screen text" />
+  </Row>
+  <Row title="Then a second rebuild" stack>
+    <p>In January 2026 we started a full rebuild on Convex, Clerk and Next.js. On 20 February 2026 the old app moved to legacy.cleve.ai, and in March I moved the mobile app onto the new backend too.</p>
+    <Media slot="media" src="/case-studies/cleve/mochi.mp4" poster="/case-studies/cleve/mochi-poster.webp" frame="shot" caption="The new onboarding: name your Cleve, then pick what you're building" />
+  </Row>
+</Card>
+
+<Block id="brain">
+  <Big eyebrow="the idea from week one, again">The <Hl kind="mogra">Brain</Hl></Big>
+  <div class="cs-prose"><p>Remember the journal idea? In August 2024 I'd written that we should focus on what made us different: note-taking and the second brain. It took two years and two rebuilds, but that is now the product.</p>
+  <p>On 7 January 2026 I added Obsidian-style links: type <code>[[</code> and a note title to link two notes, plus a graph of everything that links. In June I rebuilt it in the new app with backlinks and graph edges. Cleve's AI uses the same links, so when it writes a note it connects it to what's already there.</p></div>
+  <Media src="/case-studies/cleve/brain-grow.mp4" poster="/case-studies/cleve/brain-grow-poster.webp" frame="shot" caption="April 2026: Cleve reading my blog and writing a linked note for each idea" />
+</Block>
+
+<Block>
+  <Big size="mid">Watch a brain <Hl kind="script">fill up</Hl></Big>
+  <Demo title="cleve · Rashad's Space" hint="A small copy of that run. The note titles, summaries and links are Cleve's own output from my demo video. Tap any dot to open the note and jump between linked notes.">
+    <CleveBrainMini client:visible />
+  </Demo>
+</Block>
+
+<Card intro="A memory is only useful if every AI can read it" pose="reading_a_book">
+  <Row title="One brain, every agent" stack>
+    <p>On 3 March 2026 I shipped Cleve's MCP server with sign-in, and a public REST API the next day. Now Claude, Codex or Cursor can read and write the same notes you do.</p>
+    <p>My reasoning to the team was about what it unlocks: turn a codebase into docs in Cleve, have an agent build features straight from meeting notes, scrape a site into a note you then edit, or fill in a form from your notes.</p>
+    <Media slot="media" src="/case-studies/cleve/mcp.mp4" poster="/case-studies/cleve/mcp-poster.webp" frame="shot" caption="One workspace, many agents (Cleve's own feature clip)" />
+  </Row>
+  <Row title="Docs your team and your AI edit together" stack>
+    <p>In May I added live cursors, so you can watch a teammate type in the same doc. In September I taught Cleve to read the comments on a doc, reply, and fix them one by one, with each change shown as a diff. The same week, docs got HTML blocks: ask for a calculator or a tracker and it lives inside the page.</p>
+    <Annotated slot="media" ratio={1.6} bg="#f6ead9" images={[{ src: '/case-studies/cleve/comments.webp', x: 2, y: 4, w: 56, h: 56 }, { src: '/case-studies/cleve/widget.webp', x: 42, y: 40, w: 56, h: 56 }]} notes={[{ x: 66, y: 8, w: 24, text: '"Fix all": Cleve edits\nthe doc, one comment\nat a time', color: 'yellow', rot: 2 }, { x: 8, y: 70, w: 24, text: 'a widget built from\none prompt, saved\nin the doc', color: 'green', rot: -2 }]} arrows={[{ from: [66, 14], to: [52, 14], bend: -0.2 }, { from: [32, 78], to: [48, 70], bend: -0.2 }]} caption="Comments that Cleve resolves (top) and a compound-interest widget inside a doc (bottom). Test-account details blurred." />
+  </Row>
+  <Row title="And a Mac app for people who live in markdown" stack>
+    <p>On 16 November I shipped a Mac app that syncs a local folder of markdown files with your Cleve workspace, with Claude's agent built in. Two days later you could run Claude Code and Codex chats from the Cleve app on your phone.</p>
+    <Sketch slot="media" caption="Redrawn from the monorepo (December 2026). Every surface reads and writes the same Convex workspace." w={1000} h={625} shapes={[
+      { t: 'rect', x: 370, y: 235, w: 260, h: 150, accent: true },
+      { t: 'text', x: 500, y: 300, text: 'Cleve workspace', size: 30, anchor: 'middle', accent: true },
+      { t: 'text', x: 500, y: 340, text: 'docs · folders · links', size: 20, anchor: 'middle' },
+      { t: 'rect', x: 50, y: 50, w: 250, h: 95, label: 'Web app', size: 26 },
+      { t: 'rect', x: 50, y: 470, w: 250, h: 95, label: 'iOS + Android', size: 26 },
+      { t: 'rect', x: 700, y: 50, w: 250, h: 95, label: 'MCP server', size: 26 },
+      { t: 'text', x: 825, y: 180, text: 'Claude Code, Codex, Cursor', size: 18, anchor: 'middle' },
+      { t: 'rect', x: 700, y: 470, w: 250, h: 95, label: 'Mac app', size: 26 },
+      { t: 'text', x: 825, y: 598, text: 'syncs a local markdown folder', size: 18, anchor: 'middle' },
+      { t: 'rect', x: 400, y: 40, w: 200, h: 80, label: 'REST API', size: 24 },
+      { t: 'arrow', from: [300, 110], to: [375, 245], bend: 0.15 },
+      { t: 'arrow', from: [300, 510], to: [375, 375], bend: -0.15 },
+      { t: 'arrow', from: [700, 110], to: [625, 245], bend: -0.15 },
+      { t: 'arrow', from: [700, 510], to: [625, 375], bend: 0.15 },
+      { t: 'arrow', from: [500, 120], to: [500, 232], bend: 0 }
+    ]} />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">How I use it <Hl kind="script">myself</Hl></Big>
+  <div class="cs-prose"><p>I use it as my own second brain. My old TikTok and LinkedIn posts are imported, and every AI I use, from Claude Code to Cursor, reads my Cleve notes through the MCP server. I turned the setup into two carousels.</p></div>
+  <Shots items={[{ src: '/case-studies/cleve/car-hook.webp' }, { src: '/case-studies/cleve/car-imports.webp' }, { src: '/case-studies/cleve/car-connect.webp' }]} caption="From my 'what's inside my second brain' and 'give your AI a brain' carousels, November 2026" fit />
+</Block>
+
+<Block>
+  <Big eyebrow="three years of homepages">Finding the <Hl kind="mogra">Words</Hl></Big>
+  <div class="cs-prose"><p>You can read the whole story in the homepage headline. It started at "idea to post" and ended where my week-one journal idea was pointing.</p></div>
+  <Annotated ratio={1.25} bg="#fdf1d2" images={[{ src: '/case-studies/cleve/h-2404.webp', x: 2, y: 8, w: 46, h: 22.4 }, { src: '/case-studies/cleve/h-2409.webp', x: 52, y: 8, w: 46, h: 22.4 }, { src: '/case-studies/cleve/h-2412.webp', x: 2, y: 39, w: 46, h: 22.4 }, { src: '/case-studies/cleve/h-2506.webp', x: 52, y: 39, w: 46, h: 22.4 }, { src: '/case-studies/cleve/h-2612.webp', x: 27, y: 70, w: 46, h: 22.4 }]} titles={[{ x: 7, y: 2, text: 'Apr 2024' }, { x: 57, y: 2, text: 'Sep 2024' }, { x: 7, y: 33, text: 'Dec 2024' }, { x: 57, y: 33, text: 'Jun 2025' }, { x: 32, y: 64, text: 'Dec 2026' }]} notes={[{ x: 3, y: 72, w: 21, text: '2024: a post\ngenerator', color: 'yellow', rot: -3 }, { x: 76, y: 72, w: 22, text: 'an AI brain\nthat does\nthe work', color: 'green', rot: 3 }]} arrows={[{ from: [77, 78], to: [70, 85], bend: 0.2 }]} caption="cleve.ai's hero over time, from the Wayback Machine and the live site" />
+</Block>
+
+<Block>
+  <Compare before="/case-studies/cleve/home-2024.webp" after="/case-studies/cleve/home-now.webp" beforeLabel="Apr 2024" afterLabel="Dec 2026" alt="cleve.ai homepage" caption="Drag to compare: the beta waitlist page and today's homepage" />
+</Block>
+
+<Gallery title="Cleve today" main="/case-studies/cleve/home-now.webp" rows={[{ desc: 'On a phone', kind: 'marquee', items: ['/case-studies/cleve/m-scm-00.webp', '/case-studies/cleve/m-scm-03.webp', '/case-studies/cleve/m-scm-06.webp', '/case-studies/cleve/m-scm-08.webp'], height: 420 }, { desc: 'The homepage', items: ['/case-studies/cleve/live-sc-05.webp', '/case-studies/cleve/live-sc-10.webp', '/case-studies/cleve/live-sc-12.webp'], cols: 3 }, { desc: 'In motion', kind: 'marquee', items: ['/case-studies/cleve/brain-graph.mp4', '/case-studies/cleve/collab.mp4', '/case-studies/cleve/mochi.mp4', '/case-studies/cleve/mcp.mp4'], height: 260 }]} />
+
+<Final title="The product today!" src="/case-studies/cleve/tour.mp4" poster="/case-studies/cleve/tour-poster.webp">
+  <p>Cleve is live at <a href="https://cleve.ai">cleve.ai</a>, on the web, iOS, Android and Mac, and the homepage says <Hl>40,000 users</Hl>. We're one of the resident teams at Malaysian.AI, and we're still building.</p>
+</Final>
+
+<Timeline eyebrow="from the Discord and the git history" title="How it came together" items={[
+  { date: 'Jan 2024', title: 'I join as CTO', detail: 'Antler announces Cleve among its Malaysian investments. On day one I split the marketing site from the app.', big: true },
+  { date: '20 Feb 2024', title: 'First prototype live', detail: 'Note editor, AI questions, auto-tags and post generation.' },
+  { date: '24 Feb 2024', title: 'LinkedIn-aware, on GPT-4', detail: 'Profiles personalise the questions, so the prompts outgrew GPT-3.5.' },
+  { date: '29 Mar 2024', title: 'Beta opens', detail: 'Waitlist invited to notes.cleve.ai. Sample notes added the same week.', big: true },
+  { date: 'Jun 2024', title: 'Voice recorder rebuilt', detail: 'Works on iPhone, trims silences. Demo day with the GenAI BuildPad cohort in Singapore.' },
+  { date: '16 Dec 2024', title: 'LinkedIn Unwrapped', detail: 'Free year-in-review. 100,000+ people used it in 2024.', big: true },
+  { date: '20 Feb 2025', title: 'v2 prototype', detail: 'A new start, after my best guess about why people left.' },
+  { date: 'Jun 2025', title: 'iOS, Android and Mac App Store', detail: 'Cleve v2 with a mobile-first app.' },
+  { date: '7 Jan 2026', title: 'Linked notes and the graph', detail: '[[ ]] links, a knowledge graph, then Obsidian folder sync.' },
+  { date: '20 Feb 2026', title: 'Rebuilt on Convex', detail: 'The old app becomes legacy.cleve.ai.', big: true },
+  { date: '3 Mar 2026', title: 'MCP server and API', detail: 'Claude, Codex and Cursor can read and write your Cleve.' },
+  { date: '5 May 2026', title: 'Live cursors', detail: 'Teammates editing the same doc together.' },
+  { date: 'Sep 2026', title: 'Comments, widgets, skills', detail: 'Cleve fixes comments, builds HTML widgets, installs skills.' },
+  { date: '16 Nov 2026', title: 'Mac app', detail: 'Local markdown folders synced to Cleve, with Claude\'s agent built in.', big: true }
+]} />
+
+<Block>
+  <Stack items={['Convex', 'Next.js', 'Clerk', 'TipTap', 'Vercel AI SDK', 'Gemini', 'Claude', 'Expo', 'Electron', 'MCP', 'Deepgram', 'PostHog', 'Supabase (2025)', 'Firebase (2024)']} />
+</Block>
+
+<Learned title="What I learned from this" image="/case-studies/cleve/team-2025.webp" imageCaption="The team in 2025, from cleve.ai" happy="Still building it every day.">
+  <p>Three years and three codebases in, this is what I would tell myself in January 2024.</p>
+  <ul>
+    <li><b>Launch before it feels ready.</b> Our first beta was clunky, and its first day showed us how people really used it.</li>
+    <li><b>Watch what people actually type.</b> On day one people treated Cleve like ChatGPT. It's why new accounts start with sample notes.</li>
+    <li><b>Quiet months happen.</b> October 2024 was quiet and the roast page flopped. If a launch flops, launch again. December's went viral.</li>
+    <li><b>Free tools can be the growth.</b> Unwrapped reached more than 100,000 people because every report was something worth sharing.</li>
+    <li><b>Ask why people leave.</b> My guess was the editor, and that's why v2 put the notes app first.</li>
+    <li><b>Keep your first instinct around.</b> The journal-and-memory idea I argued for in week one is what Cleve is now.</li>
+  </ul>
+</Learned>

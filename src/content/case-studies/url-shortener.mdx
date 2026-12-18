@@ -1,0 +1,102 @@
+---
+name: URL Shortener
+title: A URL shortener that broke on any URL with https:// in it
+tagline: My 2018 FreeCodeCamp URL Shortener Microservice. Express and MongoDB on Heroku, two routes, sequential short codes, and a routing bug I documented two years later instead of fixing.
+year: '2018'
+order: 46
+homepage: false
+status: Offline (Heroku app gone)
+category: web
+role: Solo
+team: Solo
+duration: 2 days, 18 to 19 Feb 2018
+labels: ['FreeCodeCamp', 'First web apps', 'API', 'Back end']
+stack: ['Node.js', 'Express 4.15', 'MongoDB (mLab)', 'Handlebars', 'Materialize CSS', 'jQuery', 'Heroku']
+thumb: /case-studies/url-shortener/thumb.webp
+links:
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/url-shortener' }
+theme: { accent: '#00796b', accentDark: '#004d40', soft: '#d4efec', cream: '#e8f5f3', nav: '#26a69a' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: try, label: Try it }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it worked }
+  - { id: bug, label: The bug }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'The URL Shortener Microservice is a **tiny API**. Send it a URL and it hands back a short numbered link as JSON. Visit that link and it ==redirects you to the original==.'
+  - 'It was one of my first web apps, built over two days in February 2018 for FreeCodeCamp, with Express and MongoDB on Heroku. The Heroku app is gone, so the version below runs entirely in your browser.'
+---
+
+import UrlShortenerMini from '../../components/case-study/demos/UrlShortenerMini';
+
+<Stats items={['**2 routes**: one to shorten, one to redirect', '**5 commits** over 18 and 19 Feb 2018', '**1 known bug**, written up in 2020, never fixed']} icon="🔗" />
+
+<Block id="try">
+  <Big size="mid">Try the <Hl kind="mogra">shortener</Hl></Big>
+  <Demo title="mfrashad-urlshortener.herokuapp.com" hint="An in-browser re-creation. Same logic as the 2018 server (id = count + 1, same JSON keys, a 301 to 'https://' + url), but the database is your browser's localStorage. Try the https:// example in 2018 routing, then again with the fix.">
+    <UrlShortenerMini client:visible />
+  </Demo>
+</Block>
+
+<Section label="Backstory" id="problem">
+  <p>A few days after the [Quote Generator](/projects/quote-generator) and the [TwitchTV tracker](/projects/twitchtv), I moved on to FreeCodeCamp's API projects. Those two ran entirely in the browser. This one needed a server and a database.</p>
+  <p>The brief was two user stories, which I copied straight onto the home page.</p>
+  <Quote pose="coding_at_computer">At 3 am on day two, my whole front-end script was one line: console.log('it works?').</Quote>
+</Section>
+
+<Block>
+  <Checklist intro="FreeCodeCamp's user stories" items={['I can pass a URL as a parameter and I will receive a **shortened URL** in the JSON response', 'When I visit that shortened URL, it will **redirect** me to my original link']} />
+</Block>
+
+<Section label="How it worked" id="process">
+  <p>Express gave me the skeleton, Handlebars rendered one page, and Materialize made it look like a Google app. The interesting part was two routes.</p>
+  <p>`GET /api/new/:url` connected to MongoDB, counted the documents and used <Hl>count + 1 as the new id</Hl>. It saved `{ _id, url, shortUrl }` and sent that same object back as JSON.</p>
+  <p>`GET /:id` looked the number up and answered with a 301 redirect to `'https://' + url`. No match sent you home.</p>
+</Section>
+
+<Block>
+  <Pipeline steps={[{ title: 'Form', note: 'jQuery $.getJSON', icon: '⌨️' }, { title: '/api/new/:url', note: 'Express route', icon: '🛣️', accent: true }, { title: 'count() + 1', note: 'the new short code', icon: '🔢' }, { title: 'insert', note: 'MongoDB on mLab', icon: '🍃' }, { title: 'JSON', note: '_id, url, shortUrl', icon: '📦' }]} caption="Shortening a URL, redrawn from routes/url-shortener.js" />
+</Block>
+
+<Block>
+  <Pipeline steps={[{ title: '/7', note: 'someone visits a short link', icon: '👀' }, { title: 'find _id 7', note: 'routes/index.js', icon: '🔎', accent: true }, { title: '301', note: "to 'https://' + url", icon: '↪️' }]} caption="Following a short link. No match? A redirect back to the home page." />
+</Block>
+
+<Block id="bug">
+  <Big>The <Hl kind="mogra">bug</Hl></Big>
+  <Bubble>The URL travelled inside the path. So the slashes in https:// became part of the route.</Bubble>
+</Block>
+
+<Section label="One segment">
+  <p>In Express, `:url` matches one piece of the path, up to the next slash. `www.foo.com:80` fits in one piece. `https://www.google.com` is three.</p>
+  <pre style={{ margin: 0, padding: '16px 18px', background: '#1e1e1e', color: '#f5f5f0', borderRadius: 10, overflowX: 'auto', fontSize: 14, lineHeight: 1.6 }}><code>{`GET /api/new/www.foo.com:80          → 200  {"url":"www.foo.com:80"}
+GET /api/new/https://www.google.com  → 404  Not Found
+GET /api/new/https%3A%2F%2Fgoogle.com → 200  {"url":"https://google.com"}`}</code></pre>
+  <p>I re-ran this on 18 Dec 2026 with the Express 4.15 that sits in the repo. Any URL with a protocol or a slash got a 404. The page's jQuery had no error handler, so <Hl>pressing Submit just did nothing</Hl>.</p>
+  <p>The fix is one function on the client, `encodeURIComponent`, plus a check before gluing `https://` onto the redirect. The demo's "with the fix" switch does both.</p>
+</Section>
+
+<Card intro="The funny part: my own docs used the broken input" pose="reading_a_book" variant="cream">
+  <Annotated ratio={1.3} bg="#d4efec" images={[{ src: '/case-studies/url-shortener/docs-2018.webp', x: 4, y: 8, w: 64, h: 26.8, fit: 'contain' }, { src: '/case-studies/url-shortener/docs-2020.webp', x: 4, y: 54, w: 64, h: 28, fit: 'contain' }]} titles={[{ x: 4, y: 1, text: '2018' }, { x: 4, y: 47, text: '2020' }]} notes={[{ x: 72, y: 8, w: 26, text: 'my example usage put https:// in the URL, the exact input that 404s', color: 'pink', rot: -2 }, { x: 72, y: 54, w: 26, text: 'two years later: a warning on the page, and new examples without https://', color: 'yellow', rot: 2 }]} arrows={[{ from: [72, 16], to: [39, 24], bend: 0.25 }, { from: [72, 62], to: [43, 61.5], bend: -0.2 }]} caption="Top: the live app's docs in my old portfolio screenshot. Bottom: the same docs after the 8 Jul 2020 edit, rendered from the repo with a placeholder host, since the Heroku app is gone." />
+</Card>
+
+<Section label="Today">
+  <p>The app lived at mfrashad-urlshortener.herokuapp.com. Heroku ended its free dynos in November 2022, and the address now returns a 404. Nobody archived it, so the portfolio screenshot above is the only picture of the live page.</p>
+  <p>That's why the demo keeps its "database" in your browser. Your links stay on your device, numbered the same way mine were.</p>
+</Section>
+
+<Block>
+  <Checklist intro="Other things the code shows, that I'd change now" items={['Ids come from **count() + 1**, so two requests at the same moment can get the same id', 'It opens a **new MongoDB connection** on every request', 'The same URL gets a **new id** every time you shorten it', 'There is **no URL check**, so anything one path segment long is accepted']} />
+</Block>
+
+<Timeline eyebrow="from the git history" title="Five days of FreeCodeCamp, Feb 2018" items={[{ date: '15 Feb, 2:13 pm', title: 'Quote Generator pushed', detail: 'One commit, a CodePen export' }, { date: '15 Feb, 2:58 pm', title: 'TwitchTV tracker pushed', detail: '45 minutes later, also from CodePen' }, { date: '18 Feb, 12:21 pm', title: 'Shortener started', detail: 'Express skeleton, node_modules committed and all', big: true }, { date: '19 Feb, 3:10 am', title: 'Materialize CSS added', detail: "With a console.log('it works?') to check" }, { date: '19 Feb, 12:27 pm', title: 'The form works', detail: 'Submit, then show the short URL and the JSON', big: true }, { date: '19 Feb, 11:08 pm', title: '"added color"', detail: 'The teal background' }, { date: '8 Jul 2020', title: 'The warning note', detail: "URL should not have 'https://' or 'http://' or '/'", big: true }]} />
+
+<Learned title="What it taught me" image="/case-studies/url-shortener/portfolio-2019.webp" imageCaption="The live app, as it appeared in my old portfolio">
+  <p>I never wrote a reflection on these FreeCodeCamp projects, so here is what the code shows.</p>
+  <ul>
+    <li><Hl>Data in a URL path needs encoding.</Hl> One missing `encodeURIComponent` broke the most common input there is.</li>
+    <li>Test with the examples you give other people. Mine were the ones that failed.</li>
+    <li>Free hosting doesn't last. The front-end projects from that week are still on GitHub Pages. The one with a server disappeared with Heroku's free tier.</li>
+  </ul>
+</Learned>

@@ -1,0 +1,142 @@
+---
+name: CharacterGAN
+title: Generating game characters, then making them dance
+tagline: A prototype that generates full-body 2D game characters, reshapes them with named sliders and animates them from any dance video with motion transfer.
+year: '2021'
+order: 14
+status: Prototype
+category: ml
+role: Solo builder (ML + demo)
+team: Solo
+duration: July 2021
+labels: ['GAN', 'Motion transfer', 'Characters', 'Prototype']
+stack: ['PyTorch', 'StyleGAN2', 'GANSpace', 'Impersonator++ (iPERCore)', 'Gradio', 'Google Colab']
+thumb: /case-studies/charactergan/thumb-v2.webp
+links:
+  - { label: 'Watch the demo', href: 'https://youtu.be/6Rb-95nQNuU' }
+theme: { accent: '#1d6a86', accentDark: '#103e4f', soft: '#dbecf1', cream: '#eef6f6', nav: '#2b8bab' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'CharacterGAN is an **AI character design and animation tool**. A GAN draws a full-body 2D game character, ==sliders reshape it==, and a motion-transfer model makes it dance to any video you upload.'
+  - 'I built it in July 2021, one week after [ClothingGAN](/projects/clothinggan), reusing the same GANSpace slider trick. It stayed a prototype: a Colab notebook with a Gradio UI and a two-minute [demo video](https://youtu.be/6Rb-95nQNuU).'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/charactergan/t020.webp }, { type: photo, src: /case-studies/charactergan/morph/f09.webp, pos: center }, { type: laptop, src: /case-studies/charactergan/dance-alien.mp4, pos: center }, { type: photo, src: /case-studies/charactergan/morph/f20.webp, pos: center }]
+    - [{ type: photo, src: /case-studies/charactergan/morph/f25.webp, pos: center }, { type: laptop, src: /case-studies/charactergan/t044.webp }, { type: laptop, src: /case-studies/charactergan/dance-yellow.mp4, pos: center }, { type: photo, src: /case-studies/charactergan/morph/f03.webp, pos: center }, { type: laptop, src: /case-studies/charactergan/t012.webp }]
+---
+
+import VideoScrub from '../../components/case-study/demos/VideoScrub';
+
+<Stats items={['**7 named sliders** picked from 80 GANSpace directions', '**2 models chained**: StyleGAN2 and Impersonator++', '**1 week** after ClothingGAN, **2 months** before GANCREATE']} icon="🕺" />
+
+<Section label="Backstory" id="problem">
+  <p>ClothingGAN's README ended with a to-do list. One item on it was "generating the fashion model itself".</p>
+  <p>A week later I tried a bigger version of that idea with game characters. <Hl>Generate a whole character, then make it move.</Hl></p>
+  <Quote pose="watching_movies">So the plan had two halves: make the character, then make it dance.</Quote>
+</Section>
+
+<Block>
+  <Big>The two <Hl kind="mogra">halves</Hl></Big>
+  <Bubble>Neither half was new on its own. The fun part was gluing them together in one notebook.</Bubble>
+  <Checklist intro="What I needed" items={['A GAN that draws **full-body** characters, head to boots', 'Sliders to steer it, like in ClothingGAN', { text: 'A model that takes one still image and', branches: ['copies the moves from a video', 'keeps the character looking the same'] }]} />
+</Block>
+
+<Card intro="I went looking for parts I could reuse" pose="reading_a_book">
+  <Row title="Half one: GANSpace, again">
+    <p>GANSpace finds the main directions in a GAN's latent space without any labels. I had just used it on clothes, so I knew the routine.</p>
+    <ul><li>Run PCA on the model's latent space.</li><li>Push each direction back and forth.</li><li>Name the ones that do something clear.</li></ul>
+    <Media slot="media" src="/case-studies/charactergan/ui-sliders.mp4" poster="/case-studies/charactergan/ui-sliders-poster.webp" frame="shot" caption="The character editor from the demo video, sliders being dragged" />
+  </Row>
+  <Row title="Half two: Impersonator++" reverse>
+    <p>Impersonator++ (the iPERCore project) is a motion-transfer model. You give it one image of a person and a reference video, and it renders that person doing the moves.</p>
+    <ul><li>It handles full bodies as well as faces.</li><li>It can swap in a new background.</li><li>It came with pretrained checkpoints, so I didn't train anything for this half.</li></ul>
+    <Media slot="media" src="/case-studies/charactergan/dance-first.mp4" poster="/case-studies/charactergan/dance-first-poster.webp" frame="shot" caption="The first results in the demo: character, reference clip, result" />
+  </Row>
+</Card>
+
+<Goals title="So the goals were ⭐" items={['Make a __new character__ from a random seed', 'Reshape it with ==named sliders==', 'Make it **dance** to any uploaded video']} id="process" />
+
+<Block>
+  <Pipeline steps={[{ title: 'Seed', note: 'a random number', icon: '🎲' }, { title: 'StyleGAN2', note: 'draws a full-body character', icon: '🧠' }, { title: 'Sliders', note: '7 named GANSpace directions', icon: '🎛️', accent: true }, { title: 'Crop', note: 'find the body, centre it at 512 px', icon: '✂️' }, { title: 'Motion transfer', note: 'Impersonator++ copies a dance video', icon: '🕺', accent: true }]} caption="How CharacterGAN works, redrawn from the notebook's cells" />
+</Block>
+
+<Section label="Generating">
+  <p>The notebook loads a StyleGAN2 model of 2D game-style characters. Every seed gives you a new character: armoured soldiers, ghostly mages, elves, hulking brutes.</p>
+  <p>Then GANSpace does its thing. I set it to compute 80 directions on the model's style layer and went through them one by one.</p>
+</Section>
+
+<Block>
+  <Demo title="Drag to transform" hint="Recorded from the demo video. Slider drags and seed changes take a ghostly mage to a soldier, a hulking brute, a heroine, an elf and an armoured trooper.">
+    <VideoScrub client:visible frames={['/case-studies/charactergan/morph/f01.webp', '/case-studies/charactergan/morph/f02.webp', '/case-studies/charactergan/morph/f03.webp', '/case-studies/charactergan/morph/f04.webp', '/case-studies/charactergan/morph/f05.webp', '/case-studies/charactergan/morph/f06.webp', '/case-studies/charactergan/morph/f07.webp', '/case-studies/charactergan/morph/f08.webp', '/case-studies/charactergan/morph/f09.webp', '/case-studies/charactergan/morph/f10.webp', '/case-studies/charactergan/morph/f11.webp', '/case-studies/charactergan/morph/f12.webp', '/case-studies/charactergan/morph/f13.webp', '/case-studies/charactergan/morph/f14.webp', '/case-studies/charactergan/morph/f15.webp', '/case-studies/charactergan/morph/f16.webp', '/case-studies/charactergan/morph/f17.webp', '/case-studies/charactergan/morph/f18.webp', '/case-studies/charactergan/morph/f19.webp', '/case-studies/charactergan/morph/f20.webp', '/case-studies/charactergan/morph/f21.webp', '/case-studies/charactergan/morph/f22.webp', '/case-studies/charactergan/morph/f23.webp', '/case-studies/charactergan/morph/f24.webp', '/case-studies/charactergan/morph/f25.webp', '/case-studies/charactergan/morph/f26.webp', '/case-studies/charactergan/morph/f27.webp', '/case-studies/charactergan/morph/f28.webp', '/case-studies/charactergan/morph/f29.webp', '/case-studies/charactergan/morph/f30.webp', '/case-studies/charactergan/morph/f31.webp', '/case-studies/charactergan/morph/f32.webp', '/case-studies/charactergan/morph/f33.webp', '/case-studies/charactergan/morph/f34.webp', '/case-studies/charactergan/morph/f35.webp', '/case-studies/charactergan/morph/f36.webp', '/case-studies/charactergan/morph/f37.webp', '/case-studies/charactergan/morph/f38.webp', '/case-studies/charactergan/morph/f39.webp', '/case-studies/charactergan/morph/f40.webp']} leftLabel="Mage" rightLabel="Trooper" aspect="4/3" background="#fff" label="Drag to reshape the character" />
+  </Demo>
+</Block>
+
+<Section label="Naming the sliders">
+  <p>Out of those 80 directions, I kept seven that did one clear thing and named them: <Hl>Monster, Female, Skimpy, Light, Bodysuit, Bulky and Human Head</Hl>. They are components 0, 1, 2, 4, 5, 6 and 8, so the useful ones sat right at the top of the list.</p>
+  <p>Some of them are dramatic. In the demo, pushing Monster to 13.8 turns a soldier into a hulking armoured brute. Others are subtler and only make sense once you drag them back and forth a few times.</p>
+  <Quote pose="coding_at_computer">Same lesson as ClothingGAN: the GAN finds the knobs, I just write the labels.</Quote>
+</Section>
+
+<Card intro="Here is the whole flow in the Gradio UI" pose="content_creating" variant="cream">
+  <Annotated ratio={1.6} bg="#dbecf1" images={[{ src: '/case-studies/charactergan/ui-edit.webp', x: 2, y: 16, w: 44, h: 66 }, { src: '/case-studies/charactergan/ui-animate.webp', x: 64, y: 18, w: 24, h: 61 }]} notes={[{ x: 2, y: 1, w: 26, text: 'seed = a new character', color: 'yellow', rot: -2 }, { x: 47.5, y: 18, w: 15, text: 'the result, live', color: 'green', rot: 2 }, { x: 2, y: 86, w: 32, text: '7 sliders = 7 named directions', color: 'pink', rot: 1 }, { x: 47.5, y: 52, w: 15, text: 'then upload a dance video', color: 'blue', rot: -2 }, { x: 64, y: 1, w: 30, text: 'step 2: the character to animate', color: 'white', rot: 1 }, { x: 64, y: 85, w: 33, text: 'optional background', color: 'yellow', rot: -1 }]} arrows={[{ from: [9, 9], to: [6, 27], bend: 0.15 }, { from: [47.5, 24], to: [37, 34], bend: -0.2 }, { from: [14, 87], to: [14, 72], bend: 0.15 }, { from: [55, 61], to: [69, 63], bend: 0.2 }, { from: [74, 9], to: [76, 26], bend: -0.15 }, { from: [70, 86], to: [69.5, 79], bend: 0.2 }]} caption="Frames from the demo video. Left: the editor (Female 6, Skimpy -8.7, Light 5.4). Right: the animation tab." />
+</Card>
+
+<Section label="Animating">
+  <p>Impersonator++ wants a clean, full-body person in the frame. So before animating, the notebook runs OpenCV's HOG person detector on the generated image, finds the body and crops it to a centred 512 px square.</p>
+  <p>Then you upload a reference video, pick a background image if you want one, and it renders three panels: <Hl>the character, the reference clip and the character doing the moves</Hl>.</p>
+</Section>
+
+<Block>
+  <Shots fit items={[{ src: '/case-studies/charactergan/dance-yellow.mp4', poster: '/case-studies/charactergan/dance-yellow-poster.webp' }, { src: '/case-studies/charactergan/dance-alien.mp4', poster: '/case-studies/charactergan/dance-alien-poster.webp' }]} caption="Two more results from the demo: each one is one generated still image plus somebody else's dance clip." />
+</Block>
+
+<EndCard intro="Getting both halves to run in one place was the real work: <span class='cs-mogra'>Plumbing</span>!" pose="coding_at_computer" id="result">
+  <Iter label="One notebook" sub="11 Jul 2021">
+    <p>Everything lives in a single Colab notebook. Most of its cells are glue: install dependencies, clone iPERCore, download its checkpoints, define the cropping functions, define the GANSpace functions, load the model.</p>
+    <p>Only the last two cells are UI, one Gradio app for editing and one for animating.</p>
+  </Iter>
+  <Iter label="Same-day demo" sub="11 Jul 2021">
+    <p>The repo's six commits all landed on the evening of 11 July 2021, the same day I uploaded the demo video. It runs through generating, editing and then a string of dance results, each on a different background.</p>
+  </Iter>
+</EndCard>
+
+<Final title="The final product!" src="/case-studies/charactergan/dance-final.mp4" poster="/case-studies/charactergan/dance-final-poster.webp">
+  <p>A generated armoured trooper copying two different dancers, with a new background swapped in each time. The full run-through is in the [demo video](https://youtu.be/6Rb-95nQNuU). The code stayed in a private repo.</p>
+</Final>
+
+<Block>
+  <Big size="mid">A side quest: other <Hl kind="script">GAN experiments</Hl></Big>
+</Block>
+
+<Section label="Before and after">
+  <p>CharacterGAN sits in a run of GAN projects I did between 2020 and 2022. Before it, I wrote about [generating anime characters with StyleGAN2](https://medium.com/data-science/generating-anime-characters-with-stylegan2-6f8ae59e237b) (Sep 2020) and "Animating Yourself as a Disney Character with AI" (Oct 2020) for Towards Data Science. The Disney one reached 41K views.</p>
+  <p>After it, in May 2022, I posted [a minute-long latent walk](https://youtu.be/SAsqGuyc1KA) through a StyleGAN2-ADA model of Bored Ape Yacht Club NFTs. Drag below and the apes swap hats, fur and backgrounds.</p>
+</Section>
+
+<Block>
+  <Demo title="Bored Ape latent walk" hint="48 frames from the start of the 60-second walk through a BAYC StyleGAN2-ADA model (May 2022).">
+    <VideoScrub client:visible frames={['/case-studies/charactergan/bayc/f01.webp', '/case-studies/charactergan/bayc/f02.webp', '/case-studies/charactergan/bayc/f03.webp', '/case-studies/charactergan/bayc/f04.webp', '/case-studies/charactergan/bayc/f05.webp', '/case-studies/charactergan/bayc/f06.webp', '/case-studies/charactergan/bayc/f07.webp', '/case-studies/charactergan/bayc/f08.webp', '/case-studies/charactergan/bayc/f09.webp', '/case-studies/charactergan/bayc/f10.webp', '/case-studies/charactergan/bayc/f11.webp', '/case-studies/charactergan/bayc/f12.webp', '/case-studies/charactergan/bayc/f13.webp', '/case-studies/charactergan/bayc/f14.webp', '/case-studies/charactergan/bayc/f15.webp', '/case-studies/charactergan/bayc/f16.webp', '/case-studies/charactergan/bayc/f17.webp', '/case-studies/charactergan/bayc/f18.webp', '/case-studies/charactergan/bayc/f19.webp', '/case-studies/charactergan/bayc/f20.webp', '/case-studies/charactergan/bayc/f21.webp', '/case-studies/charactergan/bayc/f22.webp', '/case-studies/charactergan/bayc/f23.webp', '/case-studies/charactergan/bayc/f24.webp', '/case-studies/charactergan/bayc/f25.webp', '/case-studies/charactergan/bayc/f26.webp', '/case-studies/charactergan/bayc/f27.webp', '/case-studies/charactergan/bayc/f28.webp', '/case-studies/charactergan/bayc/f29.webp', '/case-studies/charactergan/bayc/f30.webp', '/case-studies/charactergan/bayc/f31.webp', '/case-studies/charactergan/bayc/f32.webp', '/case-studies/charactergan/bayc/f33.webp', '/case-studies/charactergan/bayc/f34.webp', '/case-studies/charactergan/bayc/f35.webp', '/case-studies/charactergan/bayc/f36.webp', '/case-studies/charactergan/bayc/f37.webp', '/case-studies/charactergan/bayc/f38.webp', '/case-studies/charactergan/bayc/f39.webp', '/case-studies/charactergan/bayc/f40.webp', '/case-studies/charactergan/bayc/f41.webp', '/case-studies/charactergan/bayc/f42.webp', '/case-studies/charactergan/bayc/f43.webp', '/case-studies/charactergan/bayc/f44.webp', '/case-studies/charactergan/bayc/f45.webp', '/case-studies/charactergan/bayc/f46.webp', '/case-studies/charactergan/bayc/f47.webp', '/case-studies/charactergan/bayc/f48.webp']} leftLabel="Ape A" rightLabel="Ape B" aspect="4/3" background="#fff" label="Drag to walk between apes" />
+  </Demo>
+</Block>
+
+<Timeline eyebrow="where it sits" title="The GAN run, 2020 to 2022" items={[{ date: '15 Sep 2020', title: 'Anime characters with StyleGAN2', detail: 'My first StyleGAN2 write-up' }, { date: 'Oct 2020', title: 'Disney character animation', detail: 'Towards Data Science article' }, { date: '4 Jul 2021', title: 'ClothingGAN', detail: 'GANSpace sliders on clothes', big: true }, { date: '11 Jul 2021', title: 'CharacterGAN', detail: 'Sliders on game characters, plus motion transfer', big: true }, { date: '13 Sep 2021', title: 'GANCREATE', detail: 'The hackathon app that combined these ideas', big: true }, { date: '1 May 2022', title: 'Bored Ape interpolation', detail: 'A StyleGAN2-ADA latent walk on BAYC' }]} />
+
+<Section label="What came next">
+  <p>Two months later this whole chain (generate, edit with sliders, animate with Impersonator++) became one of the avatar types in [GANCREATE](/projects/gancreate). That version added talking faces, text-to-speech and a phone app, and won the Prize for Advanced AI at the SAAI Factory hackathon.</p>
+</Section>
+
+<Learned title="What it taught me" image="/case-studies/charactergan/alien-strip.webp" imageCaption="A generated character copying a dance in front of a Mars background">
+  <p>I never wrote a reflection for this one, so here is what the notebook itself shows.</p>
+  <ul>
+    <li><Hl>Chaining models is mostly plumbing.</Hl> Of the notebook's 14 cells, two are the UI and one loads the model. Nearly all the rest are installs, checkpoints, paths and cropping, so that one model's output fits the next model's input.</li>
+    <li>Reusing a recipe pays off. GANSpace on clothes took me through the whole slider workflow once, so doing it on characters a week later was quick.</li>
+    <li>A prototype in a notebook is easy to show in a video and hard to hand to anyone else. GANCREATE was my attempt at the second part.</li>
+  </ul>
+</Learned>

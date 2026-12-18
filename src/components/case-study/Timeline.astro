@@ -1,0 +1,21 @@
+---
+// Build log (usually distilled from git history).
+import { rich } from '../../lib/rich';
+interface Item { date: string; title: string; detail?: string; big?: boolean }
+interface Props { items: Item[]; title?: string; eyebrow?: string; id?: string; note?: string }
+const { items, title, eyebrow, id, note } = Astro.props;
+---
+<section class="cs-block" id={id} style="max-width:980px">
+    {eyebrow && <p class="cs-eyebrow">{eyebrow}</p>}
+    {title && <h2 class="cs-mid">{title}</h2>}
+    <ol class="cs-timeline">
+        {items.map((it, i) => (
+            <li class:list={['cs-tl-item cs-fade', it.big && 'cs-tl-item--big']} data-reveal style={`transition-delay:${Math.min(i, 6) * 0.05}s`}>
+                <div class="cs-tl-date">{it.date}</div>
+                <div class="cs-tl-title" set:html={rich(it.title)} />
+                {it.detail && <div class="cs-tl-detail" set:html={rich(it.detail)} />}
+            </li>
+        ))}
+    </ol>
+    {note && <p class="cs-caption" style="margin-top:24px">{note}</p>}
+</section>

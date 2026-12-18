@@ -1,0 +1,40 @@
+---
+// Hand-drawn checkbox list. An item can fork into branches: { text, branches: ['intuitive','friendly'] }.
+import { rich } from '../../lib/rich';
+import { rng, roughRect, roughArrow } from '../../lib/sketch';
+interface Item { text: string; branches?: string[] }
+interface Props { intro?: string; items: (string | Item)[]; seed?: number }
+const { intro, items, seed = 11 } = Astro.props;
+const norm = items.map((it) => (typeof it === 'string' ? { text: it } : it));
+const boxes = norm.map((_, i) => roughRect(4, 6, 28, 28, rng(seed + i * 13), 1.4, 2));
+const arrow = (i: number, up: boolean) => {
+    const a = roughArrow([2, up ? 16 : 2], [34, up ? 4 : 14], rng(seed + 90 + i), up ? -0.25 : 0.25, 7);
+    return a.shaft + ' ' + a.head;
+};
+---
+{intro && <p class="cs-checks-intro" set:html={rich(intro)} />}
+<ul class="cs-checks">
+    {norm.map((it, i) => (
+        <li class="cs-check" data-reveal>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d={boxes[i]} fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" />
+                <path class="tick" d="M9 20 L17 28 L37 2" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {it.branches ? (
+                <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                    <span set:html={rich(it.text)} />
+                    <span class="cs-branches">
+                        {it.branches.map((b, k) => (
+                            <span class="cs-branch">
+                                <svg viewBox="0 0 38 18" aria-hidden="true"><path d={arrow(i * 5 + k, k === 0)} fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round" /></svg>
+                                <span set:html={rich(b)} />
+                            </span>
+                        ))}
+                    </span>
+                </span>
+            ) : (
+                <span set:html={rich(it.text)} />
+            )}
+        </li>
+    ))}
+</ul>

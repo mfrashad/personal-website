@@ -1,0 +1,9 @@
+---
+// The pixel-art me (sprite sheet animated with CSS steps), used as the "character" in asides.
+import { SPRITES } from '../../data/sprites';
+interface Props { pose?: keyof typeof SPRITES | string; scale?: number; flip?: boolean; class?: string }
+const { pose = 'waving_hello', scale = 0.6, flip = false, class: cls } = Astro.props;
+const s = SPRITES[pose as string] ?? SPRITES.waving_hello;
+const style = `--src:url('${s.src}');--fw:${s.frameWidth};--fh:${s.frameHeight};--frames:${s.frameCount};--dur:${s.frameDurationMs};--s:${scale};${flip ? 'transform:scaleX(-1);' : ''}`;
+---
+<span class:list={['cs-me', cls]} style={style} role="img" aria-label={s.label}></span>

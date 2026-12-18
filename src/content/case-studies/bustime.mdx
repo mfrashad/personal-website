@@ -1,0 +1,182 @@
+---
+name: Bustime
+title: Putting the bus on a map, one GPS ping every 3 seconds
+tagline: A live bus tracker built at the 3 Days of Code hackathon (Top 5). The driver's phone streams its GPS, the rider's phone shows the bus and minutes to arrival. Later reworked for UTP's shuttle buses.
+year: '2019'
+order: 30
+status: Prototype · hackathon Top 5
+category: mobile
+role: Developer (both apps)
+team: Hackathon team at 3 Days of Code
+duration: A weekend (19–21 Apr 2019), then June–July 2019
+labels: ['Hackathon', 'Top 5', 'Real-time', 'Transport']
+stack: ['React Native', 'PubNub', 'Google Maps + Directions', 'Firebase Firestore', 'Ruby on Rails']
+thumb: /case-studies/bustime/thumb.webp
+theme: { accent: '#5b2bd9', accentDark: '#341a85', soft: '#e6defa', cream: '#f3eefc', nav: '#6a3be0' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Hackathon }
+  - { id: demo, label: Try it }
+  - { id: utp, label: UTP rework }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Bustime is a **live bus tracker** in two apps. The driver''s phone streams its GPS, and the rider''s phone shows ==where the bus is and how many minutes until it reaches your stop==.'
+  - 'I built it over a weekend at 3 Days of Code, the IT Society MMU hackathon in April 2019, where it made the Top 5. A couple of months later I reworked it for the shuttle buses at UTP, my own campus.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: phone, src: /case-studies/bustime/hack-choose-stop.webp }, { type: laptop, src: /case-studies/bustime/title-slide.webp }, { type: phone, src: /case-studies/bustime/hack-map.webp }, { type: photo, src: /case-studies/bustime/pitch.webp }]
+    - [{ type: laptop, src: /case-studies/bustime/deck-value.webp }, { type: phone, src: /case-studies/bustime/hack-driver-start.webp }, { type: photo, src: /case-studies/bustime/table.webp }, { type: phone, src: /case-studies/bustime/hack-driver-login.webp }, { type: laptop, src: /case-studies/bustime/deck-business.webp }]
+    - [{ type: photo, src: /case-studies/bustime/hall.webp }, { type: phone, src: /case-studies/bustime/hack-map.webp }, { type: laptop, src: /case-studies/bustime/deck-problem.webp }, { type: phone, src: /case-studies/bustime/hack-choose-stop.webp }]
+---
+
+import BusTracker from '../../components/case-study/demos/BusTracker';
+
+<Stats items={['**Top 5** finalist at 3 Days of Code', '**2 apps**, one for the driver and one for riders', '**1 GPS ping every 3 s** from the driver’s phone', '**First commit** at 11:05 pm on day two']} icon="🚌" />
+
+<Section label="Backstory" id="problem">
+  <p>If you've waited for a bus in Malaysia, you know the feeling. You're at the stop, it's hot, and you have no idea if the bus is two minutes away or twenty.</p>
+  <p>This is how I put it in the README on hackathon day:</p>
+  <Quote pose="waving_hello">"People lose enormous amount of valuable time at bus stops without knowing the exact timing." Then they give up and book a ride, which costs more.</Quote>
+  <p>The bus already knows where it is. Somebody in it is holding a phone with GPS. <Hl>What if that phone just told everyone else?</Hl></p>
+</Section>
+
+<Block>
+  <Big eyebrow="what a rider actually wants to know">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>Where is my bus, and how long until it gets here?</Bubble>
+  <Checklist intro="So the app had to" items={[
+    'Show the bus **moving on a map**, live',
+    'Turn that into **minutes to my stop**',
+    { text: 'Work for', branches: ['the driver, with one button', 'the rider, with one tap'] },
+    'Run on phones people **already have**, no hardware on the bus'
+  ]} />
+</Block>
+
+<Card intro="The hackathon weekend" pose="coding_at_computer" id="process">
+  <Row title="3 Days of Code, 19–21 April 2019" stack>
+    <p>3 Days of Code was run by the IT Society at Multimedia University (MMU) in Cyberjaya. The first commits in both repos are from 11:05 pm on the 20th, and the README and screenshots went in the next day.</p>
+    <p>We split it into a driver app and a rider app, both in React Native, with a small Rails backend to log drivers in.</p>
+    <Shots slot="media" items={[{ src: '/case-studies/bustime/table.webp' }, { src: '/case-studies/bustime/hall.webp' }]} caption="Our table in the hackathon hall, and coding with the 3 Days of Code banner behind us." fit />
+  </Row>
+  <Row title="Two apps, four screens" stack>
+    <p>The driver logs in with the bus ID and hits Start. From then on the phone sends its location in the background. The rider picks a stop and watches the bus come.</p>
+    <Annotated slot="media" ratio={1.5} bg="#efeafc" images={[
+      { src: '/case-studies/bustime/hack-driver-login.webp', x: 2.5, y: 3, w: 22, h: 58.7 },
+      { src: '/case-studies/bustime/hack-driver-start.webp', x: 27, y: 3, w: 22, h: 58.7 },
+      { src: '/case-studies/bustime/hack-choose-stop.webp', x: 51.5, y: 3, w: 22, h: 58.7 },
+      { src: '/case-studies/bustime/hack-map.webp', x: 76, y: 3, w: 22, h: 58.7 }
+    ]} titles={[{ x: 21, y: 64, text: 'driver' }, { x: 70, y: 64, text: 'rider' }]} notes={[
+      { x: 2, y: 76, w: 22, text: 'log in with\nthe bus ID', color: 'yellow', rot: -2 },
+      { x: 26, y: 76, w: 22, text: 'Start = send GPS\nevery 3 s', color: 'green', rot: 1.5 },
+      { x: 50, y: 76, w: 22, text: 'pick your stop', color: 'pink', rot: -1 },
+      { x: 74, y: 76, w: 24, text: 'bus slides to each\nnew position, ETA\nfrom Google', color: 'blue', rot: 1.5 }
+    ]} arrows={[
+      { from: [12, 76], to: [13, 34], bend: 0.1 },
+      { from: [37, 76], to: [38, 39], bend: -0.1 },
+      { from: [60, 76], to: [62, 36], bend: 0.1 },
+      { from: [93, 76], to: [95, 34], bend: -0.2 },
+      { from: [82, 76], to: [83, 48], bend: 0.15 }
+    ]} caption="Screenshots from the repo README on hackathon day, 21 April 2019. The map is around MMU Cyberjaya, where the hackathon was." />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">How a GPS fix becomes <Hl kind="script">"5 minutes"</Hl></Big>
+  <Pipeline steps={[
+    { title: 'Driver app', note: 'background GPS fix every 3 s', icon: '📱' },
+    { title: 'PubNub', note: 'publish {lat, long} on the bus\'s channel', icon: '📡', accent: true },
+    { title: 'Rider app', note: 'subscribed to that bus, moves the marker', icon: '🗺️' },
+    { title: 'Directions API', note: 'drive time from the bus to your stop', icon: '🧭' },
+    { title: 'ETA card', note: '"Time Arrival: 5 minutes"', icon: '⏱️', accent: true }
+  ]} caption="Redrawn from the two repos." />
+  <p>One honest note. My old portfolio said the app "predicts" arrival time. The prediction is Google's drive-time estimate from the bus's latest position to your stop, added up over the route. No model of my own, and for a hackathon that was the right call.</p>
+</Block>
+
+<Block id="demo">
+  <Big size="mid">Try <Hl kind="mogra">tracking</Hl> a bus</Big>
+  <p>Two buses loop around a pretend campus. Each one "publishes" its position every 3 seconds, like the driver app did, and the rider side only moves the marker when a message arrives. Tap a stop to see which bus is coming and the ETA counting down.</p>
+  <Demo title="Bustime, the toy version" hint="A simulation in the style of the app, not the real thing: no map tiles, no PubNub, and the ETA is route length divided by an average speed instead of a Google Directions call. Time runs 15x faster."><BusTracker client:visible /></Demo>
+</Block>
+
+<Section label="Result">
+  <p>We pitched it on the last day in front of a slide of everything we used: Ruby on Rails, React Native, PubNub and Google APIs. Bustime made the <Hl>Top 5 finalists</Hl>.</p>
+  <Media src="/case-studies/bustime/pitch.webp" frame="shot" maxWidth="760px" caption="Pitching Bustime on the final day, with our tech slide behind us." />
+</Section>
+
+<Card intro="Then I brought it home to UTP" pose="content_creating" variant="cream" id="utp">
+  <Row title="June 2019: the pitch" stack>
+    <p>Back at Universiti Teknologi PETRONAS, the same problem had a narrower shape. Students knew there were shuttle buses, but not the routes, the stops or the timetable, and the timetable was hard to get hold of.</p>
+    <p>So I made a business model canvas and a pitch deck. The idea: charge the bus vendors a monthly fee, with a Pro tier of data on congestion and average times.</p>
+    <Annotated slot="media" ratio={1.5} bg="#ffffff" images={[
+      { src: '/case-studies/bustime/deck-problem.webp', x: 3, y: 4, w: 58, h: 48.9 },
+      { src: '/case-studies/bustime/deck-business.webp', x: 39, y: 48, w: 58, h: 48.9 }
+    ]} notes={[
+      { x: 65, y: 8, w: 31, text: 'from "everyone at a\nbus stop" to UTP\nshuttles only', color: 'yellow', rot: 2 },
+      { x: 3, y: 60, w: 32, text: 'B2B: the bus vendors\npay a monthly fee', color: 'green', rot: -1.5 },
+      { x: 3, y: 79, w: 32, text: 'Basic: location, routes, ETA\nPro: congestion + time data', color: 'pink', rot: 1 }
+    ]} arrows={[
+      { from: [65, 16], to: [50, 24], bend: -0.2 },
+      { from: [35, 64], to: [48, 61], bend: 0.1 },
+      { from: [35, 84], to: [55, 80], bend: -0.15 }
+    ]} caption="Two slides from the June 2019 BusTime pitch deck." />
+  </Row>
+  <Row title="Who it was for" reverse>
+    <p>The market slide split UTP into three groups: students living on campus, students and staff living outside it, and SIBC residents, who rode the bus in.</p>
+    <p>The value slide said what each of them gets: reassurance, clarity, convenience and accessibility.</p>
+    <Media slot="media" src="/case-studies/bustime/deck-value.webp" frame="shot" />
+  </Row>
+  <Row title="July 2019: the rebuild" stack>
+    <p>Then I rebuilt both apps for UTP. The Rails login went away. Buses, routes and stops moved into Firebase Firestore, and the map moved to the UTP campus in Seri Iskandar.</p>
+    <Annotated slot="media" ratio={1.5} bg="#ffffff" images={[
+      { src: '/case-studies/bustime/title-slide.webp', x: 2, y: 4, w: 64, h: 73.8 }
+    ]} notes={[
+      { x: 2, y: 82, w: 28, text: 'a stop picker with\nUTP stop names', color: 'yellow', rot: -2 },
+      { x: 33, y: 84, w: 30, text: '"Check Timetable" opens\nthe shuttle schedule', color: 'green', rot: 1 },
+      { x: 69, y: 30, w: 29, text: 'drivers pick their bus\nand route instead of\nlogging in', color: 'pink', rot: 1.5 },
+      { x: 69, y: 64, w: 29, text: 'swipe the stop carousel\nto set the next stop', color: 'blue', rot: -1 }
+    ]} arrows={[
+      { from: [10, 82], to: [10, 52], bend: 0.1 },
+      { from: [42, 84], to: [36, 57], bend: -0.15 },
+      { from: [69, 38], to: [52, 44], bend: 0.15 },
+      { from: [72, 66], to: [60, 54], bend: -0.2 }
+    ]} caption="The July 2019 version, from my old portfolio: rider app on the left and in the middle, driver app on the right." />
+  </Row>
+</Card>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: '19–21 Apr 2019', title: '3 Days of Code at MMU', detail: 'The hackathon weekend in Cyberjaya.' },
+  { date: '20 Apr, 23:05', title: 'Rider and driver apps start', detail: 'Two React Native apps, Android only. PubNub for the live pipe, Google Maps and Directions for the route and ETA.', big: true },
+  { date: '21 Apr', title: 'README, screenshots, launcher icon', detail: 'Plus fixes to the bus marker icon, and two more on 23 April.' },
+  { date: '20–24 Jun', title: 'Business model canvas and pitch deck', detail: 'Narrowed to UTP shuttle buses, with a B2B model for bus vendors.', big: true },
+  { date: '24 Jun', title: '"change coordinate to UTP"', detail: 'The map moves from Cyberjaya to the UTP campus.' },
+  { date: '2–3 Jul', title: 'New driver app on Firebase', detail: 'Started from a React Native Firebase starter, plus an Express backend that never got past the skeleton.' },
+  { date: '8–10 Jul', title: 'Buses and routes from Firestore', detail: 'Drivers pick a bus and route and publish to that bus\'s channel. Riders get a stop picker, "No available bus" when none is running, and a Track button that waits for a stop.', big: true },
+  { date: '21–22 Jul', title: 'Timetable button and a rounder map card', detail: 'The destination field goes away and "Check timetable" opens the UTP schedule. The last commits.' }
+]} />
+
+<Block>
+  <Features items={[
+    { icon: '▶️', title: 'One big Start button', text: 'The driver app is basically a switch. "Let\'s go Carriers!" then Start, and it keeps sending while the phone is in a pocket.' },
+    { icon: '🛰️', title: 'GPS every 3 s', text: 'Background location every 3 s with a 25 m distance filter, plus a notification so Android keeps it running.' },
+    { icon: '🚏', title: 'Pick a stop, get a bus', text: 'The rider app finds a bus that is running, or says "No available bus".' },
+    { icon: '🧈', title: 'Smooth marker', text: 'Each new position slides the bus over 500 ms, so it glides instead of jumping.' },
+    { icon: '🕒', title: 'Minutes, not a timetable', text: 'An info card with Time Arrival, Next Stop and Bus ID, over a green route line.' },
+    { icon: '🗓️', title: 'Timetable as a backup', text: 'One tap opens the UTP shuttle bus schedule.' }
+  ]} />
+</Block>
+
+<Section label="After" id="result">
+  <p>The hackathon version got Bustime into the Top 5. The UTP version got as far as installable Android builds, which still sit in my Drive.</p>
+  <p>I don't have any record of it running on UTP's real buses, or any user numbers, so I won't claim either. It stayed a prototype.</p>
+</Section>
+
+<Learned title="What it taught me" image="/case-studies/bustime/slide-map.webp" imageCaption="The hackathon build, tracking a bus around MMU Cyberjaya.">
+  <p>The tech was the easy half. A phone already has GPS and a data plan, and PubNub plus Google Directions did the hard parts. <Hl>The other half is who runs it and who pays</Hl>, and that's what most of the June deck is about: bus vendors, a monthly fee, a Pro tier.</p>
+  <ul>
+    <li>Use the boring service. Google's drive-time estimate gave us an ETA with no model of our own. Building one would have eaten the whole weekend.</li>
+    <li>A demo needs a driver. Bustime only works if someone on every bus presses Start, and that's a people problem I never got to test.</li>
+  </ul>
+</Learned>

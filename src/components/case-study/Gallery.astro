@@ -1,0 +1,41 @@
+---
+// "Final designs" gallery: a main shot, then rows that are either a hover-slowing marquee or a pair/grid.
+interface Row { desc: string; kind?: 'marquee' | 'grid'; items: string[]; height?: number; cols?: number; speed?: number }
+interface Props { title?: string; main?: string; mainAlt?: string; rows?: Row[]; id?: string }
+const { title, main, mainAlt = '', rows = [], id } = Astro.props;
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+const media = (s: string, hidden = false) =>
+    isVideo(s) ? { video: true, s, hidden } : { video: false, s, hidden };
+---
+{title && (
+    <div class="cs-block" style="margin-bottom:28px" id={id}>
+        <h2 class="cs-big" style="text-align:center;margin:0">{title}</h2>
+    </div>
+)}
+<section class="cs-gallery">
+    <div class="cs-gallery-inner">
+        {main && (
+            <div class="cs-gallery-main cs-fade" data-reveal>
+                {isVideo(main) ? <video src={main} muted loop playsinline preload="metadata" data-autoplay aria-label={mainAlt}></video> : <img src={main} alt={mainAlt} loading="lazy" />}
+            </div>
+        )}
+        {rows.map((row) => (
+            <div class="cs-gallery-row">
+                <p class="cs-gallery-desc">{row.desc}</p>
+                {row.kind === 'marquee' ? (
+                    <div class="cs-marquee" style={`--h:${row.height ?? 260}px;--speed:${row.speed ?? Math.max(24, row.items.length * 8)}s`}>
+                        <div class="cs-marquee-track">
+                            {[...row.items.map((s) => media(s)), ...row.items.map((s) => media(s, true))].map((m) =>
+                                m.video ? <video src={m.s} muted loop playsinline preload="metadata" data-autoplay aria-hidden={m.hidden ? 'true' : undefined}></video> : <img src={m.s} alt="" loading="lazy" aria-hidden={m.hidden ? 'true' : undefined} />,
+                            )}
+                        </div>
+                    </div>
+                ) : (
+                    <div class="cs-gallery-pair" style={`--cols:${row.cols ?? Math.min(row.items.length, 3)}`}>
+                        {row.items.map((s) => (isVideo(s) ? <video src={s} muted loop playsinline preload="metadata" data-autoplay></video> : <img src={s} alt="" loading="lazy" />))}
+                    </div>
+                )}
+            </div>
+        ))}
+    </div>
+</section>

@@ -1,0 +1,169 @@
+---
+name: Aide Glass
+title: Smart glasses that turn speech into text, built in ten days
+tagline: Low-cost glasses that listen to the person in front of you and show what they said on a tiny screen, with a phone app for the history and a Malay/English switch. Chairman's Award at SEDEX 42, UTP.
+year: '2019'
+order: 20
+status: Award winner · prototype
+category: hardware
+role: Pi speech script + phone app
+team: Team of six (UTP Engineering Team Project)
+duration: About 10 days (Nov 2019)
+labels: ['Hardware', 'Accessibility', 'Speech recognition', 'Award']
+stack: ['Raspberry Pi Zero', 'Python', 'SpeechRecognition (Google)', 'SSD1306 OLED', 'Firebase Firestore', 'Expo / React Native']
+icon: /case-studies/aide-glass/icon.webp
+thumb: /case-studies/aide-glass/thumb-v2.webp
+links:
+  - { label: 'Pi code on GitHub (simple-sr)', href: 'https://github.com/mfrashad/simple-sr' }
+theme: { accent: '#1d6fa5', accentDark: '#0e3d5e', soft: '#dceaf4', cream: '#eef5fa', nav: '#2980b9' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Aide Glass is a pair of **transcribing smart glasses** for people who are hard of hearing. Someone talks to you, and ==their words appear as text== on a small screen clipped to your glasses.'
+  - 'A phone app keeps every sentence as a history, shows what the glasses are doing, and switches recognition between Malay and English. We built it as a team of six for UTP''s Engineering Team Project, and it won the **Chairman''s Award** at SEDEX 42.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: photo, src: /case-studies/aide-glass/prototype.webp, pos: center }, { type: phone, src: /case-studies/aide-glass/app-list.webp, pos: top }, { type: laptop, src: /case-studies/aide-glass/methodology.webp }, { type: photo, src: /case-studies/aide-glass/team-poster.webp, pos: center }]
+    - [{ type: phone, src: /case-studies/aide-glass/splash.webp, pos: center }, { type: photo, src: /case-studies/aide-glass/stage.webp, pos: center }, { type: laptop, src: /case-studies/aide-glass/usage.webp }, { type: phone, src: /case-studies/aide-glass/app-home.webp, pos: top }, { type: photo, src: /case-studies/aide-glass/trophy.webp, pos: center }]
+---
+
+import GlassCaptions from '../../components/case-study/demos/GlassCaptions';
+
+<Stats items={["**Chairman's Award** at SEDEX 42, UTP", '**About 10 days** of commits, from example code to a working app', '**2 languages**, Malay and English, switched from the phone']} icon="👓" />
+
+<Section label="Backstory" id="problem">
+  <p>Aide Glass was our Engineering Team Project at UTP in November 2019, built for SEDEX, the university's science and engineering design exhibition. There were six of us, and we picked hearing.</p>
+  <p>The pitch we wrote at the time was short. The glasses would <Hl>transcribe the voices around you into text you can read</Hl>, as a cheaper option than hearing aids or implants.</p>
+  <Quote pose="reading_a_book">If you can't hear the sentence, maybe you can read it.</Quote>
+</Section>
+
+<Block>
+  <Big>Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>A conversation moves fast. You can't ask someone to write everything down for you.</Bubble>
+  <Checklist intro="What we had to work around" items={['Hearing aids and implants **cost a lot**, and that was the gap we pitched against', 'The text has to show up **where you are already looking**, on the glasses', { text: 'People around us speak', branches: ['Malay', 'English'] }, 'And we were building it in **November, right before SEDEX**']} />
+</Block>
+
+<Goals title="So we set four goals ⭐" items={['Show speech as __text__ on the glasses', 'Use cheap, ==off-the-shelf parts==', 'Switch **Malay / English** from a phone', 'Keep a **history** of everything heard']} id="process" />
+
+<Block>
+  <Big size="mid">How it <Hl kind="script">fits together</Hl></Big>
+  <Sketch h={560} caption="Redrawn from our methodology slide and the code. Where each part sat inside the housing isn't documented, so treat the layout as a sketch." shapes={[
+    { t: 'circle', cx: 210, cy: 200, r: 70 },
+    { t: 'circle', cx: 390, cy: 200, r: 70 },
+    { t: 'line', from: [280, 190], to: [320, 190] },
+    { t: 'line', from: [140, 185], to: [60, 165] },
+    { t: 'rect', x: 70, y: 95, w: 130, h: 42, label: 'OLED 128x64', size: 17, accent: true },
+    { t: 'text', x: 300, y: 310, text: 'the glasses', anchor: 'middle', size: 26 },
+    { t: 'rect', x: 110, y: 385, w: 190, h: 100, label: 'Pi Zero', size: 30 },
+    { t: 'circle', cx: 50, cy: 435, r: 32, label: 'mic' },
+    { t: 'line', from: [82, 435], to: [110, 435] },
+    { t: 'line', from: [140, 385], to: [110, 140] },
+    { t: 'text', x: 60, y: 300, text: 'wire', size: 18, rot: -80 },
+    { t: 'circle', cx: 530, cy: 435, r: 62, label: 'Google', accent: true },
+    { t: 'text', x: 530, y: 530, text: 'speech recognition', anchor: 'middle', size: 22 },
+    { t: 'arrow', from: [305, 415], to: [462, 418], bend: -0.15 },
+    { t: 'text', x: 384, y: 395, text: 'audio', anchor: 'middle', size: 20 },
+    { t: 'arrow', from: [462, 458], to: [305, 462], bend: -0.15 },
+    { t: 'text', x: 384, y: 500, text: 'text', anchor: 'middle', size: 20 },
+    { t: 'arrow', from: [180, 380], to: [200, 280], bend: 0.2, accent: true },
+    { t: 'text', x: 215, y: 345, text: 'shown on the OLED', size: 18, accent: true },
+    { t: 'rect', x: 600, y: 120, w: 150, h: 64, label: 'Firestore', size: 26 },
+    { t: 'arrow', from: [300, 390], to: [610, 190], bend: 0.12 },
+    { t: 'text', x: 470, y: 250, text: 'every sentence + status', anchor: 'middle', size: 18, rot: -33 },
+    { t: 'rect', x: 820, y: 80, w: 140, h: 290 },
+    { t: 'lines', x: 840, y: 120, w: 100, n: 3, gap: 22 },
+    { t: 'rect', x: 840, y: 200, w: 100, h: 34, label: 'Malay', size: 18, accent: true },
+    { t: 'lines', x: 840, y: 270, w: 100, n: 3, gap: 22 },
+    { t: 'text', x: 890, y: 405, text: 'phone app', anchor: 'middle', size: 26 },
+    { t: 'arrow', from: [755, 140], to: [815, 130], bend: 0.2 },
+    { t: 'text', x: 785, y: 105, text: 'history', anchor: 'middle', size: 18 },
+    { t: 'arrow', from: [835, 225], to: [720, 192], bend: 0.3, accent: true },
+    { t: 'text', x: 740, y: 260, text: 'language', anchor: 'middle', size: 20, accent: true }
+  ]} />
+</Block>
+
+<Section label="The idea">
+  <p>The electronics are all off-the-shelf. A **USB microphone** picks up the voice. A **Raspberry Pi Zero** sends the audio to Google's speech recognition and gets text back. A **128 by 64 pixel OLED** on the glasses shows it.</p>
+  <p>The phone never talks to the Pi directly. <Hl>Both of them read and write the same Firestore database</Hl>, so we didn't need to write a server at all.</p>
+</Section>
+
+<Block>
+  <Pipeline steps={[{ title: 'Voice', note: 'someone talks to you', icon: '🗣️' }, { title: 'USB mic', note: 'adjusts to the room noise for 0.5 s first', icon: '🎙️' }, { title: 'Pi Zero', note: 'Python, SpeechRecognition library', icon: '🍓' }, { title: 'Google', note: 'speech to text in Malay or English', icon: '☁️', accent: true }, { title: 'OLED + Firestore', note: 'text on the glasses, a copy saved for the app', icon: '👓' }]} caption="One sentence, from someone's mouth to your glasses" />
+</Block>
+
+<Card intro="We explained it with two slides" pose="content_creating" variant="soft">
+  <Row title="How it works, and how you use it">
+    <p>The methodology slide is the pipeline above. The usage slide is what we wanted people to picture:</p>
+    <ul><li>someone speaks to the Aide Glass user,</li><li>the glasses transcribe and show the text,</li><li>the app changes the language and keeps the history.</li></ul>
+    <Media slot="media" src="/case-studies/aide-glass/usage.webp" frame="shot" caption="The usage slide. Note the mirrored 'olleH' on the lens." />
+  </Row>
+  <Row title="The methodology slide" reverse>
+    <p>The slide says "Google Cloud Speech API". The code actually calls the SpeechRecognition library's Google recognizer, so "Google speech recognition" is the honest name for it.</p>
+    <Media slot="media" src="/case-studies/aide-glass/methodology.webp" frame="shot" caption="Voices → microphone → Pi Zero ↔ Google → OLED → text" />
+  </Row>
+</Card>
+
+<Block>
+  <Demo title="Talk to the glasses" hint="It plays a few Malay and English lines on its own. Press the button to use your own voice (Chrome, Edge or Safari).">
+    <GlassCaptions client:visible />
+  </Demo>
+</Block>
+
+<Center eyebrow="Now time for the fun part" title="Building it!">
+  <ol><li>Get the Pi to understand speech at all.</li><li>Put the words on the tiny screen.</li><li>Wire up the phone app through Firestore.</li><li>Make the language switch and the status live.</li></ol>
+</Center>
+
+<EndCard intro="The git history tells the story day by day, so here it is: <span class='cs-mogra'>Building</span>!" pose="coding_at_computer" id="result">
+  <Iter label="Example code" sub="5 Nov 2019">
+    <p>The Pi repo starts with the SpeechRecognition library's own example: listen in the background and print "Google Speech Recognition thinks you said…". Step one was just getting a Pi to hear us.</p>
+  </Iter>
+  <Iter label="Calibrate, then save" sub="10 Nov">
+    <p>Before each sentence the script now listens to the room for half a second to calibrate for background noise. Every recognised sentence also gets saved to Firestore with its date. The same afternoon I started the phone app from the Expo template: splash screen, a transcription list and a language picker.</p>
+  </Iter>
+  <Iter label="An offline twin" sub="12 Nov">
+    <p>I added a second script, `non-firebase.py`, that skips the database and only draws on the OLED. It wraps the text every 20 characters so a sentence fits on the 128 by 64 screen, and it was set to Malay. With it, the glasses could caption on their own, without the app.</p>
+  </Iter>
+  <Iter label="The language switch" sub="14 Nov">
+    <p>Picking Malay or English in the app writes one Firestore document. The Pi keeps a live listener on that document and passes the new language (`ms-MY` or `en-US`) to the next recognition call. The app got its working transcription list and its first production builds that night.</p>
+  </Iter>
+  <Iter label="Status on the phone" sub="15 Nov">
+    <p>The Pi now posts what it's doing, and the app shows it on top of the list: "Listening…", "Processing…" or "Unrecognized, try again!". The glasses show "Say something!" while they wait.</p>
+  </Iter>
+  <Iter label="Bigger letters" sub="19–20 Nov">
+    <p>The last commits swap the default font for Minecraftia, a pixel font, at size 20. On a screen that small, readable beat pretty.</p>
+  </Iter>
+</EndCard>
+
+<Card intro="Here's the app, as it looked on our slides" pose="taking_photos" variant="cream">
+  <Annotated ratio={1.6} bg="#dceaf4" images={[{ src: '/case-studies/aide-glass/app-screens.webp', x: 20, y: 3, w: 60, h: 71.5 }]} notes={[{ x: 1, y: 4, w: 17, text: 'status mirrors the glasses:\nListening... / Processing...', color: 'yellow', rot: -2 }, { x: 1, y: 46, w: 17, text: 'real test phrases:\n"fish and chips",\n"Johnny Johnny"', color: 'pink', rot: 1 }, { x: 82, y: 26, w: 17, text: 'Malay or English:\none tap and the\nglasses switch', color: 'green', rot: 2 }, { x: 82, y: 64, w: 17, text: 'Expo + React Native,\nthree tabs from\nthe template', color: 'blue', rot: -1 }, { x: 24, y: 80, w: 24, text: 'each row = one sentence\nthe glasses heard', color: 'white', rot: 1 }]} arrows={[{ from: [18, 11], to: [28, 18], bend: 0.2 }, { from: [18, 54], to: [29, 59], bend: -0.2 }, { from: [82, 36], to: [76.5, 51], bend: -0.2 }, { from: [82, 70], to: [78, 64], bend: 0.2 }, { from: [38, 80], to: [35, 37], bend: 0.25 }]} caption="Left: the Transcriptions tab. Middle: the splash screen. Right: the Home tab with the language picker." />
+</Card>
+
+<Section label="The prototype">
+  <p>The finished prototype is a black box clipped to the arm of an ordinary pair of glasses, with a small clear window sticking out in front of the lens. One of us wore it for the team photo.</p>
+  <Media src="/case-studies/aide-glass/prototype.webp" frame="shot" caption="The prototype on a desk" maxWidth="720px" />
+  <p>I can't find a video of it running, which is a shame. The demo above is the closest thing: it shows the same idea, using your browser's speech recognition instead of the Pi.</p>
+</Section>
+
+<Section label="Results">
+  <p>At SEDEX 42 we demoed it to the judges. At the award ceremony the screen read <Hl>Chairman's Choice Award, ETP</Hl>, and the trophy says SEDEX 42 Chairman's Award.</p>
+  <p>It stayed a prototype. The app repo is private and the Pi code is [public on GitHub](https://github.com/mfrashad/simple-sr).</p>
+</Section>
+
+<Gallery title="SEDEX 42" main="/case-studies/aide-glass/team-poster.webp" mainAlt="The team of six with the Aide Glass poster and the trophy" rows={[{ desc: 'Demoing to a judge, the award ceremony, and the trophy', items: ['/case-studies/aide-glass/judging-sq.webp', '/case-studies/aide-glass/stage.webp', '/case-studies/aide-glass/trophy-sq.webp'], cols: 3 }, { desc: 'Pointing at it, as you do', items: ['/case-studies/aide-glass/team-pointing.webp'], cols: 1 }]} />
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[{ date: '5 Nov 2019', title: 'First Pi code', detail: 'SpeechRecognition example uploaded', big: true }, { date: '10 Nov', title: 'Noise calibration + Firestore', detail: '0.5 s ambient adjustment, every sentence saved' }, { date: '10 Nov', title: 'Phone app started', detail: 'Expo template, splash screen, transcription list, language picker', big: true }, { date: '12 Nov', title: 'Offline version', detail: 'OLED only, text wrapped at 20 characters' }, { date: '12 Nov', title: 'Dates in the app', detail: 'moment.js for "Transcribed 2 days ago"' }, { date: '14 Nov', title: 'Language switch', detail: 'The Pi listens to the setting the app writes', big: true }, { date: '14 Nov', title: 'Production builds', detail: 'Working transcription list' }, { date: '15 Nov', title: 'Live status', detail: 'Listening / Processing / Unrecognized on the phone' }, { date: '20 Nov', title: 'Bigger font', detail: 'Minecraftia pixel font at size 20' }, { date: 'Nov 2019', title: "SEDEX 42 Chairman's Award", detail: 'Engineering Team Project category', big: true }]} />
+
+<Learned image="/case-studies/aide-glass/judging.webp" imageCaption="Explaining it to a judge at SEDEX 42" happy="Overall, a fun ten days: a Pi, a tiny screen and a lot of people saying 'fish and chips' at it.">
+  <p>Looking back at the code, the best decision was the boring one. <Hl>Firestore did the job of a whole backend</Hl>: the Pi writes sentences and status, the app writes the language, and each one just listens for changes.</p>
+  <ul>
+    <li>Recognition ran in the cloud, so the glasses needed a connection to work. That's why the script has a "Connection error" message. Today I'd try speech models that run on the device.</li>
+    <li>Keeping an offline, screen-only version around was cheap insurance for a live demo.</li>
+    <li>A 128 by 64 screen fits very few words. Font size ended up being one of the last things we changed, and probably should have been one of the first.</li>
+  </ul>
+</Learned>

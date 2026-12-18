@@ -1,0 +1,14 @@
+---
+import { rich } from '../../lib/rich';
+interface Props { items: string[]; icon?: string }
+const { items, icon = '🏅' } = Astro.props;
+---
+<div class="cs-stats cs-fade" data-reveal>
+    {icon.startsWith('/') ? <img class="cs-medal" src={icon} alt="" aria-hidden="true" /> : <span class="cs-medal" style="font-size:36px;line-height:44px;text-align:center" aria-hidden="true">{icon}</span>}
+    {items.map((t, i) => (
+        <>
+            {i > 0 && <span class="cs-stat-sep" aria-hidden="true" />}
+            <span set:html={rich(t)} />
+        </>
+    ))}
+</div>

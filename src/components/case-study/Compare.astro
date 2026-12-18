@@ -1,0 +1,23 @@
+---
+// Before / after slider. Drag (or use arrow keys on the range input).
+interface Props { before: string; after: string; beforeLabel?: string; afterLabel?: string; alt?: string; start?: number; caption?: string }
+const { before, after, beforeLabel = 'Before', afterLabel = 'After', alt = '', start = 50, caption } = Astro.props;
+---
+<figure class="cs-fade" data-reveal>
+    <div class="cs-compare" style={`--pos:${start}%`} data-compare>
+        <img src={before} alt={`${beforeLabel}: ${alt}`} loading="lazy" />
+        <div class="cs-compare-after"><img src={after} alt={`${afterLabel}: ${alt}`} loading="lazy" /></div>
+        <div class="cs-compare-handle" aria-hidden="true"></div>
+        <span class="cs-compare-tag cs-compare-tag--before">{beforeLabel}</span>
+        <span class="cs-compare-tag cs-compare-tag--after">{afterLabel}</span>
+        <input type="range" min="0" max="100" value={start} aria-label={`Slide between ${beforeLabel} and ${afterLabel}`} />
+    </div>
+    {caption && <figcaption class="cs-caption" style="margin-top:12px">{caption}</figcaption>}
+</figure>
+<script>
+    document.querySelectorAll<HTMLElement>('[data-compare]').forEach((el) => {
+        const input = el.querySelector('input')!;
+        const set = () => el.style.setProperty('--pos', input.value + '%');
+        input.addEventListener('input', set);
+    });
+</script>

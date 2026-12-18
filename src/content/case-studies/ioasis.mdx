@@ -1,0 +1,184 @@
+---
+name: iOASIS
+title: Fourteen library services, one menu
+tagline: The Android app for UTP's library, the Information Resource Centre. A native home screen and drawer that open the library's existing web services in one place, with live opening hours and a QR scanner.
+year: '2019'
+order: 31
+status: Shipped on Google Play · now retired
+category: mobile
+role: Developer
+team: Solo, for UTP's Information Resource Centre
+duration: Aug–Oct 2019
+labels: ['Android', 'Google Play', 'University library', 'Open source']
+stack: ['React Native', 'Expo', 'React Navigation', 'WebView', 'LibCal API']
+icon: /case-studies/ioasis/icon.webp
+thumb: /case-studies/ioasis/thumb.webp
+links:
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/ioasis-app' }
+  - { label: 'Archived Play Store listing', href: 'https://web.archive.org/web/20201211024521/https://play.google.com/store/apps/details?id=com.utp.ioasis' }
+theme: { accent: '#004b85', accentDark: '#002f55', soft: '#dbe7f3', cream: '#fdf3dc', nav: '#004b85' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: demo, label: Try it }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'iOASIS (**IRC Online Apps and Information Service**) is the Android app I built for UTP''s library, the Information Resource Centre.'
+  - 'It puts ==fourteen library services in one menu==: catalogue search, your library account, room booking, a chat with a librarian and more, plus today''s opening hours on the home screen.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: phone, src: /case-studies/ioasis/splash.webp }, { type: laptop, src: /case-studies/ioasis/slide.webp }, { type: phone, src: /case-studies/ioasis/home-crop.webp }, { type: phone, src: /case-studies/ioasis/splash.webp }]
+    - [{ type: tablet, src: /case-studies/ioasis/slide.webp }, { type: phone, src: /case-studies/ioasis/home-crop.webp }, { type: laptop, src: /case-studies/ioasis/slide.webp }, { type: phone, src: /case-studies/ioasis/splash.webp }, { type: phone, src: /case-studies/ioasis/home-crop.webp }]
+---
+
+import IoasisDrawer from '../../components/case-study/demos/IoasisDrawer';
+
+<Stats items={['**v2.0.1** on Google Play, Oct 2019', '**100+ installs**, per the archived Play Store listing', '**4.9 stars**, per the same listing', '**14 services** in one app']} icon="📚" />
+
+<Section label="Backstory" id="problem">
+  <p>The library at UTP, the Information Resource Centre (IRC), already had a lot online. A catalogue, a library account, research databases, room booking, librarian appointments, live chat, FAQs.</p>
+  <p>The catch: each one lived on its own website. Counting only the pages the app ended up linking, that's <Hl>six different sites</Hl> to know about and bookmark.</p>
+  <p>The goal, as the README puts it:</p>
+  <Quote pose="reading_a_book">"To improve the accessibility of the information regarding library operation and services in a centralized manner."</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="what the app had to do">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>One place on your phone for everything the library does online.</Bubble>
+  <Checklist intro="So iOASIS had to" items={[
+    'Put **every library service** behind one menu',
+    'Show **today\'s opening hours** without opening a website',
+    { text: 'Reuse what the library', branches: ['already runs', 'already maintains'] },
+    'Ship on **Google Play** for students and staff'
+  ]} />
+</Block>
+
+<Goals title="The plan ⭐" items={[
+  'A __native__ home screen and drawer',
+  'Every service opens ==inside the app==',
+  'Live **opening hours** from the library\'s own feed',
+  'A **QR scanner** one tap away'
+]} id="process" />
+
+<Section label="Wrap, don't rebuild">
+  <p>Rebuilding a library catalogue or a booking system was never on the table. Those already worked, and the library already ran them.</p>
+  <p>So the app is a thin native shell. The home screen and the drawer are React Native. Each drawer item opens one of the library's existing pages in a <Hl>WebView</Hl>, under the app's own blue header. The whole list of services is a single file of titles and links.</p>
+</Section>
+
+<Block>
+  <Big size="mid">The home screen and the <Hl kind="script">drawer</Hl></Big>
+  <Sketch caption="Redrawn from the code: the home screen on the left, the drawer on the right, in the order the app showed them." w={1000} h={640} shapes={[
+    { t: 'rect', x: 80, y: 30, w: 300, h: 580 },
+    { t: 'rect', x: 80, y: 30, w: 300, h: 60, accent: true },
+    { t: 'lines', x: 96, y: 48, w: 30, n: 3, gap: 10 },
+    { t: 'text', x: 230, y: 68, text: 'Home', size: 22, anchor: 'middle' },
+    { t: 'img', x: 100, y: 110, w: 260, h: 120 },
+    { t: 'rect', x: 100, y: 250, w: 260, h: 38, label: "Today's Opening Hour", accent: true, size: 17 },
+    { t: 'lines', x: 112, y: 312, w: 220, n: 2, gap: 22 },
+    { t: 'img', x: 80, y: 390, w: 300, h: 90 },
+    { t: 'rect', x: 80, y: 480, w: 300, h: 130, label: 'IRC · UTP · socials', size: 17 },
+    { t: 'circle', cx: 330, cy: 555, r: 26, label: 'QR', accent: true },
+    { t: 'arrow', from: [425, 170], to: [368, 170] },
+    { t: 'text', x: 500, y: 165, text: 'a web page too', size: 18, anchor: 'middle' },
+    { t: 'arrow', from: [425, 268], to: [368, 268], accent: true },
+    { t: 'text', x: 500, y: 263, text: 'live from LibCal', size: 18, anchor: 'middle', accent: true },
+    { t: 'arrow', from: [425, 555], to: [362, 555] },
+    { t: 'text', x: 500, y: 550, text: 'QR scanner', size: 18, anchor: 'middle' },
+    { t: 'arrow', from: [390, 60], to: [612, 60], bend: -0.15, accent: true },
+    { t: 'text', x: 500, y: 40, text: 'tap ☰', size: 18, anchor: 'middle', accent: true },
+    { t: 'rect', x: 620, y: 30, w: 300, h: 580 },
+    { t: 'rect', x: 620, y: 30, w: 230, h: 580 },
+    { t: 'rect', x: 850, y: 30, w: 70, h: 580, hatch: true },
+    { t: 'text', x: 638, y: 74, text: 'Home', size: 16, accent: true },
+    { t: 'text', x: 638, y: 112, text: 'iScan Search Engine', size: 16 },
+    { t: 'text', x: 638, y: 150, text: 'My Library Account', size: 16 },
+    { t: 'text', x: 638, y: 188, text: 'A-Z Database List', size: 16 },
+    { t: 'text', x: 638, y: 226, text: 'Remote Access', size: 16 },
+    { t: 'text', x: 638, y: 264, text: 'Room Booking', size: 16 },
+    { t: 'text', x: 638, y: 302, text: 'Interlibrary Loan (ILL)', size: 16 },
+    { t: 'text', x: 638, y: 340, text: 'Appointment w/ Librarian', size: 16 },
+    { t: 'text', x: 638, y: 378, text: 'Calendar & Event', size: 16 },
+    { t: 'text', x: 638, y: 416, text: 'Live Chat', size: 16 },
+    { t: 'text', x: 638, y: 454, text: 'Enquiry', size: 16 },
+    { t: 'text', x: 638, y: 492, text: 'Feedback', size: 16 },
+    { t: 'text', x: 638, y: 530, text: 'FAQ', size: 16 },
+    { t: 'text', x: 638, y: 580, text: 'IRC AR', size: 16 },
+    { t: 'line', from: [630, 553], to: [840, 553] },
+    { t: 'text', x: 960, y: 300, text: 'each one', size: 15, anchor: 'middle' },
+    { t: 'text', x: 960, y: 322, text: '= a WebView', size: 15, anchor: 'middle' },
+    { t: 'text', x: 960, y: 592, text: '→ browser', size: 15, anchor: 'middle' }
+  ]} />
+</Block>
+
+<Block id="demo">
+  <Big size="mid">Try the <Hl kind="mogra">app</Hl></Big>
+  <p>A click-through rebuilt from the code. Open the drawer, pick a service and see which library site it opened. The floating button on the home screen goes to the QR scanner.</p>
+  <Demo title="iOASIS, rebuilt" hint="A recreation from the repo, not the real app. The real WebViews loaded live library pages, so here each one just names the site it opened."><IoasisDrawer client:visible /></Demo>
+</Block>
+
+<Card intro="The one screenshot I still have" pose="content_creating" variant="soft">
+  <Row title="The Play Store slide" stack>
+    <p>The only image of the real app I still have is a promo slide from my old portfolio. Luckily it shows the home screen, and it lists all fourteen features.</p>
+    <Annotated slot="media" ratio={1.5} bg="#ffffff" images={[
+      { src: '/case-studies/ioasis/slide.webp', x: 3, y: 4, w: 60, h: 69.2 }
+    ]} notes={[
+      { x: 67, y: 6, w: 30, text: 'the banner is a\nweb page too', color: 'yellow', rot: 2 },
+      { x: 67, y: 30, w: 30, text: 'hours come live\nfrom LibCal', color: 'green', rot: -1.5 },
+      { x: 67, y: 52, w: 30, text: 'floating button\n= QR scanner', color: 'pink', rot: 1 },
+      { x: 3, y: 79, w: 42, text: 'the fourteen features, from catalogue\nsearch to the IRC AR scanner', color: 'blue', rot: -1 }
+    ]} arrows={[
+      { from: [67, 12], to: [20, 30], bend: 0.15 },
+      { from: [67, 35], to: [21, 41], bend: -0.1 },
+      { from: [67, 57], to: [24, 56.5], bend: 0.15 },
+      { from: [38, 80], to: [42, 52], bend: -0.2 }
+    ]} caption="The iOASIS promo slide from my old portfolio, with the home screen as it looked in the app." />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">All <Hl kind="script">fourteen</Hl>, and where they went</Big>
+  <Features items={[
+    { icon: '🔎', title: 'iScan Search Engine', text: 'The library catalogue search.' },
+    { icon: '👤', title: 'My Library Account', text: 'Log in to the library system for your loans.' },
+    { icon: '🗂️', title: 'A-Z Database List', text: 'Every research database, on LibGuides.' },
+    { icon: '🏠', title: 'Remote Access', text: 'How to reach the databases from off campus.' },
+    { icon: '🚪', title: 'Room Booking (iBEST)', text: 'Book a discussion room.' },
+    { icon: '🔁', title: 'Interlibrary Loan', text: 'Borrow from other libraries.' },
+    { icon: '🧑‍🏫', title: 'Appointment with Librarian', text: 'Book a slot, also on iBEST.' },
+    { icon: '📅', title: 'Calendar & Event', text: 'What\'s on at the library.' },
+    { icon: '💬', title: 'Live Chat', text: 'Chat with the library from your phone.' },
+    { icon: '✉️', title: 'Enquiry', text: 'Ask a question on LibAnswers.' },
+    { icon: '📝', title: 'Feedback', text: 'A survey for iOASIS itself.' },
+    { icon: '❓', title: 'FAQ', text: 'The library\'s answers to common questions.' },
+    { icon: '📷', title: 'QR Code Scanner', text: 'The floating button on the home screen. The only feature with its own native screen.' },
+    { icon: '🕶️', title: 'IRC AR Scanner', text: 'Last in the drawer. Opens the library\'s AR page in the phone\'s browser.' }
+  ]} />
+</Block>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: '5 Aug 2019', title: 'The whole shell in a day', detail: 'First commit, splash screen, menu bar, home screen, the WebView screens and a first build, all on the same day.', big: true },
+  { date: '5–8 Sep', title: 'Opening hours, IRC AR, scrolling', detail: 'Fixed the opening hours, added the IRC AR button to the drawer and fixed scrolling inside the WebViews.' },
+  { date: '1–2 Oct', title: 'Wording and menu order', detail: 'Consistent drawer text, the menu in the right order, the social links fixed and a "Loading..." while the hours arrive.' },
+  { date: '6 Oct', title: 'QR scanner and the floating button', detail: 'A barcode scanner for QR codes, opened from a floating button on the home screen. IRC AR moved to the bottom of the drawer.', big: true },
+  { date: '24 Oct', title: 'Release 2.0.1', detail: 'A new live chat link, a README on building the app bundle and bumping the version, then the release.', big: true },
+  { date: '25 Oct', title: 'Version code bump', detail: 'The last commit.' }
+]} />
+
+<Section label="Result" id="result">
+  <p>iOASIS went out on Google Play as <Hl>version 2.0.1</Hl>, updated on 24 October 2019.</p>
+  <p>Per the archived Play Store listing, saved by the Wayback Machine in December 2020, it had <Hl>100+ installs and a 4.9 rating</Hl>. That snapshot is the only record of usage I have.</p>
+  <p>The listing is gone from Google Play now. The code is still public on <a href="https://github.com/mfrashad/ioasis-app" target="_blank" rel="noopener">GitHub</a>.</p>
+</Section>
+
+<Learned title="What it taught me" image="/case-studies/ioasis/footer.webp" imageCaption="The footer image from the app's home screen.">
+  <p>The useful part of this app was <Hl>a menu and a header</Hl>. Everything behind them already existed. Wrapping the library's sites in WebViews meant one person could ship it, and the library could keep changing its pages without a new app release.</p>
+  <ul>
+    <li>The first day built the whole shell. The next two and a half months were small things: wording, menu order, scrolling, a loading message.</li>
+    <li>One native touch went a long way. Today's opening hours on the home screen came from a single call to the library's LibCal feed.</li>
+    <li>Save screenshots. One promo slide is all that's left of how the app looked.</li>
+  </ul>
+</Learned>

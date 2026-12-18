@@ -1,0 +1,24 @@
+---
+// Feature cards. icon = emoji or image path; media = optional image/video under the text.
+import { rich } from '../../lib/rich';
+interface F { icon?: string; title: string; text: string; wide?: boolean; full?: boolean; media?: string }
+interface Props { items: F[] }
+const { items } = Astro.props;
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+---
+<div class="cs-features">
+    {items.map((f, i) => (
+        <article class:list={['cs-feature cs-fade', f.wide && 'cs-feature--wide', f.full && 'cs-feature--full']} data-reveal style={`transition-delay:${(i % 3) * 0.08}s`}>
+            <div class="cs-feature-head">
+                {f.icon && (f.icon.startsWith('/') ? <img class="cs-feature-icon" src={f.icon} alt="" /> : <span class="cs-feature-icon" aria-hidden="true">{f.icon}</span>)}
+                <h3>{f.title}</h3>
+            </div>
+            <p set:html={rich(f.text)} />
+            {f.media && (
+                <div class="cs-feature-media">
+                    {isVideo(f.media) ? <video src={f.media} muted loop playsinline preload="metadata" data-autoplay></video> : <img src={f.media} alt="" loading="lazy" />}
+                </div>
+            )}
+        </article>
+    ))}
+</div>

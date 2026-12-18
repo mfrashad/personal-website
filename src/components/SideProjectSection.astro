@@ -1,41 +1,153 @@
 ---
-import { projects } from 'src/content/projects';
+import { getCollection } from 'astro:content';
+import { projects as legacyProjects } from 'src/content/projects';
 import ProjectItem from './ProjectItem.astro';
 import SectionContent from './SectionContent.astro';
-import NewSliderItem from './newSlider/NewSliderItem.astro';
+import Grid from './Grid.astro';
+import GridBox from './GridBox.astro';
 import NewSlider from './newSlider/NewSlider.astro';
 import SpriteCharacter from './animations/SpriteCharacter';
 import { SPRITES } from '../data/sprites';
+
+// Case studies first (they link to /projects/<slug>), then any older entry without one yet.
+const allStudies = (await getCollection('case-studies')).filter((e) => !e.data.draft).sort((a, b) => a.data.order - b.data.order);
+// Some case studies stay off the homepage slider (homepage: false) but still hide their legacy card.
+const studies = allStudies.filter((e) => e.data.homepage);
+// Older titles that differ from their case-study slug.
+const legacyAlias: Record<string, string> = {
+    'robocon robot': 'robocon',
+    'hazwan & alia dental': 'hazwan-dental',
+    'twitchtv tracker': 'twitchtv',
+    'istaid center': 'istaid',
+};
+const slugOf = (t: string) => legacyAlias[t.toLowerCase()] ?? t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const covered = new Set([...allStudies.map((e) => e.data.name.toLowerCase()), ...allStudies.map((e) => e.slug)]);
+const isCovered = (title: string) => covered.has(title.toLowerCase()) || covered.has(slugOf(title));
+const projects = [
+    ...studies.map((e) => ({
+        bgColor: '#000',
+        href: `/projects/${e.slug}`,
+        title: e.data.name,
+        description: e.data.tagline,
+        labels: e.data.labels,
+        year: e.data.year,
+        logo: e.data.thumb,
+        logoWidth: '5rem',
+        customOpenString: undefined,
+        comingSoon: false,
+        category: e.data.category as string,
+    })),
+    ...legacyProjects.filter((p) => !isCovered(p.title)).map((p) => ({ ...p, category: 'other' })),
+];
+// Filter pills, in the same order as /projects. Only categories with a project show.
+const categoryLabels: Record<string, string> = {
+    startup: 'Startup',
+    impact: 'Tech for good',
+    ml: 'Machine learning',
+    hardware: 'Hardware',
+    web: 'Web',
+    mobile: 'Mobile',
+    games: 'Games',
+    other: 'Other',
+};
+const categories = Object.keys(categoryLabels).filter((c) => projects.some((p) => p.category === c));
 ---
 
-<div>
+<div id="projects" class="scroll-mt-28">
     <SectionContent title="Projects">
         <SpriteCharacter config={SPRITES.coding_at_computer} scale={0.35} slot="icon" client:visible />
-        A collection of things I've built, from side projects to full products.
+        A collection of things I've built, from side projects to full products. Each one has a case study: <a href="/projects" class="underline underline-offset-2 hover:opacity-70">see them all</a>.
     </SectionContent>
+    <Grid classes="mb-1">
+        <GridBox desktopFull>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" data-project-filters>
+                <button type="button" data-cat="all" aria-pressed="true" class="project-pill">All</button>
+                {categories.map((c) => (
+                    <button type="button" data-cat={c} aria-pressed="false" class="project-pill">{categoryLabels[c]}</button>
+                ))}
+            </div>
+        </GridBox>
+    </Grid>
     <NewSlider>
-        {
-            projects.map((project, index) => (
-                <NewSliderItem
-                    classes="py-3"
-                    largeFraction={3}
-                    mediumFraction={2.5}
-                    smallFraction={1.25}
-                >
-                    <ProjectItem
-                        bgColor={project.bgColor}
-                        href={project.href}
-                        title={project.title}
-                        description={project.description}
-                        labels={project.labels}
-                        year={project.year}
-                        logo={project.logo}
-                        logoWidth={project.logoWidth}
-                        customOpenString={project.customOpenString}
-                        comingSoon={project.comingSoon}
-                    />
-                </NewSliderItem>
-            ))
-        }
+        <li class="flex-none w-full">
+            <ul class="project-grid" data-project-grid>
+                {
+                    projects.map((project) => (
+                        <li class="project-cell" data-cat={project.category}>
+                            <ProjectItem
+                                bgColor={project.bgColor}
+                                href={project.href}
+                                title={project.title}
+                                description={project.description}
+                                labels={project.labels}
+                                year={project.year}
+                                logo={project.logo}
+                                logoWidth={project.logoWidth}
+                                customOpenString={project.customOpenString}
+                                comingSoon={project.comingSoon}
+                            />
+                        </li>
+                    ))
+                }
+            </ul>
+        </li>
     </NewSlider>
 </div>
+
+<style>
+    /* Two rows that scroll sideways together; cards fill column by column. */
+    .project-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(2, auto);
+        grid-auto-columns: min(78vw, 320px);
+        gap: 1rem;
+        /* Wider than its slot on purpose: a percentage-width slot keeps the slider's content
+           column from stretching, and the grid scrolls out to the right with an end gutter. */
+        width: max-content;
+        padding: 0.75rem 1rem 0.75rem 0;
+    }
+    @media (min-width: 1024px) {
+        .project-grid { padding-right: max(2rem, calc((100vw - 1024px) / 2)); }
+    }
+    @media (min-width: 640px) {
+        .project-grid { grid-auto-columns: min(38vw, 320px); gap: 1.5rem; }
+    }
+    @media (min-width: 1024px) {
+        .project-grid { grid-auto-columns: 320px; gap: 2rem; }
+    }
+    .project-cell { scroll-snap-align: none; }
+    .project-cell[hidden] { display: none; }
+    /* Same pill style as the Content Creation tabs */
+    .project-pill {
+        padding: 0.375rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: rgb(245 245 245);
+        color: rgb(82 82 82);
+    }
+    .project-pill:hover { background: rgb(229 229 229); }
+    .project-pill[aria-pressed='true'] { background: rgb(23 23 23); color: #fff; }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLElement>('[data-project-filters]').forEach((bar) => {
+        const section = bar.closest('#projects');
+        const cells = section?.querySelectorAll<HTMLElement>('[data-project-grid] > [data-cat]') ?? [];
+        const scroller = section?.querySelector<HTMLElement>('.slider-container');
+        bar.addEventListener('click', (ev) => {
+            const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('button[data-cat]');
+            if (!btn) return;
+            const cat = btn.dataset.cat;
+            bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            cells.forEach((c) => (c.hidden = cat !== 'all' && c.dataset.cat !== cat));
+            if (scroller) {
+                scroller.scrollTo({ left: 0 });
+                scroller.dispatchEvent(new Event('scroll')); // refresh the prev/next buttons
+            }
+        });
+    });
+</script>

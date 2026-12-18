@@ -1,0 +1,203 @@
+---
+name: OpenNGO
+title: An open directory of Malaysian NGOs that AI assistants can search too
+tagline: A free directory of 190 Malaysian NGOs and 730 volunteer roles, with a public REST API and an MCP endpoint. Data from wikiimpact.com.
+year: '2026'
+order: 7
+status: Live
+category: impact
+role: Solo build (scraper, API, web)
+team: Solo, as a Build for Public project
+duration: 1 day to launch, polish over 5 weeks
+labels: ['Open data', 'Public API', 'MCP', 'Build for Public', 'Open source']
+stack: ['Next.js 15', 'Tailwind 4', 'Python + httpx', 'SQLite', 'MCP (JSON-RPC over HTTP)', 'OpenAPI', 'Vercel']
+icon: /case-studies/openngo/icon.svg
+thumb: /case-studies/openngo/thumb.webp
+links:
+  - { label: 'Visit openngo.my', href: 'https://www.openngo.my' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/OpenNGO' }
+  - { label: 'OpenAPI spec', href: 'https://www.openngo.my/api/openapi.json' }
+theme: { accent: '#b8553a', accentDark: '#7a3320', soft: '#f3e2d6', cream: '#faf4ed', nav: '#c96442' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Plan }
+  - { id: result, label: Building }
+  - { id: api, label: The API }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'OpenNGO is an **open directory of 190 Malaysian NGOs and 730 volunteer roles**. You can search it on the site, or build on it through a free REST API with no key.'
+  - 'It also speaks ==MCP==, so an AI assistant like Claude can search it directly. The listings come from [wikiimpact.com](https://www.wikiimpact.com), credited on every page and in every record.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/openngo/home.webp }, { type: phone, src: /case-studies/openngo/home-m.webp }, { type: laptop, src: /case-studies/openngo/api-panel.webp }, { type: phone, src: /case-studies/openngo/ngo-m.webp }]
+    - [{ type: laptop, src: /case-studies/openngo/mcp-panel.webp }, { type: phone, src: /case-studies/openngo/cards-m.webp }, { type: laptop, src: /case-studies/openngo/ngo.webp }, { type: laptop, src: /case-studies/openngo/roles.webp }]
+    - [{ type: phone, src: /case-studies/openngo/home-m.webp }, { type: laptop, src: /case-studies/openngo/api-response.webp }, { type: tablet, src: /case-studies/openngo/submit.webp }, { type: phone, src: /case-studies/openngo/cards-m.webp }]
+---
+
+import NgoApiPlayground from '../../components/case-study/demos/NgoApiPlayground';
+export const PRE = { background: '#2a1a14', color: '#f4e9df', padding: '14px 16px', borderRadius: 10, fontSize: 13, lineHeight: 1.55, overflowX: 'auto', maxWidth: '100%', whiteSpace: 'pre' };
+
+<Stats items={['**190 NGOs** and **730** volunteer roles', '**67 causes** across 13 locations', '**11 minutes** from FastAPI to no backend', '**0 API keys** needed']} icon="🔺" />
+
+<Section label="The problem" id="problem">
+  <p>If you want to volunteer in Malaysia, or build something for NGOs, the first question is simple: who's out there, and what do they need?</p>
+  <p>[Wiki Impact](https://www.wikiimpact.com) had already done a lot of that work. It lists Malaysian organisations, the causes they work on and the roles they're hiring or looking for volunteers for. <Hl>It's built for people to browse, one page at a time.</Hl></p>
+  <Quote pose="reading_a_book">The idea: the same listings, as open data you can search, filter and build on.</Quote>
+</Section>
+
+<Goals title="The goals ⭐" items={['A __searchable__ directory of NGOs and roles', 'A ==free API==, no sign-up, no key', 'Let AI assistants search it through **MCP**', 'Credit **wikiimpact.com** everywhere the data shows up']} id="process" />
+
+<Block>
+  <Big eyebrow="step one">Getting the <Hl kind="mogra">data</Hl></Big>
+  <Bubble>I wrote a small Python scraper. It reads Wiki Impact's sitemap, finds every listing page, and parses each one into a clean record.</Bubble>
+  <Checklist intro="I tried to keep it polite and honest" items={['At most **8 requests** at a time, retrying only on server errors and timeouts', 'A user agent that says it is a **public data mirror** and links the GitHub repo', 'Every record keeps a **link back** to its Wiki Impact page', { text: 'The parser is tested against', branches: ['6 saved listing pages', '52 tests'] }]} />
+</Block>
+
+<Pipeline steps={[{ title: 'wikiimpact.com', note: 'sitemap → listing pages', icon: '🌐' }, { title: 'Python scraper', note: 'httpx, 8 at a time', icon: '🐍' }, { title: 'SQLite', note: 'then export to JSON', icon: '🗃️' }, { title: 'Next.js on Vercel', note: 'site + /api/v1 + /api/mcp', icon: '⚙️', accent: true }, { title: 'You, or your AI', note: 'browser, curl, Claude', icon: '🤖' }]} caption="Redrawn from the README: how a listing gets from Wiki Impact to the API" />
+
+<Center eyebrow="Now the fun part" title="Building it!">
+  <ol><li>Most of it happened on one Saturday, 16 May 2026: 12 commits between 12:25 and 21:00.</li><li>Then a round of open-source prep on 1 June.</li></ol>
+</Center>
+
+<EndCard intro="The first day had the biggest <span class='cs-mogra'>Building</span> decision" pose="coding_at_computer" id="result">
+  <Iter label="FastAPI + SQLite" sub="16 May, 12:25">
+    <p>The first commit was the whole stack: the scraper with its tests, a FastAPI server over SQLite, a small Python MCP server, a Dockerfile and a Fly.io config. The Next.js frontend already had the cream and terracotta look and an English / Malay toggle.</p>
+  </Iter>
+  <Iter label="No backend at all" sub="16 May, 12:36">
+    <p>Eleven minutes later I deleted the server from the picture. 190 NGOs and 730 roles is small enough to ship as JSON inside the website. So the API became Next.js route handlers that read those bundled files, and the pages read them directly with no HTTP round trip.</p>
+    <p>No server to keep alive, and the scraper only runs when the data needs a refresh.</p>
+    <Sketch caption="Redrawn from the two commits: before and after the pivot" w={1000} h={625} shapes={[
+      { t: 'text', x: 250, y: 50, text: '12:25', size: 30, anchor: 'middle' },
+      { t: 'rect', x: 150, y: 80, w: 200, h: 56, label: 'Browser' },
+      { t: 'arrow', from: [250, 138], to: [250, 168] },
+      { t: 'rect', x: 150, y: 170, w: 200, h: 56, label: 'Next.js pages' },
+      { t: 'arrow', from: [250, 228], to: [250, 258] },
+      { t: 'text', x: 262, y: 250, text: 'HTTP', size: 15 },
+      { t: 'rect', x: 150, y: 260, w: 200, h: 56, label: 'FastAPI server' },
+      { t: 'arrow', from: [250, 318], to: [250, 368] },
+      { t: 'text', x: 262, y: 350, text: 'Fly.io', size: 15 },
+      { t: 'rect', x: 150, y: 370, w: 200, h: 56, label: 'SQLite' },
+      { t: 'rect', x: 150, y: 480, w: 200, h: 56, label: 'Python scraper', hatch: true },
+      { t: 'arrow', from: [250, 478], to: [250, 428] },
+      { t: 'text', x: 250, y: 580, text: 'a server to keep running', size: 18, anchor: 'middle' },
+      { t: 'arrow', from: [430, 300], to: [570, 300], accent: true },
+      { t: 'text', x: 500, y: 280, text: '11 min later', size: 18, anchor: 'middle', accent: true },
+      { t: 'text', x: 750, y: 50, text: '12:36', size: 30, anchor: 'middle', accent: true },
+      { t: 'rect', x: 650, y: 80, w: 200, h: 56, label: 'Browser' },
+      { t: 'arrow', from: [750, 138], to: [750, 168] },
+      { t: 'rect', x: 600, y: 170, w: 300, h: 130 },
+      { t: 'text', x: 750, y: 205, text: 'Next.js on Vercel', size: 20, anchor: 'middle' },
+      { t: 'rect', x: 612, y: 225, w: 86, h: 50, label: 'pages', size: 15 },
+      { t: 'rect', x: 707, y: 225, w: 86, h: 50, label: '/api/v1', size: 15 },
+      { t: 'rect', x: 802, y: 225, w: 86, h: 50, label: '/api/mcp', size: 15, accent: true },
+      { t: 'arrow', from: [750, 302], to: [750, 368] },
+      { t: 'rect', x: 650, y: 370, w: 200, h: 56, label: 'JSON files', accent: true },
+      { t: 'rect', x: 650, y: 480, w: 200, h: 56, label: 'Python scraper', hatch: true },
+      { t: 'arrow', from: [750, 478], to: [750, 428] },
+      { t: 'text', x: 750, y: 580, text: 'only runs to refresh the data', size: 18, anchor: 'middle', accent: true }
+    ]} />
+  </Iter>
+  <Iter label="An API panel on the home page" sub="16 May, 12:56 to 15:12">
+    <p>I didn't want the API hidden on a docs page. So it sits right above the listings in a collapsible "REST API & MCP Server" box. Today it has a working tester, ready-made cURL, Python and Node.js snippets, and a "Copy docs" button that gives an AI agent the whole API reference.</p>
+    <p>The MCP server moved into the website too, at <code>/api/mcp</code>. It speaks JSON-RPC over plain HTTP, so connecting it is one line and there's nothing to install.</p>
+    <Media src="/case-studies/openngo/api-panel.webp" frame="shot" caption="The API panel, opened from the home page" />
+  </Iter>
+  <Iter label="API v1" sub="16 May, 20:59">
+    <p>The last commit of the day cleaned up the responses. Every list now comes back in the same envelope, with the total so you can page through it, and there's an OpenAPI spec for tools that read one.</p>
+    <pre style={PRE}><code>{`{
+  "data": [
+    { "slug": "kechara-soup-kitchen",
+      "name": "Kechara Soup Kitchen", ... },
+    ...
+  ],
+  "meta": { "total": 190, "limit": 24, "offset": 0 }
+}`}</code></pre>
+  </Iter>
+  <Iter label="Open-sourcing it" sub="1 Jun 2026">
+    <p>Two weeks later I got it ready for other people: an MIT licence for the code (the data stays CC BY-NC 4.0), a contributor guide, a "Submit an NGO" form, a Star on GitHub button, and the Build for Public and wikiimpact.com credits right under the headline. I also swapped my personal email in the scraper's user agent for the repo URL.</p>
+    <Shots items={[{ src: '/case-studies/openngo/home.webp' }, { src: '/case-studies/openngo/submit.webp' }]} caption="The home page with its credits line, and the submit form" fit />
+  </Iter>
+</EndCard>
+
+<Block id="api">
+  <Big size="mid">Try the <Hl kind="script">real API</Hl></Big>
+  <p>This box calls openngo.my from your browser, live. Change the keyword or the location and hit Send.</p>
+  <Demo title="GET /api/v1" hint="Try “refugee”, “education” or “food”, or switch to volunteer roles. No key, no sign-up.">
+    <NgoApiPlayground client:visible />
+  </Demo>
+</Block>
+
+<Section label="For AI assistants">
+  <p>The same data is an MCP server with three tools: <code>search_ngos</code>, <code>get_ngo</code> and <code>list_taxonomy</code>. In Claude Code it's one command:</p>
+  <pre style={PRE}><code>claude mcp add ngo-directory --transport http https://www.openngo.my/api/mcp</code></pre>
+  <p>Then you can ask in plain words, like "find refugee NGOs", and the assistant calls the tool. Under the hood that's a single request:</p>
+  <pre style={PRE}><code>{`POST /api/mcp
+{ "method": "tools/call",
+  "params": {
+    "name": "search_ngos",
+    "arguments": { "q": "refugee", "kind": "company" }
+  } }
+
+→ Women For Refugees, Yellow House KL,
+  Refuge For The Refugees, ...`}</code></pre>
+</Section>
+
+<Block>
+  <Big size="mid">The panel, <Hl kind="underline">up close</Hl></Big>
+  <Annotated ratio={1.6} bg="#f5e6da" images={[
+    { src: '/case-studies/openngo/api-response.webp', x: 3, y: 9, w: 46, h: 46 },
+    { src: '/case-studies/openngo/mcp-panel.webp', x: 51, y: 40, w: 46, h: 46 }
+  ]} notes={[
+    { x: 54, y: 5, w: 19, text: 'status, then\nthe raw JSON', color: 'yellow', rot: -2 },
+    { x: 76, y: 9, w: 20, text: 'one line to add it\nto Claude Code', color: 'green', rot: 1.5 },
+    { x: 4, y: 61, w: 19, text: 'cURL, Python,\nNode.js snippets', color: 'blue', rot: 1.5 },
+    { x: 27, y: 60, w: 21, text: 'licence: CC BY-NC,\ncredit wikiimpact', color: 'pink', rot: -1.5 },
+    { x: 27, y: 79, w: 21, text: '3 tools for\nAI assistants', color: 'white', rot: 2 }
+  ]} arrows={[
+    { from: [54, 9], to: [24, 28], bend: 0.15 },
+    { from: [85, 18], to: [80, 57.5], bend: -0.2 },
+    { from: [14, 61], to: [21, 39.5], bend: 0 },
+    { from: [33, 60], to: [21, 47.5], bend: -0.2 },
+    { from: [48, 83], to: [63.5, 65], bend: 0.2 }
+  ]} titles={[{ x: 3, y: 1.5, text: 'REST API & MCP' }]} caption="The tester after a request (left) and the MCP tab (right), captured December 2026" />
+</Block>
+
+<Gallery title="Around the site" main="/case-studies/openngo/og.webp" mainAlt="The OpenNGO home page as shown in the README" rows={[
+  { desc: 'Desktop', kind: 'marquee', items: ['/case-studies/openngo/home.webp', '/case-studies/openngo/roles.webp', '/case-studies/openngo/ngo.webp', '/case-studies/openngo/api-panel.webp', '/case-studies/openngo/mcp-panel.webp', '/case-studies/openngo/submit.webp'], height: 260 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/openngo/home-m.webp', '/case-studies/openngo/cards-m.webp', '/case-studies/openngo/ngo-m.webp'], height: 380 }
+]} />
+
+<Final title="The final product!" src="/case-studies/openngo/tour.mp4" poster="/case-studies/openngo/tour-poster.webp">
+  <p>OpenNGO is live at [openngo.my](https://www.openngo.my), and the code is on [GitHub](https://github.com/mfrashad/OpenNGO). All the listings come from [wikiimpact.com](https://www.wikiimpact.com). The site, the API and every record link back to it.</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="18 commits, 12 of them on launch day" items={[
+  { date: '16 May, 12:25', title: 'First commit', detail: 'Python scraper with tests, FastAPI + SQLite, a Python MCP server, the Next.js frontend.', big: true },
+  { date: '16 May, 12:36', title: 'FastAPI replaced by Next.js API routes', detail: 'Data bundled as JSON. No separate backend.', big: true },
+  { date: '16 May, 12:42', title: 'PostHog analytics and an OG image' },
+  { date: '16 May, 12:56', title: 'MCP over HTTP at /api/mcp', detail: 'No local install needed to connect an assistant.' },
+  { date: '16 May, 13:09', title: 'Collapsible API & MCP panel', detail: 'Tester, snippets, mobile layout, then a few fixes to how it opens.' },
+  { date: '16 May, 15:10', title: 'Pickers for the tester', detail: 'Location, sector and cause values to choose from instead of typing slugs.' },
+  { date: '16 May, 20:59', title: 'API v1', detail: 'Response envelope, OpenAPI spec, an image upload script.', big: true },
+  { date: '1 Jun', title: 'Open-source prep', detail: 'MIT licence, contributor guide, submit form that emails me for review.', big: true },
+  { date: '1 Jun', title: 'Star on GitHub, SEO, credits in the hero', detail: '"A buildforpublic.com project", "Data sourced from wikiimpact.com".' },
+  { date: '21 Jun', title: 'Ranking NGOs for outreach', detail: 'Cause scores to help Build for Public decide which NGOs to reach out to first.' }
+]} />
+
+<Section label="Where it is">
+  <p>The site and the API are live with 190 NGOs and 730 roles. The repo has 2 stars and 1 fork. I don't have usage numbers for the site or the API.</p>
+  <p>One problem I found while writing this: the logos and cover photos are linked straight from wikiimpact.com, and many of those files are gone now. When I checked in December 2026, 59 of the 60 logos I sampled returned a 404, so a lot of cards on the live site show broken images. The screenshots on this page use the copies my scraper saved at the time.</p>
+  <Compare before="/case-studies/openngo/live-today.webp" after="/case-studies/openngo/home.webp" beforeLabel="Live, Dec 2026" afterLabel="With saved images" caption="Drag to compare the live home page with the images the scraper cached" />
+</Section>
+
+<Learned title="What I'd change" image="/case-studies/openngo/og.webp" imageCaption="The README image, from when every picture still loaded" happy="The data is still open, and the API still answers. Go build something with it.">
+  <p>I didn't write down any lessons at the time, so these come from the repo and from looking at the site again.</p>
+  <ul>
+    <li><b>Host your own copies of images.</b> The upload script to move them onto my own storage exists. The live data still points at wikiimpact.com, and that's why the cards broke.</li>
+    <li><b>Start with the simplest backend.</b> The FastAPI server lasted 11 minutes. For a few hundred records, JSON files in the build were plenty.</li>
+    <li><b>Put the API where people already are.</b> The tester on the home page made the "free to build on" line something you can try in one click.</li>
+  </ul>
+</Learned>

@@ -1,0 +1,159 @@
+---
+name: Legacy Brand
+title: A household-goods subscription that sent 15% of every payment to rebuild US inner cities
+tagline: A Jekyll site with Firebase logins, Cloud Functions and Stripe subscriptions, built in 18 days for Legacy Brands and its sister non-profit, Inspiring America.
+year: '2020'
+order: 41
+status: Offline
+category: web
+role: Solo developer (front end, Firebase, Stripe)
+team: Solo, for Legacy Brands
+duration: 27 Dec 2019 to 21 Jan 2020
+labels: ['Client site', 'Subscriptions', 'Payments', 'Non-profit']
+stack: ['Jekyll', 'Bootstrap Material', 'AOS', 'Firebase Auth', 'Firestore', 'Cloud Functions', 'Stripe', 'Chart.js', 'GitHub Pages']
+icon: /case-studies/legacy-brand/icon.webp
+thumb: /case-studies/legacy-brand/thumb.webp
+links:
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/legacy-brand' }
+theme: { accent: '#1f7a3c', accentDark: '#14522a', soft: '#eaf6e4', cream: '#f2f8e3', nav: '#2e9e4f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it works }
+  - { id: try, label: Try it }
+  - { id: result, label: Building it }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Legacy Brands sold **monthly boxes of household products**: toilet tissue, cleaners, trash bags. The twist was that ==15% of every payment== went to its sister non-profit, Inspiring America, to rebuild US inner cities.'
+  - 'I built the whole subscription site in **18 days of commits** over the 2019 new year: logins, a product picker, Stripe billing and a dashboard that shows how much you have contributed. The site is offline now, so every screenshot here comes from rebuilding the repo locally.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/legacy-brand/home.webp }, { type: phone, src: /case-studies/legacy-brand/home-m.webp }, { type: laptop, src: /case-studies/legacy-brand/pillars.webp }, { type: phone, src: /case-studies/legacy-brand/subscribe-m.webp }]
+    - [{ type: laptop, src: /case-studies/legacy-brand/subscribe-products.webp }, { type: phone, src: /case-studies/legacy-brand/pillars-m.webp }, { type: tablet, src: /case-studies/legacy-brand/portfolio.webp }, { type: laptop, src: /case-studies/legacy-brand/mission.webp }]
+    - [{ type: phone, src: /case-studies/legacy-brand/faq-m.webp }, { type: laptop, src: /case-studies/legacy-brand/login.webp }, { type: phone, src: /case-studies/legacy-brand/steps-m.webp }, { type: laptop, src: /case-studies/legacy-brand/faq.webp }]
+---
+
+import LegacySubscribe from '../../components/case-study/demos/LegacySubscribe';
+
+<Stats items={['**108 commits** over 18 days', '**8 Cloud Functions** behind the checkout', '**15%** of each payment credited to a pillar', '**16 products**, 7 pillars, 25 cities']} icon="🌳" />
+
+<Section label="Backstory" id="problem">
+  <p>The idea, in the site's own words: <Hl>"Rebuilding Our Community, one purchase at a time."</Hl> People already buy paper towels and dish soap every month. Legacy Brands wanted that spending to stay in the community.</p>
+  <p>The copy names 26 inner cities with large African American populations, from New York and Detroit to Baltimore and New Orleans. Each subscriber picks a city and one of seven "economic pillars", like a community centre, corner stores and supermarkets, or an education fund. 15% of what they pay is credited to that pillar.</p>
+  <Media src="/case-studies/legacy-brand/impact.webp" frame="shot" caption="The promise, as a banner on the home page" />
+  <p>The non-profit side, Inspiring America, held the money. The copy also promised a bigger marketplace app for spring 2020, and the first 10,000 subscriptions as a limited launch.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="the brief, read from the repo">What it had to <Hl kind="mogra">do</Hl></Big>
+  <p>I haven't found the original brief, so this list comes from what the code and the FAQ page ended up doing.</p>
+  <Checklist intro="A subscriber had to be able to" items={['Sign up with **email or Google**', { text: 'Pick a **package**, then that many', branches: ['products', 'no more, no less'] }, 'Choose a **city and a pillar**', 'Pay **monthly by card**', 'See what they paid and their **15% contribution**', 'Change or **cancel** the subscription themselves']} />
+</Block>
+
+<Goals title="And it had to ⭐" items={['Bill __monthly__, with boxes shipped by the 17th', 'Carry the ==city, pillar and products== with every payment', 'Work on a **phone** as well as a laptop']} id="process" />
+
+<Block>
+  <Big size="mid">How a subscription <Hl kind="script">flows</Hl></Big>
+  <p>The site itself is static Jekyll. Everything that touches money runs in Firebase Cloud Functions, so the browser never holds a Stripe secret.</p>
+</Block>
+
+<Pipeline steps={[{ title: 'Sign up', note: 'Firebase Auth, email or Google', icon: '🔐' }, { title: 'Stripe customer', note: 'created and saved to Firestore', icon: '👤' }, { title: 'Card form', note: 'Stripe Elements turns the card into a token', icon: '💳' }, { title: '"subscribe" function', note: 'checks the date, starts the subscription', icon: '⚙️', accent: true }, { title: 'Invoice metadata', note: 'products, city, pillar, address', icon: '🧾' }, { title: 'Dashboard', note: 'invoices and the 15% read back', icon: '📊' }]} caption="Redrawn from the Cloud Functions: register, subscribe, getInvoices and friends. No webhooks, every step is a call from the page" />
+
+<Card intro="Two small rules did a lot of the work" pose="coding_at_computer">
+  <Row title="The order rides on the invoice" mediaWidth="50%">
+    <p>When someone subscribes, the function writes their products, city, pillar and shipping address onto the Stripe subscription and the first invoice as metadata.</p>
+    <p>It also sets the invoice footer to a plain sentence: "Products chosen are … Chosen Legacy Impact City is … with … Pillar." So anyone opening a Stripe invoice could see what to pack and where the 15% goes, without a separate admin panel.</p>
+    <Media slot="media" src="/case-studies/legacy-brand/subscribe-forms.webp" frame="shot" caption="City, pillar, details and shipping address on the subscribe page" />
+  </Row>
+  <Row title="A billing day you can't break" reverse mediaWidth="50%">
+    <p>On 4 January I made the subscribe function refuse sign-ups after the 7th of the month, matching the FAQ: change your pillar by the 7th, products ship by the 17th.</p>
+    <p>Four days later I moved the cut-off to the 28th. That's the last date every month has, so a subscriber's billing day can repeat every month.</p>
+    <Media slot="media" src="/case-studies/legacy-brand/faq.webp" frame="shot" caption="The FAQ, which grew into its own page on 12 January" />
+  </Row>
+</Card>
+
+<Block id="try">
+  <Big size="mid">Try the <Hl kind="underline">checkout</Hl></Big>
+  <p>A working mini version of the subscribe page, with the real packages, products, pillars and rules from the repo. Nothing gets charged and nothing leaves your browser.</p>
+  <Demo title="legacy brands / subscribe" hint="Tick fewer products than the package holds, or drag the date past the 28th, and hit subscribe. The error messages are the site's own.">
+    <LegacySubscribe client:visible />
+  </Demo>
+</Block>
+
+<Block>
+  <Big size="mid">The pages, <Hl kind="script">annotated</Hl></Big>
+  <Annotated ratio={1.35} bg="#eef6e6" images={[
+    { src: '/case-studies/legacy-brand/subscribe-products.webp', x: 2, y: 7, w: 40, h: 68.2 },
+    { src: '/case-studies/legacy-brand/dashboard-card.webp', x: 57, y: 7, w: 41, h: 44.2 },
+    { src: '/case-studies/legacy-brand/login-m.webp', x: 82, y: 55, w: 14, h: 40.9 }
+  ]} notes={[
+    { x: 44, y: 8, w: 21, text: 'package sets how\nmany you can tick', color: 'yellow', rot: -2 },
+    { x: 44, y: 30, w: 21, text: '16 products, real\nphotos from 21 Jan', color: 'green', rot: 1.5 },
+    { x: 4, y: 80, w: 34, text: 'every product card has\nits own bullet points', color: 'blue', rot: -1 },
+    { x: 46, y: 56, w: 30, text: 'the 15% sits in its own\ncolumn on every invoice', color: 'pink', rot: 2 },
+    { x: 46, y: 76, w: 30, text: 'Google login took\n"Finally fixed" on 4 Jan', color: 'white', rot: -1.5 }
+  ]} arrows={[
+    { from: [44, 11], to: [26, 12.5], bend: 0.2 },
+    { from: [44, 34], to: [33, 24], bend: -0.2 },
+    { from: [21, 80], to: [21, 71], bend: 0.2 },
+    { from: [66, 56], to: [73, 41.5], bend: -0.2 },
+    { from: [76, 80], to: [86, 74], bend: 0.2 }
+  ]} titles={[{ x: 22, y: 0.5, text: 'subscribe + dashboard', size: 2 }]} caption="The subscribe page, the dashboard's card and billing table, and the login screen on a phone. Rebuilt locally from the repo with no account signed in, so the dashboard fields are empty" />
+</Block>
+
+<EndCard intro="Here's how the 18 days went, straight from the <span class='cs-mogra'>commits</span>" pose="coding_at_computer" id="result">
+  <Iter label="Days 1 to 5: a working subscription" sub="27–31 Dec 2019">
+    <p>The first real commit uploaded the design SVGs. Two days later came Jekyll, a login page and a switch to the Bootstrap Material theme, then product cards, the city and pillar form, and Google login.</p>
+    <p>On New Year's Eve both repos got a commit called "Working subscription": a card turned into a Stripe token, sent to a Cloud Function, and came back as a live subscription.</p>
+    <Media src="/case-studies/legacy-brand/login.webp" frame="shot" maxWidth="760px" caption="Login, with email or Google" />
+  </Iter>
+  <Iter label="Days 6 to 10: the dashboard" sub="1–5 Jan 2020">
+    <p>Update and cancel functions, a new home page with the pillars and six steps, scroll animations, a loader and a custom domain. Then the dashboard: the saved card, billing status, an invoice table and a Chart.js chart of total paid against the 15% contribution.</p>
+    <p>On 4 January Google login was "Finally fixed" and the billing-day rule went in. Payments switched from test to production keys on the 6th and 7th.</p>
+    <Media src="/case-studies/legacy-brand/pillars.webp" frame="shot" maxWidth="760px" caption="The seven pillars on the home page" />
+  </Iter>
+  <Iter label="Days 11 to 18: polish" sub="8–21 Jan 2020">
+    <p>The FAQ, first as a section and then its own page. A separate shipping address with autofill, photos for the two-pack products, a video, and a bio section.</p>
+    <p>One commit is titled "Diversity skin color": it changed the skin tones of the people in five of the illustrations. The last day swapped placeholder product images for real ones and added product descriptions to the dashboard.</p>
+    <Media src="/case-studies/legacy-brand/portfolio.webp" frame="plain" maxWidth="620px" caption="The slide from my old portfolio: products, pillars and the home page" />
+  </Iter>
+</EndCard>
+
+<Gallery title="Around the site" main="/case-studies/legacy-brand/home.webp" mainAlt="Welcome to Legacy Brands, with the tree logo" rows={[
+  { desc: 'Home page sections', kind: 'marquee', items: ['/case-studies/legacy-brand/mission.webp', '/case-studies/legacy-brand/how.webp', '/case-studies/legacy-brand/cities.webp', '/case-studies/legacy-brand/launch.webp', '/case-studies/legacy-brand/commitment.webp'], height: 240 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/legacy-brand/home-m.webp', '/case-studies/legacy-brand/pillars-m.webp', '/case-studies/legacy-brand/steps-m.webp', '/case-studies/legacy-brand/subscribe-m.webp', '/case-studies/legacy-brand/faq-m.webp', '/case-studies/legacy-brand/dashboard-m.webp'], height: 380 }
+]} />
+
+<Final title="The final product!" src="/case-studies/legacy-brand/tour.mp4" poster="/case-studies/legacy-brand/tour-poster.webp">
+  <p>A tour of the site rebuilt from the [GitHub repo](https://github.com/mfrashad/legacy-brand): the home page, the subscribe page and the FAQ. Logins and payments are switched off in this recording.</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="108 commits in the site repo, 23 in the Cloud Functions repo" items={[
+  { date: '27 Dec 2019', title: 'Repo created, design SVGs uploaded', big: true },
+  { date: '29 Dec', title: 'Jekyll, login page, Bootstrap Material' },
+  { date: '30 Dec', title: 'Product cards, city and pillar form, Google login' },
+  { date: '31 Dec', title: '"Working subscription"', detail: 'Stripe subscriptions through Cloud Functions, with the order as metadata.', big: true },
+  { date: '1–2 Jan 2020', title: 'Update and cancel, new home page, custom domain', detail: 'Plus scroll animations, a loader and separate login and register pages.' },
+  { date: '3–5 Jan', title: 'Dashboard', detail: 'Saved card, invoices, billing status and a chart of the 15% contribution.', big: true },
+  { date: '4 Jan', title: 'Google login "finally fixed", billing-day rule added' },
+  { date: '6–7 Jan', title: 'Switched to production keys and plans' },
+  { date: '8 Jan', title: 'Sign-up cut-off moved from the 7th to the 28th' },
+  { date: '11–13 Jan', title: 'FAQ page, shipping address, autofill' },
+  { date: '14 Jan', title: 'A video, and more skin tones in the illustrations' },
+  { date: '21 Jan', title: 'Real product photos and descriptions', detail: 'The last commit on the site.', big: true }
+]} />
+
+<Section label="Where it is">
+  <p>The site is offline. I don't know how many people subscribed, and the repo is the only full record left. The Wayback Machine kept some of the pages' text but almost none of the styling.</p>
+</Section>
+
+<Learned image="/case-studies/legacy-brand/subscribe.webp" imageCaption="The top of the subscribe page" happy="18 days, two repos, and a working subscription by New Year's Eve.">
+  <p>Reading the commits back, most of the work was rules, not screens.</p>
+  <ul>
+    <li><b>Billing dates are a product decision.</b> The 7th made sense for shipping, the 28th made sense for calendars. Both lived in one line of a Cloud Function.</li>
+    <li><b>Put the order where the money is.</b> Writing products, city and pillar onto the Stripe invoice meant the payment record and the order were the same thing.</li>
+    <li><b>Keep your own copy.</b> When the domain went, the live site went with it. The only reason this page has pictures is that the repo still builds.</li>
+  </ul>
+</Learned>

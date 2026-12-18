@@ -1,0 +1,139 @@
+---
+name: ClothingGAN
+title: Putting sliders on a GAN that designs clothes
+tagline: A web demo where you mix two AI-generated garments and push the result toward a jacket, a dress or a darker colour with sliders. Built solo on StyleGAN2-ADA and GANSpace.
+year: '2021'
+order: 12
+status: Archived · open source
+category: ml
+role: Solo builder (model + web demo)
+team: Solo
+duration: July 2021 (write-up May 2022)
+labels: ['GAN', 'Fashion', 'Open source', 'Gradio']
+stack: ['PyTorch', 'StyleGAN2-ADA', 'GANSpace', 'Gradio', 'Google Colab']
+thumb: /case-studies/clothinggan/thumb.webp
+links:
+  - { label: 'Watch the demo', href: 'https://youtu.be/dHuunRnMnMo' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/ClothingGAN' }
+  - { label: 'Devpost', href: 'https://devpost.com/software/clothinggan' }
+  - { label: 'Write-up (Towards Data Science)', href: 'https://medium.com/data-science/how-to-build-an-ai-fashion-designer-575b5e67915e' }
+theme: { accent: '#b8501f', accentDark: '#6e2c10', soft: '#fbe3d3', cream: '#fdf1e7', nav: '#e0763f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'ClothingGAN is a **clothing design generator**. You pick two AI-made garments, ==mix their structure and style== with sliders, then nudge the result toward a jacket, a dress or a darker colour.'
+  - 'I built it solo in July 2021, in my final year of Computer Engineering. It sits on top of [GANSpace](https://github.com/harskish/ganspace) (Härkönen et al., NeurIPS 2020), and the repo is a fork of theirs. The editing method is theirs. My part was training the clothing model, naming the directions it found and wrapping it all in a web demo.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/clothinggan/demo-t012.webp }, { type: photo, src: /case-studies/clothinggan/morph/f01.webp, pos: center }, { type: laptop, src: /case-studies/clothinggan/demo-t042.webp }, { type: photo, src: /case-studies/clothinggan/morph/f20.webp, pos: center }]
+    - [{ type: photo, src: /case-studies/clothinggan/interp-loop.mp4, pos: center }, { type: tablet, src: /case-studies/clothinggan/ui-t018.webp }, { type: laptop, src: /case-studies/clothinggan/demo-t058.webp }, { type: photo, src: /case-studies/clothinggan/morph/f30.webp, pos: center }, { type: tablet, src: /case-studies/clothinggan/ui-t054.webp }]
+---
+
+import VideoScrub from '../../components/case-study/demos/VideoScrub';
+
+<Stats items={['**212 stars** and 47 forks on GitHub', '**9,075 views** on the demo video', '**22K views** on the Towards Data Science write-up']} icon="🧥" />
+
+<Section label="Backstory" id="problem">
+  <p>I've liked GANs for a while for one selfish reason: they let me make decent-looking art and designs without being able to draw.</p>
+  <p>In 2021 I kept running into GAN face-editing demos. Drag a slider and the face gets older or starts smiling. <Hl>Every one I saw was about faces.</Hl></p>
+  <Quote pose="reading_a_book">I've seen many face editing demonstrations on GAN, but never seen semantic manipulation in other datasets.</Quote>
+  <p>That line is from the README I wrote at the time. So I picked a dataset that wasn't faces, clothes, and tried to give it the same kind of sliders.</p>
+</Section>
+
+<Block>
+  <Big>Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>A GAN trained on clothes will happily make you a new garment. It just won't let you decide which one.</Bubble>
+  <Checklist intro="What stood in the way" items={['A plain GAN gives you a **random** garment for each random seed', 'Slider demos existed for **faces only**', 'Many editing methods need an **attribute classifier**, trained on labelled clothes', { text: 'And deploying ML models had always felt', branches: ['intimidating', 'like a different skill'] }]} />
+</Block>
+
+<Card intro="So I looked for a way to steer a GAN without any labels" pose="reading_a_book">
+  <Row title="GANSpace finds the knobs for you">
+    <p>GANSpace runs PCA (a classic way to find the main axes of variation) on the GAN's latent space. Each axis it finds tends to change one visible thing about the image.</p>
+    <ul><li>It is **unsupervised**, so it needs no attribute classifier and no labels.</li><li>It works on any StyleGAN, so it should work on clothes too.</li><li>The catch: it tells you the directions, not what they mean. You have to look and name them yourself.</li></ul>
+    <Media slot="media" src="/case-studies/clothinggan/lookbook-interp.mp4" poster="/case-studies/clothinggan/lookbook-interp-poster.webp" frame="shot" caption="A walk through the trained clothing model's latent space (GIF from the repo README)" />
+  </Row>
+</Card>
+
+<Goals title="I set three goals ⭐" items={['Let anyone __design__ clothes without drawing', 'Steer the GAN with ==named sliders==', 'Put it on a **public link** people can try']} id="process" />
+
+<Block>
+  <Pipeline steps={[{ title: 'Lookbook photos', note: '8,726 clothes on clean backgrounds', icon: '🗂️' }, { title: 'StyleGAN2-ADA', note: 'fine-tuned from the FFHQ face model for a day', icon: '🧠' }, { title: 'GANSpace', note: 'PCA finds the main directions', icon: '🧭', accent: true }, { title: 'Naming', note: 'I guessed what each one did', icon: '✍️' }, { title: 'Gradio on Colab', note: 'sliders on a public link', icon: '🎛️' }]} caption="How ClothingGAN works, from dataset to sliders" />
+</Block>
+
+<Section label="Training">
+  <p>I trained StyleGAN2-ADA on a subset of the <Hl>Lookbook dataset</Hl>: 8,726 product photos of clothes on clean backgrounds. Instead of starting from zero I transfer-learned from the FFHQ face model and let it train for about a day on a Colab GPU.</p>
+</Section>
+
+<Section label="The latent space">
+  <p>A GAN turns a long list of random numbers into an image. Nearby lists give similar images, so if you walk in a straight line from one list to another, the garment slowly turns into a different garment.</p>
+  <p>That walk is what the demo video calls "AI Generated Clothing Interpolation". Every frame below is a garment the model made up. Drag it and watch the straps turn into sleeves.</p>
+</Section>
+
+<Block>
+  <Demo title="Drag to morph" hint="Pink tank top → purple cardigan → navy tee → black blouse → grey sweater. All 48 frames are model output from the demo video.">
+    <VideoScrub client:visible frames={['/case-studies/clothinggan/morph/f01.webp', '/case-studies/clothinggan/morph/f02.webp', '/case-studies/clothinggan/morph/f03.webp', '/case-studies/clothinggan/morph/f04.webp', '/case-studies/clothinggan/morph/f05.webp', '/case-studies/clothinggan/morph/f06.webp', '/case-studies/clothinggan/morph/f07.webp', '/case-studies/clothinggan/morph/f08.webp', '/case-studies/clothinggan/morph/f09.webp', '/case-studies/clothinggan/morph/f10.webp', '/case-studies/clothinggan/morph/f11.webp', '/case-studies/clothinggan/morph/f12.webp', '/case-studies/clothinggan/morph/f13.webp', '/case-studies/clothinggan/morph/f14.webp', '/case-studies/clothinggan/morph/f15.webp', '/case-studies/clothinggan/morph/f16.webp', '/case-studies/clothinggan/morph/f17.webp', '/case-studies/clothinggan/morph/f18.webp', '/case-studies/clothinggan/morph/f19.webp', '/case-studies/clothinggan/morph/f20.webp', '/case-studies/clothinggan/morph/f21.webp', '/case-studies/clothinggan/morph/f22.webp', '/case-studies/clothinggan/morph/f23.webp', '/case-studies/clothinggan/morph/f24.webp', '/case-studies/clothinggan/morph/f25.webp', '/case-studies/clothinggan/morph/f26.webp', '/case-studies/clothinggan/morph/f27.webp', '/case-studies/clothinggan/morph/f28.webp', '/case-studies/clothinggan/morph/f29.webp', '/case-studies/clothinggan/morph/f30.webp', '/case-studies/clothinggan/morph/f31.webp', '/case-studies/clothinggan/morph/f32.webp', '/case-studies/clothinggan/morph/f33.webp', '/case-studies/clothinggan/morph/f34.webp', '/case-studies/clothinggan/morph/f35.webp', '/case-studies/clothinggan/morph/f36.webp', '/case-studies/clothinggan/morph/f37.webp', '/case-studies/clothinggan/morph/f38.webp', '/case-studies/clothinggan/morph/f39.webp', '/case-studies/clothinggan/morph/f40.webp', '/case-studies/clothinggan/morph/f41.webp', '/case-studies/clothinggan/morph/f42.webp', '/case-studies/clothinggan/morph/f43.webp', '/case-studies/clothinggan/morph/f44.webp', '/case-studies/clothinggan/morph/f45.webp', '/case-studies/clothinggan/morph/f46.webp', '/case-studies/clothinggan/morph/f47.webp', '/case-studies/clothinggan/morph/f48.webp']} leftLabel="Tank top" rightLabel="Sweater" aspect="4/3" background="#fff" label="Drag to walk the latent space" />
+  </Demo>
+</Block>
+
+<Section label="Finding the knobs">
+  <p>A straight walk is fun to watch, but you can't aim it. So I ran GANSpace on the trained model. It handed back a ranked list of directions, and each one changed the garments in some way.</p>
+  <p>Then came the slightly silly part. <Hl>I generated garments, pushed each direction back and forth, and guessed what it did.</Hl> One stretched the sleeves and the size. One turned a dress into a jacket. One made everything darker. I named them and those names became the sliders.</p>
+  <Quote pose="coding_at_computer">The slider names are my guesses, made by staring at a lot of generated coats.</Quote>
+</Section>
+
+<Section label="Mixing two seeds">
+  <p>I also wanted to combine two designs. StyleGAN feeds its latent code into each layer of the generator separately, so you can give different layers different garments.</p>
+  <p>You type two seeds. <Hl>Structure</Hl> blends the second garment into the first five layers, which mostly set the shape. <Hl>Style</Hl> does the same for the remaining layers, which mostly set colour and texture. In the README's words, you "control which structure or style that you want the clothing to copy".</p>
+</Section>
+
+<Card intro="Here is how the finished UI reads, slider by slider" pose="content_creating" variant="cream">
+  <Annotated ratio={1.6} bg="#fbe3d3" images={[{ src: '/case-studies/clothinggan/ui-t018.webp', x: 1, y: 20, w: 36, h: 54 }, { src: '/case-studies/clothinggan/ui-t054.webp', x: 63, y: 20, w: 36, h: 54 }]} notes={[{ x: 2, y: 2, w: 30, text: 'the two mixing sliders', color: 'pink', rot: -2 }, { x: 39.5, y: 22, w: 21, text: 'two seeds:\ncoat + sweater', color: 'yellow', rot: 2 }, { x: 39.5, y: 50, w: 21, text: 'shape from the sweater,\ncolour from the coat', color: 'green', rot: -1 }, { x: 64, y: 2, w: 30, text: 'Dress-Jacket → jacket\nDark → black', color: 'blue', rot: 1 }, { x: 4, y: 82, w: 28, text: 'Output 2 = the result', color: 'white', rot: 1 }, { x: 66, y: 82, w: 28, text: 'labels = my guesses', color: 'yellow', rot: -2 }]} arrows={[{ from: [16, 11], to: [18, 35], bend: 0.1 }, { from: [39.5, 28], to: [30, 35], bend: -0.2 }, { from: [39.5, 58], to: [30, 60], bend: 0.2 }, { from: [72, 13], to: [74, 37], bend: 0.15 }, { from: [18, 83], to: [25, 70], bend: -0.2 }, { from: [72, 82], to: [72.5, 66.5], bend: 0.2 }]} caption="Frames from the demo video. Left: mixing a coat with a sweater. Right: editing a mixed garment into a black jacket." />
+</Card>
+
+<Block>
+  <Shots fit items={[{ src: '/case-studies/clothinggan/sliders-mix.mp4', poster: '/case-studies/clothinggan/sliders-mix-poster.webp' }, { src: '/case-studies/clothinggan/sliders-edit.mp4', poster: '/case-studies/clothinggan/sliders-edit-poster.webp' }]} caption="Left: changing the seed and dragging Structure. Right: dragging the attribute sliders on a jacket." />
+</Block>
+
+<EndCard intro="Then I had to get it out of the notebook. Next came the part that had always intimidated me: <span class='cs-mogra'>Deploying</span>!" pose="coding_at_computer" id="result">
+  <Iter label="A memory leak" sub="July 2021">
+    <p>Part of the code kept crashing. My first guess was that the model simply didn't fit in the GPU's memory. After hours of debugging I found the real cause: a part of the code with a memory leak.</p>
+  </Iter>
+  <Iter label="Gradio on Colab" sub="July 2021">
+    <p>I had always been a bit intimidated by deploying ML models. Then I found Gradio. I built the whole UI inside the Colab notebook, and Gradio proxied the Colab server to a public URL, so anyone with the link could use it.</p>
+    <p>The catch was the GPU. I couldn't keep a Colab server running all the time, so the README literally says "ping me if you want to try out the demo".</p>
+  </Iter>
+  <Iter label="Hugging Face Space" sub="April 2022">
+    <p>Later I fixed the model download from Google Drive and put the demo on a Hugging Face Space, so it no longer depended on me starting a notebook. (The Space is down these days, so the video below is the best way to see it.)</p>
+  </Iter>
+</EndCard>
+
+<Final title="The final product!" src="/case-studies/clothinggan/demo.mp4" poster="/case-studies/clothinggan/demo-poster.webp">
+  <p>Two seed boxes and the mixing sliders on top, seven named attribute sliders below, the two source garments and the result on the right. The full walkthrough is in the [demo video](https://youtu.be/dHuunRnMnMo).</p>
+</Final>
+
+<Section label="Results">
+  <p>I submitted it to a few online hackathons on Devpost (AtlasHacks II and MLH INIT among them). It didn't place there. The open-source repo is where it found its audience.</p>
+  <p>The repo has <Hl>212 stars and 47 forks</Hl> and the demo video has passed 9,000 views. In May 2022 I wrote the whole process up for Towards Data Science as "How to Build an AI Fashion Designer". In 2024 a community contributor sent a pull request fixing an error in the Gradio inputs, and I merged it.</p>
+</Section>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[{ date: '4 Jul 2021', title: 'Demo video on YouTube', detail: 'Gradio UI plus the clothing interpolation reel', big: true }, { date: '5 Jul 2021', title: 'Model and directions pushed', detail: 'Lookbook model, named directions and the Colab demo added to the GANSpace fork', big: true }, { date: '11 Jul 2021', title: 'CharacterGAN', detail: 'The same slider trick on 2D game characters, plus motion transfer' }, { date: '13 Sep 2021', title: 'GANCREATE', detail: 'A hackathon app that grew out of ClothingGAN and CharacterGAN', big: true }, { date: '22 Apr 2022', title: 'Download fix', detail: 'Fixed the Google Drive model download' }, { date: '30 Apr 2022', title: 'Hugging Face Space', detail: 'The demo gets a permanent home' }, { date: 'May 2022', title: 'Towards Data Science article', detail: 'How to Build an AI Fashion Designer' }, { date: '12 Mar 2024', title: 'Community fix merged', detail: 'A pull request fixing the Gradio inputs' }]} />
+
+<Section label="What came next">
+  <p>The README ended with a wish list: appearance transfer, editing real photos, generating the fashion model itself, and text input with CLIP.</p>
+  <p>A week later I pointed the same recipe at 2D game characters and made them dance in [CharacterGAN](/projects/charactergan). Two months after that, generated fashion models and text-to-art both made it into [GANCREATE](/projects/gancreate), the hackathon app that pulled these experiments together.</p>
+</Section>
+
+<Learned image="/case-studies/clothinggan/demo-t058.webp" imageCaption="Pushing the sliders until a jacket became a floral dress" happy="Overall, a fun one: a GAN, a pile of coats and a lot of sliders.">
+  <p>I already knew GANs fairly well. What I didn't know was how to put one in front of people. <Hl>Gradio made that the easy part.</Hl> I tried it next to Streamlit and Dash and found it the easiest to work with, though it was hard to customise beyond its standard look.</p>
+  <ul>
+    <li>Building on someone else's method is fine if you say so. GANSpace did the hard math; my contribution was a new dataset, the labels and the demo.</li>
+    <li>"It doesn't fit in GPU memory" was the wrong diagnosis. Hours of debugging taught me to check for leaks before blaming the hardware.</li>
+    <li>A free Colab GPU is great for building and bad for hosting. That problem followed me straight into GANCREATE.</li>
+  </ul>
+</Learned>

@@ -1,0 +1,51 @@
+---
+// A board of screenshots with handwritten sticky notes and hand-drawn arrows, rendered live.
+// All coordinates are percentages of the board (x of width, y of height).
+// ratio = board width / height.
+import { rng, roughArrow, type Pt } from '../../lib/sketch';
+
+interface Img { src: string; x: number; y: number; w: number; h: number; alt?: string; rot?: number; fit?: 'cover' | 'contain'; pos?: string }
+interface Note { x: number; y: number; w?: number; text: string; color?: 'yellow' | 'green' | 'pink' | 'blue' | 'white' | 'plain'; rot?: number; size?: number }
+interface Arrow { from: [number, number]; to: [number, number]; bend?: number; color?: string }
+interface Title { x: number; y: number; text: string; size?: number }
+interface Props { ratio?: number; images?: Img[]; notes?: Note[]; arrows?: Arrow[]; titles?: Title[]; bg?: string; seed?: number; caption?: string; pad?: string }
+
+const { ratio = 1.5, images = [], notes = [], arrows = [], titles = [], bg, seed = 5, caption, pad } = Astro.props;
+const VW = 1000;
+const VH = Math.round(VW / ratio);
+const toV = (p: [number, number]): Pt => [(p[0] / 100) * VW, (p[1] / 100) * VH];
+const paths = arrows.map((a, i) => ({ ...roughArrow(toV(a.from), toV(a.to), rng(seed + i * 7), a.bend ?? 0.18, 16), color: a.color ?? '#1e1e1e' }));
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+const style = [bg && `--annot-bg:${bg}`, pad && `--annot-pad:${pad}`].filter(Boolean).join(';');
+---
+<figure class="cs-annot-figure">
+    <div class="cs-annot" data-reveal style={style || undefined}>
+        <div class="cs-annot-stage" style={`aspect-ratio:${ratio}`}>
+            {images.map((im) => (
+                <div class="cs-annot-img" style={`left:${im.x}%;top:${im.y}%;width:${im.w}%;height:${im.h}%;${im.rot ? `transform:rotate(${im.rot}deg);` : ''}`}>
+                    {isVideo(im.src)
+                        ? <video src={im.src} muted loop playsinline preload="metadata" data-autoplay style={`object-fit:${im.fit ?? 'cover'};object-position:${im.pos ?? 'top'}`}></video>
+                        : <img src={im.src} alt={im.alt ?? ''} loading="lazy" decoding="async" style={`object-fit:${im.fit ?? 'cover'};object-position:${im.pos ?? 'top'}`} />}
+                </div>
+            ))}
+            <svg class="cs-annot-svg" viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true">
+                {paths.map((p) => (
+                    <g fill="none" stroke={p.color} stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d={p.shaft} />
+                        <path d={p.head} />
+                    </g>
+                ))}
+            </svg>
+            {titles.map((t) => (
+                <div class="cs-annot-title" style={`left:${t.x}%;top:${t.y}%;${t.size ? `font-size:clamp(14px,${t.size}vw,${t.size * 15}px)` : ''}`}>{t.text}</div>
+            ))}
+            {notes.map((n, i) => (
+                <div
+                    class:list={['cs-note', n.color && n.color !== 'yellow' && `cs-note--${n.color}`]}
+                    style={`left:${n.x}%;top:${n.y}%;${n.w ? `width:${n.w}%;` : ''}--rot:${n.rot ?? ((i % 3) - 1) * 1.5}deg;transition-delay:${0.15 + i * 0.12}s;${n.size ? `font-size:clamp(9px,${n.size}vw,${n.size * 14}px);` : ''}`}
+                >{n.text}</div>
+            ))}
+        </div>
+    </div>
+    {caption && <figcaption class="cs-caption" style="margin-top:12px">{caption}</figcaption>}
+</figure>

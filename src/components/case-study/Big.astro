@@ -1,0 +1,8 @@
+---
+interface Props { eyebrow?: string; size?: 'big' | 'mid'; as?: 'h2' | 'h3'; id?: string }
+const { eyebrow, size = 'big', as: Tag = 'h2', id } = Astro.props;
+---
+<div id={id}>
+    {eyebrow && <p class="cs-eyebrow">{eyebrow}</p>}
+    <Tag class={size === 'big' ? 'cs-big' : 'cs-mid'}><slot /></Tag>
+</div>

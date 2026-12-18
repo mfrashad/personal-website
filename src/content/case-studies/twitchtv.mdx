@@ -1,0 +1,99 @@
+---
+name: TwitchTV Tracker
+title: A Twitch tracker that needed two API calls to answer one question
+tagline: My 2018 FreeCodeCamp TwitchTV tracker. Eight channels, All / Online / Offline tabs, and two Twitch API requests joined into one list. The API is gone now, and the live page just says "error".
+year: '2018'
+order: 47
+homepage: false
+status: Live, API gone
+category: web
+role: Solo
+team: Solo
+duration: 1 commit, pushed 15 Feb 2018
+labels: ['FreeCodeCamp', 'First web apps', 'API', 'jQuery']
+stack: ['HTML', 'CSS', 'JavaScript', 'jQuery 3.2', 'Bootstrap 3', 'Twitch API (Kraken v5)', 'CodePen', 'GitHub Pages']
+thumb: /case-studies/twitchtv/thumb.webp
+links:
+  - { label: 'Live page (API gone)', href: 'https://mfrashad.github.io/twitchtv-online-tracker/' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/twitchtv-online-tracker/tree/gh-pages' }
+theme: { accent: '#3a72c4', accentDark: '#383c4a', soft: '#dfe6f2', cream: '#eef1f7', nav: '#4b5162' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: try, label: Try it }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it worked }
+  - { id: result, label: Today }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'The TwitchTV Tracker is a **three-tab dashboard** that tells you which of eight Twitch channels are ==live right now==, and what they are playing.'
+  - 'It was one of my first web apps, built for FreeCodeCamp with jQuery and the Twitch API. I pushed it to GitHub Pages on 15 Feb 2018, 45 minutes after the [Quote Generator](/projects/quote-generator).'
+---
+
+import TwitchTrackerMini from '../../components/case-study/demos/TwitchTrackerMini';
+
+<Stats items={['**8 channels** from FreeCodeCamp\'s list', '**2 API calls**, joined into one list', '**0 rows** on the live page today']} icon="📺" />
+
+<Block id="try">
+  <Big size="mid">Try the <Hl kind="mogra">tracker</Hl></Big>
+  <Demo title="mfrashad.github.io/twitchtv-online-tracker" hint="A React copy of the 2018 page with sample data. The two live rows are copied from my 2018 screenshot of the app; flip any channel with its switch. Avatars are cropped from that screenshot. “today's API” shows what the real page does now.">
+    <TwitchTrackerMini client:visible />
+  </Demo>
+</Block>
+
+<Section label="Backstory" id="problem">
+  <p>In February 2018 I was working through FreeCodeCamp's front-end projects. "Use the Twitch JSON API" came right after the [Quote Generator](/projects/quote-generator), and I built both in CodePen.</p>
+  <p>FreeCodeCamp gave everyone the same list of channels: ESL_SC2, cretetion, freecodecamp, storbeck, habathcx, OgamingSC2, RobotCaleb and noobs2ninjas. I kept them as they were.</p>
+</Section>
+
+<Block>
+  <Checklist intro="The user stories" items={['I can see whether **FreeCodeCamp** is streaming', 'I can see the **other channels** too', 'I can click a channel to **open it** on Twitch', { text: 'I can filter the list to', branches: ['online', 'offline'] }]} />
+</Block>
+
+<Section label="How it worked" id="process">
+  <p>The obvious plan was to ask Twitch "is this channel live?" for each name. Version 5 of the Twitch API didn't work that way. It wanted <Hl>user ids, not names</Hl>.</p>
+  <p>So the page made two requests. The first turned the eight names into ids, logos and display names. The second asked which of those ids were streaming, and only the live ones came back.</p>
+  <Quote pose="watching_movies">Two lists that don't know about each other. The real work was matching them up.</Quote>
+</Section>
+
+<Block>
+  <Pipeline steps={[{ title: 'Names', note: '8 channel logins', icon: '📝' }, { title: '/kraken/users', note: 'names → ids, logos', icon: '🪪', accent: true }, { title: '/kraken/streams', note: 'which ids are live?', icon: '🔴', accent: true }, { title: 'Join', note: 'match by _id', icon: '🧩' }, { title: '3 tabs', note: 'all, online, offline', icon: '🗂️' }]} caption="The flow, redrawn from js/index.js" />
+</Block>
+
+<Section label="The join">
+  <p>`initChannels()` walks through every user and scans the streams for the same id. A match means live, with the game and stream title. No match means `null`.</p>
+  <pre style={{ margin: 0, padding: '16px 18px', background: '#1e1e1e', color: '#f5f5f0', borderRadius: 10, overflowX: 'auto', fontSize: 14, lineHeight: 1.6 }}><code>{`for(j=0;j<streams.length;j++){
+    if(channels[i].id==streams[j].channel._id){
+      channels[i].live = {game:streams[j].channel.game,
+                          status:streams[j].channel.status};
+    }
+  }`}</code></pre>
+  <p>Then the same function renders three lists: everything, `.filter(live)` and `.filter(!live)`. Bootstrap's tabs switch between them with no extra JavaScript.</p>
+</Section>
+
+<Card intro="This is how it looked when Twitch still answered" pose="reading_a_book" variant="cream">
+  <Annotated ratio={1.25} bg="#dfe6f2" images={[{ src: '/case-studies/twitchtv/panel-2018.webp', x: 20, y: 18, w: 60, h: 64.4, fit: 'contain' }]} notes={[{ x: 1, y: 2, w: 26, text: 'Bootstrap tabs do the filtering', color: 'blue', rot: -1 }, { x: 70, y: 1, w: 29, text: 'live rows turn blue: game, then the stream title', color: 'green', rot: 2 }, { x: 82, y: 42, w: 17, text: 'offline rows just say Offline', color: 'yellow', rot: -2 }, { x: 1, y: 56, w: 18, text: 'logos and names come from request one', color: 'pink', rot: 1 }]} arrows={[{ from: [18, 10], to: [28, 20], bend: 0.2 }, { from: [79, 13], to: [63, 29], bend: -0.2 }, { from: [82, 47], to: [65, 41], bend: 0.15 }, { from: [19, 60], to: [24.5, 51], bend: -0.2 }]} caption="The screenshot in my old portfolio, with real statuses from back then: ESL_SC2 and OgamingSC2 live, the rest offline." />
+</Card>
+
+<Section label="Today" id="result">
+  <p>The page is still on GitHub Pages, running the 2018 code. Twitch has since retired the Kraken API, and those two requests now fail.</p>
+  <p>My error handler was one line, `alert("error")`. So today a visitor gets a <Hl>browser popup that says "error"</Hl>, then three empty tabs. I checked on 18 Dec 2026.</p>
+</Section>
+
+<Block>
+  <Media src="/case-studies/twitchtv/today-top.webp" frame="shot" maxWidth="760px" caption="The live page on 18 Dec 2026, after dismissing the alert: three tabs, and nothing under them." />
+</Block>
+
+<Block>
+  <Checklist intro="Small things the code shows" items={['A click handler for a **#btn** button that doesn\'t exist on the page', 'No **fallback logo** for channels without one', 'Errors only ever show as an **alert()**']} />
+</Block>
+
+<Timeline eyebrow="from the git history" title="Five days of FreeCodeCamp, Feb 2018" items={[{ date: '15 Feb, 2:13 pm', title: 'Quote Generator pushed', detail: 'One commit, a CodePen export' }, { date: '15 Feb, 2:58 pm', title: 'TwitchTV tracker pushed', detail: '45 minutes later, also from CodePen', big: true }, { date: '18 Feb, 12:21 pm', title: 'URL shortener started', detail: 'Express skeleton, node_modules and all' }, { date: '19 Feb, 3:10 am', title: 'Materialize CSS added', detail: "With a console.log('it works?') to check" }, { date: '19 Feb, 12:27 pm', title: 'Shortener form works', detail: 'Submit, show the short URL and the JSON' }, { date: '19 Feb, 11:08 pm', title: '"added color"', detail: 'The teal background' }]} />
+
+<Learned title="What it taught me" image="/case-studies/twitchtv/portfolio-2019.webp" imageCaption="The tracker in my old portfolio">
+  <p>I never wrote a reflection on these FreeCodeCamp projects, so here is what the code shows.</p>
+  <ul>
+    <li><Hl>APIs don't always answer the question you have.</Hl> "Who is live?" took two requests and a join by id.</li>
+    <li>An error message is part of the product. Mine was the word "error", and it is the only thing the page still shows.</li>
+    <li>A page that depends on someone else's API only lasts as long as that API does. Keeping a screenshot is how this one survived.</li>
+  </ul>
+</Learned>

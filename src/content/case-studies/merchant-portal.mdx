@@ -1,0 +1,178 @@
+---
+name: Merchant Portal
+title: A merchant dashboard in 24 hours, at my first hackathon
+tagline: The Rails back office for CashBear, a cashback app idea, built in one 24-hour sprint at Hong Leong Bank's Can You Hack It 2018.
+year: '2018'
+order: 44
+status: Archived · hackathon build
+category: web
+role: Built the merchant portal (Rails)
+duration: 24 hours (6–7 Oct 2018)
+labels: ['Hackathon', 'Fintech', 'Dashboard']
+stack: ['Ruby on Rails 5.2', 'PostgreSQL', 'Devise', 'Administrate', 'AdminLTE', 'Bootstrap', 'Heroku']
+thumb: /case-studies/merchant-portal/thumb.webp
+links:
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/hackathon-merchant-portal' }
+  - { label: 'Can You Hack It 2018', href: '/hackathons/can-you-hack-it-2018' }
+theme: { accent: '#c8312a', accentDark: '#8a1f1a', soft: '#f6dedb', cream: '#fbf0ec', nav: '#c8312a' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: The event }
+  - { id: process, label: 24 hours }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Merchant Portal is the **business side of CashBear**, a cashback and loyalty app idea: the place where a shop sees its customers, its sales and ==what it owes CashBear==.'
+  - 'I built it at Hong Leong Bank''s **Can You Hack It 2018**, a 24-hour hackathon and the first hackathon I ever entered. The first commit landed at 12:44 on Saturday and the last at 11:00 on Sunday.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: photo, src: /case-studies/merchant-portal/banners.webp }, { type: laptop, src: /case-studies/merchant-portal/dashboard.webp }, { type: photo, src: /case-studies/merchant-portal/laptop-badge.webp }, { type: laptop, src: /case-studies/merchant-portal/login.webp }]
+    - [{ type: laptop, src: /case-studies/merchant-portal/customer.webp }, { type: photo, src: /case-studies/merchant-portal/hall.webp }, { type: laptop, src: /case-studies/merchant-portal/dashboard.webp }, { type: photo, src: /case-studies/merchant-portal/hall-wide.webp }, { type: laptop, src: /case-studies/merchant-portal/customer.webp }]
+    - [{ type: laptop, src: /case-studies/merchant-portal/login.webp }, { type: photo, src: /case-studies/merchant-portal/laptop-badge.webp }, { type: laptop, src: /case-studies/merchant-portal/dashboard.webp }, { type: photo, src: /case-studies/merchant-portal/banners.webp }]
+---
+
+import CashBearCommission from '../../components/case-study/demos/CashBearCommission';
+
+<Stats items={['**22 h 16 min** from first commit to last', '**32 commits**, all mine', '**My first** hackathon', '**Completion certificate**, no placing']} icon="⏱️" />
+
+<Section label="The event" id="problem">
+  <p>Can You Hack It was a 24-hour hackathon run by Hong Leong Bank and Hong Leong Islamic Bank on 6–7 October 2018, at Menara Hong Leong in Damansara City.</p>
+  <p>The banner at the door asked one question: <Hl>"Got a game-changing idea that can re-imagine banking?"</Hl> First prize was RM8,000.</p>
+  <Media src="/case-studies/merchant-portal/banners.webp" frame="shot" maxWidth="760px" caption="The roll-up banners at the entrance: 24-hour hackathon, 6–7 Oct 2018, prizes of RM8,000, RM5,000 and RM1,000." />
+  <Quote pose="coding_at_computer">First hackathon, and the name badge already said HACKER.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="the idea">What is <Hl kind="mogra">CashBear</Hl>?</Big>
+  <Bubble>A customer pays at a shop through CashBear, collects spending history and levels, and the shop pays CashBear a cut of those sales.</Bubble>
+  <p>A loyalty app has two sides. Customers see their levels and spending. Shops need a back office to see who their customers are and what they owe. My job was that back office.</p>
+  <Pipeline steps={[
+    { title: 'Customer pays', note: 'at a shop, through CashBear', icon: '🧾' },
+    { title: 'Payment row', note: 'user · company · amount', icon: '🗄️' },
+    { title: 'Merchant dashboard', note: 'sales, customers, 25% payable', icon: '📊', accent: true },
+    { title: 'Admin', note: 'every company and payment', icon: '🛠️' }
+  ]} caption="How money moves through the app, redrawn from the models in the repo." />
+</Block>
+
+<Goals title="What the portal had to do by Sunday ⭐" items={[
+  'Let a **merchant log in** and see only their shop',
+  'Show **sales and the payable amount** at a glance',
+  'List the **customers** who paid, with their level and spend',
+  'Give an **admin** a view of every company and payment'
+]} id="process" />
+
+<Block>
+  <Big size="mid">I spent the hours on the <Hl kind="script">merchant screens</Hl></Big>
+  <p>A day is short, so I let generators build everything that wasn't the product. The rails_apps_composer generator set up Devise logins, user roles, Bootstrap and the page layouts. AdminLTE gave me a dashboard look, and the Administrate gem gave the admin side its tables and forms for free.</p>
+  <p>That left the hours for the screens a merchant would actually see.</p>
+  <Sketch caption="All 32 commits on a 24-hour clock, from the git log (times in Malaysia, UTC+8)." w={1000} h={520} shapes={[
+    { t: 'line', from: [60, 290], to: [940, 290] },
+    { t: 'text', x: 60, y: 332, text: '12:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 170, y: 332, text: '15:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 280, y: 332, text: '18:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 390, y: 332, text: '21:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 500, y: 332, text: '00:00', size: 17, anchor: 'middle', accent: true },
+    { t: 'text', x: 610, y: 332, text: '03:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 720, y: 332, text: '06:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 830, y: 332, text: '09:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 940, y: 332, text: '12:00', size: 17, anchor: 'middle' },
+    { t: 'text', x: 280, y: 410, text: 'Saturday 6 Oct', size: 21, anchor: 'middle' },
+    { t: 'text', x: 760, y: 410, text: 'Sunday 7 Oct', size: 21, anchor: 'middle' },
+    { t: 'circle', cx: 87, cy: 290, r: 24, label: '14' },
+    { t: 'circle', cx: 191, cy: 290, r: 9 }, { t: 'circle', cx: 235, cy: 290, r: 7 },
+    { t: 'circle', cx: 312, cy: 290, r: 10 },
+    { t: 'circle', cx: 366, cy: 290, r: 7 }, { t: 'circle', cx: 386, cy: 290, r: 7 },
+    { t: 'circle', cx: 496, cy: 290, r: 10 },
+    { t: 'circle', cx: 516, cy: 290, r: 12, label: '3' },
+    { t: 'rect', x: 534, y: 276, w: 163, h: 28, hatch: true },
+    { t: 'circle', cx: 707, cy: 290, r: 8 }, { t: 'circle', cx: 746, cy: 290, r: 9 }, { t: 'circle', cx: 767, cy: 290, r: 7 },
+    { t: 'circle', cx: 840, cy: 290, r: 9 }, { t: 'circle', cx: 851, cy: 290, r: 7 }, { t: 'circle', cx: 875, cy: 290, r: 7 }, { t: 'circle', cx: 893, cy: 290, r: 7 },
+    { t: 'circle', cx: 903, cy: 290, r: 9 },
+    { t: 'text', x: 40, y: 105, text: '12:44 · 14 generator', size: 22 },
+    { t: 'text', x: 40, y: 135, text: 'commits in 3 minutes', size: 22 },
+    { t: 'arrow', from: [100, 148], to: [90, 260] },
+    { t: 'text', x: 290, y: 195, text: '18:53 · AdminLTE,', size: 21, anchor: 'middle' },
+    { t: 'text', x: 290, y: 223, text: 'COMMISSION = 0.2', size: 21, anchor: 'middle' },
+    { t: 'arrow', from: [300, 232], to: [311, 276] },
+    { t: 'text', x: 480, y: 50, text: '23:53 · "finish basic', size: 23, anchor: 'middle', accent: true },
+    { t: 'text', x: 480, y: 80, text: 'merchant portal"', size: 23, anchor: 'middle', accent: true },
+    { t: 'arrow', from: [486, 92], to: [495, 274], accent: true },
+    { t: 'text', x: 616, y: 364, text: '5 h 13 min, no commits', size: 18, anchor: 'middle' },
+    { t: 'text', x: 995, y: 165, text: '06:42 · admin side', size: 21, anchor: 'end' },
+    { t: 'arrow', from: [840, 175], to: [750, 276] },
+    { t: 'text', x: 605, y: 120, text: '00:25 · cut set to 0.02', size: 20 },
+    { t: 'arrow', from: [620, 130], to: [519, 276], bend: 0.2 },
+    { t: 'text', x: 640, y: 210, text: '05:39 · 0.25', size: 20 },
+    { t: 'arrow', from: [665, 218], to: [705, 279] },
+    { t: 'text', x: 990, y: 470, text: '11:00 · offers table,', size: 20, anchor: 'end' },
+    { t: 'text', x: 990, y: 498, text: 'never got a screen', size: 20, anchor: 'end' },
+    { t: 'arrow', from: [905, 448], to: [904, 302], bend: 0.1 }
+  ]} />
+</Block>
+
+<Timeline eyebrow="from the git history, hour by hour" title="24 hours in commits" items={[
+  { date: 'Sat 12:44', title: 'rails_apps_composer: 14 commits in 3 minutes', detail: 'A generator set up the database, Devise logins, roles on User, Bootstrap, pages and navigation in one go.', big: true },
+  { date: 'Sat 15:35', title: 'First hand-written commit', detail: 'The merchant controller, Company and Payment models, and a first customer list.' },
+  { date: 'Sat 15:36', title: 'Transaction becomes Payment', detail: 'Renamed one minute later, and the table was dropped and recreated as payments at 16:47.' },
+  { date: 'Sat 18:53', title: 'AdminLTE goes in', detail: 'The dashboard template, all 1,059 files of it. COMMISSION = 0.2 appears in the same commit.' },
+  { date: 'Sat 20:21', title: 'AdminLTE layout, fixed by 20:53', detail: 'The blue top bar and dark sidebar every page now sits in.' },
+  { date: 'Sat 23:53', title: 'Finish basic merchant portal', detail: 'Four widgets for sales, payable amount, transactions and customers, the customer table, and a page per customer.', big: true },
+  { date: 'Sun 00:23', title: 'Read-only knobs', detail: 'The three dials on the customer page stopped being draggable, and the avatar changed.' },
+  { date: 'Sun 00:25', title: 'Commission changed', detail: 'From 0.2 to 0.02.' },
+  { date: 'Sun 00:26', title: 'Delete-user column removed', detail: 'Then nothing for five hours.' },
+  { date: 'Sun 05:39', title: 'Back at it: widgets on the customer page', detail: 'Same commit: COMMISSION = 0.25, the value in the final screenshots. CashBear takes a quarter of each sale.' },
+  { date: 'Sun 06:42', title: 'Admin dashboard for companies and payments', detail: 'Administrate generated the CRUD screens.', big: true },
+  { date: 'Sun 07:16', title: '"Profits" renamed to "Sales"', detail: 'It was revenue, not profit.' },
+  { date: 'Sun 09:16', title: 'Payments list for merchants' },
+  { date: 'Sun 09:35 – 10:43', title: 'Fixes', detail: 'The merchant redirect after login, error messages inside the login box, and other roles counted as customers.' },
+  { date: 'Sun 11:00', title: 'Offers table', detail: 'The last commit: a migration for merchant offers. Time ran out before it got a screen.', big: true }
+]} />
+
+<Card intro="Here's what came out of it" pose="content_creating" variant="soft" id="result">
+  <Row title="The merchant dashboard" stack>
+    <p>A merchant logs in and lands here. Every number is a sum over the payments table, and the customer list only shows people who paid this company.</p>
+    <Annotated slot="media" ratio={1.5} bg="#ffffff" images={[
+      { src: '/case-studies/merchant-portal/dashboard.webp', x: 2, y: 3, w: 66, h: 50 },
+      { src: '/case-studies/merchant-portal/customer.webp', x: 64, y: 61, w: 34, h: 26 }
+    ]} notes={[
+      { x: 71, y: 2, w: 27, text: 'Evil Corps =\na seeded fake shop', color: 'white', rot: 1.5 },
+      { x: 71, y: 20, w: 27, text: 'only customers who\npaid this company', color: 'green', rot: -1.5 },
+      { x: 71, y: 39, w: 27, text: 'dates say 20 Nov 2018,\nafter the event', color: 'blue', rot: 1 },
+      { x: 2, y: 60, w: 28, text: '4 widgets, all sums\nover payments', color: 'yellow', rot: -2 },
+      { x: 32, y: 60, w: 28, text: 'payable = sales × 0.25\n(set at 05:39)', color: 'pink', rot: 1.5 },
+      { x: 30, y: 82, w: 30, text: '3 read-only knobs\nper customer', color: 'yellow', rot: -1 }
+    ]} arrows={[
+      { from: [72, 7], to: [36, 9.5], bend: -0.1 },
+      { from: [72, 26], to: [45, 36], bend: 0.15 },
+      { from: [72, 45], to: [61, 44], bend: 0.1 },
+      { from: [12, 60], to: [12, 21], bend: 0.1 },
+      { from: [44, 60], to: [30, 21], bend: -0.15 },
+      { from: [59, 87], to: [70, 74], bend: 0.2 }
+    ]} caption="The dashboard and a customer page, cropped from my 2018 portfolio slides. All the names and numbers are seed data." />
+  </Row>
+</Card>
+
+<Block>
+  <Demo title="CashBear's cut" hint="Drag the commission. The payable amount is one line of Ruby: total_sales * COMMISSION."><CashBearCommission client:visible /></Demo>
+</Block>
+
+<Gallery title="The screens and the room" main="/case-studies/merchant-portal/dashboard-mockup.webp" rows={[
+  { desc: 'Screens', items: ['/case-studies/merchant-portal/login.webp', '/case-studies/merchant-portal/customer-mockup.webp'], cols: 2 },
+  { desc: 'Menara Hong Leong, 6–7 Oct 2018', kind: 'marquee', items: ['/case-studies/merchant-portal/laptop-badge.webp', '/case-studies/merchant-portal/hall.webp', '/case-studies/merchant-portal/tables.webp', '/case-studies/merchant-portal/hall-wide.webp', '/case-studies/merchant-portal/banners.webp'], height: 300 }
+]} />
+
+<Section label="Result">
+  <p>No placing this time. I left with a <Hl>certificate of completion</Hl> and a Rails app on Heroku. The Heroku app is gone now, but the code is still <a href="https://github.com/mfrashad/hackathon-merchant-portal">on GitHub</a>.</p>
+  <p>It was the first entry on what became a long <a href="/hackathons">list of hackathons</a>.</p>
+</Section>
+
+<Learned title="What my first hackathon taught me" image="/case-studies/merchant-portal/laptop-badge.webp" imageCaption="My laptop and badge at Can You Hack It 2018.">
+  <p>Looking back at the git log, the generators were the best call I made. Logins, roles, layouts and the whole admin side cost me minutes, and <Hl>the hours went into the screens a merchant would see</Hl>.</p>
+  <ul>
+    <li>Start the last feature earlier, or don't start it. The offers table went in at 11:00 and never got a screen.</li>
+    <li>The customer list was scoped to the merchant's company, but the customer page wasn't. Any merchant could open any customer by changing the ID in the URL. Fine for a demo, not for a bank.</li>
+    <li>Keep business rules like the cut in one constant. It went 0.2, 0.02, 0.25 in under 11 hours, and each change was one line.</li>
+  </ul>
+</Learned>

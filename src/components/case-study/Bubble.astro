@@ -1,0 +1,20 @@
+---
+// Paragraph inside a hand-drawn speech bubble.
+import { rng, smooth, type Pt } from '../../lib/sketch';
+interface Props { seed?: number }
+const { seed = 3 } = Astro.props;
+const r = rng(seed);
+const W = 1000, H = 220;
+const j = () => (r() - 0.5) * 6;
+const pts: Pt[] = [
+    [30 + j(), 10 + j()], [500 + j(), 4 + j()], [970 + j(), 12 + j()], [992 + j(), 90 + j()], [978 + j(), 168 + j()],
+    [500 + j(), 176 + j()], [150 + j(), 172 + j()], [92, 214], [100 + j(), 170 + j()], [24 + j(), 160 + j()], [8 + j(), 80 + j()], [34 + j(), 12 + j()],
+];
+const d = smooth(pts);
+---
+<div class="cs-bubble cs-fade" data-reveal>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        <path d={d} fill="#fffdf3" stroke="#1e1e1e" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+    </svg>
+    <p><slot /></p>
+</div>

@@ -1,0 +1,9 @@
+---
+import Me from './Me.astro';
+interface Props { pose?: string; scale?: number }
+const { pose = 'waving_hello', scale = 0.55 } = Astro.props;
+---
+<div class="cs-quote cs-fade" data-reveal>
+    <Me pose={pose} scale={scale} />
+    <p><slot /></p>
+</div>

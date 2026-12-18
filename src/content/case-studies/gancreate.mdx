@@ -1,0 +1,157 @@
+---
+name: GANCREATE
+title: Turning a typed script into a talking, dancing AI avatar
+tagline: A hackathon app that generates an avatar, edits it with sliders and animates it from a script or a dance video. Won the Prize for Advanced AI at SAAI Factory's hackathon on Art and AI.
+year: '2021'
+order: 13
+status: Award winner
+category: ml
+role: Co-builder (team of 2)
+team: Me and Tan Li Tung
+duration: Sep 2021 (winners announced Nov 2021)
+labels: ['Hackathon winner', 'GAN', 'Motion transfer', 'Flutter']
+stack: ['StyleGAN2-ADA', 'GANSpace', 'First Order Motion Model', 'Impersonator++', 'Glow-TTS', 'Wav2Lip', 'VQGAN+CLIP', 'FastAPI', 'Firebase', 'Flutter', 'Google Colab']
+thumb: /case-studies/gancreate/thumb.webp
+links:
+  - { label: 'Watch the demo', href: 'https://youtu.be/2d2tbIv_k0E' }
+  - { label: 'Devpost', href: 'https://devpost.com/software/gancreate' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/gancreate-saai' }
+theme: { accent: '#c21d55', accentDark: '#7a0f33', soft: '#fbdde7', cream: '#fdeff3', nav: '#e2416f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'GANCREATE is an **AI animation app**. You generate an avatar, edit it with sliders and type a script, and ==the avatar says it==. Or you upload a dance video and it copies the moves.'
+  - 'I built it with [Tan Li Tung](https://tanlitung.github.io/) for SAAI Factory''s hackathon on Art and AI in September 2021. We were "an international team of 2 students from Indonesia and Malaysia". It pulled together my earlier experiments, [ClothingGAN](/projects/clothinggan), [CharacterGAN](/projects/charactergan) and Text2Art, into one app, and it won the **Prize for Advanced AI**.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/gancreate/demo-solutions.webp }, { type: phone, src: /case-studies/gancreate/screen-edit.webp }, { type: phone, src: /case-studies/gancreate/clip-mix.mp4 }, { type: laptop, src: /case-studies/gancreate/cover.webp, pos: center }, { type: phone, src: /case-studies/gancreate/screen-talk.webp }]
+    - [{ type: phone, src: /case-studies/gancreate/screen-script.webp }, { type: laptop, src: /case-studies/gancreate/motion-grid.mp4, pos: center }, { type: phone, src: /case-studies/gancreate/screen-animate-result.webp }, { type: laptop, src: /case-studies/gancreate/demo-showcase.webp }, { type: phone, src: /case-studies/gancreate/screen-mix.webp }]
+---
+
+import VideoScrub from '../../components/case-study/demos/VideoScrub';
+
+<Stats items={['**Prize for Advanced AI** at SAAI Factory', '**US$2,000** prize', '**3 datasets** scraped, **3 StyleGAN2 models** trained', '**144 users** on the Text2Art feature by demo time']} icon="🏆" />
+
+<Section label="Backstory" id="problem">
+  <p>After the pandemic, more of life moved online and video became the default medium. Making a video was still as hard as ever.</p>
+  <p>Our README put it plainly: <Hl>"You need to learn video editing and filmmaking, rent studio and actors, and buy expensive equipment."</Hl> We wanted to make video production easier, cheaper and faster for everyone with AI.</p>
+  <Quote pose="content_creating">And I happened to have a folder full of GAN experiments that each did one piece of that.</Quote>
+</Section>
+
+<Block>
+  <Big>Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Media src="/case-studies/gancreate/slide-problem.webp" frame="shot" caption="The problem slide from our pitch" maxWidth="820px" />
+  <Checklist intro="Making a video was" items={['**Complex**: learning editing software takes days or weeks', '**Time-consuming**: planning, shooting and post-editing all take time', { text: '**Costly**: you need', branches: ['a studio, cameras, motion tracking', 'actors you have to hire'] }]} />
+</Block>
+
+<Card intro="I didn't start from zero. Three earlier projects each solved one part" pose="reading_a_book">
+  <Row title="ClothingGAN: sliders and mixing" mediaWidth="50%">
+    <p>In July 2021 I put GANSpace sliders on a clothing GAN and let people mix two garments' structure and style.</p>
+    <ul><li>The same trick works for any StyleGAN.</li><li>Mixing two avatars is just mixing two garments with faces.</li></ul>
+    <Media slot="media" src="/case-studies/clothinggan/sliders-mix.mp4" poster="/case-studies/clothinggan/sliders-mix-poster.webp" frame="shot" caption="ClothingGAN's structure and style sliders" />
+  </Row>
+  <Row title="CharacterGAN: make it move" reverse mediaWidth="50%">
+    <p>A week later I generated full-body game characters and made them dance with Impersonator++, a motion-transfer model.</p>
+    <ul><li>One still image plus one dance clip is enough.</li><li>It handles full bodies as well as faces.</li></ul>
+    <Media slot="media" src="/case-studies/charactergan/dance-yellow.mp4" poster="/case-studies/charactergan/dance-yellow-poster.webp" frame="shot" caption="CharacterGAN: character, reference clip, result" />
+  </Row>
+  <Row title="Text2Art: art from a sentence" mediaWidth="50%">
+    <p>Text2Art turned a text prompt into art with VQGAN+CLIP and CLIPDraw. We launched it first as its own web app at text2art.com.</p>
+    <ul><li>In its first week (29 Aug to 5 Sep 2021) it got **100+ active users** and **300+ artworks**.</li><li>So it went into the app as its own tab.</li></ul>
+    <Media slot="media" src="/case-studies/gancreate/text2art-gallery.webp" frame="shot" caption="The Text2Art gallery slide" />
+  </Row>
+</Card>
+
+<Goals title="The plan, straight from our solution slide ⭐" items={['__Create and edit__ avatars', 'Convert a ==script into a talking avatar==', 'Animate it with **AI motion transfer**']} id="process" />
+
+<Center eyebrow="Now time for the fun part" title="Building it!">
+  <ol><li>Collect three new datasets.</li><li>Clean them up.</li><li>Train a StyleGAN2 on each.</li><li>Find editing directions with GANSpace.</li><li>Make the avatars move and talk.</li><li>Bring in Text2Art.</li><li>Ship it all to a phone app on a free GPU.</li></ol>
+</Center>
+
+<Section label="1. Data">
+  <p>There was no public StyleGAN for modern-art face portraits or full-body people, so we made our own datasets. We scraped them with BeautifulSoup and Selenium.</p>
+  <p>That gave us <Hl>16K portrait-art images, 6.5K full-body characters and 52K fashion models</Hl>.</p>
+  <Media src="/case-studies/gancreate/dataset.webp" frame="plain" caption="The three datasets, from the project write-up" />
+</Section>
+
+<Section label="2. Cleaning">
+  <p>The fashion-model photos were messy: busy backgrounds and all sorts of sizes. We ran U2Net to cut the person out of the background, then YOLOv5 to detect, crop and resize them so every image looked the same.</p>
+  <Media src="/case-studies/gancreate/preprocessing.webp" frame="plain" caption="Raw photo → U2Net segmentation → YOLOv5 detect and crop" />
+</Section>
+
+<Section label="3. Training">
+  <p>Then we trained StyleGAN2-ADA on each of the three datasets. Three models, three kinds of avatar: <Hl>portraits, characters and fashion models</Hl>.</p>
+  <Media src="/case-studies/gancreate/generated-results.mp4" poster="/case-studies/gancreate/generated-results-poster.webp" frame="shot" caption="Generated avatars from all three models (GIF from the README)" />
+</Section>
+
+<Section label="4. Editing">
+  <p>Same recipe as ClothingGAN. GANSpace finds directions in each model's latent space, and moving along one changes one thing about the avatar. For faces that meant sliders like <Hl>gender, age and realism</Hl>. For characters it meant sliders like Monster.</p>
+  <p>We also kept style mixing, so you can blend the content of one avatar with the style of another.</p>
+</Section>
+
+<Block>
+  <Demo title="Drag the Monster slider" hint="The character editor GIF from the GANCREATE README. Seed 489, one slider, Monster, going from 3.9 to 13.8.">
+    <VideoScrub client:visible src="/case-studies/gancreate/monster-sweep.mp4" start={0} end={5.4} leftLabel="Soldier" rightLabel="Brute" aspect="67/52" background="#fff" label="Drag to push the Monster direction" />
+  </Demo>
+</Block>
+
+<Section label="5. Moving and talking">
+  <p>For faces we used the First Order Motion Model, which animates a face from a driving video. For full bodies we used Impersonator++, the same model as in CharacterGAN.</p>
+  <p>Then the script part. If you type a script, <Hl>Glow-TTS turns it into speech and Wav2Lip syncs the avatar's lips to it</Hl>. That works for both faces and full bodies.</p>
+  <Media src="/case-studies/gancreate/methodology.webp" frame="plain" caption="Sliders → image → video synthesis, with text-to-speech and lip sync on top" />
+</Section>
+
+<Section label="6. Text2Art">
+  <p>Text2Art came in as its own tab. VQGAN+CLIP makes images and CLIPDraw makes pixel art and paintings, and it also renders a video of the art being generated.</p>
+</Section>
+
+<Section label="7. Shipping it">
+  <p>The models needed a GPU, and we had no budget. So the ML code ran as a FastAPI server on Google Colab, the cheapest GPU we could find. ngrok exposed it to the internet.</p>
+  <p>The app itself is Flutter. Firebase sat in the middle as a message queue and image store, because generating a video takes minutes and the app can't just wait on one request.</p>
+</Section>
+
+<Block>
+  <Pipeline steps={[{ title: 'Flutter app', note: 'pick, edit, type a script', icon: '📱' }, { title: 'Firebase', note: 'job queue + image storage', icon: '🔥' }, { title: 'Colab GPU', note: 'FastAPI, exposed with ngrok', icon: '🖥️', accent: true }, { title: 'GAN models', note: 'StyleGAN2 + GANSpace', icon: '🧠' }, { title: 'Video models', note: 'FOMM, Impersonator++, Glow-TTS, Wav2Lip', icon: '🎬', accent: true }]} caption="How a request travels, redrawn from the README's deployment notes" />
+</Block>
+
+<Card intro="Here is the app, screen by screen" pose="content_creating" variant="cream">
+  <Annotated ratio={1.6} bg="#fbdde7" images={[{ src: '/case-studies/gancreate/screen-edit.webp', x: 2, y: 26, w: 16, h: 45.6 }, { src: '/case-studies/gancreate/screen-mix.webp', x: 22, y: 26, w: 16, h: 45.6 }, { src: '/case-studies/gancreate/screen-script.webp', x: 42, y: 26, w: 16, h: 45.6 }, { src: '/case-studies/gancreate/screen-talk.webp', x: 62, y: 26, w: 16, h: 45.6 }, { src: '/case-studies/gancreate/screen-animate-result.webp', x: 82, y: 26, w: 16, h: 45.6 }]} notes={[{ x: 1, y: 2, w: 20, text: 'gender, age, realism\n= GANSpace sliders', color: 'yellow', rot: -2 }, { x: 20, y: 80, w: 21, text: 'mix two avatars:\ncontent + style', color: 'green', rot: 1 }, { x: 41, y: 2, w: 19, text: 'type a script,\npick a voice', color: 'pink', rot: 2 }, { x: 60, y: 80, w: 21, text: 'the avatar says it,\nlip-synced', color: 'blue', rot: -1 }, { x: 80, y: 2, w: 19, text: 'or copy the moves\nfrom a video', color: 'white', rot: 1 }]} arrows={[{ from: [10, 15], to: [12, 58], bend: 0.15 }, { from: [30, 81], to: [30, 66], bend: -0.2 }, { from: [50, 14], to: [49, 36], bend: 0.15 }, { from: [70, 81], to: [70, 50], bend: -0.2 }, { from: [90, 14], to: [88, 34], bend: -0.15 }]} caption="Screens from the demo video, left to right: semantic editing, style mixing, the script screen, the talking result, full-body motion transfer." />
+</Card>
+
+<Block>
+  <Shots fit items={[{ src: '/case-studies/gancreate/clip-edit.mp4', poster: '/case-studies/gancreate/clip-edit-poster.webp', phone: true }, { src: '/case-studies/gancreate/clip-mix.mp4', poster: '/case-studies/gancreate/clip-mix-poster.webp', phone: true }, { src: '/case-studies/gancreate/clip-animate.mp4', poster: '/case-studies/gancreate/clip-animate-poster.webp', phone: true }]} caption="Editing a portrait, mixing two portraits, and animating a full-body avatar from a reference video." />
+</Block>
+
+<Block>
+  <Big>The hard part: <Hl kind="mogra">GPUs</Hl></Big>
+  <Bubble>Everything in GANCREATE is GPU-hungry, and two students don't have a GPU budget.</Bubble>
+  <Checklist intro="What we ran into" items={['We looked for affordable or serverless GPUs and **couldn\'t find one**', 'Colab times out after **24 hours**, so we had to restart the server by hand', 'A job can take **minutes** even on a GPU, so the app needed a queue', { text: 'Colab limits what you can install, so instead of RabbitMQ or Redis we used', branches: ['Firebase as the queue'] }]} />
+  <Quote pose="drinking_coffee">ClothingGAN's README said "ping me if you want to try out the demo". Two months later, the same free GPU was serving a whole app.</Quote>
+</Block>
+
+<Final title="The final product!" src="/case-studies/gancreate/final.mp4" poster="/case-studies/gancreate/final-poster.webp" id="result">
+  <p>Type a script, pick a voice, and the generated portrait reads it out. This clip is from our [demo video](https://youtu.be/2d2tbIv_k0E), which walks through every screen, the motion transfer and Text2Art.</p>
+</Final>
+
+<Section label="Results">
+  <p>The winners were announced on 16 November 2021. GANCREATE won the <Hl>Prize for Advanced AI</Hl>, which came with US$2,000, plus the SAAI Factory Award for Participation. The certificate arrived a week later.</p>
+  <p>Text2Art, which started as a side project, had 144 users and 361 generated artworks by the time we recorded the demo. The GitHub repo has 50 stars.</p>
+  <Media src="/case-studies/gancreate/certificate.webp" frame="shot" caption="The Prize for Advanced AI certificate from SAAI Factory" maxWidth="360px" />
+</Section>
+
+<Timeline eyebrow="from the repos and emails" title="How it came together" items={[{ date: '4 Jul 2021', title: 'ClothingGAN', detail: 'GANSpace sliders and style mixing on clothes' }, { date: '11 Jul 2021', title: 'CharacterGAN', detail: 'Full-body characters plus Impersonator++ motion transfer' }, { date: '29 Aug 2021', title: 'Text2Art launches', detail: '100+ active users in its first week' }, { date: '5 Sep 2021', title: 'Joined the SAAI Factory hackathon', detail: 'Art and AI' }, { date: '13 Sep 2021', title: 'Submitted', detail: 'Repo, Devpost page and demo video all go up', big: true }, { date: '16 Nov 2021', title: 'Prize for Advanced AI', detail: 'Winners announced', big: true }, { date: '23 Nov 2021', title: 'Certificate', detail: 'Sent by SAAI Factory' }]} />
+
+<Learned image="/case-studies/gancreate/deployment.webp" imageCaption="The whole deployment: Colab + FastAPI, ngrok, Firebase and a Flutter app" happy="Overall, a fun one: three summer experiments, one app.">
+  <p>The part I'm proudest of is what our Devpost says: we <Hl>trained our own models, integrated a stack of other ones, and deployed it with barely any cost to 100+ users</Hl>, without any MLOps experience.</p>
+  <ul>
+    <li>Side projects compound. Three small experiments from the same summer turned into most of a prize-winning app.</li>
+    <li>Free GPUs get you a demo, not a product. Our first "what's next" item was proper deployment and MLOps, and that needed funding.</li>
+    <li>A queue is the first thing you need once a request takes minutes instead of milliseconds.</li>
+  </ul>
+</Learned>

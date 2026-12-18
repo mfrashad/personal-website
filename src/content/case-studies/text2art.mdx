@@ -1,0 +1,145 @@
+---
+name: Text2Art
+title: Putting VQGAN+CLIP behind a text box anyone could use
+tagline: A website where anyone typed a prompt and got an AI painting, sketch or pixel art by email, built in a week in 2021 with VQGAN+CLIP.
+year: '2021'
+order: 11
+status: Archived
+category: ml
+role: Solo builder (ML + web)
+team: Solo
+duration: 1 week to launch
+labels: ['Generative art', 'VQGAN+CLIP', 'Open source']
+stack: ['VQGAN+CLIP', 'CLIPDraw', 'clipit', 'Gradio', 'FastAPI', 'ngrok', 'Firebase', 'Mailgun', 'Google Colab']
+thumb: /case-studies/text2art/thumb-v2.webp
+links:
+  - { label: 'Read the article', href: 'https://towardsdatascience.com/how-i-built-an-ai-text-to-art-generator-a0c0f6d6f59f' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/text2art' }
+  - { label: 'Pitch video', href: 'https://youtu.be/6V433B53hog' }
+  - { label: 'Archived site', href: 'https://web.archive.org/web/20211003003135/https://text2art.com/' }
+theme: { accent: '#d63a54', accentDark: '#7d1f30', soft: '#fbe1e5', cream: '#fdeef0', nav: '#e8445a' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Text2Art was a website where anyone could **type a prompt and get AI art back**: an image, a painting or ==pixel art==, plus a short video of the art forming, sent straight to their email.'
+  - 'I built the first version in a week in August 2021 with VQGAN+CLIP, then wrote up [how I built it](https://towardsdatascience.com/how-i-built-an-ai-text-to-art-generator-a0c0f6d6f59f). The original site is archived now ([snapshot](https://web.archive.org/web/20211003003135/https://text2art.com/)) and the domain shows a different site, but the [code is open source](https://github.com/mfrashad/text2art).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: phone, src: /case-studies/text2art/phone-form.mp4, pos: top }, { type: laptop, src: /case-studies/text2art/gallery-scroll.mp4 }, { type: phone, src: /case-studies/text2art/phone-result.mp4, pos: top }, { type: tablet, src: /case-studies/text2art/slide-promo.webp }, { type: laptop, src: /case-studies/text2art/gallery-042.webp }]
+    - [{ type: laptop, src: /case-studies/text2art/gallery-repo.mp4 }, { type: phone, src: /case-studies/text2art/phone-generate.mp4, pos: top }, { type: laptop, src: /case-studies/text2art/gallery-066.webp }, { type: phone, src: /case-studies/text2art/screen-form.webp, pos: top }, { type: laptop, src: /case-studies/text2art/gallery-054.webp }]
+---
+
+import VideoScrub from '../../components/case-study/demos/VideoScrub';
+import PromptPicker from '../../components/case-study/demos/PromptPicker';
+
+<Stats items={['**361 arts** from **144 users** in month one', '**173K views** on the write-up', '**770 stars** on GitHub', '**10K views** on the pitch video']} icon="🎨" />
+
+<Section label="Backstory" id="problem">
+  <p>In 2021, generative art and NFTs were everywhere. OpenAI had shown off DALL-E, but you couldn't use it.</p>
+  <p>As I wrote at the time: "DALL-E was not released to the public. But luckily, the model behind DALL-E's magic, CLIP, was published instead." People started pairing CLIP with image generators like VQGAN and sharing the results. <Hl>All of it lived inside Colab notebooks.</Hl></p>
+  <Quote pose="coding_at_computer">I was really amazed at the results and wanted to share this with my friends. But not many people are willing to dive into the code to generate the arts.</Quote>
+  <p>So I decided to make Text2Art.com, "a website where anyone can simply type a prompt and generate the image they want quickly without seeing any code."</p>
+  <Media src="/case-studies/text2art/pitch-intro.webp" frame="shot" caption="The whole idea in one slide, from my pitch video: words in, art out." maxWidth="760px" />
+</Section>
+
+<Block>
+  <Big>Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Checklist intro="Making VQGAN+CLIP art in 2021 meant" items={['Opening a **Colab notebook** and running code cells', 'Waiting **3 to 20 minutes** on a GPU for one image', { text: 'Knowing the magic words that made it look', branches: ['painterly', 'HD'] }]} />
+</Block>
+
+<Card intro="I then looked at how people were already making these" pose="reading_a_book">
+  <Row title="First, the code everyone used">
+    <p>dribnet's <a href="https://github.com/dribnet/clipit">clipit</a> wraps VQGAN+CLIP in a few lines of Python, so I forked it and built on top.</p>
+    <ul>
+      <li>VQGAN+CLIP for images and paintings</li>
+      <li>CLIPDraw plus a palette and pixelisation trick for pixel art</li>
+      <li>a setting that saves every step as a video</li>
+    </ul>
+  </Row>
+  <Row title="Then, the words that change the style" stack>
+    <p>Prompts mattered a lot. Adding "unreal engine" made results look realistic and HD, and kingdomakrillic had compared 200+ keywords side by side.</p>
+    <p>"My favorite is to use 'artstation' keyword." The form got keyword chips you could tap instead of memorising them.</p>
+    <Annotated slot="media" ratio={1.9} bg="#f6efe9" images={[{ src: '/case-studies/text2art/screen-form.webp', x: 4, y: 5, w: 25, h: 90, fit: 'cover', pos: 'top' }, { src: '/case-studies/text2art/screen-result.webp', x: 71, y: 5, w: 25, h: 90, fit: 'cover', pos: 'top' }]} notes={[{ x: 35, y: 8, w: 28, text: 'one tap adds "Artstation"\nto the prompt', color: 'yellow', rot: -2 }, { x: 35, y: 40, w: 28, text: 'the hint explains\nwhy keywords matter', color: 'green', rot: 2 }, { x: 37, y: 72, w: 28, text: 'you get the image AND\na video of it forming', color: 'pink', rot: -1 }]} arrows={[{ from: [35, 17], to: [19, 53], bend: 0.3 }, { from: [35, 47], to: [27, 44], bend: 0.15 }, { from: [65, 80], to: [74, 68], bend: 0.25 }]} caption="Frames from my pitch video: the form (left) and the result page (right)." />
+  </Row>
+</Card>
+
+<Goals title="So the goals were simple ⭐" items={['Type a prompt, get art, __no code__', 'Offer the notebook styles: ==image, painting, pixel art==', 'Ship it **in a week** so friends could try it']} id="process" />
+
+<Block>
+  <Big size="mid">How a prompt became a <Hl kind="script">painting</Hl></Big>
+  <Pipeline steps={[{ title: 'Web form', note: 'prompt, email, quality, type, aspect', icon: '📝' }, { title: 'Firestore queue', note: 'one doc per request', icon: '📥', accent: true }, { title: 'Colab worker', note: 'Colab GPU, takes jobs one by one', icon: '🖥️' }, { title: 'clipit', note: 'VQGAN+CLIP or CLIPDraw, 3–20 min', icon: '🧠' }, { title: 'Mailgun', note: 'image + process video by email, and the gallery', icon: '📬' }]} caption="The final setup, redrawn from the article and the repo" />
+</Block>
+
+<Block>
+  <Demo title="Drag to watch the art form" hint="The process video Text2Art sent with every result, cropped from my pitch video. The prompt was 'Painting of refugee in war Artstation'. VQGAN+CLIP starts from noise and keeps nudging the image toward the words.">
+    <VideoScrub client:visible frames={Array.from({ length: 25 }, (_, i) => `/case-studies/text2art/evolve-${String(i + 1).padStart(2, '0')}.webp`)} leftLabel="Noise" rightLabel="Painting" label="Drag to watch it form" aspect="840/496" fit="cover" />
+  </Demo>
+</Block>
+
+<Center eyebrow="Getting there took a few tries" title="Building it!">
+  <ol><li>Get good art out of a notebook.</li><li>Put a UI on it.</li><li>Make it survive real users.</li></ol>
+</Center>
+
+<EndCard intro="The model part was the easy bit. Serving it to strangers was the real <span class='cs-mogra'>work</span>." pose="coding_at_computer" title="Five versions to get it right" eyebrow="iterations">
+  <Iter label="First: a Colab notebook" sub="playing with settings">
+    <p>I started with clipit in Colab and played with the settings: number of iterations, image size (even 800×200 banners), <code>make_video=True</code> for the animation and <code>use_pixeldraw=True</code> for pixel art.</p>
+  </Iter>
+  <Iter label="Then: a Gradio UI" sub="quick, but a dead end">
+    <p>Gradio was the quickest way to put a form on top of the notebook. But as I found out, "Gradio only works well for demoing a single function. Creating a custom site with additional features like gallery, login, or even just custom CSS is fairly limited or not possible at all."</p>
+    <p>I tried embedding it in my own page with an iframe, but my page couldn't talk to it for validation or the progress bar. "This is when I decided to build an API instead."</p>
+    <Media src="/case-studies/text2art/gradio.mp4" frame="shot" caption="The Gradio version from the repo README: prompt, quality, type and size, then the image and its video." />
+  </Iter>
+  <Iter label="Then: FastAPI + email" sub="the waiting problem">
+    <p>I picked FastAPI over Flask because it's "faster to write (less code)" and auto-generates Swagger docs. It ran on Colab and ngrok gave it a public URL.</p>
+    <p>One image took 3 to 20 minutes, and "3 mins itself is already considered very long for HTTP request". So the API started each job in the background and <Hl>emailed the result</Hl> when it was done.</p>
+    <p>SendGrid's free tier capped me at 100 emails a day, which I hit. I moved to Mailgun from the GitHub Student Developer Pack, with 20,000 emails a month.</p>
+  </Iter>
+  <Iter label="The bug" sub="two users at once">
+    <p>Then two people used it at the same time. "When a second user makes a request to the server while the first task is still processing, somehow the second task will terminate the current process instead of creating a parallel process or queueing."</p>
+    <p>My guess was the global variables in the clipit code. I didn't spend long debugging it, because the real fix was obvious: <Hl kind="marker">I needed a message queue</Hl>.</p>
+  </Iter>
+  <Iter label="Final: a Firebase queue" sub="one job at a time">
+    <p>RabbitMQ or Redis are the usual answers, but I wasn't sure I could install them on Colab without sudo. "In the end, I decided to use Google Firebase as a queue system instead as I wanted to finish the project ASAP and Firebase is the one I'm most familiar with."</p>
+    <p>The website writes each request into a <code>queue</code> collection. The Colab worker listens to it and works through the jobs one by one, so nobody's art gets killed halfway.</p>
+    <Media src="/case-studies/text2art/phone-generate.mp4" frame="phone" maxWidth="260px" caption="Hit Generate and the site tells you it'll email you, and points you to the gallery while you wait." />
+  </Iter>
+</EndCard>
+
+<Final title="The final product!" src="/case-studies/text2art/final.mp4" poster="/case-studies/text2art/final-poster.webp">
+  <p>Type a prompt, tap a keyword, choose quality, type and aspect ratio, and hit Generate. A few minutes later the image and its process video arrive in your inbox, and (if you leave Publish on) in the public gallery.</p>
+</Final>
+
+<Gallery title="What people made" main="/case-studies/text2art/gallery-scroll.mp4" mainAlt="Scrolling the Text2Art public gallery" rows={[{ desc: 'Examples from the homepage', kind: 'marquee', items: ['/case-studies/text2art/art-beach-sunset.webp', '/case-studies/text2art/art-underwater-city.webp', '/case-studies/text2art/art-midnight-city.webp', '/case-studies/text2art/art-mountain.webp', '/case-studies/text2art/art-global-warming.webp', '/case-studies/text2art/art-refugee.webp'], height: 220 }, { desc: 'The public gallery, with prompts, tags and likes', items: ['/case-studies/text2art/gallery-042.webp', '/case-studies/text2art/gallery-066.webp'], cols: 2 }]} />
+
+<Block>
+  <Demo title="Pick a prompt" hint="These six prompts and images are the real examples text2art.com showed on its homepage. Nothing is generated here: the real thing took 3 to 20 minutes and came by email.">
+    <PromptPicker client:visible />
+  </Demo>
+</Block>
+
+<Section label="Results" id="result">
+  <p>I shared it with friends first. In the first week (29 Aug to 5 Sep 2021) it had <Hl>100+ active users and 300+ generated arts</Hl>.</p>
+  <p>By the time I recorded my pitch video, the counter said 144 users, 361 arts and 1,600 visits.</p>
+  <Media src="/case-studies/text2art/stats.mp4" frame="shot" caption="The gallery and the stats card from my pitch video." />
+  <p>Then the write-up went out on Towards Data Science, and the article later carried the line "UPDATE: we have 1.5K+ users now". My old portfolio's analytics slide showed 2K+ users from 90+ countries in the first month.</p>
+  <Shots items={[{ src: '/case-studies/text2art/slide-analytics.webp' }, { src: '/case-studies/text2art/slide-reviews.webp' }]} caption="Analytics from my old portfolio, and notes people left on my Buy Me a Coffee page (names blurred)." fit />
+  <p>The article reached 173K views and 1.5K claps (counted on my old site), the repo has 770 stars and 192 forks, and the 58-second pitch video passed 10K views. Text2Art later became one feature of GANCREATE, a project that won the SAAI Prize for Advanced AI.</p>
+</Section>
+
+<Timeline eyebrow="from the repo, the videos and the article" title="How it came together" items={[{ date: 'Aug 2021', title: 'Notebook experiments', detail: 'clipit in Colab: images, paintings, pixel art, process videos' }, { date: 'Late Aug 2021', title: 'text2art.com goes live', detail: '100+ active users and 300+ arts by 5 Sep', big: true }, { date: '28 Sep 2021', title: 'Pitch video and GitHub repo', detail: '144 users, 361 arts, 1,600 visits' }, { date: '2 Oct 2021', title: 'Article on Towards Data Science', detail: 'How I built an AI Text-to-Art Generator', big: true }, { date: '9 Oct 2021', title: 'Website demo video', detail: 'form, result and gallery' }, { date: '15 Dec 2021', title: 'A community pull request merged', detail: 'plus dependency fixes' }]} />
+
+<Learned title="What I learned from this" image="/case-studies/text2art/generating-msg.webp" imageCaption="What you saw after hitting Generate.">
+  <p>The article was really a list of lessons, and they still hold.</p>
+  <ul>
+    <li><Hl>Demo tools are for demos.</Hl> Gradio was perfect for one function and wrong the moment I wanted a gallery, login or my own CSS.</li>
+    <li><Hl>Slow jobs need a queue.</Hl> A model that takes minutes can't sit behind a normal HTTP request. Run it in the background, queue the jobs, send the result later.</li>
+    <li><Hl>Ship with what you know.</Hl> Firebase wasn't the textbook queue, but I knew it, and it got the site out in a week.</li>
+  </ul>
+  <p>What I'd do differently: I never found the root cause of the concurrency bug, and the worker lived on a Colab GPU that someone (me) had to restart by hand. It kept costs low, but the site only ran as long as I kept it alive.</p>
+</Learned>

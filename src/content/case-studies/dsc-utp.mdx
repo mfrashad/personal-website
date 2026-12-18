@@ -1,0 +1,173 @@
+---
+name: DSC UTP
+title: A website for my university's Google developer club, mostly built in one Saturday
+tagline: The Jekyll site of Developer Student Clubs UTP, the Google Developers student community at Universiti Teknologi PETRONAS, where I ran the tech side.
+year: '2019'
+order: 43
+status: Archived · domain gone
+category: web
+role: Tech Lead / Tech Manager, built the site
+team: Solo build, for the DSC UTP core team
+duration: 4 weeks (5 Oct – 1 Nov 2019)
+labels: ['Student community', 'Google Developers', 'Static site']
+stack: ['Jekyll', 'Liquid', 'YAML', 'Bootstrap 4', 'MDBootstrap', 'AOS', 'GitHub Pages']
+thumb: /case-studies/dsc-utp/thumb.webp
+links:
+  - { label: 'GitHub', href: 'https://github.com/dscutp/dscutp.github.io' }
+  - { label: 'My DSC UTP workshops', href: '/speaking/dsc-utp-flutter-2021' }
+theme: { accent: '#1a73e8', accentDark: '#0d47a1', soft: '#dbe8fd', cream: '#eef4fe', nav: '#4285f4' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it works }
+  - { id: result, label: The site }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'DSC UTP is the **Developer Student Clubs** chapter at Universiti Teknologi PETRONAS, a student community run with ==Google Developers==.'
+  - 'In October 2019 I built its website in Jekyll and hosted it on GitHub Pages at dscutp.com. The domain is gone now, so every screen on this page is a fresh build of the [final commit](https://github.com/dscutp/dscutp.github.io).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: tablet, src: /case-studies/dsc-utp/why-d.webp }, { type: laptop, src: /case-studies/dsc-utp/hero-d.webp }, { type: phone, src: /case-studies/dsc-utp/activities-m.webp }, { type: laptop, src: /case-studies/dsc-utp/team-d.webp }]
+    - [{ type: phone, src: /case-studies/dsc-utp/hero-m.webp }, { type: photo, src: /case-studies/dsc-utp/laptop-mockup.webp }, { type: tablet, src: /case-studies/dsc-utp/activities-d.webp }, { type: phone, src: /case-studies/dsc-utp/why-m.webp }, { type: laptop, src: /case-studies/dsc-utp/hero-d.webp }]
+    - [{ type: laptop, src: /case-studies/dsc-utp/activities-d.webp }, { type: phone, src: /case-studies/dsc-utp/team-m.webp }, { type: tablet, src: /case-studies/dsc-utp/hero-d.webp }, { type: phone, src: /case-studies/dsc-utp/hero-m.webp }]
+---
+
+import JekyllTeamYaml from '../../components/case-study/demos/JekyllTeamYaml';
+
+<Stats items={['**14 commits** on day one, Saturday 5 Oct 2019', '**34 commits** in four weeks, all mine', '**8 people** on the Core Team page', '**1 YAML file** holds the whole team']} icon="🧑‍💻" />
+
+<Section label="Backstory" id="problem">
+  <p>Developer Student Clubs are student communities backed by Google Developers. Members get Google's learning resources and build things for local problems together.</p>
+  <p>In 2019 I was on DSC UTP's core team. Dafuallah Esameldien was the President and DSC Lead, and I ran the tech side. The team page lists me as <Hl>Tech Manager</Hl>, and I usually call it Tech Lead.</p>
+  <p>I had started UTP's App Development Club at 18, and a club needs <Hl kind="marker">somewhere to send people</Hl>: one link that says what the club is, why you'd join, what's on, and who runs it.</p>
+  <Quote pose="coding_at_computer">The first commit went in at 1 pm on a Saturday. By 10 pm the site had a preloader, scroll animations and the whole team on it.</Quote>
+</Section>
+
+<Card intro="Here's the whole homepage, top to bottom" pose="reading_a_book" variant="soft">
+  <Row title="One page, five questions" stack>
+    <p>The live domain doesn't resolve anymore, so I rebuilt the final commit locally and took a full-page screenshot. It's one long page, and each band answers one question a curious student might have.</p>
+    <Annotated slot="media" ratio={1.2} bg="#ffffff" images={[
+      { src: '/case-studies/dsc-utp/page-d.webp', x: 28, y: 2, w: 44, h: 96, fit: 'contain' }
+    ]} notes={[
+      { x: 2, y: 4, w: 23, text: "Google's DSC\nlogo lockup", color: 'green', rot: -2 },
+      { x: 2, y: 22, w: 23, text: 'two buttons:\nLearn more, Join us', color: 'yellow', rot: 1.5 },
+      { x: 2, y: 40, w: 23, text: 'blue band =\nwho it is for', color: 'blue', rot: -1 },
+      { x: 2, y: 76, w: 24, text: 'my card, the only\none with links filled in', color: 'pink', rot: 2 },
+      { x: 75, y: 4, w: 23, text: 'nav: Home,\nActivities, Team', color: 'white', rot: 1.5 },
+      { x: 75, y: 44, w: 23, text: 'each card is one\nmarkdown post', color: 'yellow', rot: -1.5 },
+      { x: 75, y: 70, w: 23, text: '8 cards from\none loop over\nteam.yml', color: 'green', rot: 1 },
+      { x: 75, y: 90, w: 23, text: '"Built by Muhammad\nFathy Rashad"', color: 'plain', rot: -1 }
+    ]} arrows={[
+      { from: [20, 10], to: [34, 10], bend: 0.15 },
+      { from: [20, 28], to: [34, 26.5], bend: -0.15 },
+      { from: [18, 25], to: [45, 13.5], bend: -0.25 },
+      { from: [18, 46], to: [36, 37], bend: 0.2 },
+      { from: [12, 76], to: [35.5, 86], bend: -0.2 },
+      { from: [76, 9], to: [37, 3.5], bend: 0.2 },
+      { from: [76, 50], to: [55, 54], bend: 0.15 },
+      { from: [76, 76], to: [64, 80], bend: -0.15 },
+      { from: [76, 94], to: [58, 97], bend: 0.2 }
+    ]} caption="Rebuilt from the final commit of dscutp/dscutp.github.io, since dscutp.com is gone. I blurred the other members' photos; their names and roles were public on the site." />
+  </Row>
+</Card>
+
+<Block>
+  <Checklist intro="Each band answers one question" items={[
+    'What is a DSC? **The hero**, with Google\'s own description',
+    'Why should I join? **"Why Join Our DSC?"** and a Join us button',
+    'Is it for me? **The blue Target Audience band**: any student who wants to build',
+    "What's on? **Activities**, one card per event",
+    'Who runs it? **Core Team**, one card per person'
+  ]} />
+</Block>
+
+<Block id="process">
+  <Big eyebrow="how it works">The team lives in <Hl kind="mogra">YAML</Hl></Big>
+  <p>Jekyll turns plain files into a static site. I kept the content that changes out of the HTML: people go in <code>_data/team.yml</code>, events go in <code>_posts/</code> as markdown, and two small templates loop over them.</p>
+  <Sketch caption="Redrawn from the repo: two data sources, two loops, one page, then GitHub Pages behind the dscutp.com domain." w={1000} h={640} shapes={[
+    { t: 'rect', x: 30, y: 50, w: 270, h: 80, label: '_data/team.yml', accent: true },
+    { t: 'text', x: 165, y: 160, text: 'name · position · image · links', size: 17, anchor: 'middle' },
+    { t: 'rect', x: 30, y: 230, w: 270, h: 80, label: '_posts/*.markdown' },
+    { t: 'text', x: 165, y: 340, text: 'title · event_date · thumbnail', size: 17, anchor: 'middle' },
+    { t: 'rect', x: 30, y: 410, w: 270, h: 80, hatch: true, label: '_layouts/default' },
+    { t: 'text', x: 165, y: 520, text: 'preloader · navbar · footer', size: 17, anchor: 'middle' },
+    { t: 'rect', x: 360, y: 50, w: 260, h: 80, label: 'team.html' },
+    { t: 'text', x: 490, y: 160, text: 'for person in site.data.team', size: 16, anchor: 'middle', accent: true },
+    { t: 'rect', x: 360, y: 230, w: 260, h: 80, label: 'events.html' },
+    { t: 'text', x: 490, y: 340, text: 'for post in site.posts', size: 16, anchor: 'middle', accent: true },
+    { t: 'arrow', from: [305, 90], to: [355, 90] },
+    { t: 'arrow', from: [305, 270], to: [355, 270] },
+    { t: 'rect', x: 690, y: 30, w: 280, h: 470 },
+    { t: 'text', x: 830, y: 22, text: 'index.html', size: 20, anchor: 'middle' },
+    { t: 'rect', x: 705, y: 45, w: 250, h: 28, size: 14, label: 'Home · Activities · Team' },
+    { t: 'img', x: 705, y: 85, w: 90, h: 75 },
+    { t: 'lines', x: 810, y: 95, w: 140, n: 4, gap: 16 },
+    { t: 'rect', x: 705, y: 175, w: 250, h: 45, hatch: true, label: 'why join · who for', size: 15 },
+    { t: 'img', x: 790, y: 235, w: 80, h: 90 },
+    { t: 'text', x: 830, y: 345, text: 'Activities', size: 16, anchor: 'middle' },
+    { t: 'img', x: 712, y: 360, w: 50, h: 50 }, { t: 'img', x: 772, y: 360, w: 50, h: 50 }, { t: 'img', x: 832, y: 360, w: 50, h: 50 }, { t: 'img', x: 892, y: 360, w: 50, h: 50 },
+    { t: 'img', x: 712, y: 420, w: 50, h: 50 }, { t: 'img', x: 772, y: 420, w: 50, h: 50 }, { t: 'img', x: 832, y: 420, w: 50, h: 50 }, { t: 'img', x: 892, y: 420, w: 50, h: 50 },
+    { t: 'arrow', from: [625, 95], to: [705, 390], bend: -0.25, accent: true },
+    { t: 'arrow', from: [625, 275], to: [785, 280], bend: 0.15, accent: true },
+    { t: 'arrow', from: [305, 450], to: [685, 450], bend: 0.1 },
+    { t: 'pill', x: 300, y: 560, w: 180, h: 56, label: 'jekyll build' },
+    { t: 'pill', x: 530, y: 560, w: 200, h: 56, label: 'GitHub Pages' },
+    { t: 'pill', x: 780, y: 560, w: 190, h: 56, label: 'dscutp.com' },
+    { t: 'arrow', from: [830, 505], to: [390, 555], bend: 0.12 },
+    { t: 'arrow', from: [485, 588], to: [525, 588] },
+    { t: 'arrow', from: [735, 588], to: [775, 588] },
+    { t: 'text', x: 875, y: 635, text: 'via a CNAME file', size: 15, anchor: 'middle' }
+  ]} />
+  <p>Adding someone to the team meant adding five lines of YAML, no HTML. The links are optional: the template only draws an icon for the ones you fill in. Try it.</p>
+</Block>
+
+<Block>
+  <Demo title="_data/team.yml → Core Team" hint="Edit the YAML or add a member. The first entry is my real one from the repo."><JekyllTeamYaml client:visible /></Demo>
+</Block>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: '5 Oct 2019, 13:01', title: 'Empty repo under the dscutp org' },
+  { date: '5 Oct, 16:06', title: 'Jekyll init' },
+  { date: '5 Oct, 17:44', title: 'A preloader', detail: 'Four bouncing balls in Google blue, red, yellow and green while the page loads.' },
+  { date: '5 Oct, 20:57', title: 'Core Team section', detail: 'Cards generated from _data/team.yml.', big: true },
+  { date: '5 Oct, 21:26', title: 'Animate on scroll', detail: 'AOS fades each section up as you scroll. The jekyll branch was merged as PR #1 three minutes later.' },
+  { date: '5 Oct, 22:20', title: 'Team photos', detail: 'The 14th commit of the day. The first version was done.' },
+  { date: '13 Oct', title: 'New banner, AOS fix' },
+  { date: '25 Oct, 00:16', title: 'Learn more and Join us buttons, footer credit, more team members', detail: 'Eight commits that day, six of them between midnight and 2.30 am.', big: true },
+  { date: '25 Oct, 09:52', title: 'Events section', detail: 'Generated from _posts. Its only card was the Git & GitHub workshop, which had run two days earlier.' },
+  { date: '26 Oct', title: 'Resized images, CNAME for dscutp.com', detail: 'Pointed the site at its own domain.' },
+  { date: '27 Oct', title: 'README and a navbar fix' },
+  { date: '1 Nov, 01:50', title: 'Update team info', detail: 'Commit 34, the last one. A YAML edit.', big: true }
+]} />
+
+<Card intro="And here it is" pose="content_creating" variant="cream" id="result">
+  <Row title="On a phone" stack>
+    <p>It's responsive out of the box from Bootstrap. On a phone the navbar folds into a menu and the team cards stack one per row.</p>
+    <Shots slot="media" items={[{ src: '/case-studies/dsc-utp/hero-m.webp', phone: true }, { src: '/case-studies/dsc-utp/why-m.webp', phone: true }, { src: '/case-studies/dsc-utp/activities-m.webp', phone: true }, { src: '/case-studies/dsc-utp/team-m.webp', phone: true }]} fit caption="Hero, Why Join, Activities and my team card on a phone, rebuilt from the final commit." />
+  </Row>
+  <Row title="The one event on it" reverse>
+    <p>The Activities section only ever had one card: a <Hl>Git & GitHub workshop</Hl> on 23 October 2019, 2.30 to 4.30 pm, RM5 a seat with 40 seats.</p>
+    <p>I was the speaker for that one. I went on to teach more workshops at UTP, including Flutter for DSC UTP. They're on my <a href="/speaking">speaking page</a>.</p>
+    <Media slot="media" src="/case-studies/dsc-utp/git-workshop.webp" frame="shot" caption="Teaching a Git & GitHub workshop at UTP." />
+  </Row>
+</Card>
+
+<Gallery title="Every section" main="/case-studies/dsc-utp/laptop-mockup.webp" rows={[
+  { desc: 'Desktop', kind: 'marquee', items: ['/case-studies/dsc-utp/hero-d.webp', '/case-studies/dsc-utp/why-d.webp', '/case-studies/dsc-utp/activities-d.webp', '/case-studies/dsc-utp/team-d.webp'], height: 280 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/dsc-utp/hero-m.webp', '/case-studies/dsc-utp/why-m.webp', '/case-studies/dsc-utp/activities-m.webp', '/case-studies/dsc-utp/team-m.webp'], height: 420 }
+]} />
+
+<Section label="After the site">
+  <p>The club kept going after the site was done. In 2020 our team Ethereal Luna represented DSC UTP at DSC Malaysia's <a href="/hackathons/dsc-kitahack-2020">KitaHack 2020</a> with a food-aid distribution system, and finished in the top 3.</p>
+</Section>
+
+<Learned title="What it taught me" image="/case-studies/dsc-utp/team-d.webp" imageCaption="The Core Team section, other members' photos blurred.">
+  <p>This was a small site, and most of it went up in one day. The part that held up best was the boring decision: <Hl>keep the people in a data file</Hl>.</p>
+  <ul>
+    <li>The last two commits were both "Update team info". With the team in YAML, those were edits to a list, not to HTML.</li>
+    <li>Optional fields stay empty unless someone asks for them. The template could show five kinds of links, and mine was the only card that had any.</li>
+    <li>The code outlived the domain. The repo is still on GitHub, but dscutp.com no longer resolves, and dscutp.github.io still redirects to it. Next time I'd hand over the domain along with the code.</li>
+  </ul>
+</Learned>

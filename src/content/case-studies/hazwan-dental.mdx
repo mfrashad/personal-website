@@ -1,0 +1,160 @@
+---
+name: Hazwan & Alia Dental
+title: A bilingual site for a KL dental clinic, with braces up front and the Malay written by hand
+tagline: A Jekyll landing page for Klinik Pergigian Hazwan & Alia, with opening hours, a braces pop-up and an appointment form that emails the clinic.
+year: '2019'
+order: 42
+status: Live (in a later, simpler version)
+category: web
+role: Solo developer
+team: Solo, for the clinic
+duration: Aug to Nov 2019
+labels: ['Client site', 'Bilingual', 'Healthcare', 'Landing page']
+stack: ['Jekyll', 'Bootstrap (Colorlib template)', 'YAML data (en/my)', 'Formspree', 'GitHub Pages', 'Google Analytics']
+thumb: /case-studies/hazwan-dental/thumb.webp
+links:
+  - { label: 'Live site', href: 'https://klinikpergigianhazwanalia.com' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/dental-website' }
+theme: { accent: '#1f6fd6', accentDark: '#164a8c', soft: '#e8f1fd', cream: '#e3f6f4', nav: '#2f89fc' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it works }
+  - { id: try, label: Try it }
+  - { id: result, label: Building it }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Klinik Pergigian Hazwan & Alia is a dental and orthodontic clinic in **Taman Permata, Kuala Lumpur**. In 2019 I built its first website: one page with the address and ==opening hours up top==, the services, a gallery, and a form that sends an appointment request to the clinic by email.'
+  - 'It runs in **English and Malay**. I started with the Google Translate widget, then threw it out three days later and wrote the Malay into data files instead. The domain still works today, but it now serves a simpler version of the page, so the screenshots here come from rebuilding my repo.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/hazwan-dental/home.webp }, { type: phone, src: /case-studies/hazwan-dental/home-m.webp }, { type: laptop, src: /case-studies/hazwan-dental/services.webp }, { type: phone, src: /case-studies/hazwan-dental/popup-m.webp }]
+    - [{ type: laptop, src: /case-studies/hazwan-dental/popup.webp }, { type: phone, src: /case-studies/hazwan-dental/home-my-m.webp }, { type: tablet, src: /case-studies/hazwan-dental/portfolio-0.webp }, { type: laptop, src: /case-studies/hazwan-dental/home-my.webp }]
+    - [{ type: phone, src: /case-studies/hazwan-dental/appointment-m.webp }, { type: laptop, src: /case-studies/hazwan-dental/care.webp }, { type: phone, src: /case-studies/hazwan-dental/live-2026-m.webp }, { type: laptop, src: /case-studies/hazwan-dental/appointment.webp }]
+---
+
+import DentalAppointment from '../../components/case-study/demos/DentalAppointment';
+
+<Stats items={['**31 commits** from Aug to Nov 2019', '**2 languages** from one set of templates', '**8 services** kept in a YAML file', '**No server**: GitHub Pages and Formspree']} icon="🦷" />
+
+<Section label="Backstory" id="problem">
+  <p>The clinic sits on the first floor of a shop lot in Taman Permata. Its own line for the site was <Hl>"Every clinic says they care. We do more. We listen."</Hl></p>
+  <p>The main thing it wanted to sell was orthodontics. The copy pushes braces everywhere: "Get It Straight", "Do your braces now!", and a pop-up offering consultations for people who already wear them. The site also says the dentist has 25 years of experience.</p>
+  <Media src="/case-studies/hazwan-dental/top.webp" frame="shot" caption="The top of the page: the hero, then contact, opening hours and the braces card on top of it" />
+  <p>I don't have the original brief or know how the job came to me. What it had to do is clear from the page, though.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="the brief, read from the page">What it had to <Hl kind="mogra">do</Hl></Big>
+  <Checklist intro="A visitor had to be able to" items={['See the **address and opening hours** without scrolling', { text: 'Learn about **braces** first', branches: ['the card in the hero', 'the pop-up'] }, 'Browse all **eight services**', 'Ask for an **appointment** without calling', 'Read it all in **English or Malay**', 'See the **clinic** before walking in']} />
+</Block>
+
+<Block id="process">
+  <Big size="mid">How an appointment <Hl kind="script">travels</Hl></Big>
+  <p>The site is plain static HTML that Jekyll builds from templates and data files. I had no server to run, so the form posts straight to Formspree, which turns it into an email.</p>
+</Block>
+
+<Pipeline steps={[{ title: 'Visitor', note: 'on / or /my', icon: '🧑' }, { title: 'Static page', note: 'Jekyll on GitHub Pages', icon: '📄' }, { title: 'Appointment modal', note: 'name, email, date, time, message', icon: '🗓️', accent: true }, { title: 'Formspree', note: 'takes the form post', icon: '📮' }, { title: 'Clinic inbox', note: 'arrives as an email', icon: '📧' }]} caption="Redrawn from the repo: the modal's form posts to a Formspree address. No backend of my own anywhere" />
+
+<Card intro="Two choices shaped the page" pose="coding_at_computer">
+  <Row title="One set of templates, two languages" mediaWidth="50%">
+    <p>Every piece of text lives in YAML files with an <code>en:</code> block and a <code>my:</code> block: the menu, the hero, the services, the opening hours, even the form labels. The templates just ask for the current page's language.</p>
+    <p>The English page is the root and the Malay one lives under /my, so "Make an Appointment" becomes "Buat Temujanji" and Friday's "Closed" becomes "Tutup" without a second copy of any HTML.</p>
+    <Media slot="media" src="/case-studies/hazwan-dental/home-my.webp" frame="shot" caption="The Malay page, built from the same templates" />
+  </Row>
+  <Row title="Braces before the form" reverse mediaWidth="50%">
+    <p>The template came with an appointment form in the hero. On 5 September I swapped it for an orthodontic card, "Get It Straight", and pointed every button at an appointment window instead.</p>
+    <p>A week later I added a pop-up that opens when the page loads. It offers a consultation on existing braces, with a link to switch language underneath.</p>
+    <Media slot="media" src="/case-studies/hazwan-dental/popup.webp" frame="shot" caption="The pop-up on load, with the language link at the bottom" />
+  </Row>
+</Card>
+
+<Block id="try">
+  <Big size="mid">Try the <Hl kind="underline">appointment form</Hl></Big>
+  <p>The form from the site, with its real labels in both languages and the time picker's real range. While rebuilding it I found a bug: none of the inputs has a <code>name</code>, and a browser only sends fields that do. The switch shows the difference. Nothing here leaves your browser.</p>
+  <Demo title="hazwan & alia / make an appointment" hint="Pick a Friday or a late Sunday slot, switch the language, then press Make an Appointment with each setting.">
+    <DentalAppointment client:visible />
+  </Demo>
+</Block>
+
+<Block>
+  <Big size="mid">The page, <Hl kind="script">annotated</Hl></Big>
+  <Annotated ratio={1.4} bg="#eaf2fc" images={[
+    { src: '/case-studies/hazwan-dental/home.webp', x: 2, y: 8, w: 44, h: 38.5 },
+    { src: '/case-studies/hazwan-dental/appointment.webp', x: 2, y: 54, w: 44, h: 38.5 },
+    { src: '/case-studies/hazwan-dental/popup.webp', x: 50, y: 8, w: 30, h: 26.25 },
+    { src: '/case-studies/hazwan-dental/home-my-m.webp', x: 84, y: 8, w: 14, h: 42.4 }
+  ]} notes={[
+    { x: 50, y: 37, w: 27, text: 'opens on every visit:\nbraces first, then BM', color: 'green', rot: -1.5 },
+    { x: 50, y: 51, w: 27, text: 'hours and the braces\ncard overlap the hero', color: 'yellow', rot: 1.5 },
+    { x: 80, y: 57, w: 18, text: '/my, translated\nby hand', color: 'pink', rot: 2 },
+    { x: 50, y: 67, w: 30, text: 'time picker: 9:30am to\n6pm, Fridays included', color: 'white', rot: -1 },
+    { x: 50, y: 81, w: 30, text: 'five fields, none\nwith a name', color: 'blue', rot: 1 }
+  ]} arrows={[
+    { from: [58, 37], to: [62, 30], bend: 0.2 },
+    { from: [50, 54], to: [41, 42], bend: -0.2 },
+    { from: [89, 57], to: [91, 51], bend: 0.2 },
+    { from: [50, 70], to: [28, 64], bend: -0.15 },
+    { from: [50, 84], to: [23, 75], bend: 0.2 }
+  ]} titles={[{ x: 24, y: 0.5, text: 'the 2019 build', size: 2 }]} caption="The home page, the appointment window, the pop-up and the Malay page on a phone. Rebuilt from the repo, with the clinic's phone number and email blurred" />
+</Block>
+
+<EndCard intro="Here's how it came together, from the <span class='cs-mogra'>commits</span>" pose="coding_at_computer" id="result">
+  <Iter label="Day one: a template into Jekyll" sub="24 Aug 2019">
+    <p>I started from a Colorlib Bootstrap template and split its single HTML file into Jekyll includes the same day: navigation, slider, services, testimonials, gallery, footer and the rest. The footer still says "made with Colorlib template".</p>
+    <Media src="/case-studies/hazwan-dental/services.webp" frame="shot" maxWidth="760px" caption="The services grid, later moved into a YAML file" />
+  </Iter>
+  <Iter label="Real content and the form" sub="4–12 Sep 2019">
+    <p>New images replaced the template's, and the service list grew. The hero form became the braces card, the buttons opened the appointment window, and Formspree went in on 5 September.</p>
+    <p>On the 10th the services moved into YAML. On the 11th came the pop-up on load, and on the 12th I limited the appointment time picker to 9:30am to 6pm.</p>
+    <Media src="/case-studies/hazwan-dental/appointment.webp" frame="shot" maxWidth="760px" caption="The appointment window" />
+  </Iter>
+  <Iter label="Malay, twice" sub="11–14 Sep 2019">
+    <p>The first Malay version was the Google Translate widget, added with the pop-up. On 14 September I translated the site into the YAML files myself and removed the widget the same afternoon.</p>
+    <p>Most of that day went into links. The site was still served from a GitHub Pages subfolder, so /my kept losing its styles. Five commits copy assets, add a base tag and fix relative URLs.</p>
+    <Compare before="/case-studies/hazwan-dental/home.webp" after="/case-studies/hazwan-dental/home-my.webp" beforeLabel="English" afterLabel="Bahasa Melayu" caption="Drag to compare the English and Malay pages" />
+  </Iter>
+  <Iter label="Launch" sub="28 Oct – 19 Nov 2019">
+    <p>A CNAME file pointed the clinic's own domain at the site, with www added the same day, plus a new testimonial photo. Google Analytics went in on 19 November, the last commit.</p>
+    <Media src="/case-studies/hazwan-dental/portfolio-0.webp" frame="plain" maxWidth="620px" caption="The slide from my old portfolio" />
+  </Iter>
+</EndCard>
+
+<Gallery title="Around the page" main="/case-studies/hazwan-dental/home.webp" mainAlt="Welcome to Klinik Pergigian Hazwan & Alia" rows={[
+  { desc: 'Sections of the 2019 page', kind: 'marquee', items: ['/case-studies/hazwan-dental/care.webp', '/case-studies/hazwan-dental/popup-my.webp', '/case-studies/hazwan-dental/gallery.webp', '/case-studies/hazwan-dental/home-my.webp', '/case-studies/hazwan-dental/appointment.webp'], height: 240 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/hazwan-dental/home-m.webp', '/case-studies/hazwan-dental/popup-m.webp', '/case-studies/hazwan-dental/appointment-m.webp', '/case-studies/hazwan-dental/home-my-m.webp'], height: 380 }
+]} />
+
+<Final title="The final product!" src="/case-studies/hazwan-dental/tour.mp4" poster="/case-studies/hazwan-dental/tour-poster.webp">
+  <p>A tour of the 2019 page, rebuilt from the <a href="https://github.com/mfrashad/dental-website">GitHub repo</a>: the pop-up, the hero, the services and the appointment window. The clinic's phone number and email are blurred.</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="31 commits between 24 August and 19 November 2019" items={[
+  { date: '24 Aug 2019', title: 'Template in, split into Jekyll includes', big: true },
+  { date: '4 Sep', title: 'New images, more services, contact section' },
+  { date: '5 Sep', title: 'Hero form swapped for the braces card, Formspree added', big: true },
+  { date: '10 Sep', title: 'Services moved into YAML' },
+  { date: '11 Sep', title: 'Pop-up on load, Google Translate widget' },
+  { date: '12 Sep', title: 'Gallery fix, appointment times limited to 9:30 to 6pm' },
+  { date: '14 Sep', title: 'Malay written into the data files, widget removed', detail: 'Plus five commits fixing links under /my.', big: true },
+  { date: '28 Oct', title: 'Clinic domain connected, new testimonial photo' },
+  { date: '19 Nov', title: 'Google Analytics', detail: 'The last commit.' },
+  { date: 'Aug 2024', title: 'Still serving on the clinic domain', detail: 'The last Wayback Machine capture of this version.', big: true }
+]} />
+
+<Section label="Where it is">
+  <p>My version stayed on the clinic's domain for about five years. The Wayback Machine still shows it in August 2024.</p>
+  <p>Today the domain serves a simpler one-page site. It keeps my copy, the opening hours and the service list, but the form, the Malay page and the gallery are gone. I don't know who made it.</p>
+  <Compare before="/case-studies/hazwan-dental/home.webp" after="/case-studies/hazwan-dental/live-2026.webp" beforeLabel="2019 build" afterLabel="Dec 2026" caption="Drag to compare my 2019 page with what the domain serves now" />
+</Section>
+
+<Learned image="/case-studies/hazwan-dental/portfolio-1.webp" imageCaption="The site on a laptop, from my old portfolio" happy="Five years after the first commit, the clinic's domain was still serving the page.">
+  <p>Reading the code back seven years later, three things stand out.</p>
+  <ul>
+    <li><b>Send yourself a test.</b> None of the form fields has a <code>name</code>, so the browser would post an empty form. I don't know what reached the clinic. One attribute per field and one test submission after launch would have settled it.</li>
+    <li><b>Translate it properly.</b> The Google Translate widget lasted three days. Writing the Malay into the data files myself let me check every label, service and opening hour in both languages.</li>
+    <li><b>Know the rules, not only the screens.</b> The time picker allowed 9:30am to 6pm on every day, while the clinic is closed on Fridays and shuts at 4pm on Sundays. The opening hours were already in a data file the picker could have read.</li>
+  </ul>
+</Learned>

@@ -1,0 +1,114 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CaseStudyLayout from '@layouts/CaseStudyLayout.astro';
+import DeviceBanner from '@components/case-study/DeviceBanner.astro';
+import { caseStudyComponents } from '@components/case-study';
+import { rich } from '../../lib/rich';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+    const all = (await getCollection('case-studies')).filter((e) => import.meta.env.DEV || !e.data.draft).sort((a, b) => a.data.order - b.data.order);
+    return all.map((entry, i) => {
+        // "More work": the next two in the list (wrapping), so every page links onward.
+        const more = [all[(i + 1) % all.length], all[(i + 2) % all.length]].filter((e) => e.slug !== entry.slug);
+        return { params: { slug: entry.slug }, props: { entry, more } };
+    });
+}
+
+interface Props {
+    entry: CollectionEntry<'case-studies'>;
+    more: CollectionEntry<'case-studies'>[];
+}
+
+const { entry, more } = Astro.props;
+const d = entry.data;
+const { Content } = await entry.render();
+const facts = [
+    ['Role', d.role],
+    ['Team', d.team],
+    ['Timeline', d.duration],
+    ['Year', d.year],
+].filter(([, v]) => v) as [string, string][];
+---
+
+<CaseStudyLayout title={`${d.name}: ${d.title}`} description={d.tagline} ogImage={d.ogImage ?? d.thumb} theme={d.theme} nav={d.nav}>
+    <div id="overview">
+        {
+            d.banner && (
+                <div class="cs-hero">
+                    {d.banner.kind === 'devices' && <DeviceBanner rows={d.banner.rows} tilt={d.banner.tilt} />}
+                    {d.banner.kind === 'image' && d.banner.src && (
+                        <div class="cs-hero-img"><img src={d.banner.src} alt={`${d.name} screens`} /></div>
+                    )}
+                    {d.banner.kind === 'video' && d.banner.src && (
+                        <div class="cs-wrap"><video class="cs-final-video" src={d.banner.src} poster={d.banner.poster} muted loop autoplay playsinline style="margin:0" /></div>
+                    )}
+                </div>
+            )
+        }
+        <div class="cs-wrap" style={d.banner ? undefined : 'padding-top:90px'}>
+            <div class="cs-title-block">
+                <div class="cs-label">
+                    {d.icon && <img src={d.icon} alt="" aria-hidden="true" />}
+                    {d.name}
+                </div>
+                <h1 class="cs-title">{d.title}</h1>
+                <div class="cs-pills">
+                    {d.status && <span class="cs-status">Status: {d.status}</span>}
+                    {d.labels.slice(0, 4).map((l) => <span class="cs-status cs-status--muted">{l}</span>)}
+                </div>
+            </div>
+            <div class="cs-intro">
+                {d.intro.map((p) => <p set:html={rich(p)} />)}
+            </div>
+            {
+                (facts.length > 0 || d.stack.length > 0) && (
+                    <dl class="cs-facts">
+                        {facts.map(([k, v]) => (
+                            <div class="cs-fact"><dt>{k}</dt><dd>{v}</dd></div>
+                        ))}
+                        {d.stack.length > 0 && (
+                            <div class="cs-fact" style="grid-column:span 2"><dt>Built with</dt><dd>{d.stack.join(' · ')}</dd></div>
+                        )}
+                    </dl>
+                )
+            }
+            {
+                d.links.length > 0 && (
+                    <div class="cs-links">
+                        {d.links.map((l, i) => (
+                            <a class:list={['cs-link', i > 0 && 'cs-link--ghost']} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                                {l.label} <span aria-hidden="true">↗</span>
+                            </a>
+                        ))}
+                    </div>
+                )
+            }
+        </div>
+    </div>
+
+    <Content components={caseStudyComponents} />
+
+    <section class="cs-more">
+        <div>
+            <p class="cs-eyebrow">Want to see more?</p>
+            <h2 class="cs-mid" style="margin:0">Check out my other work</h2>
+        </div>
+        <div class="cs-more-grid">
+            {
+                more.map((m) => (
+                    <a class="cs-more-card" href={`/projects/${m.slug}`}>
+                        <div class="cs-more-thumb"><img src={m.data.thumb} alt="" loading="lazy" /></div>
+                        <div>
+                            <div class="cs-more-name">{m.data.name} · {m.data.year}</div>
+                            <div class="cs-more-title">{m.data.title}</div>
+                            <span class="cs-more-cta">View case study &rarr;</span>
+                        </div>
+                    </a>
+                ))
+            }
+        </div>
+        <a href="/projects" class="cs-link cs-link--ghost" style="align-self:flex-start">See all projects</a>
+    </section>
+</CaseStudyLayout>

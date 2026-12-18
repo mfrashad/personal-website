@@ -1,0 +1,8 @@
+---
+// Free-form full-width block with the page side padding.
+interface Props { id?: string; class?: string; narrow?: boolean }
+const { id, class: cls, narrow } = Astro.props;
+---
+<section class:list={['cs-block', cls]} id={id} style={narrow ? 'max-width:980px' : undefined}>
+    <slot />
+</section>

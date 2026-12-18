@@ -78,7 +78,76 @@ const notesCollection = defineCollection({
 //         })
 // });
 
+// Project case studies: one MDX file per project, rendered at /projects/<slug>.
+// Media lives in public/case-studies/<slug>/ and is referenced by absolute path.
+const caseStudiesCollection = defineCollection({
+    type: 'content',
+    schema: z.object({
+        name: z.string(), // short project name, e.g. "ClothingGAN"
+        title: z.string(), // the case-study headline
+        tagline: z.string(), // one sentence, used on cards and meta description
+        year: z.string(),
+        order: z.number().default(100), // lower = earlier in lists
+        status: z.string().optional(), // e.g. "Live", "Archived", "Prototype"
+        role: z.string().optional(),
+        team: z.string().optional(),
+        duration: z.string().optional(),
+        category: z.enum(['startup', 'impact', 'ml', 'hardware', 'web', 'mobile', 'games']),
+        labels: z.array(z.string()).default([]),
+        stack: z.array(z.string()).default([]),
+        icon: z.string().optional(), // small icon/logo next to the name
+        thumb: z.string(), // card image (16:10-ish)
+        ogImage: z.string().optional(),
+        links: z
+            .array(z.object({ label: z.string(), href: z.string() }))
+            .default([]),
+        theme: z
+            .object({
+                accent: z.string().optional(), // highlight colour (text)
+                accentDark: z.string().optional(),
+                soft: z.string().optional(), // pale card background
+                cream: z.string().optional(), // stats banner / end card
+                bg: z.string().optional(), // page background
+                nav: z.string().optional(), // active nav pill
+            })
+            .default({}),
+        nav: z
+            .array(z.object({ id: z.string(), label: z.string() }))
+            .default([
+                { id: 'overview', label: 'Overview' },
+                { id: 'problem', label: 'Problem' },
+                { id: 'process', label: 'Process' },
+                { id: 'result', label: 'Result' },
+                { id: 'reflection', label: 'Reflection' },
+            ]),
+        // Hero: rows of tilted devices (Pomato-style banner), or one wide image/video.
+        banner: z
+            .object({
+                kind: z.enum(['devices', 'image', 'video']).default('devices'),
+                tilt: z.number().default(-12),
+                src: z.string().optional(),
+                poster: z.string().optional(),
+                rows: z
+                    .array(
+                        z.array(
+                            z.object({
+                                type: z.enum(['laptop', 'tablet', 'phone', 'photo']).default('laptop'),
+                                src: z.string(),
+                                pos: z.string().optional(), // object-position
+                            }),
+                        ),
+                    )
+                    .default([]),
+            })
+            .optional(),
+        intro: z.array(z.string()).default([]), // paragraphs under the title (rich inline markup)
+        homepage: z.boolean().default(true),
+        draft: z.boolean().default(false),
+    }),
+});
+
 export const collections = {
+    'case-studies': caseStudiesCollection,
     blog: blogCollection,
     essays: essaysCollection,
     notes: notesCollection,

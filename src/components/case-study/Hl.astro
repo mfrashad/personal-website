@@ -1,0 +1,14 @@
+---
+// Inline emphasis: bold accent (default), marker, script (Kite One), mogra, underline (scribble).
+import { rng, scribbleUnderline } from '../../lib/sketch';
+interface Props { kind?: 'bold' | 'marker' | 'script' | 'mogra' | 'underline'; seed?: number }
+const { kind = 'bold', seed = 7 } = Astro.props;
+const d = kind === 'underline' ? scribbleUnderline(rng(seed)) : '';
+---
+{kind === 'bold' && <span class="cs-hl"><slot /></span>}
+{kind === 'marker' && <span class="cs-hl--marker"><slot /></span>}
+{kind === 'script' && <span class="cs-hl--script"><slot /></span>}
+{kind === 'mogra' && <span class="cs-hl--mogra"><slot /></span>}
+{kind === 'underline' && (
+    <span class="cs-hl--underline" data-reveal><slot /><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg></span>
+)}

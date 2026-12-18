@@ -1,0 +1,12 @@
+---
+// Browser-ish frame around an interactive island.
+interface Props { title?: string; hint?: string; id?: string; flush?: boolean }
+const { title = 'Try it', hint, id, flush = false } = Astro.props;
+---
+<figure class="cs-fade" data-reveal id={id}>
+    <div class="cs-demo">
+        <div class="cs-demo-bar"><i></i><i></i><i></i><span>{title}</span></div>
+        <div class={flush ? '' : 'cs-demo-body'}><slot /></div>
+    </div>
+    {hint && <figcaption class="cs-demo-hint">{hint}</figcaption>}
+</figure>

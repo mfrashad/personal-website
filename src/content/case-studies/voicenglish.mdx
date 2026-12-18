@@ -1,0 +1,284 @@
+---
+name: Voice-nglish
+title: A bilingual website a volunteer team can run without me
+tagline: The new English/Bahasa Indonesia website for VOICE, an Indonesian nonprofit English community, with an admin panel their volunteers edit themselves.
+year: '2026'
+order: 4
+status: Live
+category: impact
+role: Designer and developer (Build for Public)
+team: Solo, with the VOICE team
+duration: 2 days of building (21–22 Nov 2026)
+labels: ['Nonprofit', 'English + Bahasa Indonesia', 'Admin panel', 'Build for Public']
+stack: ['Next.js 16', 'Tailwind v4', 'next-intl', 'Convex', 'Vercel']
+icon: /case-studies/voicenglish/icon.webp
+thumb: /case-studies/voicenglish/thumb.webp
+links:
+  - { label: 'Visit voice-nglish.com', href: 'https://www.voice-nglish.com' }
+  - { label: '@voice.nglish on Instagram', href: 'https://www.instagram.com/voice.nglish/' }
+theme: { accent: '#004aad', accentDark: '#003a88', soft: '#cfdcf2', cream: '#f3ecdc', nav: '#004aad' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: research, label: Research }
+  - { id: process, label: Process }
+  - { id: admin, label: Admin }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Voice-nglish is the new website for **VOICE English Initiative**, an Indonesian nonprofit that helps people ==speak English before it is perfect==.'
+  - 'I built it in two days as part of [Build for Public](https://buildforpublic.com), in English and Bahasa Indonesia, with an admin panel so the VOICE volunteers can keep it up to date without me.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: tablet, src: /case-studies/voicenglish/about-d.webp }, { type: laptop, src: /case-studies/voicenglish/hero.webp }, { type: phone, src: /case-studies/voicenglish/home-m.webp }, { type: laptop, src: /case-studies/voicenglish/team-d.webp }]
+    - [{ type: phone, src: /case-studies/voicenglish/id-m.webp }, { type: laptop, src: /case-studies/voicenglish/admin-team.webp }, { type: tablet, src: /case-studies/voicenglish/mentorship-d.webp }, { type: phone, src: /case-studies/voicenglish/team-m.webp }, { type: laptop, src: /case-studies/voicenglish/impact-d.webp }]
+    - [{ type: laptop, src: /case-studies/voicenglish/id-d.webp }, { type: phone, src: /case-studies/voicenglish/talkshow-m.webp }, { type: tablet, src: /case-studies/voicenglish/volunteer-d.webp }, { type: phone, src: /case-studies/voicenglish/impact-m.webp }]
+---
+
+<Stats items={['**2 days** of building, 21–22 Nov 2026', '**2 languages**, English and Bahasa Indonesia', '**8 admin tabs** the team edits themselves', '**30 people** on the live Team page by December']} icon="🗣️" />
+
+<Section label="Backstory" id="problem">
+  <p>VOICE is a nonprofit English-learning community in Indonesia. Volunteer mentors run online mentorship cohorts and host Talk Shows with guests, with a focus on educators and underserved communities.</p>
+  <p>Their motto is my favourite line on the whole project: <Hl>"Be confident in your broken English."</Hl></p>
+  <p>They already had a small website with a team page, a registration link for Cohort 5 and eight Talk Show recordings. They wanted a lot more: a founder story, programs, impact numbers, a volunteer page, a waitlist and an Indonesian version.</p>
+  <p>I had my first call with the founder, M. Haidar Putra, on 28 September 2026 and a second one on 4 October. The brief came as a requirements doc and a Drive folder of photos.</p>
+  <Quote pose="waving_hello">VOICE runs on volunteers. So whatever I built, they had to be able to change it without messaging me.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="what the site had to handle">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>A cohort opens, fills up, closes, and a new one starts a few months later. The website has to keep up with that rhythm.</Bubble>
+  <Checklist intro="These were the core issues" items={[
+    'The site had to grow from **a team page and a link** into eight pages',
+    { text: 'The audience reads in', branches: ['English', 'Bahasa Indonesia'] },
+    'Registration **opens and closes** every cohort, and every "Join" button has to follow',
+    'The team changes as mentors **join, take breaks and leave**',
+    'The people updating it are **volunteers, not developers**'
+  ]} />
+</Block>
+
+<Card intro="I then looked at what VOICE already had" pose="reading_a_book" id="research">
+  <Row title="First, their own brand" stack>
+    <p>VOICE already had a strong look on Instagram. The logo is a blue circle with a yellow head and speech waves, and their posters use chunky all-caps headings.</p>
+    <ul><li>I took the palette straight from the logo</li><li>I matched the heavy headings with League Spartan</li><li>and turned the motto into the hero, with a snapped "K" in BROKEN</li></ul>
+    <Annotated slot="media" ratio={1.5} bg="#ffffff" images={[
+      { src: '/case-studies/voicenglish/poster.webp', x: 4, y: 6, w: 30, h: 58, fit: 'contain' },
+      { src: '/case-studies/voicenglish/icon.webp', x: 72, y: 5, w: 13, h: 19.5, fit: 'contain' },
+      { src: '/case-studies/voicenglish/hero.webp', x: 46, y: 50, w: 50, h: 47 }
+    ]} notes={[
+      { x: 36, y: 6, w: 26, text: 'chunky all-caps\nheadings', color: 'yellow', rot: -2 },
+      { x: 64, y: 29, w: 32, text: 'blue head, yellow face\n= the whole palette', color: 'green', rot: 2 },
+      { x: 36, y: 30, w: 22, text: 'Bahasa first\non the posters', color: 'pink', rot: -1 },
+      { x: 3, y: 70, w: 38, text: 'so the new hero says\nthe motto out loud', color: 'blue', rot: 1 }
+    ]} arrows={[
+      { from: [37, 13], to: [31, 11] },
+      { from: [79, 30], to: [78, 25], bend: 0.1 },
+      { from: [37, 36], to: [29, 27], bend: -0.2 },
+      { from: [38, 82], to: [49, 62], bend: -0.25 }
+    ]} caption="A Cohort 5 poster from @voice.nglish (contact details blurred), the VOICE logo, and the hero it led to." />
+  </Row>
+  <Row title="Then, the old website" reverse>
+    <p>The old site isn't in the Wayback Machine, so there's no "before" screenshot to show. What I could do was mine its content:</p>
+    <ul><li>the 16-person team with their titles and photos</li><li>the 8 Talk Show recordings</li><li>two learner testimonials, from Emalia and Sutria</li></ul>
+    <p>Even some photos came from it. The classroom shots on the new site are cropped from the old site's banner, because the originals weren't in the Drive folder.</p>
+    <Media slot="media" src="/case-studies/voicenglish/voices.webp" frame="shot" caption="The two old testimonials now sit with the Cohort 4 feedback in 'Learner voices', Indonesian first with the English underneath." />
+  </Row>
+</Card>
+
+<Block>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" />
+  <Big size="mid">The <Hl kind="script">brand kit</Hl> I worked from</Big>
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(88px, 1fr))", gap: "12px", marginTop: "24px" }}>
+    {[
+      ['#004aad', 'Blue', '#fff'], ['#003a88', 'Blue deep', '#fff'], ['#eec73b', 'Yellow', '#1d1e1f'], ['#1d1e1f', 'Ink', '#fff'],
+      ['#4a4b4d', 'Ink soft', '#fff'], ['#f3ecdc', 'Cream', '#1d1e1f'], ['#e8dcc0', 'Cream deep', '#1d1e1f'], ['#cfdcf2', 'Sky', '#1d1e1f'], ['#d9d4c7', 'Line', '#1d1e1f']
+    ].map(([hex, name, fg]) => (
+      <div style={{ height: '110px', borderRadius: '14px', background: hex, color: fg, padding: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', border: '1px solid rgba(0,0,0,.08)', fontSize: '13px', lineHeight: 1.3 }}>
+        <strong>{name}</strong><span style={{ fontFamily: 'ui-monospace, monospace' }}>{hex}</span>
+      </div>
+    ))}
+  </div>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px', marginTop: '22px' }}>
+    <div style={{ background: '#fff', border: '1px solid #d9d4c7', borderRadius: '16px', padding: '22px' }}>
+      <div style={{ fontSize: '13px', color: '#4a4b4d' }}>Display · League Spartan</div>
+      <div style={{ fontFamily: "'League Spartan', sans-serif", fontWeight: 800, fontSize: 'clamp(30px, 5vw, 46px)', lineHeight: 1, marginTop: '10px', color: '#1d1e1f' }}>BE CONFIDENT IN YOUR <span style={{ color: '#004aad' }}>BROKEN</span> ENGLISH.</div>
+    </div>
+    <div style={{ background: '#fff', border: '1px solid #d9d4c7', borderRadius: '16px', padding: '22px' }}>
+      <div style={{ fontSize: '13px', color: '#4a4b4d' }}>Body · Atkinson Hyperlegible Next</div>
+      <p style={{ fontFamily: "'Atkinson Hyperlegible Next', sans-serif", fontSize: '19px', lineHeight: 1.5, margin: '10px 0 0', color: '#1d1e1f' }}>Make mistakes. Keep speaking. Keep growing.</p>
+      <p style={{ fontFamily: "'Atkinson Hyperlegible Next', sans-serif", fontSize: '16px', lineHeight: 1.5, margin: '6px 0 0', color: '#4a4b4d' }}>A typeface designed to be easy to read.</p>
+    </div>
+  </div>
+</Block>
+
+<Goals title="I came up with the main goals ⭐" items={[
+  'Let the volunteers ==run it themselves==',
+  'Speak __both__ languages',
+  'Show **real VOICE people**, no stock photos',
+  "Never invent a fact, list every gap instead",
+  "Stay up even when the database doesn't"
+]} id="process" />
+
+<Block>
+  <Big size="mid">How an edit gets to the <Hl kind="script">live site</Hl></Big>
+  <Sketch caption="Redrawn from the repo: admin edits go to Convex as a draft, get previewed, then published. The site reads the published copy and falls back to its built-in content if Convex is down." w={1000} h={600} shapes={[
+    { t: 'rect', x: 30, y: 60, w: 250, h: 110, label: 'Admin panel' },
+    { t: 'text', x: 155, y: 205, text: 'passcode checked on the server', size: 17, anchor: 'middle' },
+    { t: 'text', x: 155, y: 233, text: 'team · cohort · impact · talks', size: 17, anchor: 'middle' },
+    { t: 'rect', x: 350, y: 30, w: 300, h: 270 },
+    { t: 'text', x: 500, y: 330, text: 'Convex', size: 24, anchor: 'middle' },
+    { t: 'rect', x: 380, y: 55, w: 240, h: 80, label: 'Draft' },
+    { t: 'rect', x: 380, y: 195, w: 240, h: 80, label: 'Published', accent: true },
+    { t: 'arrow', from: [500, 140], to: [500, 190], accent: true },
+    { t: 'text', x: 515, y: 172, text: 'Publish', size: 18, accent: true },
+    { t: 'arrow', from: [285, 110], to: [375, 95] },
+    { t: 'pill', x: 700, y: 65, w: 270, h: 60, label: 'Preview (admins only)' },
+    { t: 'arrow', from: [625, 95], to: [695, 95] },
+    { t: 'rect', x: 700, y: 190, w: 270, h: 90, label: 'Site server' },
+    { t: 'text', x: 835, y: 310, text: '60 s cache · 4 s timeout', size: 18, anchor: 'middle' },
+    { t: 'arrow', from: [625, 235], to: [695, 235] },
+    { t: 'rect', x: 380, y: 410, w: 240, h: 90, hatch: true, label: 'Built-in seed' },
+    { t: 'arrow', from: [625, 440], to: [715, 330], accent: true },
+    { t: 'text', x: 500, y: 540, text: 'used if Convex is down', size: 19, anchor: 'middle', accent: true },
+    { t: 'rect', x: 700, y: 430, w: 120, h: 80, label: 'EN /' },
+    { t: 'rect', x: 850, y: 430, w: 120, h: 80, label: 'ID /id' },
+    { t: 'arrow', from: [800, 325], to: [765, 425] },
+    { t: 'arrow', from: [880, 325], to: [910, 425] }
+  ]} />
+</Block>
+
+<Center eyebrow="Now time for the fun part" title="Building it!">
+  <ol><li>Every public page and the admin, in the first big commit.</li><li>A second pass on the home page the same night.</li><li>Polish, illustrations and the Indonesian pass after midnight.</li></ol>
+</Center>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: '28 Sep 2026', title: 'First call with the VOICE founder', detail: 'A second call followed on 4 October, and the requirements doc and photo folder came from the VOICE team.' },
+  { date: '21 Nov, 17:26', title: 'Empty Next.js app' },
+  { date: '21 Nov, 17:52', title: 'Every public page plus the admin', detail: 'Next 16, next-intl for English and Indonesian, Convex for data. Team, recognition, open roles, cohort status, impact numbers, Talk Shows and sign-ups.', big: true },
+  { date: '21 Nov, 18:03', title: 'Handover guide and client to-do list', detail: 'A guide written for people who never touch code, a list of every gap I did not fill, and an unsubscribe link in the sign-up export.' },
+  { date: '21 Nov, 22:25', title: 'Home v2', detail: 'Smaller display type, a collage of real learners and volunteers, and the Indonesian-in, English-out text flow.', big: true },
+  { date: '21 Nov, 22:30', title: 'Real photos on the inner pages', detail: 'About, Mentorship, Impact, Volunteer and Team, with reveal-on-scroll.' },
+  { date: '22 Nov, 00:12', title: 'Photo loading and drawn flags', detail: 'A cream shimmer until each photo loads, then a 250 ms fade. The language switch got drawn UK and Indonesian flags.' },
+  { date: '22 Nov, 00:18', title: 'Learner voices and Instagram tiles', detail: 'Round avatars with a portrait, drawn initials or the VOICE head for anonymous learners, plus a saved snapshot of the 12 latest @voice.nglish posts.' },
+  { date: '22 Nov, 00:31', title: 'Ten spot illustrations', detail: "Generated in the logo's style and recoloured to the brand hexes, to lighten the text-heavy pages." },
+  { date: '22 Nov, 00:48', title: 'Bahasa Indonesia for visitors from Indonesia', detail: 'They get /id until they pick a language themselves. Crawlers are left alone so both versions stay indexable.' },
+  { date: '22 Nov, 01:08', title: 'WhatsApp number editable in the admin', detail: 'The last commit: one Contact tab field that updates the footer and the Stay Connected page.', big: true }
+]} />
+
+<Card intro="A closer look at the details" pose="coding_at_computer" variant="cream">
+  <Row title="The home page" stack>
+    <p>The hero has to say the motto before anything else, and then show who VOICE actually is. Every photo is a real learner, volunteer or session. Most of what VOICE had was video-call screenshots, so I only used the frames where people looked lively, and flagged consent as something for VOICE to confirm.</p>
+    <Annotated slot="media" ratio={1.2} bg="#ffffff" images={[
+      { src: '/case-studies/voicenglish/flow.webp', x: 3, y: 3, w: 58, h: 63 },
+      { src: '/case-studies/voicenglish/id-m.webp', x: 70, y: 3, w: 26, h: 67.5 }
+    ]} notes={[
+      { x: 3, y: 71, w: 27, text: 'the K is snapped\nin half, on purpose', color: 'yellow', rot: -2 },
+      { x: 33, y: 75, w: 31, text: 'real learners from calls,\na café and a classroom', color: 'green', rot: 1.5 },
+      { x: 3, y: 86, w: 40, text: 'worried Indonesian spins in,\nbrave English flows out', color: 'pink', rot: 1 },
+      { x: 67, y: 76, w: 31, text: '/id: the motto stays English,\nBahasa underneath', color: 'blue', rot: -1.5 }
+    ]} arrows={[
+      { from: [16, 71], to: [26.5, 17], bend: 0.15 },
+      { from: [48, 75], to: [45, 31], bend: -0.15 },
+      { from: [43, 90], to: [29, 43], bend: 0.3 },
+      { from: [68, 80], to: [75, 16.5], bend: -0.25 }
+    ]} caption="The live home page on desktop, and the same page in Bahasa Indonesia on a phone." />
+  </Row>
+</Card>
+
+<Block>
+  <Features items={[
+    { icon: '🇮🇩', title: 'Two languages, one site', text: 'English at /, Bahasa Indonesia at /id. Visitors from Indonesia land on /id; picking English in the switch is remembered.' },
+    { icon: '🔘', title: 'One cohort switch', text: 'Open sends every "Join VOICE" button to the registration form. Closed sends it to the waitlist.' },
+    { icon: '🅰️', title: 'Initials instead of gaps', text: 'No photo yet? The person gets drawn initials in the same cream frame, so the grid never looks broken.' },
+    { icon: '📋', title: 'Sign-ups as CSV', text: 'The Stay Connected form feeds the admin. The export includes a private unsubscribe link for each person.' },
+    { icon: '📸', title: 'Instagram without Instagram', text: 'The tiles are a saved snapshot of 12 posts, so the site never loads anything from Instagram.' },
+    { icon: '🛟', title: 'Never goes down with the database', text: 'Data is cached for 60 s with a 4 s timeout, and the built-in content takes over if Convex fails.' }
+  ]} />
+</Block>
+
+<Section label="Illustrations">
+  <p>Some pages were mostly text, like Talk Show and Stay Connected. I made ten spot illustrations in the style of the VOICE logo, generated and then recoloured to the exact brand blue and yellow so they look like they belong to the head in the logo.</p>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '18px', alignItems: 'center', marginTop: '20px', background: '#fff', borderRadius: '16px', padding: '18px' }}>
+    <img src="/case-studies/voicenglish/microphone.webp" alt="Yellow head speaking into a blue microphone" loading="lazy" style={{ width: '100%', maxWidth: '220px', margin: '0 auto' }} />
+    <img src="/case-studies/voicenglish/talking.webp" alt="Two yellow heads talking" loading="lazy" style={{ width: '100%', maxWidth: '220px', margin: '0 auto' }} />
+    <img src="/case-studies/voicenglish/community.webp" alt="Five yellow heads in conversation" loading="lazy" style={{ width: '100%', maxWidth: '220px', margin: '0 auto' }} />
+    <img src="/case-studies/voicenglish/listening.webp" alt="Yellow head listening" loading="lazy" style={{ width: '100%', maxWidth: '220px', margin: '0 auto' }} />
+  </div>
+</Section>
+
+<Card intro="The part nobody sees: the admin panel" pose="content_creating" variant="soft" id="admin">
+  <Row title="Team: draft, preview, publish" stack>
+    <p>The Team page changes the most, so it got the most care. Every edit is saved as a draft first. Preview shows the real Our Team page with the draft, on desktop or phone, and only Publish puts it live.</p>
+    <Annotated slot="media" ratio={1.3} bg="#ffffff" images={[
+      { src: '/case-studies/voicenglish/admin-team.webp', x: 4, y: 3, w: 92, h: 66.5 }
+    ]} notes={[
+      { x: 3, y: 73, w: 28, text: 'drag the dots to reorder\n(or use the arrows)', color: 'yellow', rot: -2 },
+      { x: 35, y: 80, w: 28, text: 'Hide = on a break,\nnot deleted', color: 'green', rot: 1.5 },
+      { x: 67, y: 73, w: 30, text: 'nothing goes live\nuntil Publish', color: 'pink', rot: -1 }
+    ]} arrows={[
+      { from: [13, 73], to: [21.3, 34], bend: 0.1 },
+      { from: [52, 80], to: [86.6, 34.5], bend: 0.2 },
+      { from: [84, 73], to: [90.5, 21.5], bend: -0.2 }
+    ]} caption="The Team tab on my local copy of the admin. Groups, people and order are all editable here." />
+  </Row>
+  <Row title="Cohort status: one switch" stack>
+    <p>Registration opens and closes every cohort. Instead of hunting for buttons across eight pages, the team flips one switch and pastes the form link.</p>
+    <p>Every field comes in English and Indonesian, side by side, so neither language falls behind.</p>
+    <Annotated slot="media" ratio={1.2} bg="#ffffff" images={[
+      { src: '/case-studies/voicenglish/admin-cohort.webp', x: 4, y: 3, w: 92, h: 69 }
+    ]} notes={[
+      { x: 2, y: 78, w: 33, text: 'one switch for every\n"Join VOICE" button', color: 'yellow', rot: -1.5 },
+      { x: 37, y: 82, w: 28, text: 'English + Indonesian\nside by side', color: 'green', rot: 1 },
+      { x: 68, y: 78, w: 30, text: 'empty fees = "will be\nannounced"', color: 'pink', rot: -1 }
+    ]} arrows={[
+      { from: [16, 78], to: [26, 23], bend: 0.15 },
+      { from: [52, 82], to: [62, 37], bend: -0.15 },
+      { from: [82, 78], to: [78, 49], bend: 0.15 }
+    ]} />
+  </Row>
+  <Row title="Impact numbers and Talk Shows" stack>
+    <p>The Impact page is one big sentence built from these rows. One figure can carry the yellow highlight, and the cohort charts stay hidden until someone adds real numbers.</p>
+    <p>Talk Shows only need a YouTube link and a title. New recordings go on top, and the first one shows large.</p>
+    <Shots slot="media" items={[{ src: '/case-studies/voicenglish/admin-impact.webp' }, { src: '/case-studies/voicenglish/admin-talks.webp' }]} fit />
+  </Row>
+</Card>
+
+<Section label="Nothing invented">
+  <p>The brief had placeholders like "[TO FINALIZE]" for the founder story and "[TO UPDATE]" for fees. I didn't fill those with made-up copy. Each gap is handled so the page still reads as finished, and each one went on a to-do list for VOICE.</p>
+  <Checklist intro="A few things from that list" items={[
+    'Fees: the page says they **will be announced**',
+    'Mentor recognition and cohort charts: **hidden until there is real data**',
+    'Team groups: four groups as **a proposal**, to rename in the admin',
+    'Classroom photos: **cropped from the old banner**, originals requested',
+    'Indonesian copy: all new, **to be read once by a team member**'
+  ]} />
+  <p>Next to it sits a handover guide for the team, written for people who never touch code: how to sign in, add a person, open registration, export sign-ups.</p>
+</Section>
+
+<Final title="The final product!" src="/case-studies/voicenglish/tour.mp4" poster="/case-studies/voicenglish/tour-poster.webp" id="result">
+  <p>The site is live at <a href="https://www.voice-nglish.com" target="_blank" rel="noopener">voice-nglish.com</a>, in English and Bahasa Indonesia.</p>
+</Final>
+
+<Gallery title="Final designs" main="/case-studies/voicenglish/motto.webp" rows={[
+  { desc: 'Every page', kind: 'marquee', items: ['/case-studies/voicenglish/about-d.webp', '/case-studies/voicenglish/mentorship-d.webp', '/case-studies/voicenglish/talkshow-d.webp', '/case-studies/voicenglish/impact-d.webp', '/case-studies/voicenglish/volunteer-d.webp', '/case-studies/voicenglish/stay-d.webp', '/case-studies/voicenglish/team-d.webp', '/case-studies/voicenglish/id-d.webp'], height: 280 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/voicenglish/home-m.webp', '/case-studies/voicenglish/about-m.webp', '/case-studies/voicenglish/mentorship-m.webp', '/case-studies/voicenglish/talkshow-m.webp', '/case-studies/voicenglish/impact-m.webp', '/case-studies/voicenglish/team-m.webp', '/case-studies/voicenglish/id-m.webp'], height: 420 },
+  { desc: 'On Instagram, saved as a snapshot', items: ['/case-studies/voicenglish/insta.webp'], cols: 1 }
+]} />
+
+<Section label="After handover">
+  <p>The best sign the admin works is the Team page itself. I seeded <Hl>16 people in four proposed groups</Hl> from the old site.</p>
+  <p>My last code commit was on 22 November. By 18 December the live page listed <Hl>30 people in six groups</Hl>, including ten Cohort 5 junior mentors and a Co-Founder Emeritus group. The mentor and volunteer recognition lists, hidden at handover, now have names in them too.</p>
+  <Media src="/case-studies/voicenglish/team-groups.webp" frame="shot" maxWidth="820px" caption="The live Team page in December. Mentors without a photo yet get drawn initials in the same frame." />
+</Section>
+
+<Learned title="What this taught me" image="/case-studies/voicenglish/admin-cohort.webp" imageCaption="The cohort switch: one switch instead of hunting for buttons.">
+  <p>For a volunteer-run nonprofit, <Hl>the admin panel is the product</Hl> as much as the pages are. A lot of the work went into making edits safe: drafts, previews, hidden-until-filled sections and a fallback for when the database is down.</p>
+  <ul>
+    <li>Writing down every gap was faster than guessing, and it gave VOICE a clear list of what only they could answer.</li>
+    <li>Hiding empty sections beats showing placeholder numbers. The charts on Impact will appear when real cohort data exists.</li>
+    <li>Next time I'd ask for original photos on the first call. The classroom shots are still crops from an old banner, about 600 px wide.</li>
+    <li>The Instagram tiles are a manual snapshot. That keeps the site fast and private, but someone has to refresh them by hand.</li>
+  </ul>
+</Learned>

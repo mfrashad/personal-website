@@ -1,0 +1,24 @@
+---
+// Cream card that holds iterations (<Iter>) — the "now the fun part" stretch of the story.
+import Me from './Me.astro';
+interface Props { intro?: string; pose?: string; id?: string; eyebrow?: string; title?: string }
+const { intro, pose = 'coding_at_computer', id, eyebrow, title } = Astro.props;
+---
+<section class="cs-block" id={id}>
+    {(eyebrow || title) && (
+        <div style="margin-bottom:32px">
+            {eyebrow && <p class="cs-eyebrow">{eyebrow}</p>}
+            {title && <h2 class="cs-mid" style="margin:0">{title}</h2>}
+        </div>
+    )}
+    <div class="cs-endcard">
+        {intro && (
+            <div class="cs-quote cs-fade" data-reveal>
+                <Me pose={pose} scale={0.5} />
+                <p style="font-family:Manrope,sans-serif;font-size:19px" set:html={intro} />
+            </div>
+        )}
+        <slot />
+    </div>
+    <slot name="after" />
+</section>

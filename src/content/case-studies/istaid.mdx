@@ -1,0 +1,201 @@
+---
+name: ISTAID Center
+title: A Rails CMS I built for an Islamic centre in Medan, and the rebuild that saved its photos
+tagline: In 2018 I built ISTAID Center a content system from scratch in Rails. Seven years later I rebuilt the site as one static page, using the 552 photos the staff had uploaded through the old one.
+year: '2018'
+order: 40
+status: Live
+category: web
+role: Solo developer, both versions
+team: Solo
+duration: May 2018 to Feb 2020, rebuilt in 2025
+labels: ['Client site', 'CMS', 'Indonesia', 'Rebuild']
+stack: ['Ruby on Rails', 'PostgreSQL', 'Materialize, then MDBootstrap', 'CKEditor', 'Cloudinary', 'AWS EC2 + Capistrano', 'Tailwind (rebuild)', 'Vercel (rebuild)']
+thumb: /case-studies/istaid/thumb.webp
+links:
+  - { label: 'Visit istaidcenter.com', href: 'https://www.istaidcenter.com' }
+  - { label: 'GitHub: the Rails CMS', href: 'https://github.com/mfrashad/istaid-rails' }
+  - { label: 'GitHub: the rebuild', href: 'https://github.com/mfrashad/istaid-website' }
+theme: { accent: '#047857', accentDark: '#064e3b', soft: '#e7f5ee', cream: '#fdf1d6', nav: '#059669' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: The CMS }
+  - { id: result, label: Versions }
+  - { id: uploads, label: Upload log }
+  - { id: rebuild, label: Rebuild }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'ISTAID Center is an **Islamic education and da''wah centre** in Medan, Indonesia. It started in 1993 as a ==weekly Friday bulletin== and today runs Quran programs, youth camps and study circles.'
+  - 'In 2018 I built its website as a **Rails CMS from scratch**, so the staff could post the bulletin, events and photos themselves. Seven years later I rebuilt it as a static site, using the ==552 photos== they had uploaded through the old one.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/istaid/home-2026.webp }, { type: phone, src: /case-studies/istaid/home-2026-m.webp }, { type: laptop, src: /case-studies/istaid/gallery-2026.webp }, { type: phone, src: /case-studies/istaid/m-program.webp }]
+    - [{ type: photo, src: /case-studies/istaid/rails-2018.webp }, { type: laptop, src: /case-studies/istaid/about-2026.webp }, { type: phone, src: /case-studies/istaid/m-galeri.webp }, { type: photo, src: /case-studies/istaid/rails-2019.webp }]
+    - [{ type: phone, src: /case-studies/istaid/m-tentang.webp }, { type: laptop, src: /case-studies/istaid/album-2026.webp }, { type: phone, src: /case-studies/istaid/m-publikasi.webp }, { type: laptop, src: /case-studies/istaid/programs-2026.webp }]
+---
+
+import IstaidUploads from '../../components/case-study/demos/IstaidUploads';
+
+<Stats items={['**179 commits** on the 2018 Rails CMS', '**550 photos** uploaded through it, Sep 2018 to Apr 2022', '**49 albums** rebuilt from that library', '**1 HTML file** runs the new site']} icon="🕌" />
+
+<Section label="Backstory" id="problem">
+  <p>ISTAID stands for Islamic Thought and Information for Da'wah. Its own history page says it began on 23 April 1993 with a Friday bulletin written by Dr. Muhammad Arifin Ismail, became a foundation in 1996, and in 2012 was given a house that it turned into a three-storey building with a prayer hall, 8 classrooms and a library.</p>
+  <p>The bulletin is still the heart of it. The site lists <Hl>6,000 copies a week in Medan</Hl>, handed out at more than 60 mosques across North Sumatra and Aceh.</p>
+  <Media src="/case-studies/istaid/bulletin-2019.webp" frame="plain" maxWidth="340px" caption="An issue of the Friday bulletin, as it appeared on the site in 2019" />
+</Section>
+
+<Block>
+  <Big eyebrow="before 2018">The <Hl kind="mogra">old site</Hl></Big>
+  <p>Before my version, istaidcenter.com ran on an older site with four menu links and a slideshow of the building. The Wayback Machine kept its HTML but lost most of the styling, so this is roughly what's left of it.</p>
+  <Annotated ratio={1.5} bg="#eef6f0" images={[
+    { src: '/case-studies/istaid/old-2018.webp', x: 3, y: 9, w: 58, h: 54.4 },
+    { src: '/case-studies/istaid/old-2017.webp', x: 38, y: 44, w: 50, h: 46.9, rot: 1.5 }
+  ]} notes={[
+    { x: 64, y: 6, w: 32, text: 'menu: Profil, YAMC,\nPerpustakaan, Kajian Rutin', color: 'yellow', rot: 2 },
+    { x: 64, y: 24, w: 32, text: 'the logo image\ndidn\'t survive', color: 'pink', rot: -1.5 },
+    { x: 3, y: 68, w: 32, text: 'a slideshow of the\nbuilding and study circles', color: 'green', rot: -2 }
+  ]} arrows={[
+    { from: [64, 11], to: [7, 27], bend: 0.15 },
+    { from: [64, 28], to: [18, 14.5], bend: -0.15 },
+    { from: [30, 72], to: [46, 64], bend: -0.2 }
+  ]} titles={[{ x: 22, y: 0.5, text: 'istaidcenter.com, 2017–2018', size: 2 }]} caption="Wayback Machine captures from May 2017 (front) and August 2018 (back)" />
+</Block>
+
+<Block>
+  <Checklist intro="The new site had to handle" items={['The weekly **bulletin**, with categories and comments', '**Events** (Kegiatan) with their own photo galleries', 'Photo **albums** from every program and visit', 'The **team** page, in an order the staff could change', '**Videos**, a donation page and the About page', { text: 'All of it editable by', branches: ['staff, not me', 'in Indonesian'] }]} />
+  <p>That list is read straight off the models in the repo. The README calls it "a blogging website with customized Content Management System (CMS) made from scratch using Ruby on Rails."</p>
+</Block>
+
+<Goals title="So the CMS needed ⭐" items={['A login for __staff__, with roles', 'A rich-text ==editor== for the bulletin', 'Photos on **Cloudinary**, resized for them', 'Every label in **Indonesian**']} id="process" />
+
+<Block>
+  <Big size="mid">The admin <Hl kind="script">dashboard</Hl></Big>
+  <p>After logging in, staff landed on one screen with a card for each thing they could edit. Each card opened a list with create, edit and delete.</p>
+  <Sketch caption="Redrawn from the repo's admin dashboard controller: one card per thing the staff could edit" w={1000} h={625} shapes={[
+    { t: 'rect', x: 40, y: 30, w: 920, h: 565 },
+    { t: 'text', x: 70, y: 80, text: 'ISTAID  |  admin', size: 26 },
+    { t: 'text', x: 500, y: 140, text: 'Dashboards', size: 34, anchor: 'middle' },
+    { t: 'rect', x: 95, y: 175, w: 190, h: 150, label: 'Buletin', accent: true },
+    { t: 'rect', x: 310, y: 175, w: 190, h: 150, label: 'Kegiatan' },
+    { t: 'rect', x: 525, y: 175, w: 190, h: 150, label: 'Staff' },
+    { t: 'rect', x: 740, y: 175, w: 190, h: 150, label: 'Video' },
+    { t: 'rect', x: 95, y: 350, w: 190, h: 150, label: 'Galeri', accent: true },
+    { t: 'rect', x: 310, y: 350, w: 190, h: 150, label: 'Komentar' },
+    { t: 'rect', x: 525, y: 350, w: 190, h: 150, label: 'Kategori' },
+    { t: 'rect', x: 740, y: 350, w: 190, h: 150, label: 'Pages' },
+    { t: 'text', x: 190, y: 550, text: 'albums, straight to Cloudinary', size: 18, anchor: 'middle', accent: true },
+    { t: 'arrow', from: [190, 530], to: [190, 505], accent: true, bend: 0.1 },
+    { t: 'text', x: 835, y: 550, text: 'static pages like About', size: 18, anchor: 'middle' },
+    { t: 'arrow', from: [835, 530], to: [835, 505], bend: -0.15 }
+  ]} />
+</Block>
+
+<Pipeline steps={[{ title: 'Staff log in', note: 'admin roles', icon: '🔐' }, { title: 'CKEditor', note: 'bulletin, events, pages', icon: '📝' }, { title: 'Rails + PostgreSQL', note: 'on AWS', icon: '⚙️' }, { title: 'Cloudinary', note: 'every photo, resized', icon: '🖼️', accent: true }, { title: 'Public pages', note: 'shared on WhatsApp', icon: '📱' }]} caption="How a bulletin or an album got from the office to readers" />
+
+<Card intro="One small decision ended up mattering most" pose="coding_at_computer">
+  <Row title="Every photo got a readable name" mediaWidth="48%">
+    <p>When a photo went up to Cloudinary, I named it after its album plus the exact second it was uploaded. So a photo from a book discussion became <code>Bedah Buku Hayatussahabah_1537746699</code>.</p>
+    <p>It was only meant to keep the Cloudinary library tidy. Seven years later it meant the photos could be grouped back into albums without a database, and dated to the second.</p>
+    <Media slot="media" src="/case-studies/istaid/albums-all.webp" frame="shot" caption="Albums on today's site, regrouped from those filenames" />
+  </Row>
+</Card>
+
+<Block>
+  <Quote pose="coding_at_computer">That one line of naming code is the reason this page has a chart further down.</Quote>
+</Block>
+
+<EndCard intro="Here's how my version changed, from 2018 to <span class='cs-mogra'>today</span>" pose="content_creating" id="result">
+  <Iter label="The first Rails version" sub="May to Nov 2018">
+    <p>I started on 25 May 2018 with logins and roles, then posts, categories and comments. A full front-end redesign followed in late July in Materialize, a green theme with a tile for each section.</p>
+    <p>In August came the dashboard, staff profiles, galleries with captions and Cloudinary uploads. Then Postgres on AWS, every hard-coded label translated to Indonesian, and deploys with Capistrano. September added events (one commit is literally "fix events for client"), event comments behind reCAPTCHA and an editable About page. The first gallery photo went up on 15 September.</p>
+    <p>In November I added publish dates, a WhatsApp share button and the meta tags that make a link show a preview when it's shared on WhatsApp or Facebook.</p>
+    <Media src="/case-studies/istaid/rails-2018.webp" frame="plain" maxWidth="600px" caption="The first version: one tile each for Buletin, Tentang Kami, Tim Kami, Kegiatan, Galeri and Donasi" />
+  </Iter>
+  <Iter label="The revamp" sub="Aug to Sep 2019">
+    <p>A year later I upgraded Rails 4.2 to 5 and redid the whole front end. The commits show me trying Bulma, then Bootstrap, then settling on MDBootstrap within two days.</p>
+    <p>The revamp added a search bar, a category dropdown, a dark header and scroll animations, and every admin screen got redesigned too. It went in as pull request #1 on 22 September 2019. The last commit was a gallery fix in February 2020.</p>
+    <Media src="/case-studies/istaid/rails-2019.webp" frame="plain" maxWidth="640px" caption="The 2019 revamp: home, gallery and the events list with search and categories" />
+  </Iter>
+  <Iter label="The rebuild" sub="live by Jul 2025">
+    <p>By late 2023 a different site sat on the domain, and from mid-2024 it redirected to a WordPress.com blog. By July 2025 my rebuild was live, a single static page in Tailwind hosted on Vercel.</p>
+    <Compare before="/case-studies/istaid/old-2018.webp" after="/case-studies/istaid/home-2026.webp" beforeLabel="Aug 2018" afterLabel="Rebuild" caption="Drag to compare the older site, as the Wayback Machine kept it, with the rebuild" />
+  </Iter>
+</EndCard>
+
+<Block id="uploads">
+  <Big size="mid">The CMS's <Hl kind="script">upload log</Hl></Big>
+  <p>Because of those filenames, the photos double as a record of how the staff used the CMS. 550 of the 552 carry a timestamp. The first is from 15 September 2018 and the last from 24 April 2022, a good two years after my last commit.</p>
+  <Demo title="Photos uploaded through the CMS" hint="Tap or hover a month to see which albums went up. The album names are exactly what the staff typed, typos and all.">
+    <IstaidUploads client:visible />
+  </Demo>
+</Block>
+
+<Section label="The rebuild" id="rebuild">
+  <p>The new site has no CMS. Everything lives in one <code>index.html</code>, plus a <code>gallery-data.js</code> file that groups the 552 recovered photos into 49 albums.</p>
+  <p>The sections follow what the centre does today: the history, the programs (Quran memorisation, Tadabbur, the YAMC youth camp, a scholarship for young scholars, daily and weekend study circles), the bulletin, the gallery and a contact block with WhatsApp.</p>
+  <p>The code went public on GitHub in June 2026, and ISTAID is now one of the NGO sites listed on <a href="/projects/buildforpublic">Build for Public</a>.</p>
+</Section>
+
+<Block>
+  <Big size="mid">The site <Hl kind="underline">today</Hl></Big>
+  <Annotated ratio={1.3} bg="#eef7f1" images={[
+    { src: '/case-studies/istaid/home-2026.webp', x: 2, y: 6, w: 52, h: 42.25 },
+    { src: '/case-studies/istaid/m-galeri.webp', x: 84, y: 8, w: 14, h: 39.4 },
+    { src: '/case-studies/istaid/gallery-2026.webp', x: 40, y: 47, w: 46, h: 36.1 },
+    { src: '/case-studies/istaid/album-2026.webp', x: 2, y: 54, w: 34, h: 27.6, rot: -1.5 }
+  ]} notes={[
+    { x: 56, y: 4, w: 26, text: 'the same building\nthe 2017 slideshow showed', color: 'yellow', rot: 2 },
+    { x: 56, y: 22, w: 26, text: 'Instagram, YouTube,\nFacebook, WhatsApp', color: 'green', rot: -1.5 },
+    { x: 44, y: 86, w: 36, text: '49 albums, 552 photos,\nall from the old CMS', color: 'pink', rot: -1 },
+    { x: 2, y: 85, w: 32, text: 'tap an album for a\nphoto-by-photo viewer', color: 'blue', rot: 1.5 },
+    { x: 84, y: 50, w: 15, text: 'same page\non a phone', color: 'white', rot: 2 }
+  ]} arrows={[
+    { from: [57, 8], to: [43, 18], bend: 0.2 },
+    { from: [57, 26], to: [30, 41.5], bend: -0.2 },
+    { from: [62, 86], to: [62, 79], bend: 0.2 },
+    { from: [18, 85], to: [18, 78], bend: -0.2 },
+    { from: [90, 50], to: [90, 46], bend: 0.2 }
+  ]} titles={[{ x: 14, y: 0.5, text: 'istaidcenter.com', size: 2 }]} caption="The home page, the gallery, an open album and the phone layout, captured December 2026" />
+</Block>
+
+<Gallery title="Around the site" main="/case-studies/istaid/about-2026.webp" mainAlt="The About section with the centre's history" rows={[
+  { desc: 'Desktop sections', kind: 'marquee', items: ['/case-studies/istaid/programs-2026.webp', '/case-studies/istaid/bulletin-2026.webp', '/case-studies/istaid/gallery-2026.webp', '/case-studies/istaid/stats-2026.webp', '/case-studies/istaid/home-2026.webp'], height: 260 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/istaid/home-2026-m.webp', '/case-studies/istaid/m-tentang.webp', '/case-studies/istaid/m-program.webp', '/case-studies/istaid/m-publikasi.webp', '/case-studies/istaid/m-galeri.webp'], height: 380 }
+]} />
+
+<Final title="The final product!" src="/case-studies/istaid/tour.mp4" poster="/case-studies/istaid/tour-poster.webp">
+  <p>ISTAID Center is live at [istaidcenter.com](https://www.istaidcenter.com). Both versions are on GitHub: the [Rails CMS](https://github.com/mfrashad/istaid-rails) and the [rebuild](https://github.com/mfrashad/istaid-website).</p>
+</Final>
+
+<Timeline eyebrow="from both git histories" title="How it came together" note="179 commits on the Rails CMS, 2 on the rebuild, plus dates read from the Wayback Machine and the photo filenames" items={[
+  { date: '25 May 2018', title: 'First commit', detail: 'Users and login, then roles, posts, categories and comments over the next four days.', big: true },
+  { date: '28–29 Jul 2018', title: 'Front end redesigned in Materialize', detail: 'Plus a better admin and CKEditor for writing posts.' },
+  { date: '3–5 Aug 2018', title: 'Dashboard, staff, galleries, Cloudinary', detail: 'Then Postgres on AWS and every label translated to Indonesian.' },
+  { date: '26–30 Aug 2018', title: 'Capistrano deploys', detail: 'Lightbox, a gallery carousel, a new home banner and a team page staff can reorder.' },
+  { date: '3–17 Sep 2018', title: 'Events, comments, editable pages', detail: 'Including a commit called "fix events for client" and reCAPTCHA on comments.' },
+  { date: '15 Sep 2018', title: 'First photo uploaded through the CMS', detail: 'Read from the filename timestamps.', big: true },
+  { date: '8 Nov 2018', title: 'Share to WhatsApp', detail: 'Publish dates, a WhatsApp share button and link-preview meta tags.' },
+  { date: 'Jan 2019', title: 'Videos and readable URLs', detail: 'Video pages and slugs for posts, events and galleries.' },
+  { date: '22 Aug–22 Sep 2019', title: 'The revamp (PR #1)', detail: 'Rails 5, MDBootstrap, search, category dropdown, a redesigned admin.', big: true },
+  { date: '8 Feb 2020', title: 'Last commit on the Rails CMS' },
+  { date: '24 Apr 2022', title: 'Last photo uploaded through the CMS' },
+  { date: 'by 12 Jul 2025', title: 'The static rebuild is live', detail: 'First Wayback capture of the new single-page site.', big: true },
+  { date: '7 Jun 2026', title: 'Rebuild code published on GitHub' }
+]} />
+
+<Section label="Where it is">
+  <p>The rebuild is live and the Rails CMS is retired. The repo of the old CMS is still public, gallery fixes and all.</p>
+  <p>I don't have visitor numbers for either version. The best record of use is the upload log above: three and a half years of programs, visits and camps that staff posted themselves.</p>
+</Section>
+
+<Learned image="/case-studies/istaid/album-2026.webp" imageCaption="An album uploaded in May 2019, recovered into the rebuild" happy="Eight years on, photos the staff uploaded in September 2018 are still on the site.">
+  <p>This was a site I built for real users who weren't developers, and the record shows the staff kept using it long after I stopped committing.</p>
+  <ul>
+    <li><b>Name files like someone will need them later.</b> An album name plus a timestamp cost nothing in 2018 and saved the whole gallery in 2025.</li>
+    <li><b>A server needs an owner.</b> The Rails app ran on AWS and needed someone to patch and pay for it. The rebuild is static files with nothing to keep running.</li>
+    <li><b>My README to-do list stayed a to-do list.</b> Docker, tests and CI/CD were all on it. The test folder only ever had the generated stubs.</li>
+  </ul>
+</Learned>

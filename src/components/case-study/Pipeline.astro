@@ -1,0 +1,48 @@
+---
+// Hand-drawn flow: boxes joined by sketchy arrows. Wraps to a column on phones.
+import { rich } from '../../lib/rich';
+import { rng, roughRect, roughArrow } from '../../lib/sketch';
+interface Step { title: string; note?: string; icon?: string; accent?: boolean }
+interface Props { steps: Step[]; seed?: number; caption?: string }
+const { steps, seed = 31, caption } = Astro.props;
+const boxes = steps.map((_, i) => roughRect(3, 3, 194, 114, rng(seed + i * 17), 2.2, 2));
+const arrows = steps.slice(1).map((_, i) => {
+    const a = roughArrow([4, 22], [60, 20], rng(seed + 300 + i), i % 2 ? 0.25 : -0.25, 10);
+    return a.shaft + ' ' + a.head;
+});
+---
+<figure class="cs-pipeline-fig">
+    <div class="cs-pipeline">
+        {steps.map((s, i) => (
+            <>
+                {i > 0 && (
+                    <svg class="cs-pipe-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d={arrows[i - 1]} fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" /></svg>
+                )}
+                <div class="cs-pipe-step cs-fade" data-reveal style={`transition-delay:${i * 0.12}s`}>
+                    <svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d={boxes[i]} fill={s.accent ? 'var(--cs-cream)' : '#fffef8'} stroke={s.accent ? 'var(--cs-accent)' : '#2b2b2b'} stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" /></svg>
+                    <div class="cs-pipe-content">
+                        {s.icon && (s.icon.startsWith('/') ? <img src={s.icon} alt="" class="cs-pipe-icon" /> : <span class="cs-pipe-emoji" aria-hidden="true">{s.icon}</span>)}
+                        <strong class="cs-hand">{s.title}</strong>
+                        {s.note && <span set:html={rich(s.note)} />}
+                    </div>
+                </div>
+            </>
+        ))}
+    </div>
+    {caption && <figcaption class="cs-sketch-caption">{caption}</figcaption>}
+</figure>
+<style>
+    .cs-pipeline { display: flex; align-items: stretch; gap: 4px; flex-wrap: nowrap; }
+    .cs-pipe-step { position: relative; flex: 1 1 0; min-width: 0; padding: 18px 16px 20px; }
+    .cs-pipe-step > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .cs-pipe-content { position: relative; display: flex; flex-direction: column; gap: 6px; text-align: center; align-items: center; }
+    .cs-pipe-content strong { font-size: 22px; line-height: 1.1; font-weight: 400; }
+    .cs-pipe-content span { font-size: 14px; line-height: 1.4; color: var(--cs-ink-2); }
+    .cs-pipe-emoji { font-size: 28px; line-height: 1; color: inherit !important; }
+    .cs-pipe-icon { width: 100%; max-width: 140px; border-radius: 8px; aspect-ratio: 4/3; object-fit: cover; }
+    .cs-pipe-arrow { flex: 0 0 44px; align-self: center; width: 44px; height: 30px; overflow: visible; }
+    @media (max-width: 760px) {
+        .cs-pipeline { flex-direction: column; align-items: stretch; }
+        .cs-pipe-arrow { transform: rotate(90deg); margin: 2px auto; }
+    }
+</style>

@@ -1,0 +1,26 @@
+---
+// "What I learned" with an optional figure on the right and a happy closing line.
+import Me from './Me.astro';
+interface Props { title?: string; image?: string; imageCaption?: string; happy?: string; pose?: string; id?: string }
+const { title = 'What I learned from this', image, imageCaption, happy, pose = 'drinking_coffee', id = 'reflection' } = Astro.props;
+---
+<section class="cs-block" id={id}>
+    <h2 class="cs-big">{title}</h2>
+    {image ? (
+        <div class="cs-learned-row">
+            <div class="cs-learned"><slot /></div>
+            <figure class="cs-fade" data-reveal>
+                <div class="cs-shot"><img src={image} alt={imageCaption ?? ''} loading="lazy" /></div>
+                {imageCaption && <figcaption class="cs-caption" style="margin-top:10px">{imageCaption}</figcaption>}
+            </figure>
+        </div>
+    ) : (
+        <div class="cs-learned"><slot /></div>
+    )}
+    {happy && (
+        <div class="cs-happy cs-fade" data-reveal style="margin-top:32px">
+            <Me pose={pose} scale={0.5} />
+            <p>{happy}</p>
+        </div>
+    )}
+</section>

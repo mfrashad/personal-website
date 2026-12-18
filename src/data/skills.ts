@@ -64,7 +64,7 @@ export const skills: Skill[] = [
         parentId: 'coding',
         xp: 'beginner',
         image: '/skill-images/robotics.webp',
-        description: 'Reperesented uni, Top 16 in robocon. Made my own smart glasses.',
+        description: 'Represented uni at Robocon Malaysia (Top 8 in 2019). Made my own smart glasses.',
     },
 
 

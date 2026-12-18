@@ -1,0 +1,7 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="cs-stack">
+    {items.map((t, i) => <span class="cs-chip" style={`--rot:${((i * 37) % 5) - 2}deg`}>{t}</span>)}
+</div>

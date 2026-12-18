@@ -1,0 +1,22 @@
+---
+// Pomato-style hero: rows of devices tilted on the page colour. Videos autoplay muted.
+interface Dev { type: 'laptop' | 'tablet' | 'phone' | 'photo'; src: string; pos?: string }
+interface Props { rows: Dev[][]; tilt?: number }
+const { rows, tilt = -12 } = Astro.props;
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+---
+<div class="cs-devices" style={`--tilt:${tilt}deg`} aria-hidden="true">
+    <div class="cs-devices-plane">
+        {rows.map((row) => (
+            <div class="cs-devices-row">
+                {row.map((d) => (
+                    <div class={`cs-device cs-device--${d.type}`}>
+                        {isVideo(d.src)
+                            ? <video src={d.src} muted loop playsinline autoplay preload="metadata" style={d.pos ? `object-position:${d.pos}` : undefined}></video>
+                            : <img src={d.src} alt="" decoding="async" style={d.pos ? `object-position:${d.pos}` : undefined} />}
+                    </div>
+                ))}
+            </div>
+        ))}
+    </div>
+</div>

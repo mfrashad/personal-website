@@ -1,0 +1,143 @@
+---
+name: PhotoSketch
+title: Draw a level on paper, take a photo, play it
+tagline: 'A phone app that turns a hand-drawn platformer level into a playable game. Coloured pens mark ground, enemies, coins, start and goal; OpenCV reads the colours and a physics engine does the rest. Best Open Source Project at MLH Local Hack Day: Share.'
+year: '2020'
+order: 21
+status: Award winner · archived
+category: hardware
+role: Co-builder in a team of two
+team: Chen Nuode and me
+duration: 18–29 Jan 2020 (app commits)
+labels: ['Hackathon', 'Computer vision', 'Game', 'Open source']
+stack: ['React Native', 'Expo', 'react-native-game-engine', 'Matter.js', 'Firebase', 'Flask', 'OpenCV', 'NumPy']
+icon: /case-studies/photosketch/icon.webp
+thumb: /case-studies/photosketch/thumb-v2.webp
+links:
+  - { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=pagzgSer6kg' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/photosketch' }
+  - { label: 'Devpost', href: 'https://devpost.com/software/photosketch' }
+theme: { accent: '#b4530f', accentDark: '#6b2f06', soft: '#fbe6cd', cream: '#fff3e2', nav: '#e07b2a' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Process }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'PhotoSketch turns a **platformer level drawn on paper** into a game you can play on your phone. Draw ground in blue, enemies in red, a coin in yellow, the goal in green and the start in black. Take a photo, and ==your drawing becomes the level==.'
+  - 'Chen Nuode and I built it in January 2020. It won **Best Open Source Project** at MLH Local Hack Day: Share, and the code is [on GitHub](https://github.com/mfrashad/photosketch).'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: photo, src: /case-studies/photosketch/sketch-sample.webp, pos: center }, { type: laptop, src: /case-studies/photosketch/play-win.mp4 }, { type: phone, src: /case-studies/photosketch/phone-t033.webp, pos: top }, { type: tablet, src: /case-studies/photosketch/cv-grid.webp }]
+    - [{ type: phone, src: /case-studies/photosketch/phone-t020.webp, pos: center }, { type: laptop, src: /case-studies/photosketch/game-second.webp }, { type: photo, src: /case-studies/photosketch/sketch-labelled.webp, pos: center }, { type: laptop, src: /case-studies/photosketch/play-second.mp4 }, { type: phone, src: /case-studies/photosketch/phone-t062.webp, pos: top }]
+---
+
+import SketchToGame from '../../components/case-study/demos/SketchToGame';
+
+<Stats items={['**Best Open Source Project** at MLH Local Hack Day: Share', '**5 pen colours** become a playable level', '**11 days** of app commits, 18 to 29 Jan 2020']} icon="✏️" />
+
+<Section label="Backstory" id="problem">
+  <p>Before this I had made a couple of small games in Unity, and around the same time I'd started a little 2D platformer in Phaser. So platformers were on my mind.</p>
+  <p>Our Devpost page put the problem plainly: <Hl>there is no quick and easy way for people without a coding background to prototype a game.</Hl> Lots of kids imagine their own games. Making even the simplest one takes code.</p>
+  <Quote pose="content_creating">But everyone can draw a level on a piece of paper.</Quote>
+</Section>
+
+<Block>
+  <Big>Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>Turn any sketch or image into a playable game. Quickly snap your sketches to simulate your game idea.</Bubble>
+  <Checklist intro="That was our pitch. To pull it off" items={['The drawing had to say **what each line is** without any typing', 'A phone photo of paper is **messy**: shadows, uneven light, wobbly lines', { text: 'The result had to feel like a real game', branches: ['gravity', 'jumping', 'dying', 'winning'] }]} />
+</Block>
+
+<Goals title="So we set three goals ⭐" items={['Only __pens and paper__ to make a level', 'A ==colour code== anyone can remember', 'Play it on your **phone** right away']} id="process" />
+
+<Card intro="The answer to 'what is this line?' was the pen colour" pose="reading_a_book" variant="soft">
+  <Row title="One colour per kind of thing" stack>
+    <p>We picked a colour code and put it in the app's instructions and in the README:</p>
+    <ul><li>**Black**: the start point</li><li>**Blue**: ground, walls and obstacles</li><li>**Red**: an enemy, touch it and you die</li><li>**Yellow**: a coin</li><li>**Green**: the goal</li><li>**Purple**: a portal, marked "Work in Progress" and never finished</li></ul>
+    <p>This is the sketch we labelled for the Devpost thumbnail, with my notes on what the code actually does with each colour.</p>
+  </Row>
+  <Annotated ratio={1.55} bg="#fbe6cd" images={[{ src: '/case-studies/photosketch/sketch-labelled.webp', x: 3, y: 2, w: 62, h: 68.2 }]} notes={[{ x: 1, y: 75, w: 21, text: 'black = start: spawn at the first black pixel', color: 'white', rot: -2 }, { x: 24, y: 76, w: 21, text: 'blue = ground, outline only, as 5x5 px walls', color: 'blue', rot: 1 }, { x: 47, y: 76, w: 18, text: 'red = enemy: touch it and restart', color: 'pink', rot: -1 }, { x: 69, y: 4, w: 29, text: 'green = goal: touch it for "You Win!"', color: 'green', rot: 2 }, { x: 69, y: 22, w: 29, text: 'shapes inside shapes are ignored, so a box is just its outline', color: 'white', rot: -1 }, { x: 69, y: 42, w: 29, text: 'yellow blobs within 30 px merge into one coin. The label says "must collect"; the code never checked.', color: 'yellow', rot: 1 }, { x: 69, y: 76, w: 29, text: 'purple portal: still "Work in Progress"', color: 'plain', rot: -2 }]} arrows={[{ from: [9, 75], to: [9.3, 63.5], bend: 0.2 }, { from: [32, 76], to: [31, 66.5], bend: -0.2 }, { from: [53, 76], to: [48, 63], bend: 0.2 }, { from: [69, 9], to: [59, 19.7], bend: 0.2 }, { from: [69, 28], to: [43.5, 26], bend: -0.15 }, { from: [69, 50], to: [56.5, 54.9], bend: -0.2 }, { from: [70, 78], to: [62, 63], bend: 0.2 }]} caption="Our labelled test sketch from the repo (the printed labels are the original Devpost thumbnail's)." />
+</Card>
+
+<Block>
+  <Big size="mid">From photo to <Hl kind="script">level</Hl></Big>
+  <Pipeline steps={[{ title: 'Photo', note: 'resized to 800 x 570', icon: '📸' }, { title: 'Colour masks', note: 'HSV, one cv2.inRange per pen, a 5x5 close to fill gaps', icon: '🖍️' }, { title: 'Contours', note: 'skip inner holes, specks and the paper edge', icon: '✏️', accent: true }, { title: 'Level grid', note: '800 x 570 numbers + coin boxes, as JSON', icon: '🔢' }, { title: 'Matter.js', note: 'the phone turns each number into a body', icon: '🎮' }]} caption="The converter, a small Flask server with OpenCV, and the phone app" />
+</Block>
+
+<Section label="How it reads a sketch">
+  <p>The converter never tries to understand the drawing. It only asks <Hl>"which pixels are this colour?"</Hl>, one pen at a time.</p>
+  <p>It switches the photo to HSV, where hue sits in its own channel, and keeps the pixels inside a hand-tuned range for each pen. A small "close" operation joins the gaps in a wobbly line. Then OpenCV traces the outline of every blob, and the program throws away holes inside shapes, specks smaller than 5 pixels and anything as big as the page.</p>
+  <p>Every outline point goes into an 800 by 570 grid as a number: 1 for ground, 2 goal, 3 enemy, 6 start. Coins are sent separately as boxes. The phone gets that grid, not the picture.</p>
+</Section>
+
+<Block>
+  <Shots fit items={[{ src: '/case-studies/photosketch/cv-masks.webp' }, { src: '/case-studies/photosketch/cv-contours.webp' }]} caption="Left: every pen's mask, painted in its colour. Right: the outlines OpenCV keeps (green, goal in purple). I re-ran the repo's converter steps on its own test photo for this page." />
+</Block>
+
+<Section label="An honest re-run">
+  <p>Re-running it for this page turned up something fun. The test photo's red pen is pale and pinkish, and <Hl>the red range caught only 5 pixels of it</Hl>. Both lava blocks vanished, while the purple portals, drawn just as lightly, came through fine.</p>
+  <p>The level in our demo video was drawn with much stronger markers, which is probably why it worked there. Drag the slider to see what the game gets from this sketch.</p>
+</Section>
+
+<Block>
+  <Compare before="/case-studies/photosketch/cv-resized.webp" after="/case-studies/photosketch/cv-grid.webp" beforeLabel="The sketch" afterLabel="What the game gets" caption="Each marked grid cell drawn as the 5x5 block the phone builds for it. The red lava is missing, and purple is in the grid even though the game never used it." />
+</Block>
+
+<Block>
+  <Demo title="Draw a level, then play it" hint="Same colour code as the app. Draw with the pens (or press Example), hit Scan & play, then use the arrow keys or the on-screen buttons.">
+    <SketchToGame client:visible />
+  </Demo>
+</Block>
+
+<Center eyebrow="Now time for the fun part" title="Building it!">
+  <ol><li>An app that can pick a photo.</li><li>A tiny physics platformer.</li><li>Levels that come from the server.</li><li>Accounts, instructions and polish.</li></ol>
+</Center>
+
+<EndCard intro="The app's git history, day by day: <span class='cs-mogra'>Building</span>!" pose="coding_at_computer" id="result">
+  <Iter label="The app shell" sub="18–19 Jan 2020">
+    <p>An Expo app with a list of games, a floating "+" button and an image picker. The last commit of that weekend is called "FInsih". It was not finished.</p>
+  </Iter>
+  <Iter label="A platformer from scratch" sub="24–26 Jan">
+    <p>We added react-native-game-engine with Matter.js for physics, then a wall and a player, left and right movement, a pause button, a jump button and a win block. Touch the right half of the screen to walk right, the left half to walk left.</p>
+  </Iter>
+  <Iter label="Coins and calmer physics" sub="26–27 Jan">
+    <p>Coins arrived, the physics time scale got halved, which slows the whole world down, and resting bodies were allowed to "sleep" to save work. Then Firebase, a login screen and a nicer upload screen.</p>
+  </Iter>
+  <Iter label="Levels from the server" sub="28 Jan">
+    <p>A "Create a Game" form: pick the photo, crop it, give it a name. The app sends it off, gets the grid back and builds the game from it. The home screen became a list of your games with their sketches as thumbnails.</p>
+    <Shots fit items={[{ src: '/case-studies/photosketch/crop-upload.mp4', poster: '/case-studies/photosketch/crop-upload-poster.webp', phone: true }, { src: '/case-studies/photosketch/create-form.mp4', poster: '/case-studies/photosketch/create-form-poster.webp', phone: true }]} caption="Picking and cropping the photo, then naming the game (from the demo video)" />
+  </Iter>
+  <Iter label="Making it fair" sub="29 Jan">
+    <p>Better mapping from the 800 by 570 grid to the phone screen, sketch instructions in the app, a fallback spawn point when there's no black, and death by falling: the floor under the level is secretly an enemy. The jump got tuned twice that day.</p>
+  </Iter>
+</EndCard>
+
+<Card intro="Here's what's going on in a level" pose="watching_movies" variant="cream">
+  <Annotated ratio={1.6} bg="#fff3e2" images={[{ src: '/case-studies/photosketch/game-level.webp', x: 4, y: 20, w: 66, h: 61 }]} notes={[{ x: 2, y: 2, w: 25, text: 'the background is your\nown photo, at 80% opacity', color: 'white', rot: -2 }, { x: 30, y: 2, w: 24, text: 'yellow blob → a coin\nsized to its box', color: 'yellow', rot: 1 }, { x: 72, y: 20, w: 26, text: 'green = goal:\n"You Win!"', color: 'green', rot: 2 }, { x: 72, y: 42, w: 26, text: 'tap the left or right half of the screen to walk', color: 'blue', rot: -1 }, { x: 72, y: 66, w: 26, text: 'jump only works when you are not moving up or down', color: 'pink', rot: 1 }, { x: 4, y: 85, w: 26, text: 'player = the dark square, spawned on black', color: 'white', rot: 1 }, { x: 34, y: 85, w: 26, text: 'blue lines = invisible walls under the photo', color: 'blue', rot: -1 }]} arrows={[{ from: [14, 14], to: [14, 30], bend: 0.2 }, { from: [36, 14], to: [25, 50], bend: -0.2 }, { from: [72, 27], to: [59, 36], bend: 0.2 }, { from: [72, 72], to: [66, 73], bend: 0.2 }, { from: [16, 86], to: [19.5, 66], bend: -0.2 }, { from: [44, 86], to: [42, 61.5], bend: 0.2 }]} caption="A frame from the demo video. The level is the sketch you see being cropped above." />
+</Card>
+
+<Final title="The final product!" src="/case-studies/photosketch/demo.mp4" poster="/case-studies/photosketch/demo-poster.webp">
+  <p>Sign in, crop a photo of your sketch, name it and play: walk, jump, grab the coin, reach the goal. The second level is a messier sketch with a pause menu. [Watch it on YouTube](https://www.youtube.com/watch?v=pagzgSer6kg).</p>
+</Final>
+
+<Section label="Results">
+  <p>We submitted PhotoSketch on Devpost to Hack&Roll 2020 and to MLH's Local Hack Day: Share. At Local Hack Day it won <Hl>Best Open Source Project on GitHub</Hl>.</p>
+  <p>The converter code went into the repo in April 2020 and the demo video in May. The video has 457 views as of December 2026. The app needs the converter server, which ran on PythonAnywhere and isn't up anymore, so the video is the easiest way to see it today.</p>
+  <Media src="/case-studies/photosketch/devpost.webp" frame="shot" caption="The Devpost page: Hack&Roll 2020, and the winner badge from Local Hack Day: Share" maxWidth="760px" />
+</Section>
+
+<Gallery title="The app" main="/case-studies/photosketch/app-screens.webp" mainAlt="Five app screens: create a game, my games, login, upload instructions and a running level" rows={[{ desc: 'Inside the app', items: ['/case-studies/photosketch/phone-t020.webp', '/case-studies/photosketch/phone-t033.webp', '/case-studies/photosketch/phone-t062.webp'], cols: 3 }, { desc: 'A second, messier sketch', items: ['/case-studies/photosketch/play-second.mp4', '/case-studies/photosketch/game-goal.webp'], cols: 2 }]} />
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[{ date: '18 Jan 2020', title: 'First commit', detail: 'Expo app, game list screen', big: true }, { date: '19 Jan', title: '"FInsih"', detail: 'Floating button and image picker' }, { date: '24 Jan', title: 'Game engine', detail: 'react-native-game-engine + Matter.js', big: true }, { date: '26 Jan', title: 'Jump, pause, win block', detail: 'Left/right halves of the screen to move' }, { date: '27 Jan', title: 'Coins + Firebase', detail: 'Halved time scale, login and sign-up' }, { date: '28 Jan', title: 'Games from sketches', detail: 'Create-a-game form, levels built from the server', big: true }, { date: '29 Jan', title: 'Death by fall', detail: 'Sketch instructions, better coordinates, jump tuning' }, { date: '30 Apr 2020', title: 'Converter pushed', detail: 'Flask + OpenCV server code in the repo' }, { date: '2020', title: 'Best Open Source Project', detail: 'MLH Local Hack Day: Share', big: true }, { date: '29 May 2020', title: 'Demo video', detail: 'Added to the README' }]} />
+
+<Learned image="/case-studies/photosketch/game-goal.webp" imageCaption="Playing the first sketch" happy="Overall, a really fun one: we drew a level and then played it.">
+  <p>The idea that made it work was sending <Hl>a grid of numbers instead of an image</Hl>. The phone needed no computer vision at all. It just placed a physics body wherever the grid said so, and laid your photo underneath.</p>
+  <ul>
+    <li>Fixed colour ranges are fragile. A paler pen or worse light and the lava disappears, as my re-run showed. Next time I'd show players "what the computer sees" before they hit play, so they can fix the drawing.</li>
+    <li>Writing a rule on a label is not the same as coding it. The sketch says coins must be collected, and the game lets you win without them.</li>
+    <li>A physics engine gives you a lot of game feel for free: gravity, collisions, and one time-scale knob for the speed of everything.</li>
+  </ul>
+</Learned>

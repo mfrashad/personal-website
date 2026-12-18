@@ -1,0 +1,155 @@
+---
+name: Jom Jelas
+title: A paper-collage campaign site for Malaysia's first-time voters
+tagline: A bilingual site for Jom Jelas, a youth-led civic media initiative, with a GE16 youth manifesto, a live map of young Malaysians' demands and a flip-book manifesto reader.
+year: '2026'
+order: 5
+status: Live
+category: impact
+role: Sole developer and web designer
+team: Jom Jelas volunteers (copy, photos, brand) and me (site)
+duration: Jul to Nov 2026, 72 commits
+labels: ['Civic tech', 'Youth', 'Bilingual', 'GE16']
+stack: ['Next.js', 'Tailwind v4', 'next-intl', 'Convex', 'krackedmaps', 'Framer Motion', 'GA4', 'Vercel']
+icon: /case-studies/jomjelas/icon.webp
+thumb: /case-studies/jomjelas/thumb.webp
+links:
+  - { label: 'Visit jomjelas.com', href: 'https://www.jomjelas.com' }
+  - { label: 'Jom Jelas on Instagram', href: 'https://www.instagram.com/jomjelas.co' }
+  - { label: 'Build for Public', href: 'https://buildforpublic.com' }
+theme: { accent: '#2c8a55', accentDark: '#2c5f3f', soft: '#e3f1e6', cream: '#fffdf0', nav: '#379f65' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Plan }
+  - { id: result, label: Building it }
+  - { id: book, label: The book }
+  - { id: final, label: Final }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Jom Jelas is a **youth-led civic media initiative** that helps young Malaysians make sense of politics before GE16. I built their website: ==English and Bahasa Malaysia== on every page, paper collage everywhere, and a live map of what young people want changed.'
+  - 'The team wrote the words and made the brand. I turned it into a site, then rebuilt it through their feedback rounds. It is live at [jomjelas.com](https://www.jomjelas.com).'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/jomjelas/hero-live.webp }, { type: phone, src: /case-studies/jomjelas/mobile-live.webp }, { type: tablet, src: /case-studies/jomjelas/spread-socio.webp }, { type: laptop, src: /case-studies/jomjelas/map-live.webp }]
+    - [{ type: tablet, src: /case-studies/jomjelas/spread-contents.webp }, { type: laptop, src: /case-studies/jomjelas/loop-peek.mp4 }, { type: phone, src: /case-studies/jomjelas/day1-mobile.webp }, { type: laptop, src: /case-studies/jomjelas/loop-highlight.mp4 }]
+    - [{ type: laptop, src: /case-studies/jomjelas/aug9-hero.webp }, { type: phone, src: /case-studies/jomjelas/mobile-live.webp }, { type: laptop, src: /case-studies/jomjelas/loop-publish.mp4 }, { type: tablet, src: /case-studies/jomjelas/spread-socio.webp }]
+---
+
+import ManifestoFlip from '../../components/case-study/demos/ManifestoFlip';
+
+<Stats items={['First version built in **one day**', '**English + BM** on every page', '**72 commits**, July to November', '**7 chapters** in the manifesto book']} icon="🗳️" />
+
+<Section label="Backstory" id="problem">
+  <p>Jom Jelas is a group of young Malaysians who want their generation to vote with their eyes open. Their mission is short: <Hl>to educate youth voters in making an informed voting choice.</Hl></p>
+  <p>On 10 July 2026 I joined their full-team alignment call, with about 17 volunteers, and then a separate website meeting the same night. A requirement document followed on 15 July.</p>
+  <Quote pose="waving_hello">Their tagline was the brief: Negara Sedang Dibina, Kitalah Arkiteknya. The nation is being built, and we are its architects.</Quote>
+  <p>They already had an Instagram, a Substack and a Canva brand kit, but no website.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="what the site had to do">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>Their own copy puts it best: making informed electoral decisions feels suffocating, especially when you're a first-time voter.</Bubble>
+  <Checklist intro="From the requirements, the site needed to" items={['Get young people to **read and sign** a youth manifesto before GE16', 'Collect **demands** from young Malaysians, in their own words', 'Show the **team** and the partner organisations behind it', { text: 'Work in both', branches: ['English', 'Bahasa Malaysia'] }]} />
+</Block>
+
+<Card intro="Then I looked at what the team had already made" pose="reading_a_book" variant="soft">
+  <Row title="The brand kit was a pile of cut-out paper" stack>
+    <p>The team's "Jom Jelas Branding Kit V2" in Canva was full of vintage Malaysian things: newspapers, old coins, plastic chairs, kopitiam bowls, hibiscus. So the website had to look cut and pasted too.</p>
+    <ul><li>green, cream and navy from the kit</li><li>Open Sauce, their real brand font, plus two free stand-ins for the kit's display fonts</li><li>every cutout is a transparent image you can drag around on desktop</li></ul>
+    <Annotated slot="media" ratio={1.8} bg="#f3eedd" images={[{ src: '/case-studies/jomjelas/hero-live.webp', x: 19, y: 4, w: 62, h: 69.75 }]} notes={[{ x: 1, y: 5, w: 17, text: 'kopitiam bowls, old coins, hibiscus', color: 'yellow', rot: -3 }, { x: 1, y: 36, w: 17, text: 'the tagline stays in BM, even in English', color: 'white', rot: 2 }, { x: 1, y: 70, w: 18, text: 'stacked plastic chairs', color: 'pink', rot: 2 }, { x: 83, y: 46, w: 16, text: 'black & white Malay papers', color: 'green', rot: 3 }, { x: 83, y: 8, w: 16, text: 'the teacup mascot', color: 'blue', rot: -2 }]} arrows={[{ from: [18, 12], to: [25.5, 15.5], bend: 0.2 }, { from: [18, 42], to: [37, 33], bend: -0.2 }, { from: [12, 70], to: [21, 63], bend: -0.2 }, { from: [84, 54], to: [76, 58], bend: 0.2 }, { from: [83, 13], to: [58, 22], bend: -0.25 }]} caption="The live hero. Nearly every object comes from the team's brand kit." />
+  </Row>
+  <Row title="Then a few tricks from sites I liked" reverse>
+    <p>Two ideas came from elsewhere:</p>
+    <ul><li>a scroll word-highlight like the one on cleve.ai, so the "why" reads one line at a time</li><li>krackedmaps, an open-source Malaysia map, for the demand map</li></ul>
+    <p>I also gave the cursor a halftone pointing hand, like a newspaper cutout. My first one was 40×83 px, which was huge. It is 24×50 now.</p>
+    <Media slot="media" src="/case-studies/jomjelas/loop-highlight.mp4" poster="/case-studies/jomjelas/loop-highlight-poster.webp" frame="shot" caption="The scroll highlight on the live site" />
+  </Row>
+</Card>
+
+<Goals title="So the main goals were ⭐" items={['Make it feel like the __brand kit__, cutouts and all', 'Every page in ==English and BM==', 'Let anyone **post a demand** and see it on a map', 'Point everything at the **manifesto**']} id="process" />
+
+<Block>
+  <Big size="mid">How a demand gets <Hl kind="script">onto the map</Hl></Big>
+  <Pipeline steps={[{ title: 'Visitor', note: 'picks a pillar and a seat, writes a demand', icon: '✍️' }, { title: 'Convex', note: 'saved as pending, or approved straight away', icon: '🗄️' }, { title: 'Admin', note: 'passcode queue: approve, reject, CSV', icon: '🛡️', accent: true }, { title: 'Map', note: 'live query drops the pin', icon: '📍' }]} caption="Redrawn from the repo. Auto-approve is a switch in the admin page, so the team can turn moderation back on any time. One rule lives in the repo: never seed fake demands in production." />
+</Block>
+
+<EndCard intro="With the plan in place, I could start the fun part: <span class='cs-mogra'>Building</span>!" id="result" eyebrow="from the git history" title="Four rounds, one site">
+  <Iter label="Day one" sub="29 Jul 2026">
+    <p>I created the repo at lunch. By the evening it had three pages, English and BM, collage cutouts, the demand map, and a Convex backend (I swapped Supabase out that afternoon).</p>
+    <Annotated ratio={1.6} bg="#f3eedd" images={[{ src: '/case-studies/jomjelas/day1-hero.webp', x: 3, y: 5, w: 56, h: 56 }, { src: '/case-studies/jomjelas/day1-avatars.webp', x: 40, y: 66, w: 57, h: 24 }]} notes={[{ x: 63, y: 6, w: 34, text: '- headline in English\n- two buttons side by side\n- kid photos straight from the brand board', color: 'yellow', rot: 2 }, { x: 3, y: 68, w: 31, text: 'smiley avatars and\n"Full bios coming soon"', color: 'pink', rot: -2 }]} arrows={[{ from: [63, 13], to: [46, 24], bend: -0.2 }, { from: [64, 24], to: [40, 46], bend: 0.2 }, { from: [33, 76], to: [44, 78], bend: -0.2 }]} caption="Rebuilt from commit fc5b418, the last one on day one" />
+    <Quote pose="coding_at_computer">Fun fact: the paper background used to flip every 250 ms. I slowed it to 1.8 s the same evening.</Quote>
+  </Iter>
+  <Iter label="After the first feedback round" sub="8 to 10 Aug">
+    <p>The team sent feedback on copy, icons, the homepage flow, the map and the form. After a "Website Refining" call on 8 August I restructured the homepage: bigger type, only one scroll effect, and one main button: "Sign the manifesto".</p>
+    <p>Then I raised the smallest text size <Hl>without inflating the headings</Hl>, and put the live demand map right on the homepage.</p>
+    <Compare before="/case-studies/jomjelas/day1-hero.webp" after="/case-studies/jomjelas/aug9-hero.webp" beforeLabel="29 Jul" afterLabel="9 Aug" alt="Jom Jelas homepage hero" caption="Drag to compare. The BM tagline became the headline." />
+  </Iter>
+  <Iter label="Last check-in, then launch prep" sub="14 to 16 Aug">
+    <p>Around the last check-ins (14 and 15 August), the commits read like a list of decisions:</p>
+    <ul>
+      <li><strong>Close signing until the manifesto is written</strong> and collect emails instead.</li>
+      <li><strong>Fold the Demands Hub</strong> on the homepage into "What We Do".</li>
+      <li><strong>Rename the pillars</strong> to the Secretariat's six. The Secretariat is the group of partner organisations behind the manifesto.</li>
+      <li><strong>Swap the avatars</strong> and "coming soon" cards for real team photos and partner logos.</li>
+      <li><strong>Hide the collage art on phones</strong>, where it covered the buttons.</li>
+    </ul>
+    <Row>
+      <Media src="/case-studies/jomjelas/aug9-hub.webp" frame="shot" caption="9 Aug: five pillars plus an Others tag, before the Secretariat's list" />
+      <Media slot="media" src="/case-studies/jomjelas/still-writing.webp" frame="shot" caption="What replaced the signature form" />
+    </Row>
+    <p>On 16 August I also built a small local tool to drag, resize and rotate each cutout per screen size and save the layout as JSON, so I could match the team's art direction without editing numbers by hand.</p>
+    <Compare before="/case-studies/jomjelas/aug9-hero.webp" after="/case-studies/jomjelas/hero-live.webp" beforeLabel="9 Aug" afterLabel="Today" alt="Jom Jelas homepage hero" caption="The collage pass. The hero has stayed like this since launch prep." />
+    <Shots items={[{ src: '/case-studies/jomjelas/day1-mobile.webp', phone: true }, { src: '/case-studies/jomjelas/mobile-live.webp', phone: true }]} caption="Phones: day one (cutouts under the buttons) and today (no cutouts)" fit />
+  </Iter>
+  <Iter label="Down to the seat" sub="27 Aug to 18 Sep">
+    <p>The map started with one pin per state. On 27 August it learned parliamentary constituencies, with buttons to zoom to Peninsular Malaysia or Borneo. Education became the seventh pillar the same day.</p>
+    <Media src="/case-studies/jomjelas/map-live.webp" frame="shot" caption="The demand map on jomjelas.com, filtered by pillar, by state or by seat" />
+    <p>In September two more organisations, AI Autopsy and Komuhakan, joined the Secretariat, so they got cards on the site too.</p>
+  </Iter>
+</EndCard>
+
+<Block id="book">
+  <Big eyebrow="21 to 22 Nov">The manifesto as a <Hl kind="mogra">book</Hl></Big>
+  <p>In November the repo moved from my GitHub to the Build for Public org, and I built a proper reader for the manifesto. One pillar per chapter, coloured ribbon bookmarks, chapter banners, search, a print version with a jomjelas.com footer, and a language switch that keeps your page.</p>
+  <p>The text inside is a draft built from the pillar summaries on the site. The Secretariat's final text will replace it. For now the reader sits on a branch and isn't on the live site yet.</p>
+</Block>
+
+<Block>
+  <Demo title="Flip the manifesto" hint="Tap the right page or swipe to turn, use the ribbons to jump, switch EN/BM to keep your place. Real page screenshots from the reader.">
+    <ManifestoFlip client:visible />
+  </Demo>
+</Block>
+
+<Gallery title="Final designs" main="/case-studies/jomjelas/hero-live.webp" rows={[{ desc: 'Little moments on the live site', kind: 'marquee', items: ['/case-studies/jomjelas/loop-hero.mp4', '/case-studies/jomjelas/loop-highlight.mp4', '/case-studies/jomjelas/loop-peek.mp4', '/case-studies/jomjelas/loop-publish.mp4'], height: 280 }, { desc: 'The book and the map', items: ['/case-studies/jomjelas/spread-contents.webp', '/case-studies/jomjelas/map-live.webp'], cols: 2 }]} />
+
+<Final title="The final product!" src="/case-studies/jomjelas/walkthrough.mp4" poster="/case-studies/jomjelas/walkthrough-poster.webp" id="final">
+  <p>A 38-second walkthrough of the homepage from August. <Hl>Build for Public</Hl> now uses it on its homepage as the example of a site made for a non-profit.</p>
+</Final>
+
+<Timeline eyebrow="from the git history and the calendar" title="How it came together" items={[
+  { date: '10 Jul', title: 'Team alignment call', detail: 'Two hours with the volunteers, then a website meeting the same night.', big: true },
+  { date: '15 Jul', title: 'Requirement document', detail: 'Shared by the team, due 17 July.' },
+  { date: '29 Jul', title: 'Build day', detail: 'Repo created. Three pages, EN/BM, collage cutouts, the demand map, Convex.', big: true },
+  { date: '30 Jul', title: 'Admin page', detail: 'Passcode-gated moderation, auto-approve switch, CSV export.' },
+  { date: '8 Aug', title: 'First feedback round', detail: "Copy, icons, homepage flow, map and form changed after the team's notes." },
+  { date: '9 Aug', title: 'Homepage restructured', detail: 'Bigger type, one scroll effect, one main button.' },
+  { date: '14 Aug', title: 'Signing closed for now', detail: 'Email sign-up until the manifesto is written.' },
+  { date: '16 Aug', title: 'Launch prep', detail: "Real photos, partner logos, the Secretariat's pillars, collage pass, cutout layout tool.", big: true },
+  { date: '27 Aug', title: 'Seat-level map', detail: 'Demands by parliamentary constituency, Education pillar added.' },
+  { date: '18 Sep', title: 'Secretariat grows', detail: 'AI Autopsy and Komuhakan join.' },
+  { date: '21 Nov', title: 'Moved to Build for Public', detail: 'Repo transferred, reader and petition backend.' },
+  { date: '22 Nov', title: 'Flip-book manifesto', detail: 'Ribbons, search, print version, language switch that keeps your place.', big: true }
+]} />
+
+<Learned title="What it taught me" image="/case-studies/jomjelas/still-writing.webp" imageCaption="An honest not-yet instead of an empty petition" happy="I got to build something for the next election, in two languages, out of paper. Good deal.">
+  <p>This was a site where <Hl>the team owned every word</Hl> and I owned the code. Most of what changed after day one came from their notes.</p>
+  <ul>
+    <li><strong>Ship something real early.</strong> Because the first version existed on 29 July, the August feedback was about a working site rather than a document.</li>
+    <li><strong>Let the content owners name things.</strong> The pillar list changed three times: five pillars, then the Secretariat's six, then seven with Education. Next time I'd ask for the final list before wiring it into filters and pins.</li>
+    <li><strong>"Not yet" beats an empty form.</strong> Closing the signature form until there was a manifesto to sign kept the page honest.</li>
+    <li><strong>Phones get less.</strong> The collage is the brand on desktop. On a small screen it covered the buttons, so it went.</li>
+  </ul>
+</Learned>

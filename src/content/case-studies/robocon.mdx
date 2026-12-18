@@ -1,0 +1,316 @@
+---
+name: Robocon
+title: Two Robocon seasons, from a line-following catapult to a walking spider
+tagline: I competed in Robocon Malaysia with UTP Petrobots. In 2018 I coded a catapult robot that followed white lines. In 2019 I coded both of our robots, including a four-legged spider that had to walk with no wheels.
+year: '2018–2019'
+order: 22
+status: Retired
+category: hardware
+role: Main programmer
+team: UTP Petrobots (robotics society)
+duration: Two seasons, 2018 and 2019
+labels: ['Robocon', 'Autonomous robots', 'PID control', 'Legged robot', 'Team build']
+stack: ['Arduino', 'C++', 'Line sensors', 'Omni and mecanum wheels', 'Pneumatics', 'Servo inverse kinematics', 'Cytron servo shields']
+thumb: /case-studies/robocon/thumb.webp
+links:
+  - { label: 'Quadruped code on GitHub', href: 'https://github.com/mfrashad/quadruped-robot-robocon' }
+  - { label: 'Robot Design Handbook 2019 (UTP, pp. 270–279)', href: 'https://anyflip.com/pamu/dlmb/basic/251-300' }
+theme: { accent: '#9b1d2e', accentDark: '#5e0f1a', soft: '#dcecd8', cream: '#f8ece6', nav: '#9b1d2e' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: '2018' }
+  - { id: demo, label: Try PID }
+  - { id: spider, label: '2019' }
+  - { id: gait, label: Try the gait }
+  - { id: result, label: Results }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'I did **Robocon Malaysia** with the UTP robotics team in two seasons, and both times I was ==the main programmer==.'
+  - 'In **2018** I wrote the code for our automatic catapult robot, which followed the white lines on the field and threw a shuttlecock at tall hoops. In **2019** I coded both of our robots, including a __four-legged__ spider, because that year''s rules banned wheels on the automatic robot.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: photo, src: /case-studies/robocon/team-banner.webp }, { type: photo, src: /case-studies/robocon/spider-top.webp }, { type: photo, src: /case-studies/robocon/court-2.webp }, { type: photo, src: /case-studies/robocon/handbook-mr2.webp }]
+    - [{ type: photo, src: /case-studies/robocon/court-5.webp }, { type: photo, src: /case-studies/robocon/full-team.webp }, { type: photo, src: /case-studies/robocon/spider-side.webp }, { type: photo, src: /case-studies/robocon/two-robots.webp }, { type: photo, src: /case-studies/robocon/court-3.webp }]
+---
+
+import PidLineFollower from '../../components/case-study/demos/PidLineFollower';
+import QuadrupedGait from '../../components/case-study/demos/QuadrupedGait';
+
+<Stats items={['**Main programmer** in 2018 and 2019', '**Top 16** in 2018, **Top 8** in 2019', '**Two seasons** with UTP Petrobots']} icon="🤖" />
+
+<Section label="Backstory" id="problem">
+  <p>Every year ABU Robocon sets a new game, and every country runs its own national round with the same rules. Each team brings two robots, and at least one of them has to do its job on its own.</p>
+  <p>In 2018 the game was based on Ném Còn, a Vietnamese festival game of <Hl>throwing a shuttlecock through a ring</Hl>. The shuttlecock here is a ball with a tail. Our manual robot picks it up and passes it to the automatic robot, which throws it through hoops at different heights. Higher hoops score more.</p>
+  <p>Our team at Petrobots, the UTP robotics society, started in December 2017. Most of the mechanics and circuits came from teammates. I was the main programmer and wrote the code for the automatic robot.</p>
+  <Quote pose="coding_at_computer">No driver, no remote. Once the match starts, the robot is on its own. Beep boop.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="season one, 2018">The <Hl kind="mogra">catapult</Hl> robot</Big>
+  <Bubble>The only map it gets is the white lines painted on a green field.</Bubble>
+  <Checklist intro="In one run, the automatic robot has to" items={[
+    'Find its way along the **white field lines**, with nobody steering',
+    'Stop in **the right spot** so the manual robot can pass to it',
+    'Drive to the **throwing position**',
+    { text: 'Fire the arm', branches: ['at the right hoop', 'from a distance'] }
+  ]} />
+</Block>
+
+<Card intro="Here's the robot we ended up with" pose="reading_a_book">
+  <Row title="A box on wheels with an arm on top" stack>
+    <p>These are stills from a test video on a practice court. The original video is gone, so the frames are small, but you can see the parts that mattered to the code.</p>
+    <Annotated slot="media" ratio={1.5} bg="#e7f0e2" images={[
+      { src: '/case-studies/robocon/court-4.webp', x: 3, y: 4, w: 60, h: 50 },
+      { src: '/case-studies/robocon/court-2.webp', x: 40, y: 50, w: 56, h: 46.7 }
+    ]} notes={[
+      { x: 67, y: 4, w: 30, text: 'throwing arm on\nan A-frame', color: 'yellow', rot: -2 },
+      { x: 67, y: 20, w: 30, text: 'air bottles and blue\nlines in the frame', color: 'green', rot: 1.5 },
+      { x: 67, y: 36, w: 30, text: 'wheels at\nthe corners', color: 'pink', rot: -1 },
+      { x: 3, y: 64, w: 33, text: 'the white lines are\nits only map', color: 'blue', rot: 1.5 }
+    ]} arrows={[
+      { from: [67, 9], to: [48, 10], bend: -0.15 },
+      { from: [67, 25], to: [37, 25], bend: 0.1 },
+      { from: [67, 41], to: [40, 37], bend: -0.1 },
+      { from: [30, 74], to: [48, 92], bend: 0.25 }
+    ]} caption="Two frames from a 2018 test run on the practice court, from my old portfolio (added October and November 2018)." />
+  </Row>
+  <Row title="Before any code, the rule book" reverse>
+    <p>The first weeks went into reading the rules. We listed the questions the rule book didn't answer and sent them to the organisers, about the racks, the golden shuttlecock, the zones and the 1500 mm size limit.</p>
+    <p>We also watched videos from earlier ABU Robocon years to see how the strongest teams picked up and threw things.</p>
+    <Media slot="media" src="/case-studies/robocon/two-robots.webp" frame="shot" caption="Both 2018 robots on the practice court. The tall manual robot holds a shuttlecock, the ball with the orange tail, ready to pass." />
+  </Row>
+</Card>
+
+<Section label="How we worked">
+  <p>By March 2018 the team ran on a shared task sheet. Each week got a list of tasks, a status colour, the people on it and a due date, and one person handed the tasks out.</p>
+  <p>It's a snapshot of a few weeks, so it shows how the team worked more than who wrote what. Those weeks it lists me on sensing: the navigation route and the line sensors the automatic robot steers by.</p>
+</Section>
+
+<Block>
+  <Annotated ratio={1.45} bg="#f4eee0" images={[
+    { src: '/case-studies/robocon/task-sheet.webp', x: 2, y: 3, w: 68, h: 59.8, fit: 'contain' }
+  ]} notes={[
+    { x: 73, y: 3, w: 25, text: 'one list per week,\none person hands\nout the tasks', color: 'white', rot: -1.5 },
+    { x: 73, y: 21, w: 25, text: 'sensing: the route\nand the sensors\nit steers by', color: 'yellow', rot: 1.5 },
+    { x: 73, y: 44, w: 25, text: 'week two: 30%\ndone, three of\nus on it', color: 'green', rot: -1 },
+    { x: 4, y: 72, w: 30, text: 'week one says\nRELOCATED, with\nno progress logged', color: 'pink', rot: 1 },
+    { x: 40, y: 72, w: 30, text: 'green done, yellow\nin progress, and one\nforfeited RF controller', color: 'blue', rot: -1.5 }
+  ]} arrows={[
+    { from: [73, 8], to: [66, 9.5], bend: 0.2 },
+    { from: [73, 26], to: [38, 23.5], bend: -0.12 },
+    { from: [73, 50], to: [67, 61], bend: 0.2 },
+    { from: [12, 72], to: [14.5, 23.2], bend: 0.15 },
+    { from: [48, 72], to: [17, 55.6], bend: -0.2 }
+  ]} caption="The 2018 team's task sheet for the weeks of 8 and 18 March, from the team's shared Google Sheet. I replaced teammates' names with headcounts." />
+</Block>
+
+<Goals title="What my code had to get right ⭐" items={[
+  'Hold the line with ==PID steering==',
+  'Drive four __mecanum__ wheels as one',
+  'Stop where the **pass** can land',
+  'Fire the **pneumatic arm** on cue'
+]} id="process" />
+
+<Block>
+  <Big size="mid">The robot, <Hl kind="script">redrawn</Hl></Big>
+  <Sketch caption="Redrawn from the photos. The line sensors sit under the base and don't show in any photo, so their position and count here are schematic." w={1000} h={625} shapes={[
+    { t: 'text', x: 250, y: 50, text: 'side view', size: 26, anchor: 'middle' },
+    { t: 'rect', x: 90, y: 400, w: 330, h: 60, label: 'base + electronics' },
+    { t: 'circle', cx: 135, cy: 485, r: 30 },
+    { t: 'circle', cx: 375, cy: 485, r: 30 },
+    { t: 'line', from: [110, 400], to: [110, 255] },
+    { t: 'line', from: [400, 400], to: [400, 255] },
+    { t: 'rect', x: 95, y: 235, w: 320, h: 22, hatch: true },
+    { t: 'text', x: 255, y: 300, text: 'valves + air lines on a wooden deck', size: 17, anchor: 'middle' },
+    { t: 'line', from: [200, 235], to: [255, 140] },
+    { t: 'line', from: [310, 235], to: [255, 140] },
+    { t: 'circle', cx: 255, cy: 140, r: 9, accent: true },
+    { t: 'line', from: [255, 140], to: [460, 85], accent: true },
+    { t: 'line', from: [345, 235], to: [300, 160], accent: true },
+    { t: 'text', x: 470, y: 75, text: 'throwing arm', size: 22, accent: true },
+    { t: 'text', x: 320, y: 205, text: 'air push', size: 16 },
+    { t: 'rect', x: 420, y: 470, w: 50, h: 14, accent: true },
+    { t: 'text', x: 445, y: 540, text: 'line sensors', size: 18, anchor: 'middle', accent: true },
+    { t: 'line', from: [40, 518], to: [480, 518] },
+    { t: 'text', x: 750, y: 50, text: 'top view', size: 26, anchor: 'middle' },
+    { t: 'line', from: [750, 610], to: [750, 70] },
+    { t: 'text', x: 762, y: 600, text: 'white line', size: 17 },
+    { t: 'rect', x: 620, y: 170, w: 260, h: 260, label: '' },
+    { t: 'rect', x: 590, y: 180, w: 34, h: 76, hatch: true },
+    { t: 'rect', x: 876, y: 180, w: 34, h: 76, hatch: true },
+    { t: 'rect', x: 590, y: 344, w: 34, h: 76, hatch: true },
+    { t: 'rect', x: 876, y: 344, w: 34, h: 76, hatch: true },
+    { t: 'text', x: 600, y: 470, text: 'mecanum wheels', size: 18, anchor: 'middle' },
+    { t: 'rect', x: 670, y: 125, w: 160, h: 26, accent: true },
+    { t: 'text', x: 850, y: 120, text: 'sensor bar', size: 18, accent: true },
+    { t: 'circle', cx: 750, cy: 300, r: 10, accent: true },
+    { t: 'line', from: [750, 300], to: [835, 215], accent: true },
+    { t: 'arrow', from: [915, 300], to: [985, 300] },
+    { t: 'text', x: 950, y: 340, text: 'slides', size: 17, anchor: 'middle' },
+    { t: 'text', x: 950, y: 362, text: 'sideways', size: 17, anchor: 'middle' }
+  ]} />
+</Block>
+
+<Block>
+  <Big size="mid">How it <Hl kind="script">decides</Hl></Big>
+  <Pipeline steps={[
+    { title: 'Line sensors', note: 'see where the white line is', icon: '👀' },
+    { title: 'Error', note: 'how far off centre we are', icon: '📏' },
+    { title: 'PID', note: 'turns the error into a steering correction', icon: '🧮', accent: true },
+    { title: 'Wheel mix', note: 'four wheel speeds from one command', icon: '🛞' },
+    { title: 'Position', note: 'stop on the spot for the pass', icon: '📍' },
+    { title: 'Throw', note: 'trigger the air valve', icon: '🎯', accent: true }
+  ]} caption="The control loop, as I described it in my old portfolio." />
+</Block>
+
+<Section label="My part in 2018">
+  <p>My portfolio from late 2018 lists four things I did on this robot, and they map straight onto that loop:</p>
+  <ul>
+    <li><Hl>Line following with PID control</Hl>, so it hugs the white line instead of zig-zagging along it.</li>
+    <li>Making the code work with <Hl>mecanum wheels</Hl>. Each wheel has angled rollers, so mixing four speeds lets the robot slide sideways without turning.</li>
+    <li>Integration with the <Hl>pressure controller</Hl> that fires the throwing arm.</li>
+    <li>A positioning routine so the robot sits in the right spot <Hl>to receive the pass accurately</Hl>.</li>
+  </ul>
+  <p>It ran on an Arduino-class board, written in C++. Which board, how many sensors and which motor drivers, I can't say for sure any more.</p>
+</Section>
+
+<Block id="demo">
+  <Big size="mid">Try <Hl kind="mogra">tuning</Hl> it yourself</Big>
+  <p>PID is easier to feel than to read about. This is a small simulation of the same idea: a sensor bar reads the line and a controller steers. Push Kp up with no Kd and watch it wobble, or turn the speed up until it flies off the corners.</p>
+  <Demo title="PID line follower" hint="An illustrative simulation of the line-following approach, not the original robot code. The 2018 code and its tuned constants are lost, so the presets here are just typical values. This sim uses the P and D terms."><PidLineFollower client:visible /></Demo>
+</Block>
+
+<Section label="Building it">
+  <p>The build happened on a green badminton court with white lines, which is the closest thing we had to the real field. A lot of it looked like this: a ring of people crouched around one robot.</p>
+  <Shots items={[{ src: '/case-studies/robocon/pit-field.webp', phone: true }, { src: '/case-studies/robocon/pit-tinkering.webp', phone: true }]} caption="Working on the robots on the competition field and in the pit area." fit />
+  <p>The season also ran straight through midterms and finals. We took both robots to the national round in our maroon Petrobots shirts.</p>
+  <Media src="/case-studies/robocon/team-banner.webp" frame="plain" caption="Part of the 2018 team with both robots at the Robocon Malaysia backdrop. The tall one is the manual robot and the box with the arm is the automatic one." />
+</Section>
+
+<Block id="spider">
+  <Big eyebrow="season two, 2019">Then the robot needed <Hl kind="mogra">legs</Hl></Big>
+  <Bubble>Wheels were not allowed. It had to walk.</Bubble>
+  <p style="margin-bottom:18px">The 2019 game was "Great Urtuu", based on the Mongolian relay messengers. Messenger Robot 1 carries a Gerege, a messenger's token, hands it to Messenger Robot 2, then throws a Shagai, a big painted ankle bone, for points. The rule book says Messenger Robot 2 is automatic and <Hl>moves only on four legs, like a horse</Hl>. Each leg has to touch and leave the field, shuffling doesn't count, and wheels are banned.</p>
+  <Checklist intro="After the handover, the legged robot has to" items={[
+    'Walk across a **sand dune** (a timber bump on the field)',
+    'Get through the **tussock**, a row of ropes',
+    'Wait at the **mountain** until the other robot scores with its throws',
+    { text: 'Climb up and raise the Gerege', branches: ['first team to do it', 'wins on the spot'] }
+  ]} />
+</Block>
+
+<Section label="My role">
+  <p>By 2019 I was a senior, and I was at the competition with the team. I coded <Hl>both robots</Hl>: the throwing robot that follows the lines, and the four-legged one.</p>
+  <p>I didn't write the walking code from scratch. It started from an open Arduino sketch for SunFounder's hobby crawling robot, already modified by two hobbyists (Regis and John Crombie). Their robot is a small kit. Ours was much bigger, so the work was making that code drive our legs.</p>
+</Section>
+
+<Card intro="Our robots, in the 2019 handbook" pose="reading_a_book" variant="cream">
+  <Row title="Our team, in print" stack>
+    <p>Every team wrote up their robots for the Robot Design Handbook of ABU Robocon Malaysia 2019. The UTP section runs from page 270 to 279. It names the 2019 team: supervisor Ho Jia Wern, advisors Ang Kaizhe and Jason Tan Wei Qing, and team members Fathy Rashad, Joel Pang Wei Yu and Lim Shen Hua.</p>
+    <Annotated slot="media" ratio={1.55} bg="#f3ead8" images={[
+      { src: '/case-studies/robocon/handbook-utp.webp', x: 2, y: 3, w: 35, h: 46.2, fit: 'contain', rot: -1.5 },
+      { src: '/case-studies/robocon/handbook-mr2.webp', x: 2, y: 52, w: 35, h: 44, fit: 'contain', rot: 1 },
+      { src: '/case-studies/robocon/handbook-code.webp', x: 52, y: 3, w: 42, h: 64, fit: 'contain', rot: 0.8 }
+    ]} notes={[
+      { x: 38.5, y: 6, w: 13, text: 'that\'s me,\npage 270', color: 'yellow', rot: -3 },
+      { x: 38.5, y: 60, w: 14, text: 'MR2: purple\nbody, bent\nwhite legs', color: 'pink', rot: 2 },
+      { x: 55, y: 72, w: 40, text: 'the walking code\'s constants:\nfour Cytron servo shields,\nleg parts 85 / 245 / 45 mm', color: 'green', rot: -1.5 }
+    ]} arrows={[
+      { from: [40, 10], to: [13.5, 21.5], bend: 0.2 },
+      { from: [40, 70], to: [26, 72], bend: -0.15 },
+      { from: [64, 72], to: [61, 27], bend: 0.15 }
+    ]} caption="Pages 270, 276 and 278 of the Robot Design Handbook, ABU Robocon Malaysia 2019 (UTP section)." />
+  </Row>
+  <Row title="Messenger Robot 1: lines and throws" stack>
+    <p>MR1 was semi-automatic. It followed the white guidelines through the forest with a Cytron LSA08 line sensor bar, read in digital mode so it reacts fast at the turns, and switched to manual driving on a Bluetooth PS2 controller. It ran on three omni wheels and threw with a pneumatic grip-and-throw arm fed by six pumped soft-drink bottles.</p>
+    <p>Two fixes in the handbook live in the code: it drifted on turns until the wheel speeds were rebalanced, and it was too fast to stop at the loading zone until it was programmed to slow down near the end.</p>
+  </Row>
+  <Row title="Messenger Robot 2: the spider" reverse>
+    <p>MR2 was the fully automatic one. Each leg has <Hl>three joints, each driven by a servo</Hl>: 12 servos in all, rated 25 kg. Every printed part was PLA, and the lower legs were bent so they could carry the robot's weight. An Arduino Uno ran it through four Cytron servo shields, with a 12 V LiPo battery for the servos.</p>
+    <p>In the handbook's words: "While walking, one of the leg will be in the air and other three will stay on the ground for support."</p>
+    <Media slot="media" src="/case-studies/robocon/spider-step.webp" frame="shot" caption="MR2 mid-step on the lab floor, March 2019." />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">What walking takes, in <Hl kind="script">code</Hl></Big>
+  <p>A wheeled robot has one number per motor. A legged one has a puzzle per foot. For every move, the code picks where each foot should be in 3D (x, y, z), then works out the three servo angles that put it there. That's inverse kinematics, and it runs for all four legs 50 times a second on a timer.</p>
+  <p style="margin-top:14px">On top of that sits the gait. The code walks with a crawl: lift the front-left leg, swing it 160 mm forward, put it down, slide the whole body 80 mm forward, then do the same with the back-right leg. Then front-right, body, back-left. Only one foot is ever in the air, so the robot always stands on a triangle of three.</p>
+  <Sketch caption="Redrawn from the code. Leg sizes are the constants in the handbook's printout of the program; the step order is step_forward() in the repo." w={1000} h={560} shapes={[
+    { t: 'text', x: 250, y: 46, text: 'one leg, side view', size: 24, anchor: 'middle' },
+    { t: 'rect', x: 40, y: 160, w: 190, h: 60, label: 'body' },
+    { t: 'circle', cx: 236, cy: 190, r: 12, accent: true },
+    { t: 'line', from: [236, 190], to: [296, 190] },
+    { t: 'text', x: 266, y: 175, text: 'c 45', size: 16, anchor: 'middle' },
+    { t: 'circle', cx: 296, cy: 190, r: 10, accent: true },
+    { t: 'line', from: [296, 190], to: [380, 118], accent: true },
+    { t: 'text', x: 318, y: 128, text: 'a 85', size: 16, anchor: 'middle', accent: true },
+    { t: 'circle', cx: 380, cy: 118, r: 10, accent: true },
+    { t: 'line', from: [380, 118], to: [440, 470] },
+    { t: 'text', x: 448, y: 300, text: 'b 245 mm', size: 16 },
+    { t: 'circle', cx: 440, cy: 474, r: 8 },
+    { t: 'line', from: [20, 484], to: [520, 484] },
+    { t: 'text', x: 150, y: 270, text: 'hip: swings the leg', size: 15, anchor: 'middle' },
+    { t: 'text', x: 150, y: 292, text: 'forward and back', size: 15, anchor: 'middle' },
+    { t: 'text', x: 400, y: 80, text: 'two more servos', size: 15, anchor: 'middle', accent: true },
+    { t: 'text', x: 400, y: 100, text: 'lift and bend it', size: 15, anchor: 'middle', accent: true },
+    { t: 'text', x: 780, y: 46, text: 'step order, top view', size: 24, anchor: 'middle' },
+    { t: 'rect', x: 700, y: 190, w: 160, h: 160, label: 'body', hatch: true },
+    { t: 'line', from: [700, 190], to: [630, 120] },
+    { t: 'line', from: [860, 190], to: [930, 120] },
+    { t: 'line', from: [700, 350], to: [630, 420] },
+    { t: 'line', from: [860, 350], to: [930, 420] },
+    { t: 'circle', cx: 630, cy: 120, r: 22, label: '1' },
+    { t: 'circle', cx: 930, cy: 420, r: 22, label: '2' },
+    { t: 'circle', cx: 930, cy: 120, r: 22, label: '3' },
+    { t: 'circle', cx: 630, cy: 420, r: 22, label: '4' },
+    { t: 'arrow', from: [990, 330], to: [990, 210], accent: true },
+    { t: 'text', x: 975, y: 370, text: 'forward', size: 16, anchor: 'middle', accent: true },
+    { t: 'text', x: 780, y: 490, text: 'body shifts after 1 and after 3', size: 17, anchor: 'middle' }
+  ]} />
+</Block>
+
+<Timeline eyebrow="from the git history" title="Making the sketch walk our legs" items={[
+  { date: '9 Mar 2019', title: 'First commit', detail: 'The crawling-robot sketch with its leg sizes swapped for ours: segments went from 55 / 77.5 / 27.5 mm on the kit to 80 / 245 / 45 mm, and each step from 40 to 80 mm.' },
+  { date: '11 Mar 2019', title: 'Converted to the Cytron servo shield', detail: 'The kit drives servos straight from Arduino pins. Ours needed 12 big servos, so commands now go over serial to servo shield boards, three channels per leg.' },
+  { date: '16 Mar 2019', title: '"Working walking"', detail: 'Retuned the speeds for the shields and the lift height. The old code waited in a loop until each foot reached its target; I replaced that with a fixed 70 ms wait per leg "for faster movement".', big: true },
+  { date: '17 Mar 2019', title: 'The first walk on video', detail: 'Next day, on the lab floor.' }
+]} note="Commits from mfrashad/quadruped-robot-robocon. The handbook's printout shows a later version with four servo shields and an 85 mm upper leg." />
+
+<Section label="First steps">
+  <p>This is the robot walking on the lab floor on 17 March 2019, the day after the "Working walking" commit. A teammate walks alongside holding its power box, and the legs look different from the handbook photo, which shows a later build.</p>
+  <Media src="/case-studies/robocon/spider-walk.mp4" poster="/case-studies/robocon/spider-walk-poster.webp" frame="shot" maxWidth="760px" caption="The spider robot's first walking test, 17 March 2019, at real speed." />
+</Section>
+
+<Block id="gait">
+  <Big size="mid">Watch the <Hl kind="mogra">crawl</Hl></Big>
+  <p>Here's the same step order, slowed down. The green triangle is the three feet on the ground, and the dot is the middle of the body. Switch to trot to see why that triangle matters: two feet down leaves the robot balancing on a line.</p>
+  <Demo title="Quadruped gait" hint="Illustrative. Foot positions, step sizes and step order follow step_forward() in our March 2019 code; the legs are drawn simplified, and the trot is for comparison only (our code never trotted)."><QuadrupedGait client:visible /></Demo>
+</Block>
+
+<EndCard intro="How did it <span class='cs-mogra'>go</span>?" pose="waving_hello" title="Two seasons with Petrobots" eyebrow="Robocon Malaysia" id="result">
+  <Iter label="2018: Top 16" sub="catapult robot">
+    <p>The automatic catapult robot and our manual robot took UTP to the Top 16 in Malaysia. That's the result I wrote down in my portfolio in October 2018.</p>
+    <Media src="/case-studies/robocon/full-team.webp" frame="plain" caption="The full 2018 UTP team, with both robots in front." />
+  </Iter>
+  <Iter label="2019: Top 8" sub="both robots">
+    <p>The 2019 national round was at UNITEN in April, and this time we made the Top 8 in Malaysia. The handbook's write-up says both robots could complete their tasks: MR1 followed the white lines, and MR2 walked through the obstacles on its own after it got the Gerege.</p>
+    <p>It's also honest about what was hard. MR1's throwing arm made it taller than the rules allowed and didn't have the power to land the Shagai. MR2's centre of gravity was too high, the battery connection gave trouble, and as the battery drained the robot started to act weirdly. The fix list: lower MR2's body in code and bring a spare battery.</p>
+  </Iter>
+</EndCard>
+
+<Gallery title="More from the seasons" main="/case-studies/robocon/team-group.webp" rows={[
+  { desc: '2018: stills from a test video on the practice court', kind: 'marquee', items: ['/case-studies/robocon/court-1.webp', '/case-studies/robocon/court-2.webp', '/case-studies/robocon/court-3.webp', '/case-studies/robocon/court-4.webp', '/case-studies/robocon/court-5.webp', '/case-studies/robocon/two-robots.webp'], height: 240 },
+  { desc: '2019: the spider robot on the lab floor', items: ['/case-studies/robocon/spider-top.webp', '/case-studies/robocon/spider-step.webp', '/case-studies/robocon/spider-side.webp'], cols: 3 }
+]} />
+
+<Learned title="What it taught me" image="/case-studies/robocon/spider-top.webp" imageCaption="The spider robot mid-step, March 2019.">
+  <p>Robocon was my first time writing code that had to <Hl>move something real</Hl>, on hardware other people built. My part only worked if the mechanics, the circuits, the air system and the batteries worked too.</p>
+  <ul>
+    <li>Starting from open code is fine, as long as you make it fit. The crawling sketch was written for a toy-sized kit. Getting it to walk our robot meant new leg sizes, a new servo board and new timing.</li>
+    <li>Back up the code. The 2019 walking code is on GitHub because I pushed it. The 2018 code wasn't, so the PID constants are gone.</li>
+    <li>Write things down. A 2018 task sheet, two handbooks and a few commit dates are why I can tell this story with dates instead of guesses.</li>
+  </ul>
+</Learned>

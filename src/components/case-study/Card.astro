@@ -1,0 +1,17 @@
+---
+// Full-bleed coloured card holding research rows (like the "I then did some research" card).
+import Me from './Me.astro';
+interface Props { variant?: 'soft' | 'cream' | 'white' | 'dark'; intro?: string; pose?: string; id?: string }
+const { variant = 'soft', intro, pose = 'reading_a_book', id } = Astro.props;
+---
+<section class:list={['cs-card', variant !== 'soft' && `cs-card--${variant}`]} id={id}>
+    <div class="cs-card-inner">
+        {intro && (
+            <div class="cs-card-intro cs-fade" data-reveal>
+                <p>{intro}</p>
+                <Me pose={pose} scale={0.5} />
+            </div>
+        )}
+        <slot />
+    </div>
+</section>

@@ -1,0 +1,8 @@
+---
+interface Props { label: string; sub?: string }
+const { label, sub } = Astro.props;
+---
+<div class="cs-iter cs-fade" data-reveal>
+    <h3 class="cs-iter-label">{label}{sub && <small>{sub}</small>}</h3>
+    <div class="cs-iter-body"><slot /></div>
+</div>

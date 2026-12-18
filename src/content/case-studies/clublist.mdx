@@ -1,0 +1,202 @@
+---
+name: clublist.my
+title: A directory of 87 Malaysian clubs, so you can go touch grass
+tagline: A free directory of 87 running clubs, book clubs, AI builder meetups and other Malaysian communities you can actually walk into.
+year: '2026'
+order: 1
+status: Live
+category: impact
+role: Solo build (data, scraping, design, code)
+team: Solo
+duration: About 2.5 weeks
+labels: ['Directory', 'Community', 'Build for Public', 'Malaysia']
+stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'framer-motion', 'Playwright', 'Claude Code', 'Vercel']
+icon: /case-studies/clublist/icon.svg
+thumb: /case-studies/clublist/thumb.webp
+links:
+  - { label: 'Visit clublist.my', href: 'https://clublist.my' }
+  - { label: 'JSON API', href: 'https://clublist.my/api/v1/clubs' }
+theme: { accent: '#2d7a3a', accentDark: '#1f5e2b', soft: '#d6ecd8', cream: '#e8f2e9', nav: '#3d5c3f' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Plan }
+  - { id: result, label: Building }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'clublist.my is a **free directory of 87 Malaysian clubs and communities** you can actually walk into: run crews, book clubs, chess nights, craft meetups, AI builder groups and more.'
+  - 'Every listing tells you ==where, when and how much==, so you can pick one and just show up. I built it on my own in June 2026, as part of the #BuildForPublic initiative, and it went through ~~three names~~ in 17 days.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/clublist/home.webp }, { type: phone, src: /case-studies/clublist/home-m.webp }, { type: laptop, src: /case-studies/clublist/club-detail.webp }, { type: phone, src: /case-studies/clublist/cards-m.webp }]
+    - [{ type: laptop, src: /case-studies/clublist/category-book.webp }, { type: phone, src: /case-studies/clublist/club-detail-m.webp }, { type: laptop, src: /case-studies/clublist/cards-solid.webp }, { type: phone, src: /case-studies/clublist/submit-m.webp }]
+    - [{ type: phone, src: /case-studies/clublist/home-m.webp }, { type: laptop, src: /case-studies/clublist/submit.webp }, { type: tablet, src: /case-studies/clublist/club-detail.webp }, { type: phone, src: /case-studies/clublist/cards-m.webp }]
+---
+
+import ClubFilter from '../../components/case-study/demos/ClubFilter';
+
+<Stats items={['**87 clubs** in 8 categories', '**9 states**, from Kuching to Johor Bahru', '**306 photos** pulled from club Instagram posts', '**10 commits**, 3 names']} icon="🌱" />
+
+<Section label="The problem" id="problem">
+  <p>Malaysia has a lot of clubs. There are run crews in Bukit Jalil, silent reading mornings at Perdana Botanical Garden, chess nights in cafés, Muay Thai for women, and a social run club in Kuching (Cat City).</p>
+  <p>Most of them only live on Instagram. Of the 87 clubs I ended up listing, <Hl>68 have an Instagram account and only 14 have a website</Hl>. If you don't already know the handle, you won't find the club.</p>
+  <Quote pose="taking_photos">So the idea was one list, with the place, the day and the time on every card.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="before writing any code">What do you need to know <Hl kind="mogra">before you go?</Hl></Big>
+  <Bubble>Every club got the same set of fields, so they can sit next to each other and be filtered the same way.</Bubble>
+  <Checklist intro="Each listing answers" items={['**What** kind of club is it?', '**Where** does it meet? (city, state and the meeting point)', '**When**? the day and time', { text: 'Is it for me?', branches: ['free or paid', 'beginner-friendly, social, competitive, women'] }, 'Is this info **confirmed**, or still unverified?']} />
+</Block>
+
+<Goals title="So the goals were ⭐" items={['List clubs you can __walk into__', 'Put ==day, time and place== on every card', 'Let anyone **suggest a club**', 'Be honest when a listing is **unverified**']} id="process" />
+
+<Pipeline steps={[{ title: 'Find a club', note: 'schedule, meeting point, price into clubs.json', icon: '📝' }, { title: 'Instagram', note: 'profile pic + 5 recent posts', icon: '📸', accent: true }, { title: 'Website', note: 'screenshot + favicon with Playwright', icon: '🌐' }, { title: 'Next.js build', note: 'no database, JSON bundled in', icon: '⚙️' }, { title: 'Vercel', note: 'clublist.my', icon: '🌱' }]} caption="Redrawn from the repo: how a club gets onto the site" />
+
+<Card intro="The hard part was the photos" pose="coding_at_computer">
+  <Row title="Instagram doesn't really want to be scraped" mediaWidth="52%">
+    <p>A club card looks empty without a picture, and for most clubs the only pictures are on Instagram. So I wrote a scraper as a Claude skill that runs inside an Instagram tab where I'm already logged in.</p>
+    <ul>
+      <li>The profile endpoint gives the profile picture and the account id.</li>
+      <li>A second feed endpoint gives the recent posts.</li>
+      <li>Each image is shrunk on a canvas inside the page, so the bundle stays small.</li>
+    </ul>
+    <p>Chrome blocks a page from downloading files over and over. The fix was a bit silly: the skill injects one button, and <Hl>I click it once</Hl> to save the whole bundle as a JSON file. A small Python script turns it back into images.</p>
+    <Media slot="media" src="/case-studies/clublist/club-detail.webp" frame="shot" caption="A club page with its five Instagram posts" />
+  </Row>
+  <Row title="Websites were the easy part" reverse mediaWidth="52%">
+    <p>The 14 clubs with a website got a Playwright screenshot instead, plus their favicon as the logo. Four Meetup-only groups got their Meetup photo.</p>
+    <p>All in, the 12 June commit added <Hl>306 post photos, 71 logos and 14 website screenshots</Hl>.</p>
+    <Media slot="media" src="/case-studies/clublist/card-row.webp" frame="shot" caption="Left: a website screenshot and favicon. Middle and right: an Instagram post and profile picture" />
+  </Row>
+</Card>
+
+<Chat title="My pair programmer" subtitle="beep boop" user="All 10 commits in the repo are co-authored by Claude, from the first 7,000-line commit to the last cache fix.">
+  <p>I built clublist with Claude Code. Every commit lists Claude as a co-author, and the Instagram scraping ran as a Claude skill inside my own browser.</p>
+</Chat>
+
+<Block>
+  <Big size="mid">The card, <Hl kind="script">before and after</Hl></Big>
+  <p>The first card had a thin green strip on top and a tiny square logo next to the name. On 27 June it got a cover photo and a big round logo in the middle, so the club's own pictures do the talking.</p>
+  <Sketch caption="Redrawn from club-card.tsx at both commits" w={1000} h={625} shapes={[
+    { t: 'text', x: 245, y: 70, text: '10 June', size: 28, anchor: 'middle' },
+    { t: 'rect', x: 80, y: 100, w: 330, h: 290 },
+    { t: 'rect', x: 80, y: 100, w: 330, h: 14, hatch: true, accent: true },
+    { t: 'img', x: 102, y: 136, w: 46, h: 46 },
+    { t: 'text', x: 162, y: 168, text: 'BJS Run Club', size: 22 },
+    { t: 'circle', cx: 352, cy: 150, r: 11 },
+    { t: 'circle', cx: 382, cy: 150, r: 11 },
+    { t: 'lines', x: 102, y: 210, w: 280, n: 2 },
+    { t: 'text', x: 102, y: 290, text: 'Monday 8:30pm', size: 18 },
+    { t: 'rect', x: 102, y: 322, w: 110, h: 30, label: 'Kuala Lumpur', size: 14 },
+    { t: 'rect', x: 222, y: 322, w: 70, h: 30, label: 'Social', size: 14 },
+    { t: 'text', x: 245, y: 440, text: 'thin strip, tiny logo', size: 20, anchor: 'middle' },
+    { t: 'arrow', from: [440, 260], to: [560, 260], accent: true },
+    { t: 'text', x: 755, y: 70, text: '27 June', size: 28, anchor: 'middle', accent: true },
+    { t: 'rect', x: 590, y: 100, w: 330, h: 420 },
+    { t: 'img', x: 590, y: 100, w: 330, h: 120 },
+    { t: 'rect', x: 604, y: 112, w: 96, h: 24, label: 'unverified', size: 13 },
+    { t: 'circle', cx: 892, cy: 124, r: 12 },
+    { t: 'circle', cx: 755, cy: 222, r: 44, label: 'logo', accent: true },
+    { t: 'text', x: 755, y: 305, text: 'BJS Run Club', size: 24, anchor: 'middle' },
+    { t: 'lines', x: 630, y: 330, w: 250, n: 2 },
+    { t: 'text', x: 755, y: 420, text: 'Monday 8:30pm', size: 18, anchor: 'middle' },
+    { t: 'rect', x: 650, y: 452, w: 110, h: 30, label: 'Kuala Lumpur', size: 14 },
+    { t: 'rect', x: 770, y: 452, w: 70, h: 30, label: 'Social', size: 14 },
+    { t: 'text', x: 755, y: 570, text: 'cover photo + round logo', size: 20, anchor: 'middle', accent: true }
+  ]} />
+</Block>
+
+<Center eyebrow="Now the fun part" title="Building it!">
+  <ol><li>One big first commit with the whole app and 85 clubs.</li><li>A photo pass two days later.</li><li>Then one busy Saturday of rebranding and fixing.</li></ol>
+</Center>
+
+<EndCard intro="Most of the <span class='cs-mogra'>Building</span> happened in three sittings" pose="content_creating" id="result">
+  <Iter label="socialclubs.my" sub="10 Jun 2026">
+    <p>The first commit was a single 7,000-line drop: a Next.js app with 85 clubs, filters for category, state, vibe and price, a page per club, a submit form and a small JSON API. It was called socialclubs.my, though the headline already said "Find your people. Touch grass."</p>
+    <p>There's no database. The clubs sit in one <code>clubs.json</code> file that gets bundled into the build.</p>
+  </Iter>
+  <Iter label="Photos, and a back-button bug" sub="12 Jun 2026">
+    <p>This is the commit with all the scraped images (409 changed files, nearly all pictures). It also fixed a sneaky bug: after pressing back, a category page could show the wrong list, because the browser showed cached unfiltered HTML. The fix was to render the filtered list on the server, so <code>/?category=book</code> is right on its own.</p>
+    <Media src="/case-studies/clublist/category-book.webp" frame="shot" caption="/?category=book, which now comes from the server already filtered" />
+  </Iter>
+  <Iter label="Touch grass day" sub="27 Jun 2026">
+    <p>Eight commits in one afternoon. At 12:14 it became <b>touchgrassclubs.my</b> with a looping wildflower meadow video behind frosted-glass panels. The word "grass" in the headline turned into a button. Click it and little grass blades sprout, with a counter that remembers you.</p>
+    <Media src="/case-studies/clublist/grass-toast.webp" frame="shot" maxWidth="620px" caption="Three clicks in: 'Mmm, fresh air'. At 100 it tells you to go actually touch grass." />
+    <p>At 12:36 it was renamed again, to <b>clublist.my</b>. The commit message says it was because of domain issues with touchgrassclubs.my.</p>
+  </Iter>
+  <Iter label="Pretty vs readable" sub="27 Jun, 12:44 to 12:51">
+    <p>The new cards looked great over the meadow and were hard to read. I first pushed the frosted glass from 72% to 92% opaque. That didn't fix the cards, because they had a blur and <Hl>no fill at all</Hl>. Four minutes later they got a solid body. The search bar and sidebar kept the frosted look.</p>
+    <Compare before="/case-studies/clublist/cards-glass.webp" after="/case-studies/clublist/cards-solid.webp" beforeLabel="12:44" afterLabel="12:51" caption="Left is recreated on today's site by removing the card fill. Drag to compare." />
+    <p>One more bug came with the redesign: cards stopped being clickable. The link covering each card sat underneath the cover photo and text, so they swallowed the clicks. Lifting the link above them fixed it, with the Instagram icons lifted above that again.</p>
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">Try it with <Hl kind="script">real clubs</Hl></Big>
+  <p>This is a pocket version of the home page with 24 of the 87 clubs, copied straight from the site's data. Tap a category, search a city, and click "grass" a few times.</p>
+  <Demo title="clublist.my, mini" hint="Try “penang”, “chess” or “paid”. The milestone messages are the real ones from the site.">
+    <ClubFilter client:visible />
+  </Demo>
+</Block>
+
+<Block>
+  <Big size="mid">The site <Hl kind="underline">today</Hl></Big>
+  <Annotated ratio={1.55} bg="#e3efe4" images={[
+    { src: '/case-studies/clublist/home.webp', x: 3, y: 10, w: 60, h: 58.1 },
+    { src: '/case-studies/clublist/home-m.webp', x: 82, y: 32, w: 15, h: 50.3, pos: 'top' }
+  ]} notes={[
+    { x: 64.5, y: 3, w: 16, text: 'tap "grass"\nfor a surprise', color: 'green', rot: -2 },
+    { x: 64.5, y: 18, w: 16, text: '8 categories', color: 'yellow', rot: 1.5 },
+    { x: 64.5, y: 36, w: 16, text: 'search box', color: 'blue', rot: -1.5 },
+    { x: 82, y: 12, w: 15, text: '+ Add club\nup top', color: 'white', rot: 1.5 },
+    { x: 2, y: 74, w: 18, text: 'state, vibe,\nfree or paid', color: 'pink', rot: -2 },
+    { x: 23, y: 75, w: 19, text: 'Instagram post\n+ profile pic', color: 'yellow', rot: 1.5 },
+    { x: 45, y: 74, w: 18, text: '11 unverified', color: 'green', rot: -1.5 }
+  ]} arrows={[
+    { from: [64.5, 7], to: [27.5, 21.5], bend: 0.2 },
+    { from: [64.5, 23], to: [57.5, 29], bend: -0.2 },
+    { from: [64.5, 39], to: [58.5, 37], bend: 0.2 },
+    { from: [89, 23], to: [93, 33.5], bend: -0.2 },
+    { from: [9, 74], to: [8, 46], bend: 0.15 },
+    { from: [30, 75], to: [25, 66], bend: -0.2 },
+    { from: [51, 74], to: [34.5, 60], bend: 0.2 }
+  ]} titles={[{ x: 3, y: 1.5, text: 'clublist.my' }]} caption="The home page on a laptop and a phone, December 2026" />
+</Block>
+
+<Gallery title="Around the site" main="/case-studies/clublist/club-detail.webp" mainAlt="BJS Run Club page with schedule, meeting point and Instagram posts" rows={[
+  { desc: 'Desktop', kind: 'marquee', items: ['/case-studies/clublist/home.webp', '/case-studies/clublist/category-book.webp', '/case-studies/clublist/cards-solid.webp', '/case-studies/clublist/submit.webp', '/case-studies/clublist/club-detail.webp'], height: 260 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/clublist/home-m.webp', '/case-studies/clublist/cards-m.webp', '/case-studies/clublist/club-detail-m.webp', '/case-studies/clublist/submit-m.webp'], height: 380 }
+]} />
+
+<Final title="The final product!" src="/case-studies/clublist/tour.mp4" poster="/case-studies/clublist/tour-poster.webp">
+  <p>clublist.my is live with 87 clubs. Anyone can suggest a new one with the "Add a club" form, and the whole list is also public as JSON at [clublist.my/api/v1/clubs](https://clublist.my/api/v1/clubs).</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" note="10 commits over 17 days" items={[
+  { date: '10 Jun', title: 'First commit: socialclubs.my', detail: 'One 7,000-line commit: 85 clubs, filters, club pages, a submit form and a JSON API.', big: true },
+  { date: '12 Jun', title: 'Photos for every club', detail: '306 Instagram post photos, 71 logos, 14 website screenshots and favicons. Back-button bug fixed.', big: true },
+  { date: '27 Jun, 12:14', title: 'Rebrand to touchgrassclubs.my', detail: 'Meadow video, frosted glass, the clickable "grass", and 2 new clubs (Tintabudi, KL Journal Club).', big: true },
+  { date: '27 Jun, 12:36', title: 'Renamed to clublist.my', detail: 'After domain issues with touchgrassclubs.my.' },
+  { date: '27 Jun, 12:44', title: 'New cards', detail: 'Cover photo with a round logo in the middle.' },
+  { date: '27 Jun, 12:47', title: 'Glass from 72% to 92%', detail: 'Cards were too see-through over the meadow.' },
+  { date: '27 Jun, 12:48', title: 'Malaysian.AI Residency name fixed' },
+  { date: '27 Jun, 12:51', title: 'Solid card bodies', detail: 'The real fix for readability.' },
+  { date: '27 Jun, 13:38', title: 'Cards clickable again' },
+  { date: '27 Jun, 15:04', title: 'Cache headers', detail: 'Club images cached for a week, the meadow video for a year.' }
+]} />
+
+<Section label="Where it is">
+  <p>The site is live at [clublist.my](https://clublist.my) with 87 clubs across 9 states. Running is the biggest group by far, 39 of the 87. The repo is private and I don't have visitor numbers to share.</p>
+</Section>
+
+<Learned title="What I'd change" image="/case-studies/clublist/meadow.webp" imageCaption="The meadow loop that plays behind every page" happy="And if you've read this far, maybe go touch some grass.">
+  <p>No big lessons written down for this one. But the commit history makes a few things pretty clear.</p>
+  <ul>
+    <li><b>Pick the name before the rebrand.</b> It went socialclubs.my → touchgrassclubs.my → clublist.my, with the last two 22 minutes apart.</li>
+    <li><b>Check readability first.</b> The meadow looked lovely, and the new cards needed two follow-up commits within seven minutes to be readable on top of it.</li>
+    <li><b>The data is the product.</b> The app came out in one commit. Finding the clubs and getting their photos out of Instagram was most of the work.</li>
+  </ul>
+</Learned>

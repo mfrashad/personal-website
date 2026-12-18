@@ -1,0 +1,178 @@
+---
+// Standalone layout for /projects/<slug> case studies: own cream page, a back pill and
+// a floating section nav instead of the site header (same idea as the reference design).
+import { SEO } from 'astro-seo';
+import '../styles/case-study.css';
+
+interface Props {
+    title: string;
+    description: string;
+    ogImage?: string;
+    theme?: Record<string, string | undefined>;
+    nav?: { id: string; label: string }[];
+    backHref?: string;
+}
+
+const { title, description, ogImage, theme = {}, nav = [], backHref = '/projects' } = Astro.props;
+const fullTitle = /rashad/i.test(title) ? title : `${title} | Fathy Rashad`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const image = new URL(ogImage || '/opengraph.png', Astro.site).toString();
+
+const vars = Object.entries({
+    '--cs-accent': theme.accent,
+    '--cs-accent-dark': theme.accentDark,
+    '--cs-soft': theme.soft,
+    '--cs-cream': theme.cream,
+    '--cs-bg': theme.bg,
+    '--cs-nav': theme.nav,
+})
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+---
+
+<!doctype html>
+<html lang="en" style={vars}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/png" href="/rashadcodes.png" />
+        <SEO
+            title={fullTitle}
+            description={description}
+            canonical={canonicalURL}
+            openGraph={{
+                basic: { url: canonicalURL, type: 'article', title: fullTitle, image },
+                image: { alt: title },
+            }}
+            twitter={{ card: 'summary_large_image' }}
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kite+One&family=Mogra&family=Gochi+Hand&display=swap"
+            rel="stylesheet"
+        />
+        <script defer src="https://plausible.io/js/script.js" data-domain="mfrashad.com"></script>
+        <script>
+            import posthog from 'posthog-js';
+            const key = import.meta.env.PUBLIC_POSTHOG_KEY;
+            if (key) {
+                posthog.init(key, {
+                    api_host: 'https://us.i.posthog.com',
+                    capture_pageview: true,
+                    capture_pageleave: true,
+                    persistence: 'localStorage+cookie',
+                });
+            }
+        </script>
+        <slot name="head" />
+    </head>
+    <body class="cs-body">
+        <a href={backHref} class="cs-back" aria-label={backHref === '/' ? 'Back to the homepage' : 'Back to all projects'}>
+            <span aria-hidden="true">&larr;</span><span class="cs-back-text">{backHref === '/' ? 'Home' : 'All projects'}</span>
+        </a>
+        {
+            nav.length > 0 && (
+                <nav class="cs-nav" aria-label="Case study sections">
+                    {nav.map((n) => (
+                        <a href={`#${n.id}`}>{n.label}</a>
+                    ))}
+                </nav>
+            )
+        }
+        <main class="cs-main">
+            <slot />
+        </main>
+        <footer class="cs-footer">
+            <a href="/">mfrashad.com</a>
+            <span>·</span>
+            <a href="/projects">All projects</a>
+            <span>·</span>
+            <a href="/#contact">Work with me</a>
+        </footer>
+
+        <script>
+            // Section nav: highlight the section in the middle of the viewport; keep the
+            // active pill in view when the nav scrolls sideways on phones.
+            const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.cs-nav a'));
+            const nav = document.querySelector<HTMLElement>('.cs-nav');
+            const sections = links
+                .map((a) => document.getElementById(a.getAttribute('href')!.slice(1)))
+                .filter((s): s is HTMLElement => !!s);
+            let lock = 0;
+            const setActive = (id: string) => {
+                links.forEach((a) => {
+                    const on = a.getAttribute('href') === '#' + id;
+                    a.classList.toggle('active', on);
+                    if (on && nav && nav.scrollWidth > nav.clientWidth) {
+                        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+                    }
+                });
+            };
+            links.forEach((a) =>
+                a.addEventListener('click', () => {
+                    setActive(a.getAttribute('href')!.slice(1));
+                    lock = Date.now() + 900;
+                }),
+            );
+            if (sections.length) {
+                const io = new IntersectionObserver(
+                    (entries) => {
+                        if (Date.now() < lock) return;
+                        const v = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                        if (v[0]) setActive(v[0].target.id);
+                    },
+                    { rootMargin: '-40% 0px -40% 0px', threshold: [0.05, 0.25, 0.5] },
+                );
+                sections.forEach((s) => io.observe(s));
+            }
+
+            // Reveal-on-scroll for anything marked data-reveal.
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+            if (reduce || !('IntersectionObserver' in window)) {
+                revealEls.forEach((el) => el.classList.add('in-view'));
+            } else {
+                const ro = new IntersectionObserver(
+                    (entries) =>
+                        entries.forEach((e) => {
+                            if (e.isIntersecting) {
+                                e.target.classList.add('in-view');
+                                ro.unobserve(e.target);
+                            }
+                        }),
+                    { threshold: 0.2 },
+                );
+                revealEls.forEach((el) => ro.observe(el));
+            }
+
+            // Marquees slow down on hover.
+            document.querySelectorAll<HTMLElement>('.cs-marquee').forEach((m) => {
+                const track = m.querySelector<HTMLElement>('.cs-marquee-track');
+                if (!track) return;
+                requestAnimationFrame(() => {
+                    const anim = track.getAnimations()[0];
+                    if (!anim) return;
+                    m.addEventListener('mouseenter', () => (anim.playbackRate = 0.25));
+                    m.addEventListener('mouseleave', () => (anim.playbackRate = 1));
+                });
+            });
+
+            // Videos marked data-autoplay play only while on screen.
+            const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+            if (vids.length) {
+                const vo = new IntersectionObserver(
+                    (entries) =>
+                        entries.forEach((e) => {
+                            const v = e.target as HTMLVideoElement;
+                            if (e.isIntersecting) v.play().catch(() => {});
+                            else v.pause();
+                        }),
+                    { threshold: 0.25 },
+                );
+                vids.forEach((v) => vo.observe(v));
+            }
+        </script>
+    </body>
+</html>

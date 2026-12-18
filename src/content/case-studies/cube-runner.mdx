@@ -1,0 +1,148 @@
+---
+name: Cube Runner
+title: My first Unity game, a red cube on a neon track
+tagline: A 3D endless runner I built alone at 16 and published on Google Play in May 2017. Steer a red cube along a neon-green track, dodge green cubes, grab a shield.
+year: '2017'
+order: 50
+status: Archived (off Google Play)
+category: games
+role: Solo (code, art, sound, store page)
+team: Solo
+labels: ['Unity', 'Android', 'Endless runner', 'Made at 16']
+stack: ['Unity3D', 'C#', 'Photoshop', 'Audacity', 'Google Play Games', 'AdMob']
+thumb: /case-studies/cube-runner/thumb.webp
+links:
+  - { label: 'Watch the 2017 video', href: 'https://www.youtube.com/watch?v=XsD6y69KXjk' }
+  - { label: 'Archived Play listing', href: 'https://web.archive.org/web/20231023004135/https://play.google.com/store/apps/details?id=com.RashadProduction.CubeRunner' }
+theme: { accent: '#c8201a', accentDark: '#6d0f0b', soft: '#e3f4de', cream: '#fdeee8', nav: '#1f8a2c' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: play, label: Play it }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Patterns }
+  - { id: result, label: Release }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Cube Runner is a **3D endless runner** for Android. You steer a red cube along a ==neon-green wireframe track== floating in space, dodge green cubes and grab cyan shields. The track curves, narrows and tilts, and if you slide off the edge you fall.'
+  - 'It was my **first Unity game**. I made it at 16 and published it on Google Play in May 2017 under the name "Rashad Production". It has since been taken off the store, so there''s a small remake you can play right on this page.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/cube-runner/run-early.mp4 }, { type: phone, src: /case-studies/cube-runner/run-shield.mp4, pos: center }, { type: laptop, src: /case-studies/cube-runner/frame-t100s.webp }, { type: phone, src: /case-studies/cube-runner/run-tilt.mp4, pos: center }]
+    - [{ type: phone, src: /case-studies/cube-runner/frame-t220s.webp, pos: center }, { type: laptop, src: /case-studies/cube-runner/run-shield.mp4 }, { type: phone, src: /case-studies/cube-runner/run-early.mp4, pos: center }, { type: tablet, src: /case-studies/cube-runner/slide-curve.webp }, { type: phone, src: /case-studies/cube-runner/run-fall.mp4, pos: center }]
+    - [{ type: laptop, src: /case-studies/cube-runner/run-tilt.mp4 }, { type: phone, src: /case-studies/cube-runner/frame-t260s.webp, pos: center }, { type: laptop, src: /case-studies/cube-runner/run-fall.mp4 }, { type: phone, src: /case-studies/cube-runner/frame-t140s.webp, pos: center }]
+---
+
+import CubeRunnerMini from '../../components/case-study/demos/CubeRunnerMini';
+
+<Stats items={['**1K+ downloads** on the archived Play listing', '**4.5 stars** from 48 reviews', '**4.4K views** on the gameplay video', 'Built **solo at 16**']} icon="🟥" />
+
+<Block id="play">
+  <Big eyebrow="before anything else">Have a <Hl kind="mogra">go</Hl></Big>
+  <p>The original was a Unity game, and I no longer have the Unity project. So this is a tiny canvas remake, rebuilt from the 2017 gameplay video: same black space, same green grid, same red cube and the same HUD.</p>
+  <Demo title="Cube Runner (remake)" hint="Hold the left or right half of the game to steer, or use ← → / A D. Green cubes and the track edge end your run. The cyan orb gives you a shield for a few seconds. P pauses. My own high score in the 2017 video is 5,416 (the store screenshots show 5,966).">
+    <CubeRunnerMini client:visible />
+  </Demo>
+</Block>
+
+<Section label="Backstory" id="problem">
+  <p>I tried to learn to code every year from the age of 11. Every year I gave up.</p>
+  <p>At 16 I tried making games in <Hl>Unity</Hl> instead.</p>
+  <Quote pose="coding_at_computer">This time it was actually fun, so I kept going.</Quote>
+  <p>Cube Runner was the result. I did all of it myself: the code, the graphics, the sounds and the store page. The YouTube description I wrote at the time just says: "This is my first game made with unity, the game is available in playstore".</p>
+</Section>
+
+<Block>
+  <Big eyebrow="what you see on screen">How it <Hl kind="mogra">plays</Hl></Big>
+  <p>The whole game is one screen. The camera chases the cube, the grid rushes toward you and green cubes come at you from the dark. Here's a frame from the 2017 video with everything labelled.</p>
+  <Annotated ratio={1.3} bg="#e9f1e4" images={[{ src: '/case-studies/cube-runner/frame-t220s.webp', x: 18, y: 20, w: 64, h: 46.8 }]} notes={[{ x: 1, y: 1, w: 25, text: 'High Score\n(my best run: 5,416)', color: 'yellow', rot: -2 }, { x: 36, y: 1, w: 28, text: 'score: about +25 a second,\nfaster as you speed up', color: 'green', rot: 1 }, { x: 73, y: 1, w: 26, text: 'achievements,\nleaderboard, pause', color: 'pink', rot: 2 }, { x: 1, y: 74, w: 30, text: 'you: a red cube.\ntap left or right side to move', color: 'blue', rot: -1.5 }, { x: 36, y: 83, w: 28, text: 'the track: a green grid\nfloating in space', color: 'white', rot: 1 }, { x: 71, y: 74, w: 27, text: 'green cubes:\ndon\'t touch', color: 'yellow', rot: 2 }]} arrows={[{ from: [14, 13], to: [21, 23], bend: 0.2 }, { from: [50, 13], to: [50, 23], bend: 0.1 }, { from: [84, 13], to: [76, 23], bend: -0.2 }, { from: [24, 76], to: [45, 58], bend: -0.2, color: '#ff6a3d' }, { from: [40, 84], to: [31, 64], bend: 0.2, color: '#ff6a3d' }, { from: [78, 75], to: [57, 45], bend: 0.25, color: '#ff6a3d' }]} caption="Frame from the 2017 gameplay video" />
+  <Checklist intro="The feature list I wrote for the Play Store" items={['**Simplistic** design', '**Power ups**', 'Leaderboard ranking and **achievements**', { text: 'Every run is a', branches: ['random level', 'difficult one'] }]} />
+</Block>
+
+<Card intro="The track doesn't stay friendly for long" pose="drinking_coffee">
+  <Row title="Shields, curves and falling off" mediaWidth="56%">
+    <p>A small cyan orb sometimes floats on the track. Drive through it and a <Hl>cyan shield bubble</Hl> wraps around the cube, which turns white inside it.</p>
+    <p>The track itself is the real enemy. It narrows, bends and tilts the camera, and there's nothing past the edge. Slide off and the cube drops into space with a quiet "Tap to Restart".</p>
+    <Annotated slot="media" ratio={1.5} bg="#e9f1e4" images={[{ src: '/case-studies/cube-runner/frame-t180s.webp', x: 2, y: 4, w: 56, h: 47.25 }, { src: '/case-studies/cube-runner/restart.webp', x: 42, y: 49, w: 56, h: 47.25 }]} notes={[{ x: 62, y: 6, w: 35, text: 'shield power-up:\ncyan bubble,\nwhite cube', color: 'green', rot: 2 }, { x: 2, y: 60, w: 35, text: 'off the edge =\nfalling into space', color: 'pink', rot: -2 }]} arrows={[{ from: [62, 16], to: [34, 37], bend: 0.2, color: '#ff6a3d' }, { from: [37, 67], to: [58, 72], bend: -0.25, color: '#ff6a3d' }]} />
+  </Row>
+</Card>
+
+<Block id="process">
+  <Big eyebrow="from my old portfolio">Three <Hl kind="mogra">patterns</Hl></Big>
+  <p>My old portfolio lists what I learned on this game, and the first line is <Hl>design patterns</Hl>: Singleton, Object Pool and Factory. The project files are gone, so I can't show you my 2017 code. Here's what each one does in a game like this.</p>
+  <Features items={[{ icon: '👑', title: 'Singleton', text: 'One game manager that every script can reach, for things like the score, the high score and whether the game is paused.' }, { icon: '♻️', title: 'Object Pool', text: 'Keep a stash of cubes and reuse them, instead of creating and destroying objects every second.' }, { icon: '🏭', title: 'Factory', text: 'One place that knows how to build each kind of thing on the track, so the spawning code just asks for "an obstacle" or "a power-up".' }]} />
+</Block>
+
+<Block>
+  <Big size="mid">The <Hl kind="script">object pool</Hl>, drawn out</Big>
+  <p>An endless runner spawns things forever. If every green cube were created when it appeared and destroyed when it passed you, a phone would spend a lot of time cleaning up garbage, and the game would stutter. A pool skips that: build a few cubes once, then keep moving the same ones back to the front.</p>
+  <Sketch caption="How an object pool works in a runner. My explanation, not a 2017 drawing." w={1000} h={625} shapes={[
+    { t: 'text', x: 40, y: 70, text: 'Object Pool', size: 38 },
+    { t: 'text', x: 40, y: 108, text: 'no new cubes and no Destroy() during a run', size: 20, accent: true },
+    { t: 'rect', x: 40, y: 230, w: 220, h: 260 },
+    { t: 'text', x: 150, y: 215, text: 'the pool', size: 24, anchor: 'middle' },
+    { t: 'rect', x: 70, y: 270, w: 60, h: 60, hatch: true },
+    { t: 'rect', x: 165, y: 270, w: 60, h: 60, hatch: true },
+    { t: 'rect', x: 70, y: 360, w: 60, h: 60, hatch: true },
+    { t: 'rect', x: 165, y: 360, w: 60, h: 60, hatch: true },
+    { t: 'text', x: 150, y: 465, text: 'parked, hidden', size: 18, anchor: 'middle' },
+    { t: 'line', from: [430, 590], to: [640, 140] },
+    { t: 'line', from: [930, 590], to: [720, 140] },
+    { t: 'line', from: [400, 520], to: [700, 520] },
+    { t: 'rect', x: 655, y: 160, w: 30, h: 30, accent: true },
+    { t: 'rect', x: 640, y: 290, w: 60, h: 60, accent: true },
+    { t: 'rect', x: 560, y: 430, w: 90, h: 90, accent: true },
+    { t: 'arrow', from: [265, 250], to: [645, 170], bend: -0.25, accent: true },
+    { t: 'text', x: 330, y: 150, text: '1. take one, put it far ahead', size: 22 },
+    { t: 'arrow', from: [675, 205], to: [672, 280], bend: 0.1 },
+    { t: 'arrow', from: [705, 355], to: [640, 425], bend: 0.1 },
+    { t: 'text', x: 300, y: 330, text: '2. the track rolls it', size: 22 },
+    { t: 'text', x: 300, y: 358, text: 'toward you', size: 22 },
+    { t: 'arrow', from: [555, 520], to: [265, 470], bend: 0.3, accent: true },
+    { t: 'text', x: 40, y: 608, text: '3. it passes the camera: park it, reuse it', size: 22 },
+    { t: 'text', x: 680, y: 610, text: '(camera)', size: 18, anchor: 'middle' }
+  ]} />
+  <Note color="green">The remake at the top of this page uses a pool too. Check the counter under the game: a long run builds a couple of dozen cubes and then just keeps reusing them.</Note>
+</Block>
+
+<Block id="result">
+  <Big eyebrow="May 2017">Putting it on <Hl kind="mogra">Google Play</Hl></Big>
+  <p>Shipping turned out to need more than code. The rest of my "what I learned" list is all about release: graphics in Photoshop, sounds in Audacity, and copywriting for the store page.</p>
+  <Pipeline steps={[{ title: 'Unity + C#', note: 'the game itself', icon: '🎮' }, { title: 'Photoshop', note: 'the graphics', icon: '🖌️' }, { title: 'Audacity', note: 'editing the sounds', icon: '🎧' }, { title: 'Copywriting', note: 'the Play Store description', icon: '✍️' }, { title: 'Google Play', note: 'published as **Rashad Production**', icon: '📱', accent: true }]} caption="Everything it took to get one game onto the store" />
+  <Bubble>"The game is still in early development, therefore, users' feedback are greatly appreciated... Unfortunately I've added ads, but i tried to make it as non-intrusive as possible."</Bubble>
+  <p>That's 16-year-old me in the release notes, apologising for the ads. The listing also told players to "use two fingers for better control".</p>
+  <p>People did send feedback. Reviewers reported physics problems with the cube, and one even suggested the fix: freeze its rotation in the physics settings.</p>
+</Block>
+
+<Final title="The game, as it shipped" src="/case-studies/cube-runner/run-early.mp4" poster="/case-studies/cube-runner/run-early-poster.webp">
+  <p>A run from the gameplay video I uploaded on 13 May 2017. The video has no voice-over, only the game.</p>
+</Final>
+
+<Gallery title="More from the 2017 video" main="/case-studies/cube-runner/run-tilt.mp4" rows={[{ desc: 'Runs at different points: the track narrows, curves and floats off into space', kind: 'marquee', items: ['/case-studies/cube-runner/frame-t010s.webp', '/case-studies/cube-runner/frame-t050s.webp', '/case-studies/cube-runner/frame-t070s.webp', '/case-studies/cube-runner/frame-t100s.webp', '/case-studies/cube-runner/frame-t180s.webp', '/case-studies/cube-runner/frame-t260s.webp', '/case-studies/cube-runner/frame-t380s.webp', '/case-studies/cube-runner/frame-t440s.webp'], height: 240 }, { desc: 'A yellow orb pickup, and the shield bubble up close', items: ['/case-studies/cube-runner/yellow-orb.webp', '/case-studies/cube-runner/shield-zap.webp'], cols: 2 }]} />
+
+<Block>
+  <Media src="/case-studies/cube-runner/youtube-page.webp" frame="shot" maxWidth="640px" caption="The gameplay video on YouTube, at 4.4K views by December 2026" />
+  <p>The archived copy of the Play listing, saved by the Wayback Machine on 23 October 2023, shows <Hl>1K+ downloads</Hl> and <Hl>4.5 stars from 48 reviews</Hl>, last updated 17 May 2017. The game has since been removed from the store.</p>
+</Block>
+
+<Timeline eyebrow="from the video, the store page and the Wayback Machine" title="How it went" items={[
+  { date: '9 May 2017', title: 'Recorded the gameplay video', detail: 'The PC clock is visible in the recording.' },
+  { date: '13 May 2017', title: '"My First Game with Unity - Cube Runner" goes up on YouTube', big: true },
+  { date: '17 May 2017', title: 'Last update on Google Play' },
+  { date: 'Jul 2017', title: 'Second game, [Dot Hit!](/projects/dot-hit), goes up on Google Play' },
+  { date: '2018', title: 'First tech internship', detail: 'That small portfolio of two games is what got me in the door.', big: true },
+  { date: '23 Oct 2023', title: 'Wayback Machine saves the listing', detail: '1K+ downloads, 4.5 stars from 48 reviews.' }
+]} />
+
+<Learned title="What I learned from this" image="/case-studies/cube-runner/phone-tilted.webp" imageCaption="Cube Runner on a phone mockup from my old portfolio" happy="It was the first time something I coded was used by strangers.">
+  <p>This was the first time I finished a program instead of quitting halfway. My old portfolio lists what it taught me:</p>
+  <ul>
+    <li>Design patterns: <Hl>Singleton, Object Pool and Factory</Hl></li>
+    <li>Unity3D and C#</li>
+    <li>Graphic design in Photoshop</li>
+    <li>Sound editing in Audacity</li>
+    <li>Copywriting, for the Play Store description</li>
+  </ul>
+  <p>Half of that list has nothing to do with code. Getting a game onto a store, with graphics, sounds and a description people would read, was its own job.</p>
+</Learned>

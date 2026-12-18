@@ -1,0 +1,129 @@
+---
+name: Dot Hit!
+title: Two red dots, one finger, my second game on Google Play
+tagline: A one-finger Android reaction game I made alone at 16 in 2017. Two red dots swing around each other and you tap the moment one lands on the next white dot.
+year: '2017'
+order: 51
+status: Archived (off Google Play)
+category: games
+role: Solo (design, code, art)
+team: Solo
+labels: ['Unity', 'Android', 'Reaction game', 'Made at 16']
+stack: ['Unity3D', 'C#', 'Photoshop', 'Google Play Games']
+icon: /case-studies/dot-hit/icon.webp
+thumb: /case-studies/dot-hit/thumb-v2.webp
+links:
+  - { label: 'Watch the 2017 demo', href: 'https://www.youtube.com/watch?v=-J3VQMJYrDQ' }
+theme: { accent: '#cf2419', accentDark: '#3b1d4a', soft: '#e9e4f0', cream: '#f8ede8', nav: '#3a2d55' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: play, label: Play it }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it works }
+  - { id: result, label: Release }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Dot Hit! is a **one-finger reaction game** for Android. Two red dots swing around each other on a thin ring. The moment the swinging one lands on the next white dot, you ==tap==. Hit it dead centre for a "Perfect +1". Miss and it''s game over.'
+  - 'It was my **second Unity game**, made at 16, a couple of months after [Cube Runner](/projects/cube-runner). It went up on Google Play in July 2017 and has since been taken down, so this page has a remake you can play.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: phone, src: /case-studies/dot-hit/tap.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/frame-t001s.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/swipe-arrows.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/frame-t042s.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/purple-gameover.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/frame-t027s.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/slide-tap.webp, pos: center }]
+    - [{ type: phone, src: /case-studies/dot-hit/frame-t052s.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/purple-gameover.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/frame-t013s.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/tap.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/slide-swipe.webp, pos: center }, { type: phone, src: /case-studies/dot-hit/swipe-arrows.mp4, pos: center }, { type: phone, src: /case-studies/dot-hit/frame-t009s.webp, pos: center }]
+---
+
+import DotHitMini from '../../components/case-study/demos/DotHitMini';
+
+<Stats items={['**2.3K views** on the demo video', '**2 modes**, tap and swipe', '**3 difficulties**', '**15+ achievements** listed on the store page']} icon="🔴" />
+
+<Block id="play">
+  <Big eyebrow="it's quicker to play than to explain">Have a <Hl kind="mogra">go</Hl></Big>
+  <p>I no longer have the Unity project, so this is a remake, rebuilt frame by frame from my 2017 demo video. Same colours, same pixel-font labels, same background that changes colour as you score.</p>
+  <Demo title="Dot Hit! (remake)" hint="Pick TAP or SWIPE and a difficulty, then hit play. TAP: tap, click or press Space when the swinging red dot is on the white dot. SWIPE: swipe (or press the arrow key) the way the white dot points. The exact speeds per difficulty are my guess.">
+    <DotHitMini client:visible />
+  </Demo>
+</Block>
+
+<Section label="Backstory" id="problem">
+  <p>A couple of months earlier I had shipped <a href="/projects/cube-runner">Cube Runner</a>, a 3D runner with physics, a chase camera and a track that bends and tilts.</p>
+  <p>Dot Hit is much smaller. <Hl>One screen, one mechanic, one finger.</Hl> I designed it, coded it and made the art myself.</p>
+  <Bubble>"Dot Hit is a one-finger casual reaction game ... Aim directly for the center of the white dot. Miss and you have to restart."</Bubble>
+  <p>That's the store description I wrote. Under the demo video I added a more 16-year-old line:</p>
+  <Quote pose="content_creating">"Feedbacks are welcome"</Quote>
+</Section>
+
+<Block id="process">
+  <Big eyebrow="read off the 2017 video">How it <Hl kind="mogra">works</Hl></Big>
+  <p>Every run is the same loop. One red dot sits still. The other swings around it. When the swinging dot lands on a white dot you tap, it sticks there, and the other dot starts swinging.</p>
+  <Annotated ratio={1.6} bg="#ebe6f1" images={[{ src: '/case-studies/dot-hit/slide-tap.webp', x: 4, y: 19, w: 26, h: 64 }, { src: '/case-studies/dot-hit/frame-t009s.webp', x: 37, y: 19, w: 26, h: 61.8 }, { src: '/case-studies/dot-hit/frame-t052s.webp', x: 70, y: 19, w: 26, h: 61.8 }]} notes={[{ x: 1, y: 1, w: 31, text: 'this red dot swings\naround the other one', color: 'yellow', rot: -2 }, { x: 1, y: 87, w: 32, text: 'tap when it lands\non the white dot', color: 'pink', rot: 1.5 }, { x: 35, y: 1, w: 29, text: 'dead centre =\nPerfect +1', color: 'green', rot: 1 }, { x: 35, y: 87, w: 31, text: 'that dot becomes\nthe new pivot', color: 'white', rot: -1 }, { x: 68, y: 1, w: 31, text: 'High Score, with "New"\nwhen you beat it', color: 'blue', rot: 2 }, { x: 70, y: 87, w: 27, text: 'miss = GAME OVER', color: 'yellow', rot: -1.5 }]} arrows={[{ from: [21, 12], to: [22, 33], bend: 0.15, color: '#ffb02e' }, { from: [10, 88], to: [16, 37], bend: -0.15, color: '#ffb02e' }, { from: [46, 11], to: [46, 44], bend: 0.15, color: '#ffb02e' }, { from: [52, 88], to: [54.5, 53], bend: -0.2, color: '#ffb02e' }, { from: [74, 11], to: [74, 22], bend: -0.2 }, { from: [84, 88], to: [83, 77], bend: 0.1 }]} caption="The tap tutorial from my old portfolio, a Perfect hit and a game over from the 2017 video" />
+  <Pipeline steps={[{ title: 'Swing', note: 'the free red dot circles the pivot', icon: '🔴' }, { title: 'Tap', note: 'is it on the white dot?', icon: '👆', accent: true }, { title: 'Swap', note: 'that dot becomes the new pivot', icon: '🔁' }, { title: 'Next', note: 'a new white dot appears, **+1**', icon: '⚪' }]} caption="The whole game is this one loop" />
+</Block>
+
+<Block>
+  <Big size="mid">What the <Hl kind="script">ring</Hl> hides</Big>
+  <p>The red ring looks like the track the dots move on. It isn't. The ring is drawn through both red dots, but the moving dot circles the pivot at twice the ring's radius. That's why the next white dot always sits outside the ring.</p>
+  <Sketch caption="Worked out from the 2017 video while making the remake" w={1000} h={625} shapes={[
+    { t: 'text', x: 40, y: 70, text: 'What the ring hides', size: 36 },
+    { t: 'circle', cx: 430, cy: 380, r: 200, accent: true },
+    { t: 'circle', cx: 507, cy: 316, r: 100 },
+    { t: 'circle', cx: 430, cy: 380, r: 14 },
+    { t: 'circle', cx: 583, cy: 251, r: 14 },
+    { t: 'circle', cx: 395, cy: 183, r: 28 },
+    { t: 'line', from: [430, 380], to: [583, 251] },
+    { t: 'text', x: 430, y: 425, text: 'pivot (sits still)', size: 22, anchor: 'middle' },
+    { t: 'text', x: 610, y: 240, text: 'swinging dot', size: 22 },
+    { t: 'text', x: 395, y: 135, text: 'next white dot', size: 22, anchor: 'middle' },
+    { t: 'arrow', from: [575, 225], to: [440, 175], bend: 0.35, accent: true },
+    { t: 'text', x: 520, y: 150, text: 'tap when it gets here', size: 20, accent: true },
+    { t: 'text', x: 720, y: 420, text: 'the ring you see', size: 22 },
+    { t: 'arrow', from: [715, 412], to: [600, 345], bend: 0.2 },
+    { t: 'text', x: 720, y: 560, text: 'the path it really takes', size: 22, accent: true },
+    { t: 'arrow', from: [715, 552], to: [585, 510], bend: -0.2, accent: true },
+    { t: 'text', x: 60, y: 560, text: 'same distance every time:', size: 20 },
+    { t: 'text', x: 60, y: 588, text: 'red dot to red dot = dot to next dot', size: 20 }
+  ]} />
+</Block>
+
+<Card intro="It also has a menu, two modes and three difficulties" pose="reading_a_book">
+  <Row title="Tap mode and swipe mode" mediaWidth="50%">
+    <p>In <Hl>TAP</Hl> mode any tap counts. In <Hl>SWIPE</Hl> mode every white dot has an arrow, and you have to swipe that way at the right moment.</p>
+    <p>On the menu you pick a mode from the cards at the top and a difficulty from the Easy / Normal / Hard stack. The play button sits inside the "O" of DOT, with the two red dots on its ring.</p>
+    <Shots slot="media" items={[{ src: '/case-studies/dot-hit/frame-t001s.webp', phone: true }, { src: '/case-studies/dot-hit/frame-t031s.webp', phone: true }]} caption="The menu and a swipe-mode run, from the July 2017 video" fit />
+  </Row>
+  <Row title="Two looks" reverse mediaWidth="54%">
+    <p>The game exists in two looks. My old portfolio slides show a flat one: thin red letters and solid red tiles on dark blue.</p>
+    <p>The July 2017 video and the Play listing show the one that was on the store: a glowing DOT title, pixel-font mode cards, and a background that drifts from brown to navy to green to purple as your score climbs.</p>
+    <Media slot="media" src="/case-studies/dot-hit/slide-menu.webp" frame="shot" caption="The flat look, from my old portfolio" />
+  </Row>
+</Card>
+
+<Block id="result">
+  <Big eyebrow="26 July 2017">On <Hl kind="mogra">Google Play</Hl></Big>
+  <p>It went up under the same "Rashad Production" name as Cube Runner, with ads, Google Play Games leaderboards and achievements. My demo video ends on the live store page, with the game already marked "Installed".</p>
+  <Media src="/case-studies/dot-hit/play-listing.webp" frame="shot" maxWidth="720px" caption="The Play listing on 26 July 2017, from the end of my demo video" />
+  <p>The listing has since been removed. Unlike Cube Runner's, it was never saved by the Wayback Machine, so the video is the best record left.</p>
+</Block>
+
+<Final title="The game, as it shipped" src="/case-studies/dot-hit/trio.mp4" poster="/case-studies/dot-hit/trio-poster.webp">
+  <p>Tap mode, swipe mode and a game over, all from the 68-second demo I recorded in the Unity editor on 26 July 2017.</p>
+</Final>
+
+<Gallery title="More from 2017" rows={[{ desc: 'The background keeps changing colour as the score climbs: slate, navy, green, purple', kind: 'marquee', items: ['/case-studies/dot-hit/frame-t006s.webp', '/case-studies/dot-hit/frame-t009s.webp', '/case-studies/dot-hit/frame-t013s.webp', '/case-studies/dot-hit/frame-t018s.webp', '/case-studies/dot-hit/frame-t022s.webp', '/case-studies/dot-hit/frame-t027s.webp', '/case-studies/dot-hit/frame-t036s.webp', '/case-studies/dot-hit/frame-t042s.webp', '/case-studies/dot-hit/frame-t047s.webp'], height: 300 }, { desc: 'The tutorial screen for each mode', items: ['/case-studies/dot-hit/slide-tap.webp', '/case-studies/dot-hit/slide-swipe.webp'], cols: 3 }]} />
+
+<Timeline eyebrow="from the videos and the store pages" title="How it went" items={[
+  { date: 'May 2017', title: 'My first game, [Cube Runner](/projects/cube-runner), goes up on Google Play' },
+  { date: '26 Jul 2017', title: 'Recorded the Dot Hit demo in the Unity editor', detail: 'The PC clock in the recording shows the date.' },
+  { date: '26 Jul 2017', title: '"My Second Unity Game - Dot Hit" goes up on YouTube, and the game is live on Google Play', big: true },
+  { date: '2018', title: 'First tech internship', detail: 'That small portfolio of two games is what got me in the door.', big: true }
+]} />
+
+<Learned title="What I learned from this" image="/case-studies/dot-hit/phone-tilted.webp" imageCaption="The flat-look menu on a phone mockup from my old portfolio" happy="Two games on Google Play before I turned 17.">
+  <p>My old portfolio line for this one is short: it <Hl>improved my skills</Hl> in</p>
+  <ul>
+    <li>Photoshop</li>
+    <li>Unity3D</li>
+    <li>C#</li>
+  </ul>
+  <p>Cube Runner taught me how much goes into shipping a game. Dot Hit was the second time through, with a much smaller idea.</p>
+</Learned>

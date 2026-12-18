@@ -1,0 +1,33 @@
+---
+// "The final product!" with a clickable party popper that throws confetti.
+interface Props { title?: string; src?: string; poster?: string; id?: string; controls?: boolean; frame?: boolean }
+const { title = 'The final product!', src, poster, id, controls = true, frame = false } = Astro.props;
+const isVideo = src ? /\.(mp4|webm|mov)$/i.test(src) : false;
+---
+<section class="cs-block" id={id}>
+    <div class="cs-final-head">
+        <h2 class="cs-big">{title}</h2>
+        <button class="cs-party" type="button" aria-label="Celebrate">🎉</button>
+    </div>
+    {src && (
+        <div class={frame ? 'cs-shot' : ''}>
+            {isVideo
+                ? <video class="cs-final-video" src={src} poster={poster} controls={controls} muted loop playsinline preload="metadata" data-autoplay style={frame ? 'margin:0;border-radius:11px' : undefined}></video>
+                : <img class="cs-final-video" src={src} alt="" loading="lazy" style={frame ? 'margin:0;border-radius:11px' : undefined} />}
+        </div>
+    )}
+    <div class="cs-prose" style="margin-top:8px"><slot /></div>
+</section>
+<script>
+    document.querySelectorAll<HTMLButtonElement>('.cs-party').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const { default: confetti } = await import('canvas-confetti');
+            const r = btn.getBoundingClientRect();
+            confetti({ particleCount: 120, spread: 80, startVelocity: 45, scalar: 1.1, origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight } });
+            btn.classList.remove('clicked');
+            void btn.offsetWidth;
+            btn.classList.add('clicked');
+        });
+        btn.addEventListener('animationend', (e) => { if ((e as AnimationEvent).animationName === 'cs-bounce') btn.classList.remove('clicked'); });
+    });
+</script>

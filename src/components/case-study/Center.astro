@@ -1,0 +1,12 @@
+---
+// Centered heading moment ("Now time for the fun part / Designing the website!") with clouds.
+interface Props { eyebrow?: string; title: string; id?: string }
+const { eyebrow, title, id } = Astro.props;
+---
+<section class="cs-block cs-center" id={id}>
+    <span aria-hidden="true" style="position:absolute;left:4%;top:-10px;font-size:54px;opacity:.9;transform:rotate(-8deg)">☁️</span>
+    <span aria-hidden="true" style="position:absolute;right:6%;top:30px;font-size:40px;opacity:.9;transform:rotate(6deg)">☁️</span>
+    {eyebrow && <p class="cs-eyebrow">{eyebrow}</p>}
+    <h2 class="cs-big">{title}</h2>
+    <div class="cs-prose" style="max-width:760px;margin:0 auto;text-align:left"><slot /></div>
+</section>

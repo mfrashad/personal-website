@@ -1,0 +1,114 @@
+---
+name: Quote Generator
+title: A random quote machine that showed an empty card on 6 of every 50 loads
+tagline: My 2018 FreeCodeCamp random quote machine. A new quote and a new page colour on every click, a tweet button, and a first-quote bug that is still in the live code.
+year: '2018'
+order: 45
+homepage: false
+status: Live, half broken
+category: web
+role: Solo
+team: Solo
+duration: 1 commit, pushed 15 Feb 2018
+labels: ['FreeCodeCamp', 'First web apps', 'API', 'jQuery']
+stack: ['HTML', 'CSS', 'JavaScript', 'jQuery 3.2', 'Bootstrap 3', 'Font Awesome 4', 'Forismatic API (JSONP)', 'CodePen', 'GitHub Pages']
+thumb: /case-studies/quote-generator/thumb.webp
+links:
+  - { label: 'Live page (2018 code)', href: 'https://mfrashad.github.io/quote-generator/' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/quote-generator/tree/gh-pages' }
+theme: { accent: '#0f7a64', accentDark: '#2c3e50', soft: '#d6efe8', cream: '#eaf6f1', nav: '#16a085' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: try, label: Try it }
+  - { id: problem, label: Backstory }
+  - { id: process, label: How it worked }
+  - { id: bug, label: The bug }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'The Quote Generator is a **random quote machine**: one white card, a new quote and a ==new page colour== on every click, and a button to tweet the quote.'
+  - 'It was one of my first web apps, built in February 2018 while I taught myself web development with FreeCodeCamp. It is still [up on GitHub Pages](https://mfrashad.github.io/quote-generator/), and it still half works. More on that below.'
+banner:
+  kind: devices
+  tilt: -10
+  rows:
+    - [{ type: laptop, src: /case-studies/quote-generator/live-d1.webp }, { type: phone, src: /case-studies/quote-generator/live-m1.webp }, { type: laptop, src: /case-studies/quote-generator/live-d4.webp }, { type: tablet, src: /case-studies/quote-generator/portfolio-2019.webp }]
+    - [{ type: tablet, src: /case-studies/quote-generator/portfolio-2019.webp }, { type: laptop, src: /case-studies/quote-generator/live-d3.webp }, { type: phone, src: /case-studies/quote-generator/live-m2.webp }, { type: laptop, src: /case-studies/quote-generator/live-d2.webp }]
+---
+
+import QuoteMachine from '../../components/case-study/demos/QuoteMachine';
+
+<Stats items={['**44 backup quotes** pasted into the file', '**12 colours**, a new one on every click', '**6 in 50** first loads showed an empty card']} icon="💬" />
+
+<Block id="try">
+  <Big size="mid">Try the <Hl kind="mogra">machine</Hl></Big>
+  <Demo title="mfrashad.github.io/quote-generator" hint="A React copy of the 2018 page, same colours, fades and buttons. Next draws from the original 44 backup quotes, since the quote API it used is gone. The panel underneath replays the first-quote bug.">
+    <QuoteMachine client:visible />
+  </Demo>
+</Block>
+
+<Section label="Backstory" id="problem">
+  <p>In February 2018 I was teaching myself web development with FreeCodeCamp. Its front-end course had you build real projects, and the Random Quote Machine was one of them.</p>
+  <p>The brief fit in three lines. Show a quote, give me a button for a new one, and let me tweet it.</p>
+  <Quote pose="coding_at_computer">I built it in CodePen, hit download, and pushed the whole thing to GitHub in one commit.</Quote>
+  <p>That same afternoon I pushed the [TwitchTV tracker](/projects/twitchtv), and a few nights later I started the [URL shortener](/projects/url-shortener). Three small apps in five days.</p>
+</Section>
+
+<Block>
+  <Checklist intro="FreeCodeCamp's user stories" items={['I can see a **random quote**', 'I can press a button to get a **new quote**', 'I can press a button to **tweet** the quote']} />
+</Block>
+
+<Card intro="Here is what ended up on the card" pose="reading_a_book" variant="cream">
+  <Annotated ratio={1.6} bg="#d6efe8" images={[{ src: '/case-studies/quote-generator/card.webp', x: 20, y: 22, w: 60, h: 55, fit: 'contain' }]} notes={[{ x: 1, y: 4, w: 24, text: 'Font Awesome quote marks, added with CSS :before and :after', color: 'yellow', rot: -2 }, { x: 70, y: 3, w: 28, text: 'a new colour from a list of 12 on every click: page, text and buttons', color: 'green', rot: 2 }, { x: 1, y: 42, w: 17, text: 'old quote fades out for 500 ms, the new one fades in', color: 'blue', rot: -1 }, { x: 4, y: 82, w: 26, text: 'the tweet link is rebuilt for every quote', color: 'pink', rot: 1 }, { x: 66, y: 83, w: 30, text: 'Prev is greyed out on the first quote', color: 'white', rot: -2 }]} arrows={[{ from: [16, 17], to: [29.5, 36], bend: 0.2 }, { from: [80, 17], to: [78, 26], bend: -0.2 }, { from: [18.5, 50], to: [29, 46], bend: 0.1 }, { from: [20, 82], to: [28, 66], bend: -0.2 }, { from: [74, 83], to: [67, 66], bend: 0.2 }]} caption="The live page, re-shot on 18 Dec 2026. The colour is random, so yours will differ." />
+</Card>
+
+<Section label="How it worked" id="process">
+  <p>The quotes came from the Forismatic API. It answered in JSONP, the old trick for getting data across domains: instead of a request, you add a `<script>` tag and the server replies with code that calls your function.</p>
+  <p>So on page load, my code added <Hl>30 script tags at once</Hl>, each with a random key. Every reply called `load()`, which pushed one quote into an array. Next just walked along that array, and when fewer than 10 quotes were left ahead it fetched 30 more.</p>
+  <p>The bottom of the file still has a commented-out `XMLHttpRequest` version of the same call.</p>
+</Section>
+
+<Block>
+  <Pipeline steps={[{ title: 'Page loads', note: 'show a backup quote', icon: '📄' }, { title: '30 script tags', note: 'JSONP calls to Forismatic', icon: '📡', accent: true }, { title: 'load(json)', note: 'push each quote into an array', icon: '📥' }, { title: 'Next', note: 'step along the array, random colour', icon: '👉' }, { title: 'Top up', note: 'under 10 left? fetch 30 more', icon: '🔁' }]} caption="The flow, redrawn from js/index.js" />
+</Block>
+
+<Block id="bug">
+  <Big>The <Hl kind="mogra">bug</Hl></Big>
+  <Bubble>The first quote never touched the API. It came from a backup list I pasted straight into the file.</Bubble>
+</Block>
+
+<Section label="Six empty chairs">
+  <p>The backup list has 44 quotes (Pearl Buck shows up twice). This is the line that picked one:</p>
+  <pre style={{ margin: 0, padding: '16px 18px', background: '#1e1e1e', color: '#f5f5f0', borderRadius: 10, overflowX: 'auto', fontSize: 14, lineHeight: 1.6 }}><code>{`// js/index.js, 15 Feb 2018
+setQuote(quoteArr[0] = quoteArr1[Math.floor(Math.random()*50)]);`}</code></pre>
+  <p>`Math.random()*50` lands anywhere from 0 to 49. The list stops at 43. So <Hl>6 numbers out of 50 point at nothing</Hl>, and about 12% of page loads asked for a quote that wasn't there.</p>
+  <p>jQuery was mid-fade when my callback tried to read `quoteText` from `undefined`. The old text faded out, the error killed the fade back in, and the card stayed blank. Only the colour changed.</p>
+  <Quote pose="drinking_coffee">44 quotes, 50 slots. One in eight visitors met an empty card and a pretty colour.</Quote>
+</Section>
+
+<Block>
+  <Compare before="/case-studies/quote-generator/bug-ok.webp" after="/case-studies/quote-generator/bug-empty.webp" beforeLabel="index 7" afterLabel="index 47" caption="The original 2018 code in Chrome, with the random index forced to 7, then to 47. Re-run on 18 Dec 2026: the console shows “Cannot read properties of undefined (reading 'quoteText')”." />
+</Block>
+
+<Section label="The fix">
+  <p>One word. Swap `50` for `quoteArr1.length`. The toggle in the [demo above](#try) runs both versions, and the "Reload 1,000 times" button shows the 12% for itself.</p>
+</Section>
+
+<Section label="Today">
+  <p>The page is still on GitHub Pages, running the 2018 code. The first quote still shows up, 88% of the time.</p>
+  <p>Forismatic no longer answers, so the array of quotes never fills. <Hl>Press Next and you get a fresh colour and an empty card</Hl>, the same symptom as the bug, for a different reason.</p>
+</Section>
+
+<Block>
+  <Shots fit items={[{ src: '/case-studies/quote-generator/today-next.webp' }, { src: '/case-studies/quote-generator/portfolio-2019.webp' }]} caption="Left: the live page after one press of Next, 18 Dec 2026. Right: the screenshot in my old portfolio, from when the API still worked." />
+</Block>
+
+<Timeline eyebrow="from the git history" title="Five days of FreeCodeCamp, Feb 2018" items={[{ date: '15 Feb, 2:13 pm', title: 'Quote Generator pushed', detail: 'One commit, a CodePen export', big: true }, { date: '15 Feb, 2:58 pm', title: 'TwitchTV tracker pushed', detail: '45 minutes later, also from CodePen', big: true }, { date: '18 Feb, 12:21 pm', title: 'URL shortener started', detail: 'Express skeleton, node_modules and all' }, { date: '19 Feb, 3:10 am', title: 'Materialize CSS added', detail: "With a console.log('it works?') to check" }, { date: '19 Feb, 12:27 pm', title: 'Shortener form works', detail: 'Submit, show the short URL and the JSON' }, { date: '19 Feb, 11:08 pm', title: '"added color"', detail: 'The teal background', big: true }]} />
+
+<Learned title="What it taught me" image="/case-studies/quote-generator/portfolio-2019.webp" imageCaption="The Quote Generator as it appeared in my old portfolio">
+  <p>I never wrote a reflection on these FreeCodeCamp projects, so here is what the code shows.</p>
+  <ul>
+    <li><Hl>Ask the list how long it is.</Hl> I typed 50 for a list of 44, and 12% of visitors paid for it.</li>
+    <li>The backup list is the only reason the page still shows anything. The first quote survived the API dying, Next didn't.</li>
+    <li>Getting data from another site took more than one line in 2018. JSONP and a pile of script tags was how a static page did it.</li>
+  </ul>
+</Learned>

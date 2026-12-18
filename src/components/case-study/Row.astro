@@ -1,0 +1,12 @@
+---
+// Heading + text beside media (slot="media"). `reverse` puts media on the left; `stack` puts it below.
+interface Props { title?: string; reverse?: boolean; stack?: boolean; mediaWidth?: string }
+const { title, reverse = false, stack = false, mediaWidth } = Astro.props;
+---
+<div class:list={['cs-row', reverse && 'cs-row--reverse', stack && 'cs-row--stack']}>
+    {title && <h3>{title}</h3>}
+    <div class="cs-row-inner">
+        <div class="cs-row-text"><slot /></div>
+        {Astro.slots.has('media') && <div class="cs-row-media" style={mediaWidth ? `flex-basis:${mediaWidth}` : undefined}><slot name="media" /></div>}
+    </div>
+</div>

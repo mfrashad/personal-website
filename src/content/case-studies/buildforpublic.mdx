@@ -1,0 +1,221 @@
+---
+name: Build for Public
+title: Building a volunteer team that ships free websites for NGOs
+tagline: A digital-volunteering movement where builders make free, open-source websites for NGOs in a day, then hand them over so the staff can keep them running with AI.
+year: '2026'
+order: 2
+status: Live
+category: impact
+role: Co-founder. Built the site, ran the first meetup
+team: A volunteer committee (events, outreach, content, finance, tech)
+duration: May 2026 to now
+labels: ['Tech for good', 'Community', 'Open source', 'NGOs']
+stack: ['Next.js 15', 'Convex', 'Clerk', 'Tailwind', 'Framer Motion', 'matter-js', 'Resend', 'PostHog', 'Vercel']
+icon: /case-studies/buildforpublic/icon.webp
+thumb: /case-studies/buildforpublic/thumb.webp
+links:
+  - { label: 'Visit buildforpublic.com', href: 'https://buildforpublic.com' }
+  - { label: 'GitHub', href: 'https://github.com/mfrashad/buildforpublic' }
+  - { label: 'Events on Luma', href: 'https://luma.com/buildforpublic' }
+theme: { accent: '#2f45c4', accentDark: '#1b2a80', soft: '#fffbd6', cream: '#fff7b0', nav: '#2f45c4' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: The model }
+  - { id: result, label: Building it }
+  - { id: meetup, label: Meetup }
+  - { id: ngos, label: NGOs }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'Build for Public is a **digital-volunteering movement**. Volunteer builders make ==free, open-source websites and tools== for NGOs, then teach the staff to keep them running with AI.'
+  - 'I co-founded it in 2026, built [buildforpublic.com](https://buildforpublic.com) in three weeks, and ran our first meetup in Kuala Lumpur, where an NGO went from a blank repo to a live domain in one afternoon.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/buildforpublic/home.webp }, { type: phone, src: /case-studies/buildforpublic/home-m.webp }, { type: laptop, src: /case-studies/buildforpublic/board.webp }, { type: phone, src: /case-studies/buildforpublic/volunteer-m.webp }]
+    - [{ type: photo, src: /case-studies/buildforpublic/meetup-01.webp }, { type: laptop, src: /case-studies/buildforpublic/manifesto.webp }, { type: phone, src: /case-studies/buildforpublic/board-m.webp }, { type: laptop, src: /case-studies/buildforpublic/volunteer.webp }]
+    - [{ type: laptop, src: /case-studies/buildforpublic/tipping.webp }, { type: phone, src: /case-studies/buildforpublic/manifesto-m.webp }, { type: photo, src: /case-studies/buildforpublic/meetup-03.webp }, { type: laptop, src: /case-studies/buildforpublic/request.webp }]
+---
+
+import LicencePicker from '../../components/case-study/demos/LicencePicker';
+
+<Stats items={['**5 NGOs** on the "NGOs helped" wall', '**1 day** from blank repo to live domain', '**131 commits** on the site', '**47 builders** on the live counter']} icon="🧱" />
+
+<Section label="Backstory" id="problem">
+  <p>My mum asked me for years to build her school's website. When I said I was too busy, she told me to <Hl>teach other people and build a team instead</Hl>.</p>
+  <Quote pose="waving_hello">Build for Public is that team.</Quote>
+  <p>It didn't start from zero. I already ran a small side project called AI for Good Malaysia, with its own site. In May 2026 I forked that codebase, renamed it the same day, and started over as Build for Public.</p>
+</Section>
+
+<Block>
+  <Big eyebrow="why it needs to exist">Understanding the <Hl kind="mogra">Problem</Hl></Big>
+  <Bubble>NGOs and community groups need software as much as anyone. Most of them can't pay for it, and the people who could build it are busy with day jobs.</Bubble>
+  <Checklist intro="The gap looked like this" items={["NGOs need websites and tools but **can't afford** to commission them", 'Most new tech is built to **capture attention and profit**', { text: 'Builders who wanted to help were stuck with', branches: ['full-time day jobs', "hackathon briefs that aren't real"] }, 'Volunteer projects that **start over** every time someone leaves']} />
+  <div class="cs-prose"><p>The homepage says it with a yellow wall of text: AI is handing humanity huge power, and if we leave it all to commercial incentives, the most important social problems stay under-resourced. So we need a public option, built by the public.</p></div>
+  <Media src="/case-studies/buildforpublic/tipping.webp" frame="shot" caption="The 'tipping point' section on the homepage. The bricks at the bottom fall in when you scroll to it." />
+</Block>
+
+<Card intro="Before building, I looked at how other movements recruit people" pose="reading_a_book">
+  <Row title="Borrowing from PauseAI and a Singapore landing page" stack>
+    <p>I studied PauseAI's <b>Take Action</b> page and adapted its copywriting for our volunteer pages. Its big idea: everyone has a role, whether they have five minutes or five days.</p>
+    <p>For the look, I pulled the design tokens from cordy.sg. Their flat style with chunky black borders and hard drop shadows became our brick-and-yellow brand.</p>
+    <Annotated slot="media" ratio={1.5} bg="#fff9c4" images={[{ src: '/case-studies/buildforpublic/pauseai-act.webp', x: 3, y: 5, w: 52, h: 48.75, fit: 'cover', pos: 'top' }, { src: '/case-studies/buildforpublic/volunteer.webp', x: 45, y: 36, w: 52, h: 60.7, fit: 'cover', pos: 'top' }]} notes={[{ x: 3, y: 58, w: 34, text: 'a ladder by time:\n5 min up to go all in', color: 'yellow', rot: -2 }, { x: 62, y: 4, w: 34, text: 'ours: two doors.\nMember = instant\nVolunteer = apply', color: 'green', rot: 2 }, { x: 4, y: 82, w: 34, text: 'cordy.sg: hard\nblack shadows', color: 'pink', rot: 1 }]} arrows={[{ from: [20, 59], to: [28, 40], bend: 0.2 }, { from: [79, 21], to: [76, 58], bend: -0.2 }, { from: [38, 86], to: [56, 80], bend: 0.2 }]} caption="PauseAI's /act page (left) next to our /volunteer page (right)" />
+  </Row>
+  <Row title="Then I wrote down what we believe" reverse mediaWidth="50%">
+    <p>Version 2.0 of the manifesto went up at the end of May 2026 with five points, from "Technology is power, and power is concentrating" to "We build together".</p>
+    <p>It ends with three commitments: <Hl>open by default</Hl>, impact over profit, and community-driven.</p>
+    <Media slot="media" src="/case-studies/buildforpublic/commitment.webp" frame="plain" />
+  </Row>
+</Card>
+
+<Goals title="So these were the goals ⭐" items={['Keep every build ==open by default==', 'Put the __NGO__ in the room', 'Ship in **one day**, then hand it over', 'Let anyone join, coder or not']} id="process" />
+
+<Block>
+  <Big size="mid">How a request becomes a <Hl kind="script">live site</Hl></Big>
+  <div class="cs-prose"><p>The whole model fits in five boxes. The NGO never pays, and everything we build is open source, so the next volunteer can pick up exactly where the last one stopped.</p></div>
+</Block>
+
+<Pipeline steps={[{ title: 'Request', note: 'NGO fills a 10-minute form', icon: '📝' }, { title: 'Scoping call', note: '20 minutes to find the smallest useful version', icon: '📞' }, { title: 'Projects board', note: 'brief posted with skills needed', icon: '📌' }, { title: 'Meetup', note: 'pick a project, ship a PR by end of day', icon: '🧱', accent: true }, { title: 'Hand over', note: 'repo, domain, and AI to maintain it', icon: '🔑' }]} caption="The flow on buildforpublic.com, from /request to the 'NGOs helped' wall" />
+
+<Center eyebrow="Now time for the fun part" title="Building the site!">
+  <ol><li>Fork the old site and ship a small v1 fast.</li><li>Add the pieces a real movement needs: sign-up, a projects board, an admin.</li><li>Keep changing it every time the community told us something.</li></ol>
+</Center>
+
+<EndCard intro="The first version went live in three weeks. Then the real <span class='cs-mogra'>Building</span> started!" pose="coding_at_computer" id="result">
+  <Iter label="v1 in three weeks" sub="8 to 31 May 2026">
+    <p>I trimmed the old site down to three pages and wired up email notifications through Convex. On 31 May buildforpublic.com was live and the GitHub repo was created the same day.</p>
+  </Iter>
+  <Iter label="Bricks everywhere" sub="1 to 4 Jun">
+    <p>The name needed a picture, so I went with toy bricks. The hero assembles a pile of bricks, the favicon is a yellow brick, and in the "tipping point" section the bricks fall with real physics (matter-js). I turned the physics off on phones.</p>
+    <Media src="/case-studies/buildforpublic/bricks.mp4" frame="shot" caption="The falling bricks in the 'tipping point' section" maxWidth="760px" />
+  </Iter>
+  <Iter label="Softer words" sub="5 and 25 Jun">
+    <p>My first copy was angry at private capital. A line comparing us to "a series A" and the phrase "private capital won't serve" made us sound like we were against something. I toned the first one down on 5 June ("less antagonistic", says the commit) and scrubbed the second from the hero, manifesto, meta tags and invite email on 25 June.</p>
+    <Compare before="/case-studies/buildforpublic/hero-june.webp" after="/case-studies/buildforpublic/hero-now.webp" beforeLabel="Earlier" afterLabel="Dec 2026" caption="Drag to compare: the earlier hero and today's" />
+  </Iter>
+  <Iter label="The volunteer funnel" sub="1 to 13 Jun">
+    <p>This changed the most. Between 1 and 6 June the core role went from "Core Member" to "Committee" to "Fellow" to plain "Volunteer". I added an "unpaid" checkbox, then removed it. On 11 June I made the position questions lighter.</p>
+    <p>Where it landed: anyone can be a <b>Member</b> instantly, no vetting. If you want to go deeper, you apply as a <b>Volunteer</b> for a real role in events, outreach, content, finance or tech, ranked by preference.</p>
+    <Media src="/case-studies/buildforpublic/positions.webp" frame="shot" caption="The application today: up to three ranked positions, each with its weekly hours" maxWidth="640px" />
+  </Iter>
+  <Iter label="Picking a licence" sub="4 and 5 Jun">
+    <p>I switched the site from MIT to AGPL v3 and added a hover tooltip on the word "open" explaining why. A day later I changed "require" to "recommend". The tooltip also says NGOs can keep their code private when they need to.</p>
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">Which licence should you <Hl kind="script">pick?</Hl></Big>
+  <div class="cs-prose"><p>Here is that tooltip's logic as a tiny quiz. The /request page gives NGOs the same advice.</p></div>
+  <Demo title="buildforpublic.com · licence advice" hint="Two questions. The quoted lines are the real tooltip text from the site.">
+    <LicencePicker client:visible />
+  </Demo>
+</Block>
+
+<Card intro="Then came the parts that make it a movement and not just a landing page" pose="content_creating" variant="cream">
+  <Row title="A projects board with real briefs" stack>
+    <p>The Projects Board is the heart of the site. NGO requests sit next to project ideas, open-source projects and things the community already built.</p>
+    <p>Each NGO request says how hard it is and which skills it needs, so a first-timer can find something their size. Community submissions only show up after a manual review.</p>
+    <Annotated slot="media" ratio={1.4} bg="#fff9c4" images={[{ src: '/case-studies/buildforpublic/board.webp', x: 2, y: 4, w: 50, h: 58.3, fit: 'cover', pos: 'top' }, { src: '/case-studies/buildforpublic/board-requests.webp', x: 48, y: 36, w: 50, h: 60.8, fit: 'cover', pos: 'top' }]} notes={[{ x: 3, y: 67, w: 38, text: '6 tabs: NGO requests,\nNGOs helped, ideas,\nopen source, community', color: 'yellow', rot: -2 }, { x: 60, y: 5, w: 36, text: 'real briefs from\nreal NGOs, with a\ndifficulty label', color: 'green', rot: 2 }, { x: 6, y: 88, w: 34, text: 'skills needed, so you\nknow what to grab', color: 'pink', rot: 1 }]} arrows={[{ from: [18, 67], to: [20, 41], bend: 0.15 }, { from: [80, 23], to: [84, 38], bend: -0.2 }, { from: [40, 92], to: [57, 86], bend: 0.2 }]} caption="/directory: the tabs (left) and two open NGO requests, YouthWave and TitikLab (right)" />
+  </Row>
+  <Row title="A request form NGOs can actually fill in" reverse mediaWidth="55%">
+    <p>NGOs don't write tech specs, so /request asks plain questions and offers templates by project type: a website, a custom tool, or "something else".</p>
+    <p>It promises a reply in 48 hours and is honest about the deal: we're volunteers, timelines are best-effort, and we need one person on their side for a few short review calls.</p>
+    <Media slot="media" src="/case-studies/buildforpublic/request.webp" frame="shot" />
+  </Row>
+  <Row title="An admin to run it all" stack>
+    <p>Running a community is mostly admin. The dashboard grew to 11 tabs: volunteer applications, project requests, event RSVPs, members, the committee, API keys, and outreach.</p>
+    <p>The outreach tabs track possible venues and NGO leads, ranked by Instagram followers and cause, with a message template for whoever is assigned to each lead.</p>
+    <Sketch slot="media" caption="Redrawn from the code in app/admin. The real dashboard is behind sign-in and the lead data stays private." w={1000} h={625} shapes={[
+      { t: 'rect', x: 30, y: 30, w: 940, h: 565 },
+      { t: 'text', x: 60, y: 78, text: 'BFP admin', size: 30 },
+      { t: 'rect', x: 50, y: 100, w: 200, h: 470 },
+      { t: 'text', x: 70, y: 140, text: 'Overview', size: 18 },
+      { t: 'text', x: 70, y: 178, text: 'Recruitment', size: 18 },
+      { t: 'text', x: 70, y: 216, text: 'Project Requests', size: 18 },
+      { t: 'text', x: 70, y: 254, text: 'Opportunities', size: 18 },
+      { t: 'text', x: 70, y: 292, text: 'Venues', size: 18 },
+      { t: 'text', x: 70, y: 330, text: 'NGO Outreach', size: 18, accent: true },
+      { t: 'text', x: 70, y: 368, text: 'Event RSVPs', size: 18 },
+      { t: 'text', x: 70, y: 406, text: 'Members', size: 18 },
+      { t: 'text', x: 70, y: 444, text: 'Committee', size: 18 },
+      { t: 'text', x: 70, y: 482, text: 'API Access', size: 18 },
+      { t: 'text', x: 70, y: 520, text: 'Admins', size: 18 },
+      { t: 'text', x: 290, y: 140, text: 'NGO Outreach', size: 30, accent: true },
+      { t: 'text', x: 290, y: 190, text: 'NGO', size: 17 },
+      { t: 'text', x: 470, y: 190, text: 'cause', size: 17 },
+      { t: 'text', x: 590, y: 190, text: 'IG followers', size: 17, accent: true },
+      { t: 'text', x: 740, y: 190, text: 'assignee', size: 17 },
+      { t: 'text', x: 860, y: 190, text: 'status', size: 17 },
+      { t: 'line', from: [280, 205], to: [945, 205] },
+      { t: 'lines', x: 290, y: 240, w: 640, n: 5, gap: 46 },
+      { t: 'arrow', from: [560, 500], to: [630, 215], accent: true, bend: 0.2 },
+      { t: 'text', x: 470, y: 535, text: 'ranked by reach + cause', size: 20, accent: true },
+      { t: 'rect', x: 760, y: 470, w: 180, h: 60, label: 'copy DM template', size: 16 }
+    ]} />
+  </Row>
+</Card>
+
+<Block id="meetup">
+  <Big eyebrow="where it got real">The first <Hl kind="mogra">Meetup</Hl></Big>
+  <Bubble>A mini hackathon, except the problem statements are real. No theme, no judges, no demo-day theatre. The brief comes straight from the NGO, and whatever you ship stays theirs.</Bubble>
+  <div class="cs-prose"><p>Our first meetup was in mid-2026 at The Ruai Room in Kuala Lumpur, prepped on less than a week's notice. It was meant to be a small gathering.</p>
+  <p>By the end of the afternoon <a href="/projects/titiklab">TitikLab</a>, a Bajau music project from Semporna, had its own domain and a live site. Its founder had picked up Codex, GitHub and hosting on the spot. Another volunteer opened a landing-page pull request for YouthWave, a youth NGO. And we taught one first-timer to vibe code.</p></div>
+  <Shots items={[{ src: '/case-studies/buildforpublic/meetup-01.webp' }, { src: '/case-studies/buildforpublic/meetup-03.webp' }]} caption="The long table, and the group selfie at the end of the day (both already on buildforpublic.com)" fit />
+  <Shots items={[{ src: '/case-studies/buildforpublic/meetup-08.webp' }, { src: '/case-studies/buildforpublic/meetup-07.webp' }]} caption="Heads-down on NGO sites, and a project walkthrough mid-session" fit />
+</Block>
+
+<Block>
+  <Features items={[{ icon: '📋', title: '1. We collect the brief', wide: true, text: 'We talk to the NGO first, write down what they actually need, and post it on the projects board.' }, { icon: '🙋', title: '2. You pick a project', text: 'Turn up and take something off the board. No pitching, no team formation, no wasted morning.' }, { icon: '🚀', title: '3. Ship a PR by end of day', text: "It's all open source, so the next volunteer continues instead of starting over." }, { icon: '🤝', title: '4. The NGO is in the room', wide: true, text: 'They say what they need in person, and leave able to edit and maintain the site themselves.' }]} />
+</Block>
+
+<Block id="ngos">
+  <Big eyebrow="so far">The NGOs we've <Hl kind="mogra">Helped</Hl></Big>
+  <div class="cs-prose"><p>Five NGOs are on the "NGOs helped" wall today, across Malaysia and Indonesia, and more builds are in progress. Some came from meetups, and some I built myself with the same open, hand-it-over approach.</p></div>
+  <Features items={[
+    { title: 'Pocket of Pink', text: 'Gender empowerment for young people through art and education, founded by Ain Husniza. We helped them ship their site in a day using AI. [pocketofpink.com →](https://www.pocketofpink.com)', media: '/case-studies/buildforpublic/ngo-pocketofpink.webp' },
+    { title: 'ISTAID Center', text: 'An Islamic education centre in Medan, Indonesia, running for over 30 years, whose weekly bulletin goes to 60+ mosques. We helped bring it online. [Read the case study →](/projects/istaid)', media: '/case-studies/buildforpublic/ngo-istaid.webp' },
+    { title: 'Jom Jelas', text: 'A bilingual site making Malaysian politics legible for first-time voters, with a youth manifesto people can read and sign. [Read the case study →](/projects/jomjelas)', media: '/case-studies/buildforpublic/ngo-jomjelas.webp' },
+    { title: 'TitikLab', text: 'Teaching the Bajau kulintangan rhythms of Semporna. Domain, site and hosting in one day at the first meetup. [Read the case study →](/projects/titiklab)', media: '/case-studies/buildforpublic/ngo-titiklab.webp' },
+    { title: 'MYResearchGuide', text: 'A free guide to science research by Malaysians, for Malaysians. We built the site and the one for MYSSP, its research mentorship programme. [myresearchguide.org →](https://www.myresearchguide.org)', media: '/case-studies/buildforpublic/ngo-myrg.webp' },
+    { title: 'VOICE English Initiative', text: 'An Indonesian community for people learning English. Built in November 2026 under Build for Public, with an English and Indonesian version. [Read the case study →](/projects/voicenglish)', media: '/case-studies/buildforpublic/ngo-voice.webp' }
+  ]} />
+  <Media src="/case-studies/buildforpublic/jomjelas-demo.mp4" frame="shot" caption="The Jom Jelas walkthrough we show in the meetup recap on buildforpublic.com" maxWidth="860px" />
+</Block>
+
+<Final title="The site today!" src="/case-studies/buildforpublic/tour.mp4" poster="/case-studies/buildforpublic/tour-poster.webp">
+  <p>buildforpublic.com is live, open source under AGPL v3, and still changing. Come to a meetup through <a href="https://luma.com/buildforpublic">Luma</a>, or if you run an NGO, <a href="https://buildforpublic.com/request">request a website</a>.</p>
+</Final>
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: '8 May 2026', title: 'Forked from the AI for Good site', detail: 'Copied the old codebase and rebranded it to buildforpublic.com the same day.', big: true },
+  { date: '31 May', title: 'v1 ships', detail: 'Three pages, email notifications through Convex, and a public GitHub repo.', big: true },
+  { date: '1 Jun', title: 'Bricks, sign-in and the volunteer page', detail: 'Brick hero, events waitlist, Clerk sign-in, member profiles. Then a day of fixing Clerk + Convex server rendering.' },
+  { date: '4 Jun', title: 'Falling bricks and AGPL', detail: "The 'private interest' explainer with brick physics, a yellow-brick favicon, and the switch to AGPL v3." },
+  { date: '5 Jun', title: 'Projects board and /request', detail: 'Request form with project-type templates, reviewed community submissions, member directory.' },
+  { date: '1 to 6 Jun', title: 'Four names in a week', detail: 'Core Member, Committee, Fellow, then Volunteer.' },
+  { date: '7 Jun', title: "Admin and 'NGOs helped'", detail: 'Admin for volunteers, projects, events and members, plus the NGOs helped section.' },
+  { date: '21 Jun', title: 'Outreach tracking', detail: 'Venues and NGO leads tracked in the admin, leads ranked by Instagram followers and cause.' },
+  { date: '24 Jun', title: 'Luma events and the brand kit', detail: 'Luma calendar on the homepage, and a /brand page with downloadable logos and motifs.' },
+  { date: '25 Jun', title: 'Softer copy', detail: "Scrubbed 'private capital won't serve' from every page and email." },
+  { date: 'Late Jun / early Jul', title: 'First meetup in Kuala Lumpur', detail: 'TitikLab goes from blank repo to live domain in an afternoon.', big: true },
+  { date: '29 Jul', title: 'Jom Jelas build day', detail: 'Three pages, English and Malay, built in a day.' },
+  { date: '11 Sep', title: 'Meetup recap and new partner NGOs', detail: 'Recap section with photos and the Jom Jelas walkthrough, and three more NGOs on the wall.' },
+  { date: '21 Nov', title: 'VOICE English site', detail: 'An English and Indonesian site for an Indonesian nonprofit, built over two days.' }
+]} />
+
+<Block>
+  <Stack items={['Next.js 15', 'Convex', 'Clerk', 'Tailwind CSS', 'Framer Motion', 'matter-js', 'Resend', 'PostHog', 'Vercel']} />
+</Block>
+
+<Learned title="What I learned from this" image="/case-studies/buildforpublic/meetup-03.webp" imageCaption="The end of the first meetup" happy="And my mum finally got her team.">
+  <p>I haven't written a proper retro yet, so these come from what the repo and the first meetup showed me.</p>
+  <ul>
+    <li><b>NGOs are the bottleneck, not builders.</b> Before the first meetup we had more volunteers than NGOs, so the backup plan was to let people work on existing open-source projects. That's why the admin has an NGO outreach tracker.</li>
+    <li><b>Give people time.</b> Organising on short notice cost us sign-ups. Small was fine for a first run.</li>
+    <li><b>Be for something.</b> My first copy was against private capital. I softened it twice, because I'd rather people join for what we're building.</li>
+    <li><b>Open beats clever gating.</b> I locked the NGO Requests tab behind a "revealed at the meetup" teaser, then unlocked it three days later. People should see the work before they commit.</li>
+    <li><b>The handover is the product.</b> When the NGO is in the room, they keep going. TitikLab's founder wrote 57 of its 62 commits after the meetup.</li>
+    <li><b>Pick plain names.</b> Four names for one role in under a week taught me to just call a volunteer a volunteer.</li>
+  </ul>
+</Learned>

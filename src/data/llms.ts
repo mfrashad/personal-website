@@ -106,6 +106,7 @@ export function buildLlmsTxt(): string {
     p(`- [About](${SITE}/about): his story, in his own words`);
     p(`- [Now](${SITE}/now): what he's working on`);
     p(`- [Achievements](${SITE}/achievements)`);
+    p(`- [Projects](${SITE}/projects): a case study for each project, from NGO websites and GAN research to hackathon hardware and early games`);
     p(`- [Hobbies](${SITE}/hobbies) and [Diving](${SITE}/diving)`);
     p('');
 

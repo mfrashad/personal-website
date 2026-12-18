@@ -1,0 +1,55 @@
+---
+// A chat-style beat: the user's bubble, the "assistant" reply, and a composer that types itself.
+interface Props { user: string; box?: string; title?: string; subtitle?: string; id?: string }
+const { user, box, title, subtitle, id } = Astro.props;
+---
+<section class="cs-block" id={id}>
+    {title && (
+        <div style="margin-bottom:44px">
+            <h2 class="cs-mid" style="margin:0">{title}</h2>
+            {subtitle && <p class="cs-script" style="font-size:20px">{subtitle}</p>}
+        </div>
+    )}
+    <div class="cs-chat">
+        <div class="cs-chat-user" data-reveal><div>{user}</div></div>
+        <div class="cs-chat-reply" data-reveal>
+            <slot />
+            <div class="cs-chat-actions" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2 3l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7" /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 14V4h3v10zM17 14l-4 7c-1.5 0-2.5-1-2-3l1-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17" /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+            </div>
+        </div>
+        {box && (
+            <div class="cs-chat-box" data-reveal data-stream={box}>
+                <p aria-label={box}></p>
+                <div class="cs-chat-box-icons" aria-hidden="true">
+                    <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg></span>
+                    <span style="display:flex;gap:10px;width:auto">
+                        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg></span>
+                        <span class="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
+                    </span>
+                </div>
+            </div>
+        )}
+    </div>
+</section>
+<script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-stream]').forEach((box) => {
+        const p = box.querySelector('p')!;
+        const text = box.dataset.stream || '';
+        if (reduce) { p.textContent = text; return; }
+        let started = false;
+        const io = new IntersectionObserver((es) => {
+            if (started || !es.some((e) => e.isIntersecting)) return;
+            started = true;
+            io.disconnect();
+            let i = 0;
+            const tick = () => { p.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 18); };
+            setTimeout(tick, 700);
+        }, { threshold: 0.6 });
+        io.observe(box);
+    });
+</script>

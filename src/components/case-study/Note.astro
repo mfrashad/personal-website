@@ -1,0 +1,6 @@
+---
+// A standalone sticky note (inline, not positioned).
+interface Props { color?: 'yellow' | 'green' | 'pink' | 'blue' | 'white'; rot?: number }
+const { color = 'yellow', rot = -1.5 } = Astro.props;
+---
+<div class:list={['cs-note', color !== 'yellow' && `cs-note--${color}`]} data-reveal style={`position:relative;display:inline-block;opacity:1;--rot:${rot}deg;font-size:20px;max-width:520px;transform:rotate(${rot}deg)`}><slot /></div>
