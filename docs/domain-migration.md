@@ -5,7 +5,9 @@ Planned target: bare `rashadventure.com` (no www).
 
 Do the whole switch in one go. Half-done switches (canonical on one domain, sitemap on another) confuse Google.
 
-## Current domain setup (Vercel project `personal-website`, DNS on Cloudflare)
+## Current domain setup (Vercel project `personal-website`)
+
+DNS: mfrashad.com and rashadcodes.com at Namecheap; rashadventure.com registered and DNS at Cloudflare (bought Nov 2026).
 
 | Domain | Now | After the switch |
 |---|---|---|
@@ -54,6 +56,9 @@ www.mfrashad.com. Change the links, `url`, `@id`, `sameAs` and `image`. The @id 
 | pocketofpink.com | buildforpublic/pocketofpink | public/people/rashad/index.html | no (sitemap only) |
 | titiklab.org | buildforpublic/titiklab | app/people/rashad/page.tsx | no (sitemap only) |
 | jomjelas.com | buildforpublic/jomjelas | src/app/[locale]/people/rashad/page.tsx (en + bm) | no (sitemap only); domain needs a manual promote in Vercel |
+| voice-nglish.com | buildforpublic/voicenglish | people/rashad page (en + id) | no (sitemap only) |
+
+Every site except buildforpublic.com also has a `/build-for-public` page whose Organization JSON-LD names the founder by the `#person` @id, and an `/llms.txt` that links to www.mfrashad.com. Update both.
 
 Clone fresh from GitHub to edit. Local copies in ~/Desktop/code often have uncommitted work or stale remotes.
 
