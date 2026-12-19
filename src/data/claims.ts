@@ -60,7 +60,7 @@ export const CLAIM_GROUPS: { id: ClaimGroup; title: string; intro: string }[] = 
 ];
 
 export const VERIFY_EMAIL = 'hi@rashadventure.com';
-export const VERIFY_UPDATED = '17 Dec 2026';
+export const VERIFY_UPDATED = '20 Dec 2026';
 
 // Identity block at the top of /verify (and of /verify.md and /llms.txt for AI agents).
 export const VERIFY_IDENTITY: { label: string; value: string }[] = [
@@ -309,6 +309,28 @@ export const claims: Claim[] = [
         ],
         onRequest: ['The SSM company certificate and register of members.', 'My employment agreement and payslips.'],
         note: "If you check SSM, the dates are: company incorporated 11 Dec 2023; I've been paid by Cleve since February 2024; my shares were registered on 27 Mar 2024; I was appointed director on 31 Dec 2024. Antler's investment (Dec 2023) came just before my paperwork started.",
+    },
+    {
+        id: 'cleve-revenue',
+        group: 'work',
+        title: 'US$5k+ monthly revenue within 6 months of launch',
+        patterns: ['US\\$5k\\+? (?:in )?monthly revenue'],
+        tooltip:
+            "In January 2025, six months after paid subscriptions took off in July 2024, Cleve took in **RM 26,158 (about US$5.9k)** through Stripe, or about US$5.5k after refunds and fees. MRR grew **about 50% a month** for the first 8 months. Stripe's own charts are linked on my /verify page.",
+        image: { src: '/proof/cleve-revenue.webp', alt: "Cleve's Stripe dashboard: gross volume of MYR 103k from July 2024 to June 2025, with MYR 26,158.77 in January 2025", caption: 'Cleve on Stripe, Jul 2024 – Jun 2025' },
+        strength: 'public',
+        story: [
+            'Cleve's paid subscriptions took off in July 2024; before that, MRR was under RM 140. In January 2025, six months later, Cleve took in RM 26,158 (about US$5.9k) through Stripe, or RM 24,534 (about US$5.5k) after refunds and fees. Over the first year, July 2024 to June 2025, it took in about RM 103,000 (about US$23k).',
+            'MRR, the monthly value of active subscriptions, grew from RM 481 in July 2024 to RM 8,522 in January 2025 (17x) and peaked at RM 11,439 in March 2025. That averages about 50% growth a month over those 8 months. Paying subscribers went from 7 to 135 over the same stretch.',
+            "The links below are Stripe's own share pages for Cleve's account, so the figures come straight from Stripe, not from me. I'm sharing them with my co-founders' permission.",
+        ],
+        proof: [
+            { label: 'Stripe: gross volume, Jul 2024 – Jun 2025 (RM 103k)', href: 'https://profile.stripe.com/@cleve/m/b9TMPE43' },
+            { label: 'Stripe: net volume, Jan 2025 (RM 24,534 after refunds and fees)', href: 'https://profile.stripe.com/@cleve/m/52Tikls9' },
+            { label: 'Stripe: MRR, Jul 2024 – Mar 2025 (RM 85 to RM 11,439)', href: 'https://profile.stripe.com/@cleve/m/PmcT4pr6' },
+        ],
+        onRequest: ['Screenshots of the Stripe dashboard, including monthly MRR and subscriber counts.'],
+        note: 'US$5k is the revenue that came in during January 2025, not MRR. Yearly plans are paid up front, so a month\'s revenue can be well above MRR; Cleve\'s MRR peaked at about RM 11,400 (about US$2.6k). These figures cover the months after July 2024, not today. USD amounts use about 4.45 ringgit to the dollar, the early-2025 rate.',
     },
     {
         id: 'venture-backed',
