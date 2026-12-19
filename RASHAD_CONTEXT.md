@@ -88,7 +88,7 @@ Rashad is an AI engineer, entrepreneur, and educator who has been building with 
 | 20  | 2021 | Graduated as valedictorian with 4 academic awards; awarded Top 10 Young Talent by MonStar Award (out of 900+ nominees across Asia) |
 | 21  | 2022 | Founded AI consulting company; consulted businesses globally in generative AI (90% of clients came from blog) |
 | 22  | 2023 | Co-founded Cleve.ai as Co-founder/CTO (venture-backed startup, backed by Antler) |
-| 23  | 2024 | Reached $5K MRR in 6 months; grew to 20,000+ users; mentored/judged 3 hackathons; gave 6+ talks; 1 TV interview; 1 podcast; grew TikTok to 10K followers |
+| 23  | 2024 | Reached US$5k+ in monthly revenue within 6 months of launch (MRR growing ~50%/month for 8 months); grew to 20,000+ users; mentored/judged 3 hackathons; gave 6+ talks; 1 TV interview; 1 podcast; grew TikTok to 10K followers |
 | 24  | 2025 | 4M+ content views; 16K TikTok followers; 10+ talks; 10+ hackathon judging; TV/radio/newspaper/podcast appearances; moved out; brand deals |
 | 25  | 2026 | Current year |
 
@@ -114,7 +114,7 @@ Rashad is an AI engineer, entrepreneur, and educator who has been building with 
 - Venture-backed startup backed by Antler
 - 20,000+ users
 - Launched viral #LinkedInUnwrapped (used by 100,000+ people)
-- Reached $5K MRR within 6 months of launching
+- Reached US$5k+ in monthly revenue within 6 months of launch, with MRR growing ~50% month-over-month for 8 months
 - AI Resident at 500 Global
 
 ### Founder - AI Consulting Company (2021 - 2023)
@@ -142,7 +142,7 @@ Rashad is an AI engineer, entrepreneur, and educator who has been building with 
 - **Role:** Co-founder & CTO
 - **Backing:** Venture-backed by Antler
 - **Users:** 20,000+ professionals
-- **MRR:** Reached $5K MRR in 6 months after launch
+- **Revenue:** Reached US$5k+ in monthly revenue within 6 months of launch (Jan 2025: RM 26.2k gross, RM 24.5k net), with MRR growing ~50% month-over-month for 8 months (RM 481 in Jul 2024 to a RM 11.4k peak in Mar 2025). Don't say "US$5k MRR": peak MRR was ~US$2.6k. Proof: Stripe share links in ~/Documents/evidence/work/cleve/revenue/
 - **Notable Launch:** #LinkedInUnwrapped - used by 100,000+ people (viral)
 - **Mission:** Social media is where most people consume information now, making it one of the best channels to educate people. Cleve helps people share knowledge and build their personal brand.
 - **Accelerator:** AI Resident at 500 Global
