@@ -142,7 +142,7 @@ Rashad is an AI engineer, entrepreneur, and educator who has been building with 
 - **Role:** Co-founder & CTO
 - **Backing:** Venture-backed by Antler
 - **Users:** 20,000+ professionals
-- **Revenue:** Reached US$5k+ in monthly revenue within 6 months of launch (Jan 2025: RM 26.2k gross, RM 24.5k net), with MRR growing ~50% month-over-month for 8 months (RM 481 in Jul 2024 to a RM 11.4k peak in Mar 2025). Don't say "US$5k MRR": peak MRR was ~US$2.6k. Proof: Stripe share links in ~/Documents/evidence/work/cleve/revenue/
+- **Revenue:** Reached US$5k+ in monthly revenue within 6 months of launch, with MRR growing ~50% month-over-month for 8 months. Say "monthly revenue", not "MRR", for the US$5k figure.
 - **Notable Launch:** #LinkedInUnwrapped - used by 100,000+ people (viral)
 - **Mission:** Social media is where most people consume information now, making it one of the best channels to educate people. Cleve helps people share knowledge and build their personal brand.
 - **Accelerator:** AI Resident at 500 Global
