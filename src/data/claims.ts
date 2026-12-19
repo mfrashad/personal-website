@@ -320,7 +320,7 @@ export const claims: Claim[] = [
         image: { src: '/proof/cleve-revenue.webp', alt: "Cleve's Stripe dashboard: gross volume of MYR 103k from July 2024 to June 2025, with MYR 26,158.77 in January 2025", caption: 'Cleve on Stripe, Jul 2024 – Jun 2025' },
         strength: 'public',
         story: [
-            'Cleve's paid subscriptions took off in July 2024; before that, MRR was under RM 140. In January 2025, six months later, Cleve took in RM 26,158 (about US$5.9k) through Stripe, or RM 24,534 (about US$5.5k) after refunds and fees. Over the first year, July 2024 to June 2025, it took in about RM 103,000 (about US$23k).',
+            "Cleve's paid subscriptions took off in July 2024; before that, MRR was under RM 140. In January 2025, six months later, Cleve took in RM 26,158 (about US$5.9k) through Stripe, or RM 24,534 (about US$5.5k) after refunds and fees. Over the first year, July 2024 to June 2025, it took in about RM 103,000 (about US$23k).",
             'MRR, the monthly value of active subscriptions, grew from RM 481 in July 2024 to RM 8,522 in January 2025 (17x) and peaked at RM 11,439 in March 2025. That averages about 50% growth a month over those 8 months. Paying subscribers went from 7 to 135 over the same stretch.',
             "The links below are Stripe's own share pages for Cleve's account, so the figures come straight from Stripe, not from me. I'm sharing them with my co-founders' permission.",
         ],
