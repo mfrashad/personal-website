@@ -1,0 +1,157 @@
+---
+name: HumAIne
+title: A website for a movement that wants AI to make us more human, not less
+tagline: HumAIne is a global movement, started in Kuala Lumpur, for people who want to use AI fully and stay deeply human. I'm one of its 19 founding members, and I built humaine-movement.com, where anyone can read and sign its manifesto.
+year: '2026'
+order: 3.7
+status: Live
+category: impact
+role: Founding member, built the website (Build for Public)
+team: Aster Wei Su Hwa and Chang Yin Jue (founders), Ashvin Praveen (design refresh), me (build)
+duration: First version on kickoff day, launch 10 days later
+labels: ['Build for Public', 'AI and society', 'Movement', 'Open source']
+stack: ['Next.js 16', 'React 19', 'TypeScript', 'Drizzle ORM', 'Turso (libSQL)', 'Ark UI', 'tegaki', 'Vercel']
+icon: /case-studies/humaine/icon.webp
+thumb: /case-studies/humaine/thumb.webp
+thumbVideo: /case-studies/humaine/thumb.mp4
+links:
+  - { label: 'Visit humaine-movement.com', href: 'https://www.humaine-movement.com' }
+  - { label: 'Instagram', href: 'https://www.instagram.com/humaine.movement/' }
+  - { label: 'LinkedIn', href: 'https://www.linkedin.com/company/humaine-movement/' }
+  - { label: 'GitHub', href: 'https://github.com/buildforpublic/humaine' }
+theme: { accent: '#b8791a', accentDark: '#2f353b', soft: '#f7ead0', cream: '#f4f1ea', nav: '#e6a532' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Building }
+  - { id: result, label: The site }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'HumAIne is a **movement for people who refuse to choose** between embracing AI and staying human. At its heart is the ==HumAIne Manifesto==: four values and twelve practical principles for using AI in a way that leaves you more human.'
+  - 'It was founded by Aster Wei Su Hwa and co-initiated by Chang Yin Jue, the two co-founders of Otti NeuroLearning Institute, with a founding council of 19 people from industry, academia and government. I''m one of the 19, and I built **humaine-movement.com**: the place where anyone can read the manifesto, sign it with their own signature, and leave a message for the wall.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/humaine/home-members-d.webp }, { type: photo, src: /case-studies/humaine/photo-4.webp }, { type: phone, src: /case-studies/humaine/home-m.webp }, { type: laptop, src: /case-studies/humaine/man-sign-d.webp }]
+    - [{ type: laptop, src: /case-studies/humaine/home-hero-d.webp }, { type: photo, src: /case-studies/humaine/logo-tile.webp }, { type: photo, src: /case-studies/humaine/photo-3.webp }, { type: laptop, src: /case-studies/humaine/community-d.webp }]
+    - [{ type: phone, src: /case-studies/humaine/man-sign-m.webp }, { type: laptop, src: /case-studies/humaine/man-wall-d.webp }, { type: photo, src: /case-studies/humaine/photo-1.webp }, { type: laptop, src: /case-studies/humaine/man-principles-d.webp }]
+---
+
+import HumaineSign from '../../components/case-study/demos/HumaineSign';
+
+<Stats items={['**19** founding members signed first', '**44** people have signed since launch', '**44** resources in the Resource Bank', 'Covered by **The Edge Malaysia**']} icon="✍️" />
+
+<Section label="Backstory" id="problem">
+  <p>HumAIne started from one question its founders kept coming back to: as AI gets better, what do humans become? Aster is a neuroscientist, YJ a psycholinguist, and between them they run Otti, a learning institute built on brain science.</p>
+  <p>Their answer was a manifesto. It puts four things first: <Hl>purposeful use</Hl> over passive consumption, <Hl>active thinking</Hl> over handing thinking to AI, <Hl>human agency</Hl> over total trust in algorithms, and <Hl>deepening humanness</Hl> over efficiency at all costs.</p>
+  <p>On 23 June 2026 the founding council met in Kuala Lumpur and signed it. The public launch was set for Friday, 3 July, so the whole council could post about it in the same week.</p>
+  <Shots items={[{ src: '/case-studies/humaine/photo-3.webp', alt: 'Aster presenting next to the HumAIne banner' }, { src: '/case-studies/humaine/photo-1.webp', alt: 'The founding council listening to a talk' }, { src: '/case-studies/humaine/photo-4.webp', alt: 'Founding members laughing during the kickoff' }]} caption="The manifesto signing and kickoff in Kuala Lumpur, 23 June 2026" fit />
+</Section>
+
+<Block>
+  <Big eyebrow="the brief">Serious, human and <Hl kind="mogra">signable</Hl></Big>
+  <p>The brief from Aster and YJ was short and clear. The site has one job: help people understand the why, make the manifesto feel serious, human and signable, and turn quiet agreement into visible momentum through signatures and messages.</p>
+  <p>It came with a brand kit (Georgia and Nunito, a parchment background, one colour per value), a voice guide, and two HTML mockups they'd made of the homepage and the manifesto page.</p>
+  <Shots items={[{ src: '/case-studies/humaine/mock-home.webp', alt: 'Owner mockup of the homepage' }, { src: '/case-studies/humaine/mock-man.webp', alt: 'Owner mockup of the manifesto page' }]} caption="The two mockups that came with the brief. Ideas only, not a spec." fit />
+</Block>
+
+<Goals title="So the site had to… ⭐" items={['Explain the __why__ before asking for anything', 'Make signing feel like ==putting your name== to something', 'Show the count going up, so it feels like a movement', 'Be easy for a volunteer to pick up after me']} id="process" />
+
+<Block>
+  <Big size="mid">A first version on <Hl kind="script">kickoff day</Hl></Big>
+  <p>My first commit landed on the morning of the kickoff: a homepage, the manifesto page with a sign form, a signature wall, a message board and a hidden admin page. 57 files, about 4,300 lines, on Next.js with a small SQLite database on Turso.</p>
+  <p>It worked, but it was off-brand. I'd picked a maroon and red palette before the brand kit was final, and the founding members were a plain list of names.</p>
+  <Media src="/case-studies/humaine/v1-home-d.webp" frame="shot" caption="My 23 June version: right structure, wrong colours" />
+</Block>
+
+<Card intro="Then I made it easy for someone else to help" pose="coding_at_computer">
+  <Row title="A README written for volunteers" mediaWidth="50%">
+    <p>On 28 June I rewrote the README as a guide for volunteer builders: the brand palette and what each colour means, the content direction, a table of the official brand next to what the site currently did, and a checklist of the owners' pending v2 changes.</p>
+    <p>The same day Ashvin Praveen, another founding member, sent two pull requests: a full design refresh in the official fonts and colours, switching moderation so signatures appear right away, and a written design system.</p>
+    <Media slot="media" src="/case-studies/humaine/v2-home-d.webp" frame="shot" caption="After Ashvin's refresh on 28 June" />
+  </Row>
+</Card>
+
+<Center eyebrow="One day before launch" title="2 July: everything else">
+  <ol><li>On 29 June YJ shared 40 resources as a static HTML page and asked whether a Resource Bank with an admin dashboard could make the Friday launch.</li><li>It could. I merged Ashvin's work and spent 2 July building the rest.</li></ol>
+</Center>
+
+<EndCard intro="The <span class='cs-mogra'>Building</span> part!" pose="coding_at_computer" id="result">
+  <Iter label="A Resource Bank with a real admin" sub="2 Jul 2026">
+    <p>YJ's static page became a database table with an admin where the team can add, edit and hide resources without touching code. Readers can filter by value, format, who it's for and where it comes from, and six "start here" picks sit at the top for people new to the topic.</p>
+    <Compare before="/case-studies/humaine/mock-res.webp" after="/case-studies/humaine/res-d.webp" beforeLabel="YJ's static page" afterLabel="Live" alt="HumAIne Resource Bank" caption="Drag to compare. Same picks and words, now editable from an admin page." />
+  </Iter>
+  <Iter label="Founding members, with faces" sub="2 Jul 2026">
+    <p>The plain list became cards with a photo, a role and one line each, ordered founders first. YJ collected the photos and checked every one-liner with the member it describes. The cards fade in one by one as you scroll.</p>
+    <Media src="/case-studies/humaine/home-members-d.webp" frame="shot" caption="The founding members section" />
+  </Iter>
+  <Iter label="The rest of the launch list" sub="2 Jul 2026">
+    <p>Real photos from the kickoff, a section for the manifesto film, the tagline the council voted on ("Championing Human-AI Synergy"), a newsletter list, a "be an active member" form for people who want to volunteer or join forums, and CSV exports of all of it for the admins.</p>
+    <Shots items={[{ src: '/case-studies/humaine/home-m.webp', phone: true, alt: 'Homepage on a phone' }, { src: '/case-studies/humaine/man-principles-m.webp', phone: true, alt: 'The twelve principles on a phone' }, { src: '/case-studies/humaine/res-m.webp', phone: true, alt: 'Resource Bank on a phone' }]} fit />
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">Making a signature feel like <Hl kind="script">yours</Hl></Big>
+  <p>The sign form is the most important part of the site, so it got the most care. You can draw a real signature, stay anonymous on the wall, and leave a message for the board. Your demographics are optional and are only ever shown in aggregate.</p>
+  <Annotated ratio={1.6} bg="#ecefd6" images={[{ src: '/case-studies/humaine/man-sign-d.webp', x: 0, y: 0, w: 78, h: 78, fit: 'cover', pos: 'top' }]} notes={[
+    { x: 80, y: 4, w: 19, text: 'Anonymous hides your name on the wall. You still count.', color: 'yellow', rot: 2 },
+    { x: 80, y: 30, w: 19, text: 'Country, city, gender: optional, only used in totals', color: 'green', rot: -2 },
+    { x: 80, y: 56, w: 19, text: 'Draw it, or skip it and your typed name gets written by hand', color: 'pink', rot: 2 },
+    { x: 3, y: 82, w: 40, text: 'The goal moves as you get closer: 100, then 250, 500… up to 100,000', color: 'blue', rot: -1 }
+  ]} arrows={[
+    { from: [80, 9], to: [57, 16], bend: 0.2 },
+    { from: [80, 35], to: [67, 22], bend: -0.2 },
+    { from: [80, 62], to: [62, 72], bend: 0.2 },
+    { from: [30, 82], to: [22, 64], bend: -0.3 }
+  ]} caption="The sign section on /manifesto" />
+  <p>After you sign, the thank-you screen replays your signature stroke by stroke, in the order you drew it. The pad records the raw pen strokes as well as the finished image, just for that moment. If you only typed a name, it gets written out in handwriting using a library called tegaki, with a plain script font as the fallback.</p>
+</Block>
+
+<Block>
+  <Big size="mid">Try <Hl kind="script">signing</Hl> it</Big>
+  <p>A small copy of the real flow. Draw on the pad (or just type a name), sign, and watch it replay and land on the wall.</p>
+  <Demo title="humaine-movement.com/manifesto#sign" hint="Draw with a mouse or a finger. Sign with only a name to see it handwritten. Nothing is sent anywhere.">
+    <HumaineSign client:visible />
+  </Demo>
+</Block>
+
+<Section label="The wall and the board">
+  <p>Every signature goes straight onto the wall and every message onto the board. The owners asked for this in their v2 notes: show things immediately, and have an admin remove anything that doesn't belong, instead of making people wait for approval.</p>
+  <Shots items={[{ src: '/case-studies/humaine/man-wall-d.webp', alt: 'The signature wall' }, { src: '/case-studies/humaine/man-board-d.webp', alt: 'The message board' }]} caption="Signed by humans, and what people hope we remember" fit />
+</Section>
+
+<Section label="Since launch">
+  <p>The Edge Malaysia covered the launch in July, in its Bits + Bytes column: <a href="https://theedgemalaysia.com/node/810003">"Regional coalition launches HumAIne Manifesto to champion human-centric AI"</a>. Since October the team has posted a question every Wednesday on HumAIne's LinkedIn, one value at a time, and on 16 December it ran its first online microforum, on purposeful use of AI.</p>
+  <p>In December I updated the site to show that momentum. I went through the council's group chat for everything the movement had done since launch and added a "What's been happening" timeline with the press piece, the weekly questions and the microforum, LinkedIn, Instagram and X buttons in the follow section, and a direct link to the message board.</p>
+  <Media src="/case-studies/humaine/updates-d.webp" frame="shot" caption="The December update: what the movement has been doing, on the homepage" />
+</Section>
+
+<Gallery title="Around the site" main="/case-studies/humaine/man-principles-d.webp" mainAlt="The twelve principles, colour-coded by value" rows={[
+  { desc: 'Desktop', kind: 'marquee', items: ['/case-studies/humaine/home-hero-d.webp', '/case-studies/humaine/man-hero-d.webp', '/case-studies/humaine/man-sign-d.webp', '/case-studies/humaine/res-d.webp', '/case-studies/humaine/home-members-d.webp'], height: 260 },
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/humaine/home-m.webp', '/case-studies/humaine/man-sign-m.webp', '/case-studies/humaine/man-principles-m.webp', '/case-studies/humaine/res-m.webp'], height: 380 },
+  { desc: 'From the kickoff, 23 June 2026', items: ['/case-studies/humaine/photo-1.webp', '/case-studies/humaine/photo-4.webp', '/case-studies/humaine/photo-7.webp'], cols: 3 }
+]} />
+
+<Timeline eyebrow="from the git history and the group chat" title="How it came together" items={[
+  { date: '23 Jun 2026', title: 'Kickoff, and version one', detail: 'The founding council signs the manifesto in KL. My first commit: homepage, manifesto, sign form, wall, board, admin.', big: true },
+  { date: '28 Jun 2026', title: 'README for volunteers', detail: 'Brand, content direction, requirements and the pending v2 list, so anyone could help.' },
+  { date: '28 Jun 2026', title: "Ashvin's design refresh", detail: 'Official fonts and palette, post-moderation, a design system doc.', big: true },
+  { date: '30 Jun 2026', title: 'Tagline chosen', detail: 'The council votes for "Championing Human-AI Synergy".' },
+  { date: '2 Jul 2026', title: 'Resource Bank, members, film, forms', detail: 'Ten commits in one day: admin CRUD, founding member cards, interest capture, newsletter, CSV exports.', big: true },
+  { date: '3 Jul 2026', title: 'Public launch', big: true },
+  { date: 'Jul 2026', title: 'The Edge Malaysia', detail: 'Launch covered in Bits + Bytes.' },
+  { date: 'Oct 2026', title: 'Weekly LinkedIn questions start', detail: 'Every Wednesday, one value at a time.' },
+  { date: '16 Dec 2026', title: 'Microforum #1: Purposeful Use of AI', detail: 'Small online sharing circles, about ten people each.' },
+  { date: 'Dec 2026', title: 'A homepage timeline of the movement', detail: 'What\'s been happening, LinkedIn, Instagram and X buttons, and a link to the message board.' }
+]} />
+
+<Learned image="/case-studies/humaine/photo-7.webp" imageCaption="The kickoff in Kuala Lumpur" happy="44 people have put their name to it so far, each with a signature that replays the way they drew it.">
+  <p>This was a small site, but it was the movement's front door, and it had a deadline everyone had planned their posts around.</p>
+  <ul>
+    <li><b>Write the guide before you need help.</b> Ashvin's pull requests came hours after the volunteer README. Without it, the brand fix would have been mine too, the night before launch.</li>
+    <li><b>Spend the effort where people commit.</b> Most of the polish went into the sign form and the replay, because that's the moment someone decides to put their name to something.</li>
+    <li><b>A movement site should show the movement.</b> After launch, most of the activity happened off the site: forums, weekly questions, press. Putting that on the homepage shows newcomers it's alive. Next I'd like to hand the content over to the team, the way I did with Pocket of Pink, and look at letting organisations sign too, which came up in July.</li>
+  </ul>
+</Learned>
