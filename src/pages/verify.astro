@@ -122,108 +122,101 @@ const papersSchema = PUBLICATIONS.map((p) => ({
                     </dl>
                 </section>
 
-                <!-- Index -->
-                <nav class="mb-14" aria-labelledby="claims-index">
-                    <h2 id="claims-index" class="text-md font-bold text-content-headings mb-4">The claims</h2>
-                    <div class="space-y-5">
+                <!-- Claims: one accordion per group. Each row opens in place, so you never lose your spot. -->
+                <section aria-labelledby="claims-index">
+                    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                        <h2 id="claims-index" class="text-md font-bold text-content-headings">The claims</h2>
+                        <div class="flex gap-2 text-xs font-medium">
+                            <button type="button" data-verify-toggle="open" class="px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Expand all</button>
+                            <button type="button" data-verify-toggle="close" class="px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Collapse all</button>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-content-muted mb-8">Click a claim to see the story and the proof. It opens right where it is.</p>
+                    <div class="space-y-10">
                         {CLAIM_GROUPS.map((g) => (
-                            <div>
-                                <h3 class="text-xs font-mono uppercase tracking-wide text-content-muted mb-2"><a href={`#group-${g.id}`} class="hover:underline">{g.title}</a></h3>
-                                <ol class="rounded-xl border border-neutral-200 dark:border-neutral-700 divide-y divide-neutral-200 dark:divide-neutral-700">
+                            <section id={`group-${g.id}`} class="scroll-mt-28" aria-labelledby={`group-title-${g.id}`}>
+                                <h3 id={`group-title-${g.id}`} class="text-xs font-mono uppercase tracking-wide text-content-muted mb-1">{g.title}</h3>
+                                <p class="text-sm leading-relaxed text-content-muted mb-3">{g.intro}</p>
+                                <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 divide-y divide-neutral-200 dark:divide-neutral-700">
                                     {claims.filter((c) => c.group === g.id).map((c) => (
-                                        <li>
-                                            <a href={`#${c.id}`} class="flex items-center gap-3 px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition-colors">
+                                        <details id={c.id} class="verify-claim group/claim scroll-mt-28">
+                                            <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none select-none hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition-colors group-open/claim:bg-neutral-50 dark:group-open/claim:bg-neutral-800/60 [&::-webkit-details-marker]:hidden">
                                                 <span class={`w-2 h-2 shrink-0 rounded-full ${dot[c.strength]}`} title={PROOF_STRENGTH[c.strength].label}></span>
-                                                <span class="text-sm text-content-body">{c.title}</span>
+                                                <span class="text-sm sm:text-base text-content-body group-open/claim:font-semibold group-open/claim:text-content-headings">{c.title}</span>
                                                 <span class="ml-auto text-xs font-mono text-content-muted hidden sm:inline">{PROOF_STRENGTH[c.strength].label}</span>
-                                            </a>
-                                        </li>
+                                                <svg class="w-4 h-4 shrink-0 text-content-muted transition-transform group-open/claim:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                                            </summary>
+                                            <div class="px-4 sm:px-6 pt-4 pb-6">
+                                                <div class="flex flex-wrap items-center gap-2 mb-4">
+                                                    {c.age !== undefined && (
+                                                        <span class="font-mono text-xs leading-none px-2 py-1.5 rounded bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">Age {c.age}</span>
+                                                    )}
+                                                    <span class={`inline-flex items-center gap-1.5 text-xs font-mono px-2 py-1 rounded-full border ${badge[c.strength]}`}>
+                                                        <span class={`w-1.5 h-1.5 rounded-full ${dot[c.strength]}`}></span>
+                                                        {PROOF_STRENGTH[c.strength].label}
+                                                    </span>
+                                                    <a href={`#${c.id}`} class="ml-auto text-xs font-mono text-content-muted hover:underline" data-verify-permalink>Link to this</a>
+                                                </div>
+
+                                                <div class="space-y-3 text-content-body text-sm sm:text-base leading-relaxed verify-rich">
+                                                    {c.story.map((p) => <p set:html={md(p)} />)}
+                                                </div>
+
+                                                {c.note && (
+                                                    <p class="mt-4 text-sm leading-relaxed rounded-lg bg-budding-light dark:bg-budding-dark/15 border border-budding-border dark:border-budding-dark px-4 py-3 text-neutral-800 dark:text-budding-border">
+                                                        <span class="font-semibold">Worth knowing: </span>{c.note}
+                                                    </p>
+                                                )}
+
+                                                {c.gallery && c.gallery.length > 0 && (
+                                                    <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                                        {c.gallery.map((g) => (
+                                                            <a href={g.src} data-lightbox={c.id} data-caption={g.caption} class="group block cursor-zoom-in">
+                                                                <img src={g.src} alt={g.caption} loading="lazy" class:list={["w-full aspect-[4/3] rounded-lg border border-neutral-200 dark:border-neutral-700 group-hover:opacity-90 transition-opacity", g.fit === "contain" ? "object-contain bg-neutral-100 dark:bg-neutral-800 p-1" : "object-cover object-top"]} />
+                                                                <span class="block mt-1 text-xs text-content-muted leading-snug">{g.caption}</span>
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                )}
+
+                                                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                    {c.proof.length > 0 && (
+                                                        <div>
+                                                            <h4 class="text-xs font-mono uppercase tracking-wide text-content-muted mb-2">Check it yourself</h4>
+                                                            <ul class="space-y-1.5">
+                                                                {c.proof.map((p) => (
+                                                                    <li class="text-sm leading-snug">
+                                                                        <a
+                                                                            href={p.href}
+                                                                            class="text-content-link hover:text-content-link-hover underline underline-offset-2"
+                                                                            {...(isExternal(p.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                                                        >{p.label}</a>{isExternal(p.href) && <span aria-hidden="true" class="text-content-muted"> ↗</span>}
+                                                                        {p.note && <span class="block text-xs text-content-muted">{p.note}</span>}
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </div>
+                                                    )}
+                                                    {c.onRequest && c.onRequest.length > 0 && (
+                                                        <div>
+                                                            <h4 class="text-xs font-mono uppercase tracking-wide text-content-muted mb-2">On request</h4>
+                                                            <ul class="space-y-1.5 list-disc pl-4 marker:text-neutral-400">
+                                                                {c.onRequest.map((r) => <li class="text-sm leading-snug text-content-body">{r}</li>)}
+                                                            </ul>
+                                                            <a href={mailto(`Verification request: ${c.title}`, requestBody)} class="inline-block mt-3 text-xs font-medium px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-600 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 dark:hover:bg-neutral-100 dark:hover:text-neutral-900 transition-colors">
+                                                                Request these
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </details>
                                     ))}
-                                </ol>
-                            </div>
+                                </div>
+                            </section>
                         ))}
                     </div>
-                </nav>
-
-                <!-- Claims -->
-                <div class="space-y-14">
-                    {CLAIM_GROUPS.map((g) => (
-                        <section id={`group-${g.id}`} class="scroll-mt-28" aria-labelledby={`group-title-${g.id}`}>
-                            <h2 id={`group-title-${g.id}`} class="text-lg font-bold text-content-headings mb-2">{g.title}</h2>
-                            <p class="text-sm leading-relaxed text-content-muted mb-6">{g.intro}</p>
-                            <div class="space-y-6">
-                                {claims.filter((c) => c.group === g.id).map((c) => (
-                                    <article id={c.id} class="verify-claim scroll-mt-28 rounded-2xl border border-neutral-200 dark:border-neutral-700 p-5 sm:p-7">
-                                        <header class="flex flex-wrap items-center gap-2 mb-4">
-                                            {c.age !== undefined && (
-                                                <span class="font-mono text-xs leading-none px-2 py-1.5 rounded bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">Age {c.age}</span>
-                                            )}
-                                            <h3 class="text-md font-bold text-content-headings leading-tight mr-auto">
-                                                <a href={`#${c.id}`} class="hover:underline">{c.title}</a>
-                                            </h3>
-                                            <span class={`inline-flex items-center gap-1.5 text-xs font-mono px-2 py-1 rounded-full border ${badge[c.strength]}`}>
-                                                <span class={`w-1.5 h-1.5 rounded-full ${dot[c.strength]}`}></span>
-                                                {PROOF_STRENGTH[c.strength].label}
-                                            </span>
-                                        </header>
-
-                                        <div class="space-y-3 text-content-body text-sm sm:text-base leading-relaxed verify-rich">
-                                            {c.story.map((p) => <p set:html={md(p)} />)}
-                                        </div>
-
-                                        {c.note && (
-                                            <p class="mt-4 text-sm leading-relaxed rounded-lg bg-budding-light dark:bg-budding-dark/15 border border-budding-border dark:border-budding-dark px-4 py-3 text-neutral-800 dark:text-budding-border">
-                                                <span class="font-semibold">Worth knowing: </span>{c.note}
-                                            </p>
-                                        )}
-
-                                        {c.gallery && c.gallery.length > 0 && (
-                                            <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                                {c.gallery.map((g) => (
-                                                    <a href={g.src} data-lightbox={c.id} data-caption={g.caption} class="group block cursor-zoom-in">
-                                                        <img src={g.src} alt={g.caption} loading="lazy" class:list={["w-full aspect-[4/3] rounded-lg border border-neutral-200 dark:border-neutral-700 group-hover:opacity-90 transition-opacity", g.fit === "contain" ? "object-contain bg-neutral-100 dark:bg-neutral-800 p-1" : "object-cover object-top"]} />
-                                                        <span class="block mt-1 text-xs text-content-muted leading-snug">{g.caption}</span>
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            {c.proof.length > 0 && (
-                                                <div>
-                                                    <h4 class="text-xs font-mono uppercase tracking-wide text-content-muted mb-2">Check it yourself</h4>
-                                                    <ul class="space-y-1.5">
-                                                        {c.proof.map((p) => (
-                                                            <li class="text-sm leading-snug">
-                                                                <a
-                                                                    href={p.href}
-                                                                    class="text-content-link hover:text-content-link-hover underline underline-offset-2"
-                                                                    {...(isExternal(p.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                                                >{p.label}</a>{isExternal(p.href) && <span aria-hidden="true" class="text-content-muted"> ↗</span>}
-                                                                {p.note && <span class="block text-xs text-content-muted">{p.note}</span>}
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                </div>
-                                            )}
-                                            {c.onRequest && c.onRequest.length > 0 && (
-                                                <div>
-                                                    <h4 class="text-xs font-mono uppercase tracking-wide text-content-muted mb-2">On request</h4>
-                                                    <ul class="space-y-1.5 list-disc pl-4 marker:text-neutral-400">
-                                                        {c.onRequest.map((r) => <li class="text-sm leading-snug text-content-body">{r}</li>)}
-                                                    </ul>
-                                                    <a href={mailto(`Verification request: ${c.title}`, requestBody)} class="inline-block mt-3 text-xs font-medium px-3 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-600 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 dark:hover:bg-neutral-100 dark:hover:text-neutral-900 transition-colors">
-                                                        Request these
-                                                    </a>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </article>
-                                ))}
-                            </div>
-                        </section>
-                    ))}
-                </div>
+                </section>
 
                 <!-- Requests -->
                 <section id="request" class="mt-14 scroll-mt-28 rounded-2xl bg-neutral-100 dark:bg-neutral-800/60 p-6 sm:p-8">
@@ -261,6 +254,34 @@ const papersSchema = PUBLICATIONS.map((p) => ({
         <button type="button" class="verify-lightbox-btn verify-lightbox-next" data-lb="next" aria-label="Next image">›</button>
     </dialog>
 </Layout>
+
+<script>
+    // Claims are <details> rows. A link to /verify#<claim> (hover cards, llms.txt,
+    // links between claims) opens that row and scrolls to it; the buttons open or
+    // close every row at once.
+    const openFromHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        const el = document.getElementById(id);
+        if (el instanceof HTMLDetailsElement) {
+            el.open = true;
+            requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+        }
+    };
+    const vw = window as typeof window & { __verifyAccordion?: boolean };
+    if (!vw.__verifyAccordion) {
+        vw.__verifyAccordion = true;
+        window.addEventListener('hashchange', openFromHash);
+        document.addEventListener('astro:page-load', openFromHash);
+        document.addEventListener('click', (e) => {
+            const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-verify-toggle]');
+            if (!btn) return;
+            const open = btn.dataset.verifyToggle === 'open';
+            document.querySelectorAll<HTMLDetailsElement>('details.verify-claim').forEach((d) => (d.open = open));
+        });
+    }
+    openFromHash();
+</script>
 
 <script>
     // Gallery images open in a modal instead of a new tab. Arrow keys / buttons
