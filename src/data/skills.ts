@@ -564,7 +564,7 @@ export const skills: Skill[] = [
         icon: '🎨',
         tags: ['Creative'],
         xp: 'beginner',
-        url: '/create',
+        url: '/content',
         description: 'Workshop tourist. Tried 15+ different crafts.',
     },
     {

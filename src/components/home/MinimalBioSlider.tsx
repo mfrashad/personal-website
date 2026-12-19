@@ -10,7 +10,7 @@ const LINK_HOVER_MESSAGES: Record<string, string> = {
     '/about': 'Learn more about me!',
     '/achievements': 'Check out my achievements!',
     '/speaking': 'See where I\'ve spoken!',
-    '/create': 'Check out my content!',
+    '/content': 'Check out my content!',
     '/resources': 'Browse my curated lists!',
     '/media': 'Check what people say about me!',
 };

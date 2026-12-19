@@ -27,7 +27,7 @@ function formatNumber(n: number): string {
 }
 
 export default function ContentPreview({ piecesByCategory, categoryLabels, imageManifest, brandLogos }: ContentPreviewProps) {
-    // Same section order as /create
+    // Same section order as /content
     const categoryOrder = ['advocacy', 'educational', 'personal-brand', 'experience', 'cafe-hopping', 'products'];
     const availableCategories = categoryOrder.filter(c => piecesByCategory[c]?.length > 0);
     const [activeTab, setActiveTab] = useState(availableCategories[0] ?? 'advocacy');

@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: 'Resources', href: '/resources', emoji: '🛠️' },
   { label: 'Postcards', href: '/postcards', emoji: '✉️' },
   { label: 'Speaking', href: '/speaking', emoji: '🎤' },
-  { label: 'Create', href: '/create', emoji: '✨' },
+  { label: 'Content', href: '/content', emoji: '✨' },
   { label: 'Hobbies', href: '/hobbies', emoji: '❤️' },
   { label: 'Achievements', href: '/achievements', emoji: '🏆' },
   { label: 'Diving', href: '/diving', emoji: '🌊' },

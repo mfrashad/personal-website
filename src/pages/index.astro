@@ -177,7 +177,7 @@ const latestBookmarks = allBookmarks.slice(0, 6);
 import { contentCategories, brandLogos, getContentByType, getTotalMetrics } from '@data/content-creation';
 import contentImageManifest from '@data/content-images.json';
 
-// Same ordering as /create: best-performing first (views summed across platforms).
+// Same ordering as /content: best-performing first (views summed across platforms).
 // Fields picked explicitly: island props are published in the HTML.
 const contentByCategory: Record<string, any[]> = {};
 for (const [type, pieces] of Object.entries(getContentByType())) {
@@ -189,7 +189,7 @@ for (const [type, pieces] of Object.entries(getContentByType())) {
     }));
 }
 
-// Headline numbers for the content blurbs, from the same data as /create
+// Headline numbers for the content blurbs, from the same data as /content
 const contentTotals = getTotalMetrics();
 const roundDown = (n: number) =>
     n >= 1_000_000 ? `${Math.floor(n / 1_000_000)}M+` : n >= 1_000 ? `${Math.floor(n / 1_000)}K+` : `${n}+`;
@@ -330,7 +330,7 @@ import BookSection from '@components/books/BookSection.astro';
                             <p class="text-xs sm:text-sm text-neutral-500 mt-1.5 leading-relaxed">Consultancy, AI/ML projects, and technical development for your product or team.</p>
                         </div>
                     </a>
-                    <a href="/create" class="group rounded-xl border border-neutral-200 hover:border-neutral-400 hover:shadow-md transition-all duration-200 overflow-hidden">
+                    <a href="/content" class="group rounded-xl border border-neutral-200 hover:border-neutral-400 hover:shadow-md transition-all duration-200 overflow-hidden">
                         <div class="h-44 sm:h-52 overflow-hidden">
                             <img src={contentImg.src} alt="Fathy Rashad content creation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         </div>
@@ -431,7 +431,7 @@ import BookSection from '@components/books/BookSection.astro';
                     <!-- View All Button -->
                     <div class="mt-8 text-center">
                         <a
-                            href="/create"
+                            href="/content"
                             class="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 transition-colors font-medium"
                         >
                             <span>View all content</span>

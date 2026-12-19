@@ -4,7 +4,7 @@ import ContentSection, { type SerializedContentPiece } from './ContentSection';
 
 // Deliberately narrow: pieces are serialized into the delivered HTML as island
 // props, so SerializedContentPiece (in ContentSection.tsx) is the allowlist of
-// what /create makes public. Widen it only with fields that are safe to publish.
+// what /content makes public. Widen it only with fields that are safe to publish.
 
 interface CategoryConfig {
     label: string;

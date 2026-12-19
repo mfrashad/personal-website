@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PhoneSkeleton } from './PhoneMockup';
 
-// "What you get" on /create: the selling point is that brand videos ship with
+// "What you get" on /content: the selling point is that brand videos ship with
 // custom motion graphics (3D scenes, mock product UI, animated captions), shown with
 // short muted highlight loops cut from real brand reels.
 

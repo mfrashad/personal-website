@@ -13,7 +13,7 @@ export interface ContentMetrics {
 
 /**
  * The same piece posted on another platform. The piece's own platform/url/metrics
- * describe the primary post (the one shown first); /create lets visitors flip to
+ * describe the primary post (the one shown first); /content lets visitors flip to
  * each cross-post. Images live in content-images.json under "<id>@<platform>".
  */
 export interface CrossPost {
@@ -38,14 +38,14 @@ export interface ContentPiece {
     tags?: ContentTag[];
 }
 
-/** Topic tags for /create cards (mainly advocacy). */
+/** Topic tags for /content cards (mainly advocacy). */
 export const contentTags = ['Environmental', 'AI Safety', 'Online Safety', 'Feminism', 'Human Rights'] as const;
 export type ContentTag = (typeof contentTags)[number];
 
 /**
  * What a piece of content paid.
  *
- * Deliberately NOT a field on ContentPiece: /create passes pieces to a React
+ * Deliberately NOT a field on ContentPiece: /content passes pieces to a React
  * island, and island props are serialized into the delivered HTML, so anything
  * hanging off ContentPiece is published whether or not a component renders it.
  * Keeping this in a sibling map means no spread can reach it.

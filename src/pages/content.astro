@@ -3,18 +3,22 @@ import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
 import ContentPage from '@components/content/ContentPage';
-import { contentPieces, contentCategories, brandLogos, getContentByType, getTotalMetrics } from '@data/content-creation';
+import { contentPieces, contentCategories, brandLogos, getContentByType, followerCounts } from '@data/content-creation';
+import { personalStats } from '@data/stats';
 import imageManifest from '@data/content-images.json';
 
 const contentByType = getContentByType();
-const totalMetrics = getTotalMetrics();
 const fmt = (n: number) =>
     n >= 1_000_000 ? (n / 1_000_000).toFixed(1) + 'M' : n >= 1_000 ? (n / 1_000).toFixed(n >= 10_000 ? 0 : 1) + 'K' : n.toLocaleString();
+// Headline numbers match the rest of the site (src/data/stats.ts): followers across
+// TikTok, Instagram, LinkedIn and X, and views across all content. The per-video sums
+// below cover only the tracked pieces, so they're never shown as the headline.
 const stats = [
-    { value: fmt(totalMetrics.views), label: 'Total views' },
-    { value: fmt(totalMetrics.likes), label: 'Total likes' },
-    { value: fmt(totalMetrics.followers), label: 'Followers' },
+    { value: fmt(personalStats.socialMedia.followers), label: 'Followers' },
+    { value: `${Math.floor(personalStats.socialMedia.totalViews / 1_000_000)}M+`, label: 'Views' },
+    { value: String(brandLogos.length), label: 'Brand partners' },
 ];
+const platformSplit = `${fmt(followerCounts.tiktok)} on TikTok · ${fmt(followerCounts.instagram)} on Instagram · the rest on LinkedIn and X`;
 
 // Serialize for React. Pick fields explicitly rather than spreading: island props
 // are embedded in the delivered HTML, so a spread publishes every field on
@@ -80,7 +84,8 @@ for (const [type, pieces] of Object.entries(contentByType)) {
                                 </div>
                             ))}
                         </div>
-                        <p>advocacy, sidequest, tech &amp; startup (18k on tiktok)</p>
+                        <p>advocacy, sidequest, tech &amp; startup</p>
+                        <p class="text-neutral-500">{platformSplit}</p>
                         <p>🌍 build tech for non-profits <a href="https://instagram.com/build4public" class="font-medium text-[#4a5df9] hover:underline underline-offset-2" target="_blank" rel="noopener noreferrer">@build4public</a></p>
                         <p>💻 co-founder/cto <a href="https://instagram.com/cleve.ai" class="font-medium text-[#4a5df9] hover:underline underline-offset-2" target="_blank" rel="noopener noreferrer">@cleve.ai</a></p>
                         <p>📩 <a href="mailto:rashadventure.work@gmail.com" class="hover:underline underline-offset-2">rashadventure.work@gmail.com</a></p>

@@ -38,8 +38,8 @@ const metricLinkMap: Record<string, string> = {
     'hackathons-won': '/hackathons',
     'hackathons-judged': '/hackathons',
     'talks-given': '/speaking',
-    'social-followers': '/create',
-    'content-views': '/create',
+    'social-followers': '/content',
+    'content-views': '/content',
 };
 
 // Format large numbers with abbreviations

@@ -68,7 +68,7 @@ export function buildLlmsTxt(): string {
         "He makes short explainers and campaign content on AI safety, online safety (deepfake nudes, scams, rage bait), haze and air pollution, gender-based violence, refugees and access to education, in English and Malay. About 40K followers and over 10 million views across TikTok, Instagram, LinkedIn and X. He has worked with UNHCR (World Refugee Day), Project Liber8 (anti-human-trafficking), Pocket of Pink, and brands including Samsung, Sony, Microsoft (with Biji Biji), Cadbury, HONOR, TCL and Touch 'n Go. In 2026 he started Build for Public, volunteer builders who make websites and tools for non-profits.",
         ''
     );
-    p(`- [Content portfolio](${SITE}/create): advocacy, education and brand work, with numbers per video`);
+    p(`- [Content portfolio](${SITE}/content): advocacy, education and brand work, with numbers per video`);
     p(`- [Audience figures](${v('audience')})`);
     p(`- [Build for Public](${v('build-for-public')})`);
     p(`- For campaigns and collaborations: ${VERIFY_EMAIL}`);

@@ -367,7 +367,7 @@ export const claims: Claim[] = [
             'I make videos on AI, online safety and public-interest issues, plus brand work. Follower counts are visible on each profile; per-video numbers are on my portfolio page.',
         ],
         proof: [
-            { label: 'Portfolio with per-video numbers', href: '/create' },
+            { label: 'Portfolio with per-video numbers', href: '/content' },
             { label: 'Instagram @rashadventure', href: 'https://www.instagram.com/rashadventure/' },
             { label: 'TikTok @rashadventure', href: 'https://www.tiktok.com/@rashadventure' },
         ],

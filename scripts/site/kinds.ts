@@ -113,7 +113,7 @@ export const KINDS: Record<KindName, KindSpec> = {
         fieldOrder: ['id', 'title', 'location', 'date', 'type', 'platform', 'url', 'metrics', 'description', 'brand'],
         images: 'content',
         notes:
-            'Videos on the /create portfolio. Array order is irrelevant — getContentByType() ' +
+            'Videos on the /content portfolio. Array order is irrelevant — getContentByType() ' +
             're-sorts each category by views (summed across crossPosts) at build time. ' +
             'crossPosts (same piece on another platform) is not settable here; edit the file.',
         fields: [
@@ -137,7 +137,7 @@ export const KINDS: Record<KindName, KindSpec> = {
         dividers: false,
         fieldOrder: ['name', 'src'],
         images: 'logo',
-        notes: 'Logos in the /create brand grid. Filename slug is lowercase with all separators stripped.',
+        notes: 'Logos in the /content brand grid. Filename slug is lowercase with all separators stripped.',
         fields: [
             { name: 'name', required: true, help: "Display name, e.g. 'Touch \\'n Go'. This is the identity." },
             { name: 'src', required: true, help: 'Set automatically from the uploaded image; do not pass by hand.' },

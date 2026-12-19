@@ -149,7 +149,7 @@ for (const [id, pay] of Object.entries(contentPayments)) {
 /**
  * contentPayments is kept out of ContentPiece precisely so it cannot ride along
  * in island props. Enforce that nothing under src/pages or src/components pulls
- * it in — that would put rates into the delivered HTML of /create.
+ * it in — that would put rates into the delivered HTML of /content.
  */
 function walk(dir: string, out: string[] = []): string[] {
     if (!fs.existsSync(dir)) return out;

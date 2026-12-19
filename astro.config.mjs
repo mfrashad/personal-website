@@ -29,7 +29,8 @@ export default defineConfig({
     }),
     redirects: {
         '/brand': '/media',
-        '/brand-kit': '/media'
+        '/brand-kit': '/media',
+        '/create': '/content'
     },
     vite: {
         resolve: {
