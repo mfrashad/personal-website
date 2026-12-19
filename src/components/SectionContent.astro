@@ -1,7 +1,6 @@
 ---
 import Grid from './Grid.astro';
 import GridBox from './GridBox.astro';
-import Headline from './Headline.astro';
 import Link from './Link.astro';
 
 interface Props {
@@ -12,17 +11,19 @@ interface Props {
 
     buttonStyle?: boolean;
     buttonIcon?: any;
+    /** Heading tag. Pages whose title is this section pass "h1"; homepage sections stay h3. */
+    as?: 'h1' | 'h2' | 'h3';
 }
 
-const { title, linkText, linkUrl, classes, buttonStyle } = Astro.props;
+const { title, linkText, linkUrl, classes, buttonStyle, as: HeadingTag = 'h3' } = Astro.props;
 ---
 
 <Grid classes={`mb-4 sm:mb-6 lg:mb-8 ${classes}`}>
     <GridBox desktopStart={1} desktopEnd={12} mobileFull>
         <div class="flex items-end gap-2 mb-2 sm:mb-3">
-            <Headline level={3}>
+            <HeadingTag class="text-lg font-bold md:text-xl">
                 {title ? title : <slot name="title" />}
-            </Headline>
+            </HeadingTag>
             <div class="relative" style="top: -5px;">
                 <slot name="icon" />
             </div>

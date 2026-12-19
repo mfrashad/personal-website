@@ -25,7 +25,7 @@ const style = [bg && `--annot-bg:${bg}`, pad && `--annot-pad:${pad}`].filter(Boo
                 <div class="cs-annot-img" style={`left:${im.x}%;top:${im.y}%;width:${im.w}%;height:${im.h}%;${im.rot ? `transform:rotate(${im.rot}deg);` : ''}`}>
                     {isVideo(im.src)
                         ? <video src={im.src} muted loop playsinline preload="metadata" data-autoplay style={`object-fit:${im.fit ?? 'cover'};object-position:${im.pos ?? 'top'}`}></video>
-                        : <img src={im.src} alt={im.alt ?? ''} loading="lazy" decoding="async" style={`object-fit:${im.fit ?? 'cover'};object-position:${im.pos ?? 'top'}`} />}
+                        : <img src={im.src} alt={im.alt ?? caption ?? ''} loading="lazy" decoding="async" style={`object-fit:${im.fit ?? 'cover'};object-position:${im.pos ?? 'top'}`} />}
                 </div>
             ))}
             <svg class="cs-annot-svg" viewBox={`0 0 ${VW} ${VH}`} aria-hidden="true">

@@ -4,7 +4,6 @@ export const prerender = false; // This page needs SSR for dynamic data
 import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
-import Headline from '@components/Headline.astro';
 import SectionContent from '@components/SectionContent.astro';
 import GuestCardCTA from '@components/GuestCardCTA.astro';
 import { Icon } from 'astro-icon/components';
@@ -174,7 +173,8 @@ const allBookmarks: Bookmark[] = await fetchBookmarks(0);
 const latestBookmarks = allBookmarks.slice(0, 6);
 
 // Content creation data
-import { contentCategories, brandLogos, getContentByType, getTotalMetrics } from '@data/content-creation';
+import { contentCategories, brandLogos, getContentByType } from '@data/content-creation';
+import { personalStats } from '@data/stats';
 import contentImageManifest from '@data/content-images.json';
 
 // Same ordering as /content: best-performing first (views summed across platforms).
@@ -189,13 +189,10 @@ for (const [type, pieces] of Object.entries(getContentByType())) {
     }));
 }
 
-// Headline numbers for the content blurbs, from the same data as /content
-const contentTotals = getTotalMetrics();
-const roundDown = (n: number) =>
-    n >= 1_000_000 ? `${Math.floor(n / 1_000_000)}M+` : n >= 1_000 ? `${Math.floor(n / 1_000)}K+` : `${n}+`;
-const contentViewsLabel = roundDown(contentTotals.views);
-// Followers are a live count, so round to the nearest thousand (26,965 → 27K) rather than down
-const contentFollowersLabel = `${Math.round(contentTotals.followers / 1_000)}K`;
+// Headline numbers for the content blurbs: the same site-wide figures as /content and
+// the bios (all platforms), not the per-video sums, so every page states one number.
+const contentViewsLabel = `${Math.floor(personalStats.socialMedia.totalViews / 1_000_000)}M+`;
+const contentFollowersLabel = `${Math.round(personalStats.socialMedia.followers / 1_000)}K`;
 const brandCountLabel = `${Math.floor(brandLogos.length / 5) * 5}+`;
 const categoryLabels = Object.fromEntries(
     Object.entries(contentCategories).map(([k, v]) => [k, v.label])
@@ -235,9 +232,10 @@ import BookSection from '@components/books/BookSection.astro';
         <Grid classes="pt-32 pb-6 sm:pb-8 sm:pt-[160px] md:pt-[180px] md:pb-8 lg:pt-[220px] lg:pb-10 relative">
             <GridBox desktopStart={3} desktopEnd={11}>
                 <div class="text-center max-w-3xl mx-auto">
-                    <Headline level={2} classes="cursor-default mb-8 relative z-[120]">
+                    <h1 class="text-lg font-bold sm:text-xl md:text-2xl cursor-default mb-2 relative z-[120]">
                         Hello, I'm Rashad<img src="/rashadcodes-white.png" alt="Rashad Codes logo" class="inline-block lg:hidden w-8 h-8 ml-1 align-middle animate-wave" /><span class="hidden lg:inline-flex items-end relative ml-2" style="top: 5px;"><SpriteCharacter config={SPRITES.waving_hello} scale={0.35} canToggleSpread client:visible /></span>
-                    </Headline>
+                    </h1>
+                    <p class="mb-8 text-sm text-neutral-500 relative z-[120]">Muhammad Fathy Rashad · AI engineer · Co-founder &amp; CTO at Cleve</p>
 
                     <!-- Mobile Polaroid - Only visible on mobile/tablet -->
                     <div class="flex justify-center mb-6 lg:hidden">
@@ -416,7 +414,7 @@ import BookSection from '@components/books/BookSection.astro';
         <section>
             <SectionContent title="Content Creation" classes="!mb-3 sm:!mb-4 lg:!mb-6">
                 <SpriteCharacter config={SPRITES.content_creating} scale={0.35} slot="icon" client:visible />
-                {contentViewsLabel} views and {contentFollowersLabel} followers across TikTok and Instagram. Here's a preview of my content.
+                {contentViewsLabel} views and {contentFollowersLabel} followers across TikTok, Instagram, LinkedIn and X. Here's a preview of my content.
             </SectionContent>
             <Grid>
                 <GridBox desktopFull>

@@ -1,0 +1,17 @@
+# After each successful production deploy (Vercel reports it to GitHub as a deployment
+# status), send every sitemap URL to IndexNow so Bing and friends recrawl changed pages.
+name: IndexNow
+
+on:
+  deployment_status:
+
+jobs:
+  ping:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/indexnow.mjs

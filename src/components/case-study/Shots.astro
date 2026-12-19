@@ -10,7 +10,7 @@ const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
         <figure class:list={['cs-shot', it.phone && 'cs-shot--phone', it.plain && 'cs-shot--plain']}>
             {isVideo(it.src)
                 ? <video src={it.src} poster={it.poster} muted loop playsinline preload="metadata" data-autoplay aria-label={it.alt}></video>
-                : <img src={it.src} alt={it.alt ?? ''} loading="lazy" decoding="async" />}
+                : <img src={it.src} alt={it.alt ?? caption ?? ''} loading="lazy" decoding="async" />}
         </figure>
     ))}
 </div>

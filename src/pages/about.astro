@@ -3,12 +3,22 @@ import Layout from '@layouts/Layout.astro';
 import Grid from '@components/Grid.astro';
 import GridBox from '@components/GridBox.astro';
 import ClaimRef from '@components/claims/ClaimRef.astro';
+
+// Marks /about as the profile page for the Person described site-wide in Layout.astro.
+const profileSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: 'About Muhammad Fathy Rashad (Rashad)',
+    url: 'https://www.mfrashad.com/about',
+    mainEntity: { '@id': 'https://www.mfrashad.com/#person' },
+};
 ---
 
 <Layout
-    title="About"
-    description="My origin story — from immigrant family to AI engineer, entrepreneur, and speaker. Why I'm on a mission to democratize access to knowledge and opportunity."
+    title="About | Fathy Rashad"
+    description="About Muhammad Fathy Rashad (Rashad): my origin story, from an immigrant family to AI engineer, co-founder & CTO of Cleve, and speaker. Why I'm on a mission to democratize access to knowledge and opportunity."
 >
+    <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
     <Grid>
         <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
             <article class="prose prose-lg md:prose-xl mx-auto w-full max-w-[720px]">

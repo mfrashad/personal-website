@@ -112,10 +112,20 @@ export async function createPostcard(data: {
     };
 }
 
+// The drawings are stored as base64 PNG data URLs (up to ~500KB each). Listing them
+// inline made /postcards a 6MB page, so lists return image URLs instead and the PNGs
+// are served (and cached) one by one from /api/postcards/<id>/<kind>.png.
+export function postcardImageUrl(id: string, kind: 'drawing' | 'card'): string {
+    return `/api/postcards/${encodeURIComponent(id)}/${kind}.png`;
+}
+
 export async function getPostcards(offset = 0, limit = 50): Promise<Postcard[]> {
     const db = getDb();
     const result = await db.execute({
-        sql: 'SELECT * FROM postcards ORDER BY created_at DESC LIMIT ? OFFSET ?',
+        sql: `SELECT id, author, body, country, website_url, created_at, paper_color, pen_color,
+                     notecard_id, stamp_x, stamp_y, moderation,
+                     (card_drawing_data_url IS NOT NULL AND card_drawing_data_url != '') AS has_card
+              FROM postcards ORDER BY created_at DESC LIMIT ? OFFSET ?`,
         args: [limit, offset],
     });
 
@@ -126,8 +136,8 @@ export async function getPostcards(offset = 0, limit = 50): Promise<Postcard[]> 
             id: row.id as string,
             author: row.author as string,
             body: row.body as string,
-            drawingDataUrl: row.drawing_data_url as string,
-            cardDrawingDataUrl: (row.card_drawing_data_url as string) || undefined,
+            drawingDataUrl: postcardImageUrl(row.id as string, 'drawing'),
+            cardDrawingDataUrl: Number(row.has_card) ? postcardImageUrl(row.id as string, 'card') : undefined,
             country: (row.country as string) || undefined,
             websiteUrl: (row.website_url as string) || undefined,
             createdAt: row.created_at as number,
@@ -162,6 +172,21 @@ export async function getPostcard(id: string): Promise<Postcard | null> {
         paperColor: row.paper_color as string,
         penColor: row.pen_color as string,
     };
+}
+
+/** One stored drawing as a data URL, plus whether the postcard is hidden by moderation. */
+export async function getPostcardImage(id: string, kind: 'drawing' | 'card'): Promise<{ dataUrl: string; hidden: boolean } | null> {
+    const db = getDb();
+    const column = kind === 'card' ? 'card_drawing_data_url' : 'drawing_data_url';
+    const result = await db.execute({
+        sql: `SELECT ${column} AS data_url, moderation FROM postcards WHERE id = ?`,
+        args: [id],
+    });
+    const row = result.rows[0];
+    if (!row || !row.data_url) return null;
+    let hidden = false;
+    try { hidden = !!(row.moderation && JSON.parse(row.moderation as string)?.hidden); } catch { /* invalid json */ }
+    return { dataUrl: row.data_url as string, hidden };
 }
 
 export async function getPostcardCount(): Promise<number> {

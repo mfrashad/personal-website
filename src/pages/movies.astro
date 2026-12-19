@@ -29,7 +29,7 @@ const { films, count, updated_at } = movieData;
 <Layout title="Movies" description={`${count} movies watched on Letterboxd`}>
     <Grid classes="py-40">
         <GridBox desktopFull>
-            <SectionContent title="Movies" classes="!px-0">
+            <SectionContent as="h1" title="Movies" classes="!px-0">
                 <SpriteCharacter config={SPRITES.watching_movies} scale={0.35} slot="icon" client:visible />
                 I keep track of the films I watch on Letterboxd, where I log and organize everything
                 I’ve seen. To make this collection easier to browse, the data is automatically

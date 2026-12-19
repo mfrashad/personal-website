@@ -7,6 +7,9 @@ import InlineLink from '@components/InlineLink.astro';
 import SpriteCharacter from '@components/animations/SpriteCharacter';
 import { SPRITES } from '../../data/sprites';
 
+// "h1" on /books, where this section is the page; the homepage keeps the default h3.
+const { as: headingTag = 'h3' } = Astro.props as { as?: 'h1' | 'h2' | 'h3' };
+
 export interface Author {
     name: string;
 }
@@ -74,21 +77,48 @@ try {
 } catch (error) {
     console.error('Failed to fetch book data:', error);
 }
+
+// Both islands below serialize their props into the page HTML, and the full Hardcover
+// blurbs made the homepage ~370KB heavier. Keep only what the slider, chart and modal
+// show, and shorten blurbs (the modal links to Hardcover for the rest).
+const BLURB_MAX = 320;
+const trimBlurb = (text?: string) => {
+    if (!text || text.length <= BLURB_MAX) return text;
+    const cut = text.slice(0, BLURB_MAX);
+    return cut.slice(0, cut.lastIndexOf(' ') > 200 ? cut.lastIndexOf(' ') : BLURB_MAX).trimEnd() + '…';
+};
+const slimShelves: Shelf[] = yearlyShelfData.map((shelf: Shelf) => ({
+    title: shelf.title,
+    books: (shelf.books || []).map((book: Book) => ({
+        title: book.title,
+        cover: book.cover,
+        pageCount: book.pageCount,
+        id: book.id,
+        slug: book.slug,
+        authors: (book.authors || []).map((a) => ({ name: a.name })),
+        currentlyReading: book.currentlyReading,
+        description: trimBlurb(book.description),
+        tags: book.tags?.slice(0, 4),
+        review: book.review
+            ? { id: book.review.id, rating: book.review.rating, spoiler: book.review.spoiler, text: book.review.text, createdAt: '', updatedAt: '', tags: [] }
+            : book.review,
+    })),
+}));
 ---
 
 <div>
-    <SectionContent title="Books">
+    <SectionContent as={headingTag} title="Books">
         <SpriteCharacter config={SPRITES.reading_a_book} scale={0.35} slot="icon" client:visible />
         Books I've read, grouped by year. Each links to its page on <InlineLink external href="https://hardcover.app">Hardcover</InlineLink>.
     </SectionContent>
     <YearlyBookSlider
-        shelfs={yearlyShelfData}
+        shelfs={slimShelves}
         gardenBookEntries={[]}
         client:load
     />
     <div class="mx-auto max-w-screen-lg px-4 sm:px-8 lg-with-padding:px-0 overflow-x-hidden">
         <div class="mt-8 mb-16 rounded-xl bg-neutral-50 p-4 sm:p-6 overflow-hidden">
-            <BookStackChart shelves={yearlyShelfData} client:visible />
+            <BookStackChart shelves={slimShelves} client:visible />
         </div>
     </div>
 </div>

@@ -16,9 +16,11 @@ interface Props {
     description?: string;
     ogimageName?: string;
     showLoader?: boolean;
+    /** Keep the page out of search results (it stays reachable and followable). */
+    noindex?: boolean;
 }
 
-const { title, description, ogimageName, showLoader = false } = Astro.props;
+const { title, description, ogimageName, showLoader = false, noindex = false } = Astro.props;
 // Pages that already name me keep their title as is; the rest get my name after it.
 const adjustedTitle = !title ? 'Muhammad Fathy Rashad' : /rashad/i.test(title) ? title : `${title} | Fathy Rashad`;
 const adjustedDescription = description ? description : 'Muhammad Fathy Rashad (Rashad, @rashadventure, mfrashad): AI engineer, entrepreneur and speaker. Co-founder & CTO at Cleve (Antler-backed, 40K+ users), co-author of CreativeGAN with MIT, founder of Build for Public, and creator with 40K followers. 30+ talks on AI, technology and careers.';
@@ -30,6 +32,8 @@ const resolvedImageWithDomain = new URL(imageFileName, Astro.site).toString();
 const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    // Same id as the ProfilePage markup on /about and /verify, so search engines merge them.
+    "@id": "https://www.mfrashad.com/#person",
     "name": "Muhammad Fathy Rashad",
     "givenName": "Muhammad Fathy",
     "familyName": "Rashad",
@@ -72,7 +76,6 @@ const personSchema = {
 <html lang="en" class="overscroll-none">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content={adjustedDescription} />
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/png" href="/rashadcodes.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -94,6 +97,7 @@ const personSchema = {
             title={adjustedTitle}
             description={adjustedDescription}
             canonical={canonicalURL}
+            noindex={noindex}
             openGraph={{
                 basic: {
                     url: canonicalURL,

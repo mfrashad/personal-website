@@ -102,7 +102,7 @@ const tagCloudData = Object.entries(tagCounts).map(([name, count]) => ({ name, c
 <Layout title={`#${tag} Posts | Fathy Rashad Blog`} description={`Blog posts tagged #${tag} by Fathy Rashad.`}>
     <Grid classes="py-40">
         <GridBox desktopFull>
-            <SectionContent title="Blog">
+            <SectionContent as="h1" title="Blog">
                 Posts tagged with <strong>#{tag}</strong>.
             </SectionContent>
 

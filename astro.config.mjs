@@ -45,7 +45,11 @@ export default defineConfig({
         react(),
         mdx(),
         sitemap({
-            filter: (page) => !page.includes('/admin/') && !page.includes('/refs/'),
+            // Leave out private pages and URLs that redirect or canonicalise elsewhere.
+            filter: (page) =>
+                !page.includes('/admin/') &&
+                !page.includes('/refs/') &&
+                !/\/(garden|postcards\/new|create)\/?$/.test(page),
         }),
     ],
     markdown: {

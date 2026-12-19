@@ -85,6 +85,12 @@ if (isClevePost) {
     allTags = [category, ...(entry.data.tags || [])].filter(Boolean);
 }
 
+// Near-empty journal entries (e.g. "Untitled", "28/1") stay readable but out of search
+// results, so thin pages don't dilute the site. Threshold is body words, not page words.
+const bodyText = isClevePost ? (Astro.props.writing?.markdown || Astro.props.writing?.content_markdown || '') : (entry?.body || '');
+const bodyWordCount = bodyText.replace(/[#*_>`\[\]()!-]/g, ' ').split(/\s+/).filter(Boolean).length;
+const noindex = bodyWordCount < 30 || /^untitled$/i.test(title.trim());
+
 // Full URL for webmentions
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://www.mfrashad.com';
 const fullUrl = `${siteUrl}/blog/${postSlug}`;
@@ -114,6 +120,7 @@ const articleSchema = {
 <Layout
     title={`${title} | Fathy Rashad`}
     description={description}
+    noindex={noindex}
 >
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <Grid>
