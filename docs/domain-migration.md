@@ -49,16 +49,17 @@ www.mfrashad.com. Change the links, `url`, `@id`, `sameAs` and `image`. The @id 
 
 | Site | Repo | Files | Page linked on the site? |
 |---|---|---|---|
-| buildforpublic.com | buildforpublic/buildforpublic | app/people/rashad/page.tsx, lib/outreachTemplates.ts | yes (/about founder line) |
+| buildforpublic.com | buildforpublic/buildforpublic | app/people/rashad/page.tsx, lib/outreachTemplates.ts | yes (founder card on /about, rendered client-side) |
 | openngo.my | mfrashad/OpenNGO | web/src/app/people/rashad/page.tsx | yes (footer) |
 | clublist.my | mfrashad/touchgrass-directory | src/app/people/rashad/page.tsx | yes (footer) |
 | bookshelf.buildforpublic.com | buildforpublic/bookshelf | src/app/people/rashad/page.tsx, src/app/layout.tsx (rel=author), src/app/page.tsx, src/app/impact/page.tsx, README.md | no (sitemap only) |
 | pocketofpink.com | buildforpublic/pocketofpink | public/people/rashad/index.html | no (sitemap only) |
 | titiklab.org | buildforpublic/titiklab | app/people/rashad/page.tsx | no (sitemap only) |
-| jomjelas.com | buildforpublic/jomjelas | src/app/[locale]/people/rashad/page.tsx (en + bm) | no (sitemap only); domain needs a manual promote in Vercel |
-| voice-nglish.com | buildforpublic/voicenglish | people/rashad page (en + id) | no (sitemap only) |
+| jomjelas.com | buildforpublic/jomjelas | src/app/[locale]/people/rashad/page.tsx (en + bm) | yes (bottom footer); domain needs a manual promote in Vercel |
+| voice-nglish.com | buildforpublic/voicenglish | people/rashad page (en + id) | yes (bottom footer) |
+| humaine-movement.com | buildforpublic/humaine | src/app/people/rashad/page.tsx, founding-members card | yes (his Founding Members card); no Git integration, deploy with `vercel deploy --prod` |
 
-Every site except buildforpublic.com also has a `/build-for-public` page whose Organization JSON-LD names the founder by the `#person` @id, and an `/llms.txt` that links to www.mfrashad.com. Update both.
+Every site except buildforpublic.com also has a `/build-for-public` page whose Organization JSON-LD names the founder by the `#person` @id, and an `/llms.txt` that links to www.mfrashad.com. Each profile also ends with a case-study card linking to www.mfrashad.com/projects/<slug> (image from /case-studies/<slug>/thumb.webp). Update all three.
 
 Clone fresh from GitHub to edit. Local copies in ~/Desktop/code often have uncommitted work or stale remotes.
 
