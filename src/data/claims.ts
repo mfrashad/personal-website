@@ -317,7 +317,7 @@ export const claims: Claim[] = [
         patterns: ['US\\$5k\\+? (?:in )?monthly revenue'],
         tooltip:
             "In January 2025, six months after paid subscriptions took off in July 2024, Cleve took in **RM 26,158 (about US$5.9k)** through Stripe, or about US$5.5k after refunds and fees. MRR grew **about 50% a month** for the first 8 months. Stripe's own charts are linked on my /verify page.",
-        image: { src: '/proof/cleve-revenue.webp', alt: "Cleve's Stripe dashboard: gross volume of MYR 103k from July 2024 to June 2025, with MYR 26,158.77 in January 2025", caption: 'Cleve on Stripe, Jul 2024 – Jun 2025' },
+        image: { src: '/proof/cleve-stripe-gross-volume.webp', alt: "Cleve's public Stripe page: gross volume of MYR 102,955.66 from July 2024 to June 2025, peaking in January 2025", caption: "Cleve's Stripe share page, Jul 2024 – Jun 2025" },
         strength: 'public',
         story: [
             "Cleve's paid subscriptions took off in July 2024; before that, MRR was under RM 140. In January 2025, six months later, Cleve took in RM 26,158 (about US$5.9k) through Stripe, or RM 24,534 (about US$5.5k) after refunds and fees. Over the first year, July 2024 to June 2025, it took in about RM 103,000 (about US$23k).",
@@ -325,9 +325,14 @@ export const claims: Claim[] = [
             "The links below are Stripe's own share pages for Cleve's account, so the figures come straight from Stripe, not from me. I'm sharing them with my co-founders' permission.",
         ],
         proof: [
-            { label: 'Stripe: gross volume, Jul 2024 – Jun 2025 (RM 103k)', href: 'https://profile.stripe.com/@cleve/m/b9TMPE43' },
+            { label: 'Stripe: gross volume, Jul 2024 – Jun 2025 (RM 102,956)', href: 'https://profile.stripe.com/@cleve/m/b9TMPE43' },
             { label: 'Stripe: net volume, Jan 2025 (RM 24,534 after refunds and fees)', href: 'https://profile.stripe.com/@cleve/m/52Tikls9' },
             { label: 'Stripe: MRR, Jul 2024 – Mar 2025 (RM 85 to RM 11,439)', href: 'https://profile.stripe.com/@cleve/m/PmcT4pr6' },
+        ],
+        gallery: [
+            { src: '/proof/cleve-stripe-gross-volume.webp', caption: 'Gross volume, Jul 2024 – Jun 2025: MYR 102,955.66 (Stripe share page)' },
+            { src: '/proof/cleve-stripe-net-jan-2025.webp', caption: 'Net volume, January 2025: MYR 24,534.20 after refunds and fees (Stripe share page)' },
+            { src: '/proof/cleve-stripe-mrr.webp', caption: 'MRR, Jul 2024 – Mar 2025: MYR 84.92 to MYR 11,439.32 (Stripe share page)' },
         ],
         onRequest: ['Screenshots of the Stripe dashboard, including monthly MRR and subscriber counts.'],
         note: 'US$5k is the revenue that came in during January 2025, not MRR. Yearly plans are paid up front, so a month\'s revenue can be well above MRR; Cleve\'s MRR peaked at about RM 11,400 (about US$2.6k). These figures cover the months after July 2024, not today. USD amounts use about 4.45 ringgit to the dollar, the early-2025 rate.',
