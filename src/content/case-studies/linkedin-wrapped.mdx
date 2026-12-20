@@ -1,0 +1,265 @@
+---
+name: LinkedIn Wrapped
+title: How we built LinkedIn Wrapped, used by 100,000+ people in 100+ countries
+tagline: LinkedIn Unwrapped turned anyone's year of LinkedIn posts into a shareable report, written by AI. We built the 2024 edition at Cleve in five days, and more than 100,000 people in 100+ countries used it. I wrote the code for 2024, and a year later the backend for the 2025 edition.
+year: '2024'
+order: 4
+status: Live
+category: startup
+role: Wrote the code for the 2024 edition and the backend for 2025
+team: Cleve, with Ashvin and Lizzie (2024), plus two more teammates (2025)
+duration: 11 to 16 Dec 2024, then every December since
+labels: ['Viral growth', 'LLM pipeline', 'Free tool', 'Cleve']
+stack: ['Next.js', 'Vercel functions', 'Firebase', 'GPT-4o mini', 'Recharts', 'html2canvas + jsPDF', 'Supabase (2025)', 'Trigger.dev (2025)', 'Gemini 3 Flash (2025)', 'Puppeteer (2025)']
+thumb: /case-studies/linkedin-wrapped/thumb.webp
+links:
+  - { label: 'Get this year’s Wrapped', href: 'https://cleve.ai/wrapped' }
+  - { label: 'Cleve’s write-up of 2024', href: 'https://cleve.ai/blog/linkedin-unwrapped-viral-campaign' }
+  - { label: 'The Cleve case study', href: '/projects/cleve' }
+theme: { accent: '#6a3fd6', accentDark: '#2a1763', soft: '#e8e0ff', cream: '#faf7ff', nav: '#7b52e3' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Five days }
+  - { id: result, label: Going viral }
+  - { id: edition2, label: '2025' }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'LinkedIn Unwrapped is **Spotify Wrapped for LinkedIn**. Paste a profile link and it reads your whole year of posts, counts everything, and writes your year back to you: your top posts, your persona, ten lessons and a letter.'
+  - 'We built the first one at [Cleve](/projects/cleve) in December 2024, in ==five days== from first commit to launch, and I wrote the code. It reached **more than 100,000 people** in a month, and the team has brought it back every December since.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/linkedin-wrapped/landing-2024.webp }, { type: photo, src: /case-studies/linkedin-wrapped/persona-2025.webp }, { type: laptop, src: /case-studies/linkedin-wrapped/report-2024.webp }, { type: photo, src: /case-studies/linkedin-wrapped/months-2025.webp }]
+    - [{ type: photo, src: /case-studies/linkedin-wrapped/share-2024.webp }, { type: laptop, src: /case-studies/linkedin-wrapped/landing-2026.webp }, { type: photo, src: /case-studies/linkedin-wrapped/writing-age-2025.webp }, { type: laptop, src: /case-studies/linkedin-wrapped/landing-2024.webp }]
+    - [{ type: laptop, src: /case-studies/linkedin-wrapped/report-2024.webp }, { type: photo, src: /case-studies/linkedin-wrapped/bangers-2025.webp }, { type: laptop, src: /case-studies/linkedin-wrapped/landing-2026.webp }, { type: photo, src: /case-studies/linkedin-wrapped/stats-2025.webp }]
+---
+
+import UnwrapMini from '../../components/case-study/demos/UnwrapMini';
+
+<Stats items={['**100,000+ people** used it by 20 Jan 2025', '**100+ countries**', '**5 days** from first commit to launch', '**25,000 reports** by Christmas Day']} icon="🎁" />
+
+<Section label="Backstory" id="problem">
+  <p>In late 2024 Cleve had a quiet October. Our growth experiment that month, a page where AI roasts your LinkedIn profile, flopped.</p>
+  <p>Then December came, and everyone was posting their Spotify Wrapped. LinkedIn had nothing like it, and LinkedIn is where the people we wanted as users already were. So the three of us planned a Christmas campaign: a free year-in-review for LinkedIn, and creators posting theirs.</p>
+  <p>On 9 December Ashvin and I worked out what data we could actually get for a profile. Two days later I pushed the first page. We named it Unwrapped, partly because that name was easier to rank for in search.</p>
+  <Media src="/case-studies/linkedin-wrapped/cover-2024.webp" frame="plain" maxWidth="300px" alt="The cover of a 2024 LinkedIn Unwrapped report" caption="The cover of a 2024 report: your year as a heatmap, with the totals under it" />
+  <Quote pose="coding_at_computer">If every report has its own link, everyone who posts theirs sends us the next person.</Quote>
+</Section>
+
+<Block>
+  <Big eyebrow="the brief">Your year, <Hl kind="mogra">Wrapped</Hl></Big>
+  <Checklist intro="What the first version had to do" items={['**No sign-in.** Paste a profile link, nothing else', 'Read the **whole year** of posts, not a sample', 'Numbers people can brag about: **reactions, top posts, streaks**', 'An AI that writes something **personal**, not generic', 'Every report gets **its own page** made for sharing']} />
+</Block>
+
+<Card intro="Then we had five days to build it" pose="coding_at_computer" id="process">
+  <Row title="From link to report" stack>
+    <p>Paste a link, and a serverless function fetches the profile and every post from 2024. It counts totals, top posts, posts per month, a posting heatmap, and your longest weekly and daily streaks. It also finds your top commenters, your "LinkedIn buddies".</p>
+    <p>Then the AI jobs run in parallel, all on GPT-4o mini to keep each report cheap: a creator persona, a summary for each top post, a one-line memory for every month, a letter, and a caption to share it with.</p>
+    <p>The idea for making it personal: life updates (a new job, an event) become your monthly memories, and your five best posts become <Hl>ten lessons you learned this year</Hl>. Everything is saved, so each report lives at its own link.</p>
+    <Pipeline slot="media" steps={[{ title: 'Profile link', note: 'no sign-in needed', icon: '🔗' }, { title: 'Read the year', note: 'profile and every post', icon: '🗂️' }, { title: 'Count it', note: 'top posts, streaks, a heatmap', icon: '📊' }, { title: 'AI writes', note: 'persona, lessons, letter', icon: '✍️', accent: true }, { title: 'Share', note: 'a page per profile, PDF and PNG', icon: '📤' }]} caption="How the 2024 version worked" />
+  </Row>
+  <Row title="A report that reads like a story" stack>
+    <p>The report starts with the numbers and gets more personal as you scroll: your top posts, your LinkedIn buddies ("you owe all of them a drink!"), your persona, a recap of every month, your ten lessons, and last, a letter Cleve wrote to you.</p>
+    <p>It's a real web page, not a stack of images, so the cards are interactive. People who post in another language got their report in that language, and the browser can translate the rest.</p>
+    <Annotated slot="media" ratio={2} bg="#e8e0ff" images={[{ src: '/case-studies/linkedin-wrapped/report-2024.webp', x: 19, y: 7, w: 62, h: 86.4 }]} notes={[{ x: 0, y: 16, w: 17, text: 'every day you\nposted, as a\nheatmap', color: 'yellow', rot: -2 }, { x: 0, y: 60, w: 17, text: 'life updates\nbecome monthly\nmemories', color: 'green', rot: 2 }, { x: 83, y: 12, w: 17, text: 'your top\ncommenters, the\n"buddies"', color: 'pink', rot: 2 }, { x: 83, y: 56, w: 17, text: 'a letter\nwritten just\nfor you', color: 'blue', rot: -2 }]} arrows={[{ from: [15, 30], to: [31, 38], bend: 0.2 }, { from: [15, 70], to: [26, 70], bend: -0.2 }, { from: [85, 24], to: [75, 28], bend: -0.2 }, { from: [85, 68], to: [75, 68], bend: 0.2 }]} caption="The 2024 report, with Ash's own year as the example. His February memory reads 'Welcoming Rashad, the CTO'." />
+  </Row>
+</Card>
+
+<Block id="demo">
+  <Big size="mid">Unwrap a <Hl kind="mogra">made-up</Hl> year</Big>
+  <p>Type any name and press Unwrap. It walks through the same steps the real one ran, then shows the report the way 2024 looked: the numbers first, then the buddies, the persona, the months, the lessons and the letter.</p>
+  <Demo title="cleve.ai/unwrapped, the toy version" hint="Everything here is invented on the page: no profile is fetched and no AI runs. The steps, slides and layout follow the 2024 report."><UnwrapMini client:visible /></Demo>
+</Block>
+
+<EndCard intro="It went live on 16 December. Then the <span class='cs-mogra'>Fixing</span> started!" pose="coding_at_computer" id="result">
+  <Iter label="Launch week" sub="16 to 21 Dec 2024">
+    <p>Real profiles found the gaps fast. With thousands of people using it, a bug usually reached our support chat within minutes, and I shipped most fixes the same day.</p>
+    <Features items={[
+      { icon: '⏱️', title: 'Timeouts', text: 'Reading a busy profile took longer than a serverless function is allowed by default, so I raised the limit to five minutes.' },
+      { icon: '🗓️', title: 'Blank heatmaps', text: 'The PDF export ran before the calendar finished drawing. Now it waits until the page has rendered.' },
+      { icon: '🤥', title: 'Made-up summaries', text: 'The year summary sometimes invented things, so I tightened the prompt.' },
+      { icon: '💸', title: 'Cost', wide: true, text: "Every report cost us money to make, so I cached profiles, skipped profiles with no posts, and remembered links that didn't exist. When typos and private profiles kept burning money, I added an email step." },
+      { icon: '🙋', title: 'Requests', text: 'Company pages, reposts with a caption, an FAQ, a WhatsApp share button, and link previews that show the report.' }
+    ]} />
+  </Iter>
+  <Iter label="It spread" sub="Dec 2024 to Jan 2025">
+    <p>Ashvin ran the campaign: the designs, the landing page, and sending well-known creators their own report as a gift. Lizzie helped with copy and testing.</p>
+    <p>The buddies page did the most for spreading it. People tagged their buddies when they posted, and the buddies came to get their own.</p>
+    <p>It started in Malaysia, then Singapore, then the US, the UK and India. The CEO of PepsiCo Latin America posted their report. The biggest one covered more than 3,000 posts in one year.</p>
+    <Sketch caption="Reports made, from the counts we posted in our team chat, and 100,000 from Cleve's blog" w={1000} h={520} shapes={[
+      { t: 'line', from: [90, 450], to: [960, 450] },
+      { t: 'line', from: [90, 450], to: [90, 50] },
+      { t: 'line', from: [90, 450], to: [162, 445], accent: true },
+      { t: 'line', from: [162, 445], to: [210, 432], accent: true },
+      { t: 'line', from: [210, 432], to: [258, 413], accent: true },
+      { t: 'line', from: [258, 413], to: [306, 358], accent: true },
+      { t: 'line', from: [306, 358], to: [378, 302], accent: true },
+      { t: 'line', from: [378, 302], to: [930, 80], accent: true },
+      { t: 'circle', cx: 162, cy: 445, r: 7, accent: true },
+      { t: 'circle', cx: 210, cy: 432, r: 7, accent: true },
+      { t: 'text', x: 210, y: 410, text: '5k', size: 24, anchor: 'middle', accent: true },
+      { t: 'circle', cx: 258, cy: 413, r: 7, accent: true },
+      { t: 'text', x: 258, y: 391, text: '10k', size: 24, anchor: 'middle', accent: true },
+      { t: 'circle', cx: 306, cy: 358, r: 7, accent: true },
+      { t: 'text', x: 306, y: 336, text: '25k', size: 24, anchor: 'middle', accent: true },
+      { t: 'circle', cx: 378, cy: 302, r: 7, accent: true },
+      { t: 'text', x: 378, y: 280, text: '40k', size: 24, anchor: 'middle', accent: true },
+      { t: 'circle', cx: 930, cy: 80, r: 7, accent: true },
+      { t: 'text', x: 930, y: 58, text: '100k', size: 24, anchor: 'middle', accent: true },
+      { t: 'text', x: 90, y: 490, text: '16 Dec', size: 22, anchor: 'middle' },
+      { t: 'text', x: 306, y: 490, text: '25 Dec', size: 22, anchor: 'middle' },
+      { t: 'text', x: 474, y: 490, text: '1 Jan', size: 22, anchor: 'middle' },
+      { t: 'text', x: 930, y: 490, text: '20 Jan', size: 22, anchor: 'middle' },
+      { t: 'text', x: 120, y: 80, text: 'reports made', size: 24 }
+    ]} />
+  </Iter>
+  <Iter label="Readers into users" sub="24 to 28 Dec 2024">
+    <p>A viral free tool only helps if some readers come back. On Christmas Eve we checked: <Hl>fewer than 1%</Hl> of readers were clicking through to Cleve.</p>
+    <p>So we tracked how far people scrolled, and tested one offer at a time in Mixpanel. Moving the PDF button from the top to the bottom cost a few percent of downloads, but more people saw the offer. A 12-hour deal helped.</p>
+    <p>By 27 December the offer that worked best was one we didn't have yet: a monthly version of the report. That became Cleve Lite, a monthly analytics plan. It also fed a question I'd raised with the team: were these readers our market, or did they mostly want their stats?</p>
+    <Sketch seed={7} w={1000} h={520} caption="What we changed on the report page, one test at a time" shapes={[
+      { t: 'rect', x: 70, y: 20, w: 230, h: 480 },
+      { t: 'text', x: 185, y: 58, text: 'your report', size: 22, anchor: 'middle' },
+      { t: 'pill', x: 95, y: 78, w: 90, h: 42, label: 'PDF' },
+      { t: 'line', from: [92, 122], to: [190, 76], accent: true },
+      { t: 'lines', x: 95, y: 150, w: 180, n: 4 },
+      { t: 'img', x: 95, y: 225, w: 180, h: 115 },
+      { t: 'lines', x: 95, y: 368, w: 180, n: 3 },
+      { t: 'pill', x: 90, y: 432, w: 82, h: 44, label: 'PDF', accent: true },
+      { t: 'pill', x: 182, y: 432, w: 100, h: 44, label: 'offer', accent: true },
+      { t: 'arrow', from: [200, 99], to: [318, 440], bend: -0.35, accent: true },
+      { t: 'text', x: 345, y: 300, text: 'moved to', size: 22 },
+      { t: 'text', x: 345, y: 328, text: 'the bottom', size: 22 },
+      { t: 'text', x: 680, y: 165, text: '< 1%', size: 100, anchor: 'middle', accent: true },
+      { t: 'text', x: 680, y: 215, text: 'of readers clicked through to Cleve', size: 26, anchor: 'middle' },
+      { t: 'pill', x: 500, y: 270, w: 190, h: 52, label: 'scroll tracking' },
+      { t: 'pill', x: 720, y: 270, w: 190, h: 52, label: '12-hour deal' },
+      { t: 'pill', x: 500, y: 360, w: 210, h: 52, label: 'monthly report', accent: true },
+      { t: 'arrow', from: [716, 386], to: [770, 386], bend: 0, accent: true },
+      { t: 'pill', x: 778, y: 360, w: 160, h: 52, label: 'Cleve Lite', accent: true },
+      { t: 'text', x: 715, y: 470, text: 'tested one offer at a time', size: 22, anchor: 'middle' }
+    ]} />
+  </Iter>
+  <Iter label="New Year's Day" sub="1 Jan 2025">
+    <p>On 1 January the reports started showing 2025, a year with no posts in it yet, and support filled up. I pinned the year to 2024 the same day.</p>
+    <Sketch seed={11} w={700} h={230} maxWidth="520px" rot={0.8} caption="What the reports said on New Year's Day, and the fix" shapes={[
+      { t: 'text', x: 40, y: 170, text: 'Your', size: 44 },
+      { t: 'text', x: 250, y: 180, text: '2025', size: 96, anchor: 'middle' },
+      { t: 'line', from: [150, 170], to: [355, 140], accent: true },
+      { t: 'line', from: [150, 140], to: [355, 168], accent: true },
+      { t: 'text', x: 375, y: 170, text: 'Unwrapped', size: 44 },
+      { t: 'text', x: 250, y: 62, text: '2024 ✓', size: 50, anchor: 'middle', accent: true, rot: -5 }
+    ]} />
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">What all those reports said about <Hl kind="script">LinkedIn</Hl></Big>
+  <div class="cs-prose">
+    <p>By New Year's Eve we had read a lot of LinkedIn. I ran an analysis across every post in the reports, and a few things stood out. Long posts did best: 2,500 to 2,999 characters had the highest average engagement.</p>
+  </div>
+  <div style="height:28px" aria-hidden="true"></div>
+  <Sketch seed={5} w={1000} h={520} caption="From every post in the reports, 31 Dec 2024. Bars are median engagement, with weekday and no-link posts set to 100." shapes={[
+    { t: 'text', x: 60, y: 60, text: 'median engagement', size: 26 },
+    { t: 'line', from: [60, 440], to: [470, 440] },
+    { t: 'rect', x: 75, y: 140, w: 80, h: 300 },
+    { t: 'rect', x: 170, y: 236, w: 80, h: 204, accent: true, hatch: true },
+    { t: 'text', x: 210, y: 222, text: '−32%', size: 28, anchor: 'middle', accent: true },
+    { t: 'rect', x: 285, y: 140, w: 80, h: 300 },
+    { t: 'rect', x: 380, y: 167, w: 80, h: 273, accent: true, hatch: true },
+    { t: 'text', x: 420, y: 153, text: '−9%', size: 28, anchor: 'middle', accent: true },
+    { t: 'text', x: 115, y: 478, text: 'weekday', size: 21, anchor: 'middle' },
+    { t: 'text', x: 210, y: 478, text: 'weekend', size: 21, anchor: 'middle' },
+    { t: 'text', x: 325, y: 478, text: 'no link', size: 21, anchor: 'middle' },
+    { t: 'text', x: 420, y: 478, text: 'with link', size: 21, anchor: 'middle' },
+    { t: 'text', x: 540, y: 60, text: 'most common personas', size: 26 },
+    { t: 'rect', x: 540, y: 120, w: 384, h: 60, accent: true },
+    { t: 'text', x: 558, y: 159, text: 'The Builder', size: 24, accent: true },
+    { t: 'text', x: 936, y: 159, text: '16%', size: 24, accent: true },
+    { t: 'rect', x: 540, y: 220, w: 360, h: 60 },
+    { t: 'text', x: 558, y: 259, text: 'The Teacher', size: 24 },
+    { t: 'text', x: 912, y: 259, text: '15%', size: 24 },
+    { t: 'rect', x: 540, y: 320, w: 324, h: 60 },
+    { t: 'text', x: 558, y: 359, text: 'The Empath', size: 24 },
+    { t: 'text', x: 876, y: 359, text: '13.5%', size: 24 }
+  ]} />
+</Block>
+
+<Block id="edition2">
+  <Big eyebrow="December 2025">Round <Hl kind="mogra">Two</Hl></Big>
+  <div class="cs-prose"><p>A year later Cleve was a different app and a team of five. We brought it back as LinkedIn Wrapped, with bigger slides, music, pixel-art characters, and a "Writing DNA" slide about how you write.</p>
+  <p>This time the slides and design were mostly my teammates' work. I built the engine underneath.</p></div>
+  <Shots items={[{ src: '/case-studies/linkedin-wrapped/persona-2025.webp' }, { src: '/case-studies/linkedin-wrapped/months-2025.webp' }, { src: '/case-studies/linkedin-wrapped/writing-age-2025.webp' }, { src: '/case-studies/linkedin-wrapped/stats-2025.webp' }]} caption="Slides from the 2025 edition, from cleve.ai" fit />
+</Block>
+
+<Chat title="Wrapped, inside the chat" subtitle="a mock-up of the 2025 flow" user="Make my LinkedIn Wrapped: linkedin.com/in/your-name" box="Which of my posts should I turn into a series next year?">
+  <p>Here's your 2025 LinkedIn Wrapped 🎁 Swipe through the slides, then ask me anything about your year.</p>
+  <div style="display:flex;gap:10px;margin-top:12px;max-width:520px">
+    <img src="/case-studies/linkedin-wrapped/persona-2025.webp" alt="Persona slide" loading="lazy" style="width:32%;border-radius:10px" />
+    <img src="/case-studies/linkedin-wrapped/bangers-2025.webp" alt="Top posts slide" loading="lazy" style="width:32%;border-radius:10px" />
+    <img src="/case-studies/linkedin-wrapped/writing-age-2025.webp" alt="Writing slide" loading="lazy" style="width:32%;border-radius:10px" />
+  </div>
+</Chat>
+
+<Card intro="What I built for 2025" pose="content_creating" variant="soft">
+  <Row title="A tool the chat calls" stack>
+    <p>Instead of a separate page, your Wrapped opened inside Cleve's AI chat. I built it as a tool the chat calls, so after the slides you could keep talking: ask what worked, plan your next year, or draft a post in your own style.</p>
+    <p>You didn't need an account at first, so I added rate limits by IP to stop abuse.</p>
+  </Row>
+  <Row title="No more timeouts" stack>
+    <p>Fetching a year of posts takes from ten seconds to over a minute, which is too long for an edge function. First I streamed progress so the request stayed alive. That wasn't enough, so I moved the whole job into a background task with retries, and the app checks on it every three seconds, with progress messages while you wait.</p>
+    <Pipeline slot="media" steps={[{ title: 'Chat tool', note: 'paste a profile in the chat', icon: '💬' }, { title: 'Cache check', note: 'finished reports, profiles, posts', icon: '🗄️' }, { title: 'Background task', note: 'fetch, count, write', icon: '⚙️', accent: true }, { title: 'Progress', note: 'the app polls every 3 s', icon: '⏳' }, { title: 'Slides + files', note: 'PNGs made ahead of time', icon: '🖼️' }]} caption="The 2025 pipeline, from the architecture doc I wrote for the team" />
+  </Row>
+  <Row title="Cheaper and faster downloads" stack>
+    <p>I layered the caching: finished reports for two days, profiles for three, posts for a week. The slide images are rendered on the server once, so downloads are instant, and the PDF is put together from them. I also moved the writing to Gemini 3 Flash.</p>
+    <Sketch slot="media" seed={9} w={1000} h={420} caption="Each layer is checked before anything slow or paid runs" shapes={[
+      { t: 'pill', x: 20, y: 182, w: 190, h: 56, label: 'a profile link' },
+      { t: 'arrow', from: [216, 210], to: [300, 210], bend: 0 },
+      { t: 'rect', x: 310, y: 50, w: 340, h: 84, label: 'finished report · 2 days', size: 24, accent: true },
+      { t: 'rect', x: 310, y: 168, w: 340, h: 84, label: 'profile · 3 days', size: 24 },
+      { t: 'rect', x: 310, y: 286, w: 340, h: 84, label: 'posts · 1 week', size: 24 },
+      { t: 'arrow', from: [656, 92], to: [770, 92], bend: 0, accent: true },
+      { t: 'pill', x: 778, y: 66, w: 200, h: 52, label: 'instant slides', accent: true },
+      { t: 'text', x: 713, y: 60, text: 'hit', size: 22, anchor: 'middle', accent: true },
+      { t: 'arrow', from: [656, 328], to: [770, 328], bend: 0 },
+      { t: 'rect', x: 778, y: 296, w: 200, h: 64, label: 'fetch LinkedIn', size: 22 },
+      { t: 'text', x: 713, y: 300, text: 'miss', size: 22, anchor: 'middle' },
+      { t: 'text', x: 878, y: 396, text: 'slow, and it costs', size: 20, anchor: 'middle' }
+    ]} />
+  </Row>
+</Card>
+
+<Block>
+  <Big size="mid">And credit where it's <Hl kind="script">due</Hl></Big>
+  <div class="cs-prose"><p>In 2025 a teammate built the first slide set, the landing page, the server-side PDF export and the paywall. Ashvin redesigned the slides, made the CD-album topics slide, the mobile version and an X Wrapped page. Lizzie designed the Writing DNA slide.</p>
+  <p>The 2026 edition is Ashvin and Lizzie's. They rebuilt it on Cleve's new stack with a waitlist, a quick quiz before your report, and decks for company pages. It still fetches LinkedIn data through the package I wrote in April 2026, and it carries over the 2025 slides.</p></div>
+  <Compare before="/case-studies/linkedin-wrapped/landing-2024.webp" after="/case-studies/linkedin-wrapped/landing-2026.webp" beforeLabel="Dec 2024" afterLabel="Dec 2026" alt="LinkedIn Wrapped landing page" caption="Drag to compare: the first landing page and this year's edition" />
+</Block>
+
+<Timeline eyebrow="from the git history and our Discord" title="How it came together" items={[
+  { date: 'Early Dec 2024', title: 'The idea', detail: 'The three of us plan a wrapped for LinkedIn.' },
+  { date: '11 Dec 2024', title: 'First page', detail: 'My first commit for Unwrapped.' },
+  { date: '16 Dec 2024', title: 'Launch', detail: 'Live, with a page for every report.', big: true },
+  { date: '19 to 21 Dec 2024', title: 'Launch-week fixes', detail: 'PDF timing, caching, company pages, FAQ, sharing, an email step.' },
+  { date: '23 Dec 2024', title: '10,000 reports', detail: '25,000 on Christmas Day, 40,000 by 28 Dec.' },
+  { date: '24 to 28 Dec 2024', title: 'Testing offers', detail: 'Scroll tracking, a 12-hour deal, and a monthly report that became Cleve Lite.' },
+  { date: '20 Jan 2025', title: '100,000 people', detail: 'In more than 100 countries.', big: true },
+  { date: 'Dec 2025', title: 'LinkedIn Wrapped 2025', detail: 'Inside Cleve’s chat, on background tasks. Team of five.', big: true },
+  { date: 'Dec 2026', title: 'Wrapped 2026', detail: 'Ashvin and Lizzie’s edition, on the new stack.' }
+]} />
+
+<Block>
+  <Stack items={['Next.js', 'Vercel functions', 'Firebase', 'GPT-4o mini', 'Recharts', 'html2canvas', 'jsPDF', 'Mixpanel', 'Supabase', 'Trigger.dev', 'Gemini 3 Flash', 'Puppeteer', 'PostHog']} />
+</Block>
+
+<Learned title="What I learned from this" image="/case-studies/linkedin-wrapped/persona-2025.webp" imageCaption="'The Hard Hustler', one of the 2025 personas" happy="It comes back every December.">
+  <ul>
+    <li><b>Ship in the season.</b> Wrapped only works in December. Five days of building in time beat a polished version in January.</li>
+    <li><b>Make the thing people share.</b> Nobody shares a sign-up page. They share a report about themselves.</li>
+    <li><b>Watch the cost per user.</b> With a free tool, every visitor costs money. Caching and the email step came from watching that number.</li>
+    <li><b>Fix it live.</b> Most bugs only showed up with real profiles. Fixing them the same day kept the momentum going.</li>
+    <li><b>Viral isn't the same as users.</b> Fewer than 1% clicked through at first. Measuring who read to the end, and testing offers, is what told us what they actually wanted.</li>
+  </ul>
+</Learned>

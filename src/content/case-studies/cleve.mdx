@@ -30,7 +30,7 @@ nav:
   - { id: reflection, label: Reflection }
 intro:
   - 'Cleve is an **AI workspace that builds a working memory** of your ideas, drafts and context, so every AI you use already knows you. It started life as a tool that turned quick notes into LinkedIn posts.'
-  - 'I co-founded it with Ash and Liz at the start of 2024 and I run ==engineering and the AI systems==. I coded the first prototype alone, built LinkedIn Unwrapped, and have worked on every version since: web, iOS, Android and now a Mac app. It is live at [cleve.ai](https://cleve.ai).'
+  - 'I co-founded it with Ash and Liz at the start of 2024 and I run ==engineering and the AI systems==. I coded the first prototype alone, wrote the code for [LinkedIn Unwrapped](/projects/linkedin-wrapped), and have worked on every version since: web, iOS, Android and now a Mac app. It is live at [cleve.ai](https://cleve.ai).'
 banner:
   kind: devices
   tilt: -12
@@ -42,7 +42,7 @@ banner:
 
 import CleveBrainMini from '../../components/case-study/demos/CleveBrainMini';
 
-<Stats items={['**40,000 users** on cleve.ai', '**100,000+ people** used LinkedIn Unwrapped in 2024', 'Backed by **Antler** (Jan 2024)', '**700+ commits** of mine since May 2025']} icon="🦎" />
+<Stats items={['**40,000 users** on cleve.ai', '**100,000+ people** used LinkedIn Unwrapped', 'Backed by **Antler** (Jan 2024)', '**700+ commits** of mine since May 2025']} icon="🦎" />
 
 <Section label="Backstory" id="problem">
   <p>Posting online changed all three of our lives. For me, my tech blog led to AI research with MIT, and the free tutorials I posted brought in consulting clients. Ash and Liz felt the same.</p>
@@ -111,25 +111,9 @@ import CleveBrainMini from '../../components/case-study/demos/CleveBrainMini';
 <Block id="unwrapped">
   <Big eyebrow="December 2024">LinkedIn <Hl kind="mogra">Unwrapped</Hl></Big>
   <div class="cs-prose"><p>So we launched again, in Spotify Wrapped season, with a wrapped for LinkedIn. Paste your profile link and Cleve reads your whole year of posts, counts everything, and writes your year back to you.</p>
-  <p>I built it and deployed it on 16 December. Every report got its own page, made to be shared. <Hl>More than 100,000 people used it in 2024.</Hl></p></div>
-</Block>
-
-<Block>
-  <Pipeline steps={[{ title: 'Profile link', note: 'no sign-in needed', icon: '🔗' }, { title: 'Read the year', note: 'profile and every post', icon: '🗂️' }, { title: 'Count it', note: 'reactions, top posts, a posting heatmap', icon: '📊' }, { title: 'AI writes', note: 'a persona, 10 lessons, a letter', icon: '✍️', accent: true }, { title: 'Share', note: 'a page per profile and a PDF', icon: '📤' }]} caption="How Unwrapped worked. The 10 lessons came from each person's top 5 posts." />
+  <p>We built it in five days, with me on the code, and it went live on 16 December. Every report got its own page, made to be shared. <Hl>More than 100,000 people used it.</Hl> It has its own case study: <a href="/projects/linkedin-wrapped">how we built LinkedIn Wrapped</a>.</p></div>
   <Media src="/case-studies/cleve/unwrapped-cards.webp" frame="plain" caption="The report, using Ash's own 2024 as the example. One of his monthly memories reads 'Welcoming Rashad, the CTO'." maxWidth="900px" />
 </Block>
-
-<Card intro="Then came the details that help a free tool spread" pose="coding_at_computer" variant="cream">
-  <Row title="The engineering choices" stack>
-    <ul>
-      <li><b>HTML, not images.</b> On 23 December I moved the report to real HTML so the text could be translated.</li>
-      <li><b>PDF after the page finishes.</b> The PDF is only made once the page has fully rendered.</li>
-      <li><b>Company pages and sharing.</b> By 20 December it handled company pages too, plus an FAQ, a WhatsApp share button and proper link previews.</li>
-    </ul>
-    <p>Then I asked the team a harder question: did anyone scroll past their report to the Cleve offer at all, and were these people even our market? I wanted to test it by locking part of the report, or by offering a monthly version.</p>
-    <Compare slot="media" before="/case-studies/cleve/unwrapped-2024.webp" after="/case-studies/cleve/wrapped-2026.webp" beforeLabel="Dec 2024" afterLabel="Dec 2026" alt="LinkedIn Unwrapped landing page" caption="Drag to compare: the first landing page and this year's edition" />
-  </Row>
-</Card>
 
 <Block id="rebuild">
   <Big eyebrow="2025 and early 2026">Two <Hl kind="mogra">Rebuilds</Hl></Big>
@@ -223,7 +207,7 @@ import CleveBrainMini from '../../components/case-study/demos/CleveBrainMini';
   { date: '24 Feb 2024', title: 'LinkedIn-aware, on GPT-4', detail: 'Profiles personalise the questions, so the prompts outgrew GPT-3.5.' },
   { date: '29 Mar 2024', title: 'Beta opens', detail: 'Waitlist invited to notes.cleve.ai. Sample notes added the same week.', big: true },
   { date: 'Jun 2024', title: 'Voice recorder rebuilt', detail: 'Works on iPhone, trims silences. Demo day with the GenAI BuildPad cohort in Singapore.' },
-  { date: '16 Dec 2024', title: 'LinkedIn Unwrapped', detail: 'Free year-in-review. 100,000+ people used it in 2024.', big: true },
+  { date: '16 Dec 2024', title: 'LinkedIn Unwrapped', detail: 'Free year-in-review. 100,000+ people used it within a month.', big: true },
   { date: '20 Feb 2025', title: 'v2 prototype', detail: 'A new start, after my best guess about why people left.' },
   { date: 'Jun 2025', title: 'iOS, Android and Mac App Store', detail: 'Cleve v2 with a mobile-first app.' },
   { date: '7 Jan 2026', title: 'Linked notes and the graph', detail: '[[ ]] links, a knowledge graph, then Obsidian folder sync.' },
