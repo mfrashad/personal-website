@@ -4,6 +4,7 @@ import CaseStudyLayout from '@layouts/CaseStudyLayout.astro';
 import DeviceBanner from '@components/case-study/DeviceBanner.astro';
 import { caseStudyComponents } from '@components/case-study';
 import { rich } from '../../lib/rich';
+import { caseStudySchema, caseStudyDates, monthYear } from '../../lib/case-study-schema';
 
 export const prerender = true;
 
@@ -30,9 +31,13 @@ const facts = [
     ['Timeline', d.duration],
     ['Year', d.year],
 ].filter(([, v]) => v) as [string, string][];
+const pageURL = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = caseStudySchema(entry, pageURL, new URL(d.ogImage ?? d.thumb, Astro.site).toString());
+const dates = caseStudyDates[entry.slug];
 ---
 
 <CaseStudyLayout title={`${d.name}: ${d.title}`} description={d.tagline} ogImage={d.ogImage ?? d.thumb} theme={d.theme} nav={d.nav}>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
     <div id="overview">
         {
             d.banner && (
@@ -49,15 +54,21 @@ const facts = [
         }
         <div class="cs-wrap" style={d.banner ? undefined : 'padding-top:90px'}>
             <div class="cs-title-block">
-                <div class="cs-label">
-                    {d.icon && <img src={d.icon} alt="" aria-hidden="true" />}
-                    {d.name}
-                </div>
-                <h1 class="cs-title">{d.title}</h1>
+                <h1 class="cs-h1">
+                    <span class="cs-label">
+                        {d.icon && <img src={d.icon} alt="" aria-hidden="true" />}
+                        {d.name}
+                    </span>{' '}
+                    <span class="cs-title">{d.title}</span>
+                </h1>
                 <div class="cs-pills">
                     {d.status && <span class="cs-status">Status: {d.status}</span>}
                     {d.labels.slice(0, 4).map((l) => <span class="cs-status cs-status--muted">{l}</span>)}
                 </div>
+                <p class="cs-byline">
+                    By <a href="/about">Muhammad Fathy Rashad</a>
+                    {dates && <span> · Updated <time datetime={dates.updated}>{monthYear(dates.updated)}</time></span>}
+                </p>
             </div>
             <div class="cs-intro">
                 {d.intro.map((p) => <p set:html={rich(p)} />)}

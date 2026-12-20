@@ -251,6 +251,14 @@ html:has(.cs-body) {
     gap: 12px;
     margin: 28px 0 36px;
 }
+.cs-h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: inherit;
+    font-weight: inherit;
+}
 .cs-label {
     display: inline-flex;
     align-items: center;
@@ -270,6 +278,23 @@ html:has(.cs-body) {
     line-height: 1.15;
     letter-spacing: -0.01em;
     max-width: 22ch;
+}
+.cs-byline {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+}
+.cs-byline span {
+    white-space: nowrap;
+}
+@media (max-width: 480px) {
+    .cs-byline {
+        font-size: 13px;
+    }
+}
+.cs-byline a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 .cs-pills {
     display: flex;
