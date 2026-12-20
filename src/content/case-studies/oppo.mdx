@@ -1,0 +1,135 @@
+---
+name: OPPO
+title: A map of 819 opportunities that reads the fine print for me
+tagline: OPPO pulls grants, fellowships and scholarships into one map, puts deadlines first, and has an AI read every listing's eligibility rules, money and effort, so the ones I can actually apply to float to the top.
+year: '2026'
+order: 10.6
+status: Live
+category: ml
+role: Solo builder (scraper, AI pipeline, site, agent)
+team: Solo, built with Claude Code
+duration: First version in July 2026, running on its own every week since August
+labels: ['Opportunities', 'LLM pipeline', 'Personal agent', 'Scraping']
+stack: ['Next.js 16', 'React 19', 'Convex', 'Tailwind v4', 'Gemini / Claude', 'WordPress REST API', 'Hermes agent', 'Telegram', 'Vercel']
+thumb: /case-studies/oppo/thumb.webp
+thumbVideo: /case-studies/oppo/thumb.mp4
+links:
+  - { label: 'Open OPPO', href: 'https://opportunity-fathy-rashads-projects.vercel.app/' }
+theme: { accent: '#d93a48', accentDark: '#1a1a1a', soft: '#ffd9dd', cream: '#fff7e7', nav: '#e84855' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Problem }
+  - { id: process, label: Building }
+  - { id: result, label: The site }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'OPPO is my **opportunity map**: every grant, fellowship, scholarship and competition I might want, on one page, sorted by ==deadline==.'
+  - 'A scraper refreshes it every week. Then an AI reads each listing the way I would: **can I even apply**, how much money is in it, how many hours it takes, and what I have to submit. The ones that pass show up under __For you__.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/oppo/home-d.webp }, { type: phone, src: /case-studies/oppo/foryou-m.webp }, { type: laptop, src: /case-studies/oppo/deadlines-d.webp }, { type: phone, src: /case-studies/oppo/detail2-m.webp }]
+    - [{ type: laptop, src: /case-studies/oppo/foryou-d.webp }, { type: phone, src: /case-studies/oppo/detail-m.webp }, { type: laptop, src: /case-studies/oppo/detail-d.webp }, { type: phone, src: /case-studies/oppo/home-m.webp }]
+    - [{ type: phone, src: /case-studies/oppo/deadlines-m.webp }, { type: laptop, src: /case-studies/oppo/home-d.webp }, { type: phone, src: /case-studies/oppo/detail3-m.webp }, { type: laptop, src: /case-studies/oppo/foryou-d.webp }]
+---
+
+import OppoForYou from '../../components/case-study/demos/OppoForYou';
+
+<Stats items={['**819** opportunities on the map', '**472** read by an AI scorer', '**222** ruled out by their own fine print', '**55** open picks, For you']} icon="🎯" />
+
+<Section label="Problem" id="problem">
+  <p>A lot of what I've done started with an application: hackathons, programmes, fellowships. Finding them is the slow part.</p>
+  <p>Sites like opportunitiesforyouth.org post new listings every day, and every listing is the same shape: a big poster, a long article, and the one line that decides everything (<Hl>who can apply</Hl>) somewhere near the bottom. You only find out it's for EU nationals, or PhD holders, after reading the whole thing.</p>
+  <p>The site that inspired the look, <a href="https://cordy.sg" target="_blank" rel="noopener">cordy.sg</a>, shows opportunities one card at a time and you swipe left or right. I wanted the opposite: see everything at once, like a map, with deadlines up front.</p>
+  <Quote pose="reading_a_book">I don't choose by topic. I choose by money and effort, so those should be on the card.</Quote>
+</Section>
+
+<Goals title="So OPPO had to… ⭐" items={['Show __everything__ at once, as a map', 'Put ==deadlines== first', 'Tell me if I can actually apply', 'Show the money and the hours before I click', 'Keep itself fresh without me']} id="process" />
+
+<EndCard intro="Now for the fun part, <span class='cs-mogra'>building</span> it!" pose="coding_at_computer" eyebrow="four steps" title="How it grew">
+  <Iter label="A map and a tracker" sub="July 2026">
+    <p>The first version was a React app reading one JSON file. opportunitiesforyouth.org runs on WordPress and its public API hands back every post as data, so I never had to scrape HTML. A small parser pulls the deadline, the funding line and the "Who can apply" section out of each post.</p>
+    <p>The design is borrowed from cordy.sg on purpose: eggshell background, thick black borders, hard shadows, one colour per type. Three views: the <Hl>Map</Hl>, the <Hl>Deadlines</Hl> tracker (due this week, this month, later, rolling) and <Hl>My list</Hl>, saved in your browser.</p>
+    <Media src="/case-studies/oppo/deadlines-d.webp" frame="shot" caption="The Deadlines view: everything due within 7 days, then this month" />
+  </Iter>
+  <Iter label="Scored for me" sub="6 August 2026">
+    <p>Listings tag themselves with every continent, so the region field was useless for eligibility. The real rules are in the prose. So I added an AI pass that reads each listing against my profile (interests, degree, nationality, where I can travel) and returns a fit score from 0 to 100, eligible yes / no / unknown, and the blockers it found.</p>
+    <p>The same day I moved the site to Next.js and Convex, so a scrape goes live the moment it finishes, with no redeploy. And I wired it into Hermes, my personal AI agent, which runs the pipeline every week and sends me a digest on Telegram. I can also just ask it "any AI safety grants closing soon?"</p>
+  </Iter>
+  <Iter label="Money, hours and what to submit" sub="9 August 2026">
+    <p>A fit score still doesn't tell you if it's worth it. So listings that score well get a second, deeper read: the full article, around 12,000 characters, turned into funding, time commitment and the exact documents you submit. The first run covered 86 listings, and 63 of them were funded.</p>
+  </Iter>
+  <Iter label="Running on its own" sub="12–13 August 2026">
+    <p>The first unattended run found two bugs, which I fixed. Then I added two states to the tracker, <Hl>can't apply</Hl> and <Hl>pass</Hl>, and stopped search from recommending things that had already closed. Hermes has kept refreshing it since. The latest run was on 14 December.</p>
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">Two passes, because reading is <Hl kind="mogra">expensive</Hl></Big>
+  <Pipeline caption="One weekly refresh" steps={[
+    { title: 'Scrape', note: 'new posts from the WordPress API', icon: '🕸️' },
+    { title: 'Merge', note: 'dedupe, drop long-expired, tag topics', icon: '🧹' },
+    { title: 'Score fit', note: 'cheap pass on every summary: relevant? eligible?', icon: '⭐', accent: true },
+    { title: 'Read the fine print', note: 'deep pass, high scorers only: money, hours, documents', icon: '🔎', accent: true },
+    { title: 'Publish', note: 'Convex → the site, plus a Telegram digest', icon: '📬' }
+  ]} />
+  <p>The cheap pass runs on everything and answers two questions: is this relevant, and does anything rule me out? It catches the things I used to read whole articles to find: PhD-only postdocs, nationality locks, "US-based 501(c)(3) only". Of the 472 listings it has scored, 222 were ruled out by their own rules. 97 of those were nationality or residence locks and 76 were degree requirements.</p>
+  <p>The expensive pass only runs on listings that already scored well, so I'm not paying to read 800 long articles a week.</p>
+</Block>
+
+<Block id="result">
+  <Big size="mid">The card I actually <Hl kind="script">wanted</Hl></Big>
+  <p>Open a listing and the deep read sits right under the poster, in four boxes.</p>
+  <Annotated ratio={1.25} bg="#fff1d6" images={[{ src: '/case-studies/oppo/modal.webp', x: 3, y: 2, w: 46, h: 96, fit: 'cover', pos: 'top' }]} notes={[
+    { x: 55, y: 6, w: 40, text: 'Chips from the deep read: funded, 5 months full-time, in person, light apply', color: 'yellow', rot: 2 },
+    { x: 55, y: 30, w: 40, text: 'What you get + what it costs you: the money, then hours, duration and where', color: 'green', rot: -2 },
+    { x: 55, y: 54, w: 40, text: 'What you submit: the exact documents. The prompt says never leave this empty, or the model does.', color: 'pink', rot: 1 },
+    { x: 55, y: 78, w: 40, text: 'Who qualifies: degree, experience, nationality, straight from the fine print', color: 'blue', rot: -1 }
+  ]} arrows={[
+    { from: [55, 11], to: [44, 37], bend: 0.2 },
+    { from: [55, 36], to: [46, 53], bend: -0.2 },
+    { from: [55, 60], to: [46, 69], bend: 0.2 },
+    { from: [55, 83], to: [46, 85], bend: -0.2 }
+  ]} caption="One listing, read for me: the Astra Fellowship (fit 98)" />
+  <p>Under the boxes, a small note says the numbers were pulled automatically, so check the official page before relying on them.</p>
+</Block>
+
+<Block>
+  <Big size="mid">Try the <Hl kind="mogra">For you</Hl> filter</Big>
+  <p>Twelve real listings from the live feed, with the verdicts the scorer gave them. "For you" uses the same rule as the site: a score of 55 or more, not ruled out, and no blocker it couldn't resolve.</p>
+  <Demo title="Filter like OPPO" hint="Turn on For you, then Funded and Light effort. Tap a card to see why.">
+    <OppoForYou client:visible />
+  </Demo>
+</Block>
+
+<Block>
+  <p>As of the 14 December refresh, For you has 55 open picks out of 819. The top of the list today includes the Astra Fellowship, the Mozilla Foundation Fellowship, Harvard's Berkman Klein Center Fellowship and Cambridge's Digital Minds Fellowship.</p>
+  <p>Trimming the page mattered too. The eligibility and benefits text is only needed when you open a listing, so the list query leaves it out. That took the first load from 516 KB to 259 KB, gzipped.</p>
+</Block>
+
+<Gallery title="Around OPPO" main="/case-studies/oppo/foryou-d.webp" mainAlt="The Map view filtered to For you, sorted by best fit" rows={[
+  { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/oppo/home-m.webp', '/case-studies/oppo/foryou-m.webp', '/case-studies/oppo/detail-m.webp', '/case-studies/oppo/detail2-m.webp', '/case-studies/oppo/detail3-m.webp', '/case-studies/oppo/deadlines-m.webp'], height: 400 },
+  { desc: 'Desktop', items: ['/case-studies/oppo/home-d.webp', '/case-studies/oppo/detail-d.webp'], cols: 2 }
+]} />
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: 'Jul 2026', title: 'First version', detail: 'Map, deadline tracker and saved list over a scraped JSON feed.', big: true },
+  { date: '6 Aug 2026', title: 'Fit scoring', detail: '375 listings scored against my profile on the first run.', big: true },
+  { date: '6 Aug 2026', title: 'Next.js + Convex', detail: 'A scrape now goes live without a deploy.' },
+  { date: '6 Aug 2026', title: 'Hermes runs it weekly', detail: 'A digest on Telegram, and questions on demand.' },
+  { date: '9 Aug 2026', title: 'The deep read', detail: 'Funding, hours and documents for 86 high-fit listings, 63 of them funded.', big: true },
+  { date: '12 Aug 2026', title: 'First unattended run', detail: 'Two bugs found and fixed.' },
+  { date: '13 Aug 2026', title: "Can't apply and pass", detail: 'New tracker states. Closed listings stop being recommended.' },
+  { date: '14 Dec 2026', title: 'Latest weekly refresh', detail: '819 listings, 55 open For-you picks.', big: true }
+]} />
+
+<Learned happy="Every Monday there's a fresh list, and the ones I can't apply to are already out of For you.">
+  <p>OPPO is a small tool for one person, me. Most of the work went into the reading, not the page.</p>
+  <ul>
+    <li><b>Make the cheap check first.</b> Scoring every summary is cheap. Reading every full article isn't. Running the deep read only on high scorers kept the weekly run small.</li>
+    <li><b>Numbers aren't always numbers.</b> I first stored hours per week as an integer. Listings say "4–6", so those quietly disappeared. Figures are stored as text now.</li>
+    <li><b>The scorer can only use what it knows.</b> My profile doesn't include my age, so 24 listings sit under "check eligibility" just because of an age limit. Adding it is the next easy fix.</li>
+    <li><b>Instagram is next.</b> Scrapers for community Instagram accounts and my own saved posts are written but not switched on yet, so the live feed still comes from one site. After that, events.</li>
+  </ul>
+</Learned>

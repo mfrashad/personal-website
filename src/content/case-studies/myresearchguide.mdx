@@ -1,0 +1,136 @@
+---
+name: MYResearchGuide
+title: Helping high school students open up research for other students
+tagline: MYResearchGuide is a free guide to STEM research for Malaysian students, started mostly by high school students. I joined its tech team and helped them build the main site and the site for MYSSP, their research programme for high schoolers. I also pointed a carousel with 106,872 views at their handbook.
+year: '2026'
+order: 5.2
+status: Live
+category: impact
+role: Tech team member, 2026–27 committee (web design, development, outreach)
+team: Founders Dun Li Chan and Hazel Lim, and the MRG tech team, including Moses Lua, Janelle Tan, Ernest Tan and Max Carter
+duration: June 2026 to now
+labels: ['Education', 'Research access', 'Student-run', 'Nonprofit']
+stack: ['Next.js 16', 'React', 'Tailwind', 'Framer Motion', 'Vite (MYSSP site)', 'Supabase', 'PostHog', 'Vercel']
+thumb: /case-studies/myresearchguide/thumb.webp
+thumbVideo: /case-studies/myresearchguide/thumb.mp4
+links:
+  - { label: 'Visit myresearchguide.org', href: 'https://www.myresearchguide.org' }
+  - { label: 'MYSSP site', href: 'https://myssp.myresearchguide.org' }
+  - { label: 'The carousel', href: 'https://www.instagram.com/p/DeRfsAyEsg6/' }
+  - { label: 'Code (main site)', href: 'https://github.com/MYResearchGuide-MRG/myresearchguide' }
+theme: { accent: '#e8590c', accentDark: '#161616', soft: '#ffe6d5', cream: '#f6f3ee', nav: '#2a2a2a' }
+nav:
+  - { id: overview, label: Overview }
+  - { id: problem, label: Backstory }
+  - { id: process, label: Building }
+  - { id: carousel, label: The post }
+  - { id: team, label: The team }
+  - { id: reflection, label: Reflection }
+intro:
+  - 'MYResearchGuide is a **free, student-run guide** to starting STEM research in Malaysia, founded in 2026 by Dun Li Chan and Hazel Lim. Most of the people who started it are **high school students** themselves. It has a research handbook, a directory of Malaysian researchers, and ==MYSSP==, a free 8-week programme that pairs **high school and pre-university students** with real researchers.'
+  - 'I joined the tech team in June 2026 and helped MRG build its websites. I worked on a redesign of the main site and the MYSSP site, and pointed a carousel of mine at their handbook. Most of what you see on the site today is the team''s work, and I credit them further down.'
+banner:
+  kind: devices
+  tilt: -12
+  rows:
+    - [{ type: laptop, src: /case-studies/myresearchguide/oct-hero.webp }, { type: phone, src: /case-studies/myresearchguide/m-teaser.webp }, { type: laptop, src: /case-studies/myresearchguide/myssp-aug.webp }, { type: phone, src: /case-studies/myresearchguide/car-13.webp }]
+    - [{ type: laptop, src: /case-studies/myresearchguide/handbook-tilt.mp4 }, { type: phone, src: /case-studies/myresearchguide/car-01.webp }, { type: laptop, src: /case-studies/myresearchguide/dec-hero.webp }, { type: phone, src: /case-studies/myresearchguide/m-hero.webp }]
+    - [{ type: phone, src: /case-studies/myresearchguide/myssp-aug-m.webp }, { type: laptop, src: /case-studies/myresearchguide/researchers.webp }, { type: phone, src: /case-studies/myresearchguide/m-globe.webp }, { type: laptop, src: /case-studies/myresearchguide/tree-dec.webp }]
+---
+
+<Stats items={['**106,872** views on the carousel', '**4,752** saves', '**280** students applied to MYSSP 2026', '**34** scholars picked']} icon="🔬" />
+
+<Section label="Backstory" id="problem">
+  <p>I got into research by luck. A blog post I wrote got noticed, and that led to AI research with MIT at 19. Later I kept hearing about students who did research in high school. I didn't know that was possible. If your school doesn't offer it, no one tells you.</p>
+  <p>MRG was started mostly by high school students, for students their age. MYSSP gives ambitious high schoolers that chance, whatever school they're in.</p>
+  <p>MYResearchGuide is the guide I didn't have. A group of Malaysian students and researchers wrote a <Hl>free handbook</Hl> on finding a topic, cold emailing a lab and writing a proposal. In mid-2026 it lived in Notion, with a small website in front of it.</p>
+  <p>Dun Li added me to the tech team in June. The team already had a to-do list for the website, so I started there.</p>
+</Section>
+
+<Goals title="So the site had to… 🔬" items={['Show the __researchers__ behind the guide', 'Get people into the ==handbook==', 'Give MYSSP a site you can apply from', 'Tell us if promoting it works']} id="process" />
+
+<EndCard intro="Now for the fun part, <span class='cs-mogra'>helping</span> build it!" pose="coding_at_computer" eyebrow="where I pitched in" title="How it grew">
+  <Iter label="The redesign" sub="1–2 July 2026">
+    <p>I opened one pull request with a full redesign, 56 files in all: a new homepage and nav, a researcher directory with university logos and filters, a team page with LinkedIn links, partner and sponsor pages, and the mission and vision.</p>
+    <p>The team kept building from there. Moses Lua led tech over the summer, and in September Dun Li moved Moses's version of the site, which started from that redesign, into the org's repo.</p>
+    <Compare before="/case-studies/myresearchguide/may-hero.webp" after="/case-studies/myresearchguide/oct-hero.webp" beforeLabel="May 2026" afterLabel="Oct 2026" alt="MYResearchGuide homepage" caption="Drag to compare: the homepage in May (from the Wayback Machine) and in October" />
+  </Iter>
+  <Iter label="MYSSP gets its own site" sub="10–13 August 2026">
+    <p>MYSSP is the free programme that pairs high school and pre-university students with researchers for eight weeks. Its site was one long page. I rebuilt it as separate sections that are easy to edit, renamed it to the <Hl>Malaysia Science Scholar's Programme</Hl>, cut the page down, and moved the timeline to the top of the FAQ so the deadlines are the first thing you see.</p>
+    <p>The team ran the programme itself. Applications closed on 10 September, four weeks after the site went live. 280 students applied and 34 were picked, in 13 teams.</p>
+    <Media src="/case-studies/myresearchguide/myssp-aug.webp" frame="shot" caption="The MYSSP site in August" />
+  </Iter>
+  <Iter label="A handbook you can peek into" sub="25 September 2026">
+    <p>The team wrote a feedback doc on the site, and I worked through it in one day across the homepage, Events and About Us.</p>
+    <p>The biggest change was the handbook. The homepage now shows it inside a floating browser window with the real Notion banner. Click a page in the sidebar and it previews there. Partway down the page it blurs out, with an <Hl>Open full page</Hl> button. The window bobs a little, tilts toward your mouse, and catches light on its edge.</p>
+    <p>I also added AISEA to the partners and brought back the community globe. I merged the pull request that afternoon.</p>
+    <Media src="/case-studies/myresearchguide/handbook-tilt.mp4" frame="shot" caption="The floating handbook preview, tilting toward the mouse" />
+  </Iter>
+  <Iter label="Measuring it" sub="8–11 October 2026">
+    <p>I was about to promote the site, so I asked how we'd know if it worked. I added PostHog, sent through the site's own domain so ad blockers don't drop it, and a Discord button in the nav for the community the team had just launched.</p>
+  </Iter>
+</EndCard>
+
+<Block>
+  <Big size="mid">On a <Hl kind="mogra">phone</Hl></Big>
+  <p>Most students would open it from an Instagram link, so every section had to work at phone width, the handbook preview included.</p>
+  <Shots items={[
+    { src: '/case-studies/myresearchguide/m-hero.webp', phone: true, alt: 'Homepage hero on a phone' },
+    { src: '/case-studies/myresearchguide/m-teaser.webp', phone: true, alt: 'The locked handbook preview on a phone' },
+    { src: '/case-studies/myresearchguide/m-globe.webp', phone: true, alt: 'The community globe on a phone' }
+  ]} caption="The October homepage on a phone" />
+</Block>
+
+<Block id="carousel">
+  <Big size="mid">The post that sent people to the <Hl kind="script">handbook</Hl></Big>
+  <p>On 9 October I posted a carousel about how I ended up doing AI research with MIT. The second half is practical: where to look for research, and a cold email that works. The email template and the "where to look" list come from the MYResearchGuide handbook, and the slides say so.</p>
+  <p>The last slide asked people in Malaysia to comment <Hl>RESEARCH</Hl>. Everyone who did got a DM with the link to myresearchguide.org.</p>
+  <Shots items={[
+    { src: '/case-studies/myresearchguide/car-01.webp', plain: true, alt: 'Carousel cover: how I did AI research with MIT at 19' },
+    { src: '/case-studies/myresearchguide/car-11.webp', plain: true, alt: 'Slide: find your own opportunities, from the handbook' },
+    { src: '/case-studies/myresearchguide/car-12.webp', plain: true, alt: 'Slide: the cold email template from the handbook' },
+    { src: '/case-studies/myresearchguide/car-13.webp', plain: true, alt: 'Slide: comment RESEARCH for the handbook' }
+  ]} caption="Four of the 13 slides" />
+  <p>By December it had 106,872 views, 65,787 accounts reached, 4,752 saves, 2,758 shares and 596 comments. A follow-up reel on 17 October about making your own luck used the same RESEARCH comment and got another 28,395 views.</p>
+</Block>
+
+<Block id="team">
+  <Big size="mid">What the team built <Hl kind="mogra">after</Hl></Big>
+  <p>A volunteer site is never one person's. Here's what changed after my last commit, so the credit sits with the right people.</p>
+  <p><b>Dun Li Chan</b> revamped the main site in November. The new homepage has a STEM-research hero, a handbook section, a MYSSP section with a mentor network graphic, a pixel globe and a new footer. He has kept adding partners since, including UTAR, Sunway Robotics, MARC and IMechE APU. He wrote most of the code on the live site today.</p>
+  <Compare before="/case-studies/myresearchguide/oct-hero.webp" after="/case-studies/myresearchguide/dec-hero.webp" beforeLabel="Oct 2026" afterLabel="Dec 2026" alt="MYResearchGuide homepage" caption="Drag to compare: the homepage in October and after Dun Li's November revamp" />
+  <p><b>Janelle Tan</b> redesigned the MYSSP site in the main site's style in November. Then she built the judging platform for Demo Day: judges imported from a CSV, anonymous reviews per section, feedback released to teams, a practice mode, and separate judges for the special awards from UTAR, MABECS and MathWorks.</p>
+  <Compare before="/case-studies/myresearchguide/myssp-aug.webp" after="/case-studies/myresearchguide/myssp-dec.webp" beforeLabel="Aug 2026" afterLabel="Janelle's redesign" alt="MYSSP site" caption="Drag to compare: the MYSSP site in August and after Janelle's redesign" />
+  <p>On 2 December she also rebuilt the team page's department section as a tree, and added the MYSSP mentors to the researcher directory.</p>
+  <Compare before="/case-studies/myresearchguide/tree-oct.webp" after="/case-studies/myresearchguide/tree-dec.webp" beforeLabel="Before" afterLabel="Janelle's tree" alt="Team page departments" caption="Drag to compare: the departments on the team page, before and after" />
+  <p>Ernest Tan set up the first repo and added an advisor to the team page. Max Carter joined as Technical Director in December.</p>
+</Block>
+
+<Gallery title="Around MYResearchGuide" main="/case-studies/myresearchguide/handbook.webp" mainAlt="The floating handbook preview on the October homepage" rows={[
+  { desc: 'The October homepage', items: ['/case-studies/myresearchguide/globe.webp', '/case-studies/myresearchguide/handbook-section.webp'], cols: 2 },
+  { desc: 'The researcher directory, today', items: ['/case-studies/myresearchguide/researchers.webp'], cols: 1 },
+  { desc: 'MYSSP on a phone, August and December', kind: 'marquee', items: ['/case-studies/myresearchguide/myssp-aug-m.webp', '/case-studies/myresearchguide/myssp-m.webp', '/case-studies/myresearchguide/myssp-aug-m.webp', '/case-studies/myresearchguide/myssp-m.webp'], height: 400 }
+]} />
+
+<Timeline eyebrow="from the git history" title="How it came together" items={[
+  { date: 'Apr 2026', title: 'First site', detail: 'Yan Hee builds the first version of the website.' },
+  { date: 'Jun 2026', title: 'I join the tech team', detail: 'Added to the department along with Moses Lua.' },
+  { date: '1–2 Jul 2026', title: 'Full redesign', detail: 'New homepage, researcher directory, team and partner pages.', big: true },
+  { date: '13 Aug 2026', title: 'MYSSP site rebuilt', detail: 'Sectioned, renamed, timeline first.', big: true },
+  { date: '24 Sep 2026', title: 'One repo', detail: 'Dun Li moves the site into the org repo.' },
+  { date: '25 Sep 2026', title: 'Feedback round', detail: 'The floating handbook preview, AISEA, the globe.', big: true },
+  { date: '9 Oct 2026', title: 'The carousel', detail: '106,872 views. Comment RESEARCH for the handbook.', big: true },
+  { date: '11 Oct 2026', title: 'PostHog and Discord', detail: 'Analytics and a community button in the nav.' },
+  { date: 'Nov 2026', title: 'Revamp and judging', detail: "Dun Li's homepage revamp. Janelle's MYSSP redesign and judging platform." },
+  { date: '28 Nov 2026', title: 'MYSSP Demo Day', detail: 'The first cohort presents.' },
+  { date: '2 Dec 2026', title: 'Department tree', detail: 'Janelle rebuilds the team page departments.' }
+]} />
+
+<Learned happy="The team keeps making the site better. That's how it should be.">
+  <p>My part was short bursts of work between my day job and everything else, so the useful thing was helping where the team needed it and leaving work they could build on.</p>
+  <ul>
+    <li><b>Help, then step back.</b> About a sixth of the code on the live site is mine. The rest is the team's, mostly Dun Li's. It's their site, and it got better as they took it further.</li>
+    <li><b>Set up tracking before the big post.</b> I added PostHog two days after the carousel, and the key never made it into the live build. So I can't tell you how many of those 106,872 viewers opened the handbook. Next time, tracking goes in first.</li>
+    <li><b>Credit takes reading.</b> Writing this page meant going through two git histories to see who built what. At least six people wrote code that's on the live site today.</li>
+  </ul>
+</Learned>
