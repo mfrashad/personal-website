@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { flyInOffset, FLY_IN_TRANSITION } from '@utils/flyIn';
 
 interface DraggableImageProps {
     src: string;
@@ -58,6 +59,9 @@ export default function DraggableImage({
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
     const dragStartPos = useRef({ x: 0, y: 0 });
     const imageRef = useRef<HTMLDivElement>(null);
+    // Hero decorations fly in from outside the screen instead of starting in a stack
+    const [fly] = useState(() => (hasStackMode ? flyInOffset(initialX, initialY, width * scale, (height ?? width) * scale) : null));
+    const [entryDone, setEntryDone] = useState(!fly);
 
     // Determine current mode
     const spread = manualOverride !== null ? manualOverride : hasEntered;
@@ -161,12 +165,12 @@ export default function DraggableImage({
                 zIndex: isDragging ? 500 : zIndex,
                 pointerEvents: zIndex < 0 && !isHovered ? 'none' : 'auto'
             }}
-            initial={hasStackMode ? {
-                opacity: 0.8,
-                scale: 0.35 * scale,
-                rotate: 0,
-                x: stackOffset.x,
-                y: stackOffset.y,
+            initial={fly ? {
+                opacity: 1,
+                scale: scale,
+                rotate: rotation + fly.spin,
+                x: fly.x,
+                y: fly.y,
             } : {
                 opacity: 1,
                 scale: scale,
@@ -174,24 +178,25 @@ export default function DraggableImage({
                 x: 0,
                 y: 0,
             }}
-            animate={spread ? {
+            animate={spread || !fly ? {
                 opacity: 1,
                 scale: (isHovered && !isDragging ? 1.1 : 1) * scale,
                 rotate: rotation,
                 x: 0,
                 y: isHovered && !isDragging ? -10 : 0,
             } : {
-                opacity: 0.8,
-                scale: 0.35 * scale,
-                rotate: 0,
-                x: stackOffset.x,
-                y: stackOffset.y,
+                opacity: 1,
+                scale: scale,
+                rotate: rotation + fly.spin,
+                x: fly.x,
+                y: fly.y,
             }}
-            transition={{
+            transition={entryDone ? {
                 type: "spring",
                 stiffness: 80,
                 damping: 18,
-            }}
+            } : FLY_IN_TRANSITION}
+            onAnimationComplete={() => { if (spread && !entryDone) setEntryDone(true); }}
             whileHover={{
                 boxShadow: shadow ? "0 20px 40px rgba(0,0,0,0.3)" : "none"
             }}

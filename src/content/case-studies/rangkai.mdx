@@ -6,7 +6,7 @@ year: '2026'
 order: 5.5
 status: Prototype
 category: impact
-role: Solo, from scraping to the AI pipeline to the site
+role: Solo, from collecting the data to the AI pipeline to the site
 team: Solo. An independent prototype, not made by or with BASAibu
 duration: 1 day (18 Dec 2026)
 labels: ['Civic tech', 'AI for public good', 'Local languages', 'Indonesia', 'Open source']
@@ -61,11 +61,9 @@ banner:
 </Block>
 
 <Card intro="First I had to get the data" pose="coding_at_computer" variant="soft">
-  <Row title="Cloudflare said no" stack>
-    <p>All four wikis block scripts, and the Internet Archive rate-limited me. So I wrote a console script that pulls <Hl>50 pages per request</Hl> from MediaWiki's own API.</p>
+  <Row title="Public entries, through the wiki's own API" stack>
+    <p>Every entry is public on BASAibu's four Wikithon wikis. I pulled them through MediaWiki's own API, <Hl>50 pages per request</Hl>.</p>
     <div style={{ display: 'flex', gap: '28px', alignItems: 'center', flexWrap: 'wrap', margin: '8px 0 4px' }}>
-      <img src="/case-studies/rangkai/logo-cloudflare.webp" alt="Cloudflare" style={{ height: '40px', width: 'auto' }} />
-      <img src="/case-studies/rangkai/logo-archive.webp" alt="Internet Archive" style={{ height: '52px', width: 'auto' }} />
       <img src="/case-studies/rangkai/logo-mediawiki.webp" alt="MediaWiki" style={{ height: '48px', width: 'auto' }} />
     </div>
     <ul><li>Bali: 817 pages</li><li>South Kalimantan: 808</li><li>West Nusa Tenggara: 812</li><li>South Sulawesi: 1,005</li></ul>
@@ -164,7 +162,7 @@ banner:
 
 <Timeline eyebrow="all on 18 Dec 2026" title="How it came together" items={[
   { date: 'Morning', title: 'Picked the idea', big: true },
-  { date: 'Then', title: 'Beat Cloudflare' },
+  { date: 'Then', title: 'Pulled the public entries' },
   { date: '08:44', title: 'Bali + Kalimantan data' },
   { date: '08:50', title: 'Pipeline on live data' },
   { date: '09:13', title: 'Found the spam' },

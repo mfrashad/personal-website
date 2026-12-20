@@ -538,7 +538,7 @@ export default function ScatteredPolaroids() {
                                     return next;
                                 });
                             },
-                            animationDelay: 0,
+                            animationDelay: 0.35 + index * 0.08,
                         } : {})}
                     />
                 );

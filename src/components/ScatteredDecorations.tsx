@@ -338,7 +338,7 @@ export default function ScatteredDecorations() {
                                 return next;
                             });
                         }}
-                        animationDelay={0}
+                        animationDelay={index * 0.07}
                     />
                 );
             })}
