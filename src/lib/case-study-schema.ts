@@ -65,7 +65,7 @@ export const caseStudyDates: Record<string, { published: string; updated: string
     'aide-glass': { published: '2026-12-18', updated: '2026-12-18' },
     'aination': { published: '2026-12-18', updated: '2026-12-19' },
     'bookshelf': { published: '2026-12-18', updated: '2026-12-19' },
-    'buildforpublic': { published: '2026-12-18', updated: '2026-12-19' },
+    'buildforpublic': { published: '2026-12-18', updated: '2026-12-21' },
     'bustime': { published: '2026-12-18', updated: '2026-12-18' },
     'charactergan': { published: '2026-12-18', updated: '2026-12-19' },
     'cleve': { published: '2026-12-18', updated: '2026-12-19' },
@@ -94,7 +94,7 @@ export const caseStudyDates: Record<string, { published: string; updated: string
     'text2art': { published: '2026-12-18', updated: '2026-12-19' },
     'titiklab': { published: '2026-12-18', updated: '2026-12-19' },
     'twitchtv': { published: '2026-12-18', updated: '2026-12-19' },
-    'uncover-the-offer': { published: '2026-12-18', updated: '2026-12-19' },
+    'uncover-the-offer': { published: '2026-12-18', updated: '2026-12-21' },
     'url-shortener': { published: '2026-12-18', updated: '2026-12-19' },
     'voicenglish': { published: '2026-12-18', updated: '2026-12-19' },
 };
