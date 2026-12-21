@@ -14,6 +14,8 @@ interface BookItemProps {
     authors?: Author[];
     rating?: number;
     currentlyReading?: boolean;
+    progress?: number;
+    dnf?: boolean;
     link?: string;
     hasGardenEntry?: boolean;
     description?: string;
@@ -37,6 +39,8 @@ const BookItem: React.FC<BookItemProps> = ({
     title,
     authors,
     currentlyReading,
+    progress,
+    dnf,
     link,
     rating,
     hasGardenEntry,
@@ -108,8 +112,33 @@ const BookItem: React.FC<BookItemProps> = ({
                         style={{ backgroundImage: `url(${badge.src})` }}
                         className="absolute -right-4 -top-4 flex h-20 w-20 rotate-12 items-center justify-center rounded-full bg-cover bg-no-repeat text-center text-2xs leading-4 text-lilac-dark transition-all duration-300 group-hover:rotate-[18deg] group-hover:scale-105"
                     >
-                        currently reading
+                        {typeof progress === 'number' ? (
+                            <span className="flex flex-col items-center leading-tight">
+                                <b className="text-sm font-extrabold">{progress}%</b>
+                                <span>read</span>
+                            </span>
+                        ) : (
+                            'currently reading'
+                        )}
                     </span>
+                )}
+                {dnf && (
+                    <span className="absolute -right-3 -top-3 flex h-16 w-16 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-dashed border-black-400 bg-white text-center leading-tight text-black-600 transition-all duration-300 group-hover:-rotate-[18deg] group-hover:scale-105">
+                        <b className="text-sm font-extrabold tracking-wide">DNF</b>
+                        {typeof progress === 'number' && progress > 0 && <span className="text-2xs">at {progress}%</span>}
+                    </span>
+                )}
+                {(currentlyReading || dnf) && typeof progress === 'number' && (dnf ? progress > 0 : true) && (
+                    <div
+                        className="absolute bottom-6 left-6 right-6 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={progress}
+                        aria-label={`${progress}% read`}
+                    >
+                        <div className={`h-full rounded-full ${dnf ? 'bg-neutral-400' : 'bg-lilac-dark'}`} style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
+                    </div>
                 )}
                 {hasGardenEntry && gardenHref && (
                     <a

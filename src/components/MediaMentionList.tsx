@@ -16,6 +16,7 @@ interface MediaMentionListProps {
 // Each logo links to the piece it stands for: `pub` matches a mention's publication; `href` overrides it.
 const mediaLogos: { name: string; logo: string; pub?: string; href?: string }[] = [
     { name: 'Kosmo', logo: '/media/logo/Kosmo!_logo_2020.webp', pub: 'Kosmo' },
+    { name: 'WargaBiz', logo: '/media/logo/wargabiz.webp', pub: 'WargaBiz' },
     { name: 'BERNAMA', logo: '/media/logo/bernama.webp', pub: 'BERNAMA' },
     { name: 'The Borneo Post', logo: '/media/logo/borneopost.webp', pub: 'The Borneo Post' },
     { name: 'Era FM', logo: '/media/logo/erafm.webp', pub: 'Era.fm Radio' },
@@ -98,14 +99,14 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
                 ))}
             </ul>
 
-            {/* Moving Banner */}
+            {/* Moving banner, packed tight so nearly every logo is on screen at once */}
             <div className="relative overflow-hidden py-8 border-t border-neutral-200 mb-8">
                 {/* Gradient overlays for smooth edges */}
-                <div className="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-white to-transparent z-10"></div>
-                <div className="absolute right-0 top-0 w-20 h-full bg-gradient-to-l from-white to-transparent z-10"></div>
+                <div className="absolute left-0 top-0 w-10 h-full bg-gradient-to-r from-white to-transparent z-10"></div>
+                <div className="absolute right-0 top-0 w-10 h-full bg-gradient-to-l from-white to-transparent z-10"></div>
 
-                {/* Scrolling container */}
-                <div className="flex animate-infinite-scroll hover:[animation-play-state:paused]">
+                {/* Scrolling track: two copies of the logos, moved left by exactly one copy */}
+                <div className="flex w-max items-center animate-infinite-scroll hover:[animation-play-state:paused]">
                     {duplicatedLogos.map((media, index) => (
                         <a
                             key={`${media.name}-${index}`}
@@ -115,13 +116,12 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
                             aria-label={`${media.name} coverage`}
                             aria-hidden={index >= mediaLogos.length ? true : undefined}
                             tabIndex={index >= mediaLogos.length ? -1 : undefined}
-                            className="flex-shrink-0 mx-8 flex items-center justify-center"
-                            style={{ minWidth: '200px' }}
+                            className="flex-shrink-0 px-4 flex items-center justify-center"
                         >
                             <img
                                 src={media.logo}
                                 alt={media.name}
-                                className="h-12 md:h-16 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
+                                className="h-8 md:h-10 w-auto max-w-[120px] object-contain opacity-70 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
                                 onError={(e) => {
                                     const target = e.target as HTMLImageElement;
                                     target.style.display = 'none';

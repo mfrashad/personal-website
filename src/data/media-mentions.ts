@@ -17,6 +17,13 @@ export const mediaMentions: MediaMention[] = [
         date: '2025-10-15',
     },
     {
+        title: 'Once the Youngest Student at UTP, Now Fathy Rashad Leads a Global AI Startup',
+        publication: 'WargaBiz',
+        date: '2025-10-06',
+        url: 'https://wargabiz.com.my/2025/10/06/once-the-youngest-student-at-utp-now-fathy-rashad-leads-a-global-ai-startup/',
+        type: 'article',
+    },
+    {
         title: 'Dahulu pelajar UTP termuda, kini pengasas syarikat AI',
         publication: 'Kosmo',
         date: '2025-10-01',

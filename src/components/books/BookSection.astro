@@ -22,6 +22,9 @@ export interface Book {
     slug: string;
     authors: Author[];
     currentlyReading?: boolean;
+    progress?: number; // percent read, only for books in progress
+    dnf?: boolean; // marked "Did Not Finish" on Hardcover
+    year?: string;
     description?: string;
     tags?: string[];
     review?: {
@@ -55,8 +58,10 @@ try {
         yearlyShelfData = [];
     }
 
-    // Get currently reading books
-    const currentlyReadingBooks = await getCurrentlyReading();
+    // Get currently reading books, and books I didn't finish (Hardcover's DNF status)
+    const inProgress = await getCurrentlyReading();
+    const currentlyReadingBooks = inProgress.filter((b: Book) => !b.dnf);
+    const dnfBooks = inProgress.filter((b: Book) => b.dnf);
 
     // Add currently reading books to current year shelf
     if (currentlyReadingBooks && currentlyReadingBooks.length > 0) {
@@ -73,6 +78,18 @@ try {
         currentlyReadingBooks.forEach((book: Book) => {
             currentYearShelf!.books.unshift(book);
         });
+    }
+
+    // DNF books go at the end of the shelf for the year I stopped reading them
+    for (const book of dnfBooks) {
+        const year = book.year || new Date().getFullYear().toString();
+        let shelf = yearlyShelfData.find((s: Shelf) => s.title === year);
+        if (!shelf) {
+            shelf = { title: year, books: [] };
+            yearlyShelfData.push(shelf);
+            yearlyShelfData.sort((a: Shelf, b: Shelf) => b.title.localeCompare(a.title));
+        }
+        shelf.books.push(book);
     }
 } catch (error) {
     console.error('Failed to fetch book data:', error);
@@ -97,6 +114,8 @@ const slimShelves: Shelf[] = yearlyShelfData.map((shelf: Shelf) => ({
         slug: book.slug,
         authors: (book.authors || []).map((a) => ({ name: a.name })),
         currentlyReading: book.currentlyReading,
+        progress: book.progress,
+        dnf: book.dnf,
         description: trimBlurb(book.description),
         tags: book.tags?.slice(0, 4),
         review: book.review
@@ -104,6 +123,8 @@ const slimShelves: Shelf[] = yearlyShelfData.map((shelf: Shelf) => ({
             : book.review,
     })),
 }));
+// The chart counts books read, so DNF books stay out of it.
+const chartShelves: Shelf[] = slimShelves.map((shelf) => ({ ...shelf, books: shelf.books.filter((b) => !b.dnf) }));
 ---
 
 <div>
@@ -118,7 +139,7 @@ const slimShelves: Shelf[] = yearlyShelfData.map((shelf: Shelf) => ({
     />
     <div class="mx-auto max-w-screen-lg px-4 sm:px-8 lg-with-padding:px-0 overflow-x-hidden">
         <div class="mt-8 mb-16 rounded-xl bg-neutral-50 p-4 sm:p-6 overflow-hidden">
-            <BookStackChart shelves={slimShelves} client:visible />
+            <BookStackChart shelves={chartShelves} client:visible />
         </div>
     </div>
 </div>

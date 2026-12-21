@@ -57,6 +57,8 @@ export interface HardcoverUserBook {
     book: HardcoverBook;
     user_book_reads: {
         finished_at: string | null;
+        progress?: number | null;
+        progress_pages?: number | null;
         edition: {
             image: {
                 url: string;
@@ -202,7 +204,8 @@ export const getReadBooks = async () => {
 };
 
 /**
- * Fetches books marked as "currently reading" (status_id: 2) from Hardcover
+ * Fetches books marked as "currently reading" (status_id: 2) or "did not finish" (status_id: 5)
+ * from Hardcover. DNF books come back with `dnf: true` and the year they were last read.
  */
 export const getCurrentlyReading = async () => {
     try {
@@ -217,9 +220,11 @@ export const getCurrentlyReading = async () => {
                     query {
                         me {
                             user_books(
-                                where: { status_id: { _eq: 2 } }
+                                where: { status_id: { _in: [2, 5] } }
                                 order_by: [{ date_added: desc }]
                             ) {
+                                status_id
+                                date_added
                                 book {
                                     id
                                     title
@@ -236,7 +241,9 @@ export const getCurrentlyReading = async () => {
                                 }
                                 user_book_reads {
                                     started_at
+                                    finished_at
                                     progress
+                                    progress_pages
                                     edition {
                                         image {
                                             url
@@ -270,7 +277,7 @@ export const getCurrentlyReading = async () => {
         }
 
         // Note: Hardcover's API returns `me` as an array with one object
-        const userBooks: HardcoverUserBook[] = data.data.me[0]?.user_books || [];
+        const userBooks: (HardcoverUserBook & { status_id?: number })[] = data.data.me[0]?.user_books || [];
 
         // Transform to match our existing Book interface
         const transformedBooks = userBooks.map((userBook) => ({
@@ -287,7 +294,18 @@ export const getCurrentlyReading = async () => {
                 userBook.book.cached_contributors.map((c: any) => ({ name: c })) :
                 [{ name: 'Unknown Author' }]
             ),
-            currentlyReading: true
+            currentlyReading: userBook.status_id !== 5,
+            dnf: userBook.status_id === 5,
+            // The shelf a DNF book goes on: the year it was last read (or added)
+            year: new Date(
+                userBook.user_book_reads?.[0]?.finished_at ||
+                    (userBook.user_book_reads?.[0] as any)?.started_at ||
+                    userBook.date_added
+            ).getFullYear().toString(),
+            // Hardcover gives progress as a percentage (0-100) of the edition being read.
+            progress: typeof userBook.user_book_reads?.[0]?.progress === 'number'
+                ? Math.round(userBook.user_book_reads[0].progress as number)
+                : undefined
         }));
 
         return transformedBooks.filter((book) => !isHiddenBook(book));
