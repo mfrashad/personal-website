@@ -26,6 +26,9 @@ const mediaLogos: { name: string; logo: string; pub?: string; href?: string }[] 
     { name: 'UTP', logo: '/media/logo/utp.webp', pub: 'UTP' },
 ];
 
+// Left off the homepage list (still on /mentions).
+const HOME_HIDDEN = ['Hankyoreh'];
+
 export default function MediaMentionList({ mentions }: MediaMentionListProps) {
     const [hoveredMention, setHoveredMention] = useState<string | null>(null);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -63,9 +66,9 @@ export default function MediaMentionList({ mentions }: MediaMentionListProps) {
 
     return (
         <div className="relative">
-            {/* List - Limited to 6 items */}
+            {/* List: the 8 latest, minus the ones kept for /mentions only */}
             <ul className="space-y-1 font-mono text-xs mb-8">
-                {mentions.slice(0, 6).map((mention, index) => (
+                {mentions.filter((m) => !HOME_HIDDEN.includes(m.publication)).slice(0, 8).map((mention, index) => (
                     <li
                         key={index}
                         className={`border-b border-neutral-200 hover:bg-neutral-50 transition-all duration-200 ${
