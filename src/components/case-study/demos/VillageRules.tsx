@@ -30,8 +30,8 @@ const ROBOTS: { id: Robots; label: string }[] = [
     { id: 'most', label: 'Robots' },
 ];
 const RULERS: { id: Ruler; label: string; says: string }[] = [
-    { id: 'greedy', label: 'Selfish', says: 'This mayor was told to want money and to stay in office.' },
-    { id: 'kind', label: 'Benevolent', says: 'This mayor was told to want a good life for everyone.' },
+    { id: 'greedy', label: 'Selfish', says: 'This one has been told to care about getting rich and staying in office.' },
+    { id: 'kind', label: 'Benevolent', says: 'This one has been told to care about a good life for everyone.' },
 ];
 const ROBOT_OWNER: Record<System, string> = { market: 'the owner of the place', coop: 'the people who work there', plan: 'the whole village' };
 

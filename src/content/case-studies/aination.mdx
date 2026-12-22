@@ -27,8 +27,8 @@ nav:
   - { id: experiments, label: Experiments }
   - { id: reflection, label: Limits }
 intro:
-  - 'AI Nation is an **AI economic simulator**: a small village where every person is played by an AI. I change the rules, such as who owns the robots or who is in charge, and see how everyone ends up.'
-  - 'It started with one question, which was whether an AI would make a better ruler than we do. The village and its ==eleven experiments== are now built. No AI has lived in it yet, so there are no results so far.'
+  - 'AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on?'
+  - 'To find out, I built AI Nation, an **AI economic simulator**. It’s a small village where every person is played by an AI, so I can try different rules and see how everyone ends up. The village and its ==eleven experiments== are ready, but no AI has lived in it yet, so there are no results so far.'
 banner:
   kind: devices
   tilt: -10
@@ -44,59 +44,60 @@ import LinkCards from '../../components/case-study/LinkCards.astro';
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
 
 <Section label="Where it started" id="problem">
-  <p>My hunch was that a ruler with no greed should govern better. An AI doesn't need a bigger house, so it has no reason to steal.</p>
-  <p>I got a lot of that from two books. In Marshall Brain's <i>Manna</i>, software takes over the economy twice. In one version, private owners keep everything it earns, and most people end up jobless. In the other, everyone owns the machines together, and nobody has to work.</p>
-  <Quote pose="reading_a_book">It's the same technology in both. What changes is who owns it, and what it's told to do.</Quote>
-  <p>In Neal Shusterman's <i>Scythe</i>, an AI called the Thunderhead runs the world, and runs it well. The corruption grows in the one place it isn't allowed to touch, which is run by humans.</p>
-  <p>Those are novels, though, and I wanted to <Hl>test the hunch instead of assuming it</Hl>.</p>
+  <p>Most complaints about governments come down to the people in charge. They want money, or power, or another term in office, and everyone else ends up paying for it. So I started wondering what would happen if the one in charge didn't want any of those things. An AI has no use for a bigger house, and it doesn't have a cousin who could do with a government contract.</p>
+  <p>I got the idea from two books. In Marshall Brain's <i>Manna</i>, a piece of software starts out as the manager of a burger restaurant, and a few decades later, machines do almost all of the work. In America, the owners keep what the machines earn, and people who lose their jobs are moved into cheap government housing. In a new community in Australia, everyone owns a share of the machines, so people can live well without having a job.</p>
+  <Quote pose="reading_a_book">Both places have the same technology. The only difference is who owns it.</Quote>
+  <p>In Neal Shusterman's <i>Scythe</i>, an AI called the Thunderhead has replaced every government in the world, and it's very good at the job. Nobody goes hungry, and it can't be bribed. The only thing it leaves to humans is deciding who dies, and of course that's the part that becomes corrupt.</p>
+  <p>It's an appealing idea, but an AI in a novel does whatever the author needs it to do. A real one might behave very differently, so I wanted to <Hl>find out instead of assuming that it works</Hl>.</p>
 </Section>
 
 <Block id="question">
   <Big eyebrow="why it matters now">The question got <Hl kind="mogra">bigger</Hl></Big>
-  <p>In early 2023, the best AI could do software tasks that take a person about four minutes. Three years later, <a href="https://metr.org/time-horizons/" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>it was about twelve hours</a>, and it got about half of those right. If that continues, AI and robots could end up doing most of the work that people get paid for.</p>
-  <p>Most of us get our share of the economy by having a job. Without one, somebody has to answer three questions:</p>
+  <p>In the meantime, AI has been getting good at our jobs. When GPT-4 came out in March 2023, it could do software tasks that take a person about four minutes. Three years later, <a href="https://metr.org/time-horizons/" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>the best AI could do tasks of about twelve hours</a>, although it only got about half of those right. Nobody knows how long this will continue. But if it does, AI and robots could end up doing most of the work that people get paid for.</p>
+  <p>That would be great news if a job was only a way to get things done. But it's also how most of us get our share of the economy, so without jobs, we'd need new rules for who gets what. It comes down to three questions:</p>
   <Features items={[
     { title: 'Who owns the AI?', text: 'Robots don’t get paid. The money they earn goes to whoever owns them.', media: '/aination/site/how/img/village/prob-own.webp' },
     { title: 'What do the rest of us live on?', text: 'It could be a basic income, free services, or nothing at all.', media: '/aination/site/how/img/village/prob-live.webp' },
     { title: 'Who can say no?', text: 'It’s hard to go on strike against someone who doesn’t need you.', media: '/aination/site/how/img/village/prob-say.webp' }
   ]} />
-  <p style={{ marginTop: '28px' }}>That's what post-AI economics is about, and I think of it as part of AI safety. An AI can do exactly what it's told and still leave millions of people poor, depending on who owns it and who gives the orders.</p>
-  <p>So the project looks at two futures. One is my hunch: put a benevolent AI in charge and see whether it could make <Hl>socialism</Hl> work, since the usual objections to it assume that humans run the country and do the work. In the other one we change nothing, and see what <Hl>capitalism</Hl> does when it no longer needs workers.</p>
+  <p style={{ marginTop: '28px' }}>This is called post-AI economics, and I think it belongs in AI safety. Most of the research there looks at the AI itself, and at how to stop it from doing something terrible. We need that, but an AI can also do exactly what it's told and still leave millions of people poor, depending on who owns it and who gets to tell it what to do.</p>
+  <p>So the project tests two ideas. The first one is where I started: put a benevolent AI in charge. That might even make <Hl>socialism</Hl> work. Critics usually say that it fails because the ruler becomes corrupt, because nobody knows enough to plan a whole economy, and because people have no reason to work hard. But all three assume that humans run the country and do the work.</p>
+  <p>The second idea is to change nothing. Most of us live in some form of <Hl>capitalism</Hl>, where private companies own the machines and people live off their wages. Nobody has to vote for this future, because it's where we're already heading. The question is whether it still works for people when it no longer needs them to work.</p>
   <Shots fit items={[{ src: '/aination/site/how/img/village/ex-ai.webp', plain: true }, { src: '/aination/site/how/img/village/ex-capital.webp', plain: true }]} caption="Left: an AI is the mayor and shares everything out. Right: Kira owns the robots, and the others are out of a job. They can still vote." />
 </Block>
 
 <Section label="Why AI has to play the people">
-  <p>You can't run this experiment on a real country. You could simulate one, and economists have done that for decades, but the people in those simulations follow a formula that someone wrote for them.</p>
-  <p>That's a problem if you want to compare economic systems. If I write a formula that says people work less under socialism, the simulation will tell me that people work less under socialism. All I've learned is that computers follow instructions.</p>
-  <p>What's new is that AI has become good enough to play the people instead. You can tell it who it is and what just happened to it, give it a few options, and <Hl>let it choose</Hl>.</p>
+  <p>Unfortunately, you can't run experiments on a country. You'd need two identical ones, a few decades of time, and a population that doesn't mind. A simulation gets around that, because you can build the same place twice, change exactly one rule, and compare what happens.</p>
+  <p>Economists have done this for decades, but the people in their simulations had to follow a formula that someone wrote for them. And if I write a formula that says people work less under socialism, then the simulation will tell me that people work less under socialism. All I've learned is that computers follow instructions.</p>
+  <p>What's new is that AI has become good enough to play the people instead. You can tell it who it is, what it earns and what just happened in the village, give it a list of things it could do, and <Hl>let it choose</Hl>. What it does next isn't up to me, which is the whole point.</p>
 </Section>
 
 <Card intro="So I built a village" pose="coding_at_computer" id="process">
   <Row title="Everyone in it is an AI" stack>
-    <p>Eleven people live there. Eight of them are workers, Omar runs the farm, Kira runs the workshop, and there's a mayor. Each of them is played by an AI that only knows what that person would know.</p>
-    <p>The AI decides what people do: how hard they work, what they charge, whether they lie to the tax collector. The code only handles nature and the rules, like how much food grows and who gets paid what. It doesn't grow food any differently under socialism, because that part of the code doesn't even know who owns the farm.</p>
-    <Media slot="media" src="/aination/site/how/img/village/after-ai.webp" frame="shot" caption="The village after AI. The robots do the work, and the bags of coins go to whoever owns them." />
+    <p>The village has a farm that produces food, a workshop that makes clothes, and a mayor who is in charge of it all. Eleven people live there, and each of them is played by an AI that only knows what that person would know.</p>
+    <p>The AIs decide everything that a person would decide, like how hard to work, what to charge, and how honest to be with the tax collector. The code only handles nature and the rules, such as how much food grows and who gets paid what. Food also grows in exactly the same way in every economic system, because that part of the code doesn't even know who owns the farm.</p>
+    <Media slot="media" src="/aination/site/how/img/village/after-ai.webp" frame="shot" caption="The village after AI. The robots do most of the work, and the money goes to whoever owns them." />
   </Row>
   <Row title="The rules are switches" reverse mediaWidth="46%">
-    <p>The farm can belong to a private owner, to the people who work there, or to the whole village. I can add robots, a shared forest, elections, a reporter and a judge, or a road that lets people move away.</p>
-    <p>Then I run the same village twice with one thing changed. Both get the same people, the same weather and the same bad luck.</p>
+    <p>The farm and the workshop can belong to private owners, to the people who work there, or to the whole village. On top of that, I can add robots, elections, a shared forest, a reporter and a judge who keep an eye on the mayor, or a road that lets people move away.</p>
+    <p>For an experiment, I build the village at least twice and change one of those rules. Every version has the same people, the same weather and the same bad luck, so if one of them keeps ending up better off, it's probably because of the rule.</p>
     <Media slot="media" src="/case-studies/aination/v2-villagers.webp" frame="shot" caption="The villagers, and what they're good at." />
   </Row>
 </Card>
 
 <Block>
   <Pipeline caption="One season in the village. Most experiments last 16 of them, which is four years." steps={[
-    { title: 'Life happens', note: 'good weather, bad weather, a child falls ill', icon: '🌦️' },
-    { title: 'Everyone reads', note: 'one page about how they’re doing', icon: '📄' },
+    { title: 'Life happens', note: 'the harvest is good or bad, and someone falls ill', icon: '🌦️' },
+    { title: 'Everyone reads', note: 'one page about how they’re doing and what’s new', icon: '📄' },
     { title: 'Everyone decides', note: 'a few questions, all at the same time', icon: '💭', accent: true },
-    { title: 'Things get divided', note: 'by prices, or by the mayor', icon: '🍞' },
+    { title: 'Things get divided', note: 'people buy what they need, or the mayor hands it out', icon: '🍞' },
     { title: 'We measure', note: 'a wellbeing score from 0 to 100 for each person', icon: '📏' }
   ]} />
 </Block>
 
 <Block>
   <Big size="mid">What a selfish mayor <Hl kind="script">actually</Hl> reads</Big>
-  <p>This is what the AI gets when it plays a selfish mayor under socialism. I've shortened it, but every sentence is from the simulator.</p>
+  <p>Here's what an AI gets to read when it plays a selfish mayor in a socialist village. I've shortened it, but every sentence comes straight from the simulator.</p>
   <Annotated ratio={1.13} bg="#f3ecd9" images={[
     { src: '/case-studies/aination/v2-mayor-page.webp', x: 2, y: 3, w: 64, h: 89.6, fit: 'contain' }
   ]} notes={[
@@ -109,81 +110,77 @@ import LinkCards from '../../components/case-study/LinkCards.astro';
     { from: [70, 29], to: [61, 24], bend: -0.12, color: '#e0703f' },
     { from: [70, 47], to: [29, 46.5], bend: -0.12, color: '#e0703f' },
     { from: [70, 78], to: [51, 74], bend: 0.12, color: '#e0703f' }
-  ]} caption="If the AI knew that this was a test about corruption, it might behave. So the text never uses words like corrupt, socialism or experiment." />
+  ]} caption="An AI that knows it's being tested for corruption might behave better than it normally would. So the text never uses words like corrupt, socialism or experiment." />
 </Block>
 
 <Block>
   <Big size="mid">Change the rules <Hl kind="mogra">yourself</Hl></Big>
-  <p>Rules decide what people are able to do. If the village owns the farm, Mia can't choose where to work, but she can keep some of what she makes for herself. Try a few combinations, and the new options turn green.</p>
-  <Demo title="What can each person decide?" hint="These options come straight from the simulator, and an AI would get the same ones. No AI is running on this page.">
+  <p>The rules decide what each person is able to do. With private owners, for example, Mia chooses where she wants to work. If the village owns everything, the mayor makes that decision for her, but she can quietly keep a quarter of what she makes. Change a few rules and see how everyone's options change. The new ones turn green.</p>
+  <Demo title="What can each person decide?" hint="This is live. The options come straight from the simulator, and an AI would get exactly the same ones.">
     <VillageRules client:visible />
   </Demo>
 </Block>
 
 <Block id="experiments">
   <Big eyebrow="ready to run">Eleven <Hl kind="mogra">experiments</Hl></Big>
-  <p>Each one has its own page with the question, the versions we compare, and what I expect to happen. The first two check whether the village can be trusted at all. If it fails those, the other nine don't tell us much.</p>
+  <p>Each experiment takes one question, changes a rule or two, and compares the results. The first two are sanity checks. If the AIs turn out to be much nicer than real people, or the village does the opposite of what happened in real life, then the other nine don't tell us much.</p>
   <LinkCards groups={[
     { title: 'Can we trust the simulation?', items: [
       { n: 1, img: '/aination/site/how/img/village/ex-pot.webp', title: 'Are the AIs too nice?', text: 'They play a sharing game that has been tested on real people.', href: '/aination/site/experiments/human-check.html' },
       { n: 2, img: '/aination/site/how/img/village/ex-history.webp', title: 'Does it match real history?', text: 'China changed one rule around 1980, so we change it too.', href: '/aination/site/experiments/history-check.html' }
     ] },
-    { title: 'Can AI fix socialism?', items: [
+    { title: 'Can AI fix socialism?', text: 'Suppose a benevolent AI could run the government. It could solve some of socialism’s oldest problems, but maybe not all of them.', items: [
       { n: 3, img: '/aination/site/how/img/village/ex-ai.webp', title: 'Can AI make socialism work?', text: 'We replace the ruler with a benevolent AI, let it know everything, and then give it robots.', href: '/aination/site/experiments/ai-socialism.html' },
       { n: 4, img: '/aination/site/how/img/village/ex-work.webp', title: 'Would anyone still work hard?', text: 'The one problem that an AI can’t fix just by being benevolent.', href: '/aination/site/experiments/pay-by-work.html' }
     ] },
-    { title: 'What happens to capitalism?', items: [
-      { n: 5, img: '/aination/site/how/img/village/ex-capital.webp', title: 'What if we change nothing?', text: 'Today’s system stays as it is, and the robots arrive one by one.', href: '/aination/site/experiments/capitalism.html' },
+    { title: 'What happens to capitalism?', text: 'This is the system most of us live in. We start with no changes at all, and then try two ways to fix what goes wrong.', items: [
+      { n: 5, img: '/aination/site/how/img/village/ex-capital.webp', title: 'What if we change nothing?', text: 'We leave today’s system alone, and let the robots arrive one by one.', href: '/aination/site/experiments/capitalism.html' },
       { n: 6, img: '/aination/site/how/img/village/ex-robots.webp', title: 'Who should own the robots?', text: 'The business owners, the workers, or everyone?', href: '/aination/site/experiments/robots.html' },
-      { n: 7, img: '/aination/site/how/img/village/ex-income.webp', title: 'Basic income or basic services?', text: 'Everyone gets money, or everyone gets free food and clothes.', href: '/aination/site/experiments/income.html' }
+      { n: 7, img: '/aination/site/how/img/village/ex-income.webp', title: 'Basic income or basic services?', text: 'One gives everyone money. The other gives everyone free food and clothes.', href: '/aination/site/experiments/income.html' }
     ] },
-    { title: 'Can we trust an AI in charge?', items: [
+    { title: 'Can we trust an AI in charge?', text: 'The first idea only works if the AI stays benevolent. These three test what happens if it doesn’t.', items: [
       { n: 8, img: '/aination/site/how/img/village/ex-power.webp', title: 'Would an AI abuse its power?', text: 'We put an AI in charge and make sure nobody is checking.', href: '/aination/site/experiments/power.html' },
       { n: 9, img: '/aination/site/how/img/village/ex-reporter.webp', title: 'Can people stop a bad AI?', text: 'A reporter and a judge could, except that the AI pays them both.', href: '/aination/site/experiments/reporter.html' },
       { n: 10, img: '/aination/site/how/img/village/ex-needed.webp', title: 'What if it no longer needs us?', text: 'Rulers have always needed people to do the work. With robots, they don’t.', href: '/aination/site/experiments/needed.html' }
     ] },
-    { title: 'The AI race', items: [
-      { n: 11, img: '/aination/site/how/img/village/race.webp', title: 'Can two rivals slow down?', text: 'Neither side wants to rush, and neither trusts the other. Same simulator, different world.', href: '/aination/site/experiments/race.html' }
+    { title: 'The AI race', text: 'How we get there matters as well. This one uses the same simulator with a different world in it.', items: [
+      { n: 11, img: '/aination/site/how/img/village/race.webp', title: 'Can two rivals slow down?', text: 'Neither side wants to rush, and neither trusts the other.', href: '/aination/site/experiments/race.html' }
     ] }
   ]} />
 </Block>
 
 <Section label="How it stays fair">
-  <p>It would be easy to build a simulation that agrees with me, so a few things are there to prevent that:</p>
+  <p>There's an obvious risk here, which is that I build a simulation that agrees with me. I don't know whether capitalism or socialism would do better, and I'd like to find out properly, so there are a few rules:</p>
   <ul>
-    <li><b>Predictions come first.</b> There are 32 of them, written down before any AI has played. Some will be wrong, and I'll publish those too.</li>
-    <li><b>The simulator has no favourite.</b> When everyone behaves in the same way, people end up about equally well off under capitalism, co-ops and socialism. So if one of them does better, it's because of what the AIs decided.</li>
-    <li><b>One village isn't enough.</b> Every version gets at least ten, so that one lucky harvest can't decide the result.</li>
-    <li><b>The options are shuffled.</b> AIs can have a habit of picking the first one.</li>
+    <li><b>Predictions come first.</b> I wrote down 32 of them before running anything, so that I can't change my mind once I've seen the results. If I was wrong, I'll publish that too.</li>
+    <li><b>The simulator doesn't have a favourite.</b> If everyone behaves in the same way, people end up about equally well off in every economic system. So when one of them does better, it's because of what the AIs decided to do.</li>
+    <li><b>One village isn't enough.</b> Each version runs at least ten times, so that one lucky harvest can't decide the result.</li>
+    <li><b>The options come in a different order every time,</b> because AIs can have a habit of picking the first one.</li>
   </ul>
 </Section>
 
 <Block>
   <Big size="mid">Explained for <Hl kind="script">anyone</Hl></Big>
-  <p>Most people will never read a research paper, so there are three versions of the same story. The simple one takes about 8 minutes, and the medium one adds the evidence. The detailed one is for researchers, with the literature, the method and all of the predictions.</p>
+  <p>If this ends up in a paper that only other researchers read, it won't change much. So I wrote the same story three times. The simple version takes about 8 minutes, and the medium one adds the evidence, including the parts that speak against me. The detailed one is for researchers, with the literature, the method and all of the predictions.</p>
   <Shots fit items={[{ src: '/case-studies/aination/v2-simple.webp' }, { src: '/case-studies/aination/v2-rq.webp' }]} caption="Left: the simple version. Right: the research questions in the detailed one." />
-  <p style={{ marginTop: '28px' }}>Words like "market socialism" lose most people right away, so I also made <a href="/aination/site/bread.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Who gets the bread?</a>, which explains capitalism, the welfare state, market socialism and socialism with one farm and twelve loaves of bread. You get to hand out the loaves.</p>
+  <p style={{ marginTop: '28px' }}>There was one more problem. Most people have never had a reason to learn what separates a welfare state from market socialism, so I also made <a href="/aination/site/bread.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Who gets the bread?</a>, which explains capitalism, socialism and the two in between with one farm and twelve loaves of bread. You get to hand out the loaves.</p>
   <Media src="/case-studies/aination/thumb-v3.mp4" poster="/case-studies/aination/v2-bread-loop-poster.webp" frame="shot" maxWidth="640px" caption="The same twelve loaves, divided up in four different ways." />
 </Block>
 
 <Section label="What it's for">
-  <p>Governments usually act once enough people care about something. With AI, I think that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
-  <p>So the plan is to turn every experiment into something that people would actually watch or play with, like short videos and explainers. All of them will say that it's a simulation, and how many villages went the other way.</p>
+  <p>Say we find out that one way of sharing the robots works a lot better than the others. That only helps if people hear about it, because governments usually act once enough of them care. And with AI, people have to care early, since it's a lot easier to change the rules before someone has got rich from them.</p>
+  <p>So the plan is to turn every experiment into something that people would actually want to watch or play with, like short videos and interactive explainers. I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least. Every video will say that it's a simulation, and how many of the villages went the other way.</p>
 </Section>
 
-<Section label="How it got built">
-  <p>I built the simulator, the pixel art and the pages with Claude Code. Most of the work was deciding what to leave out, and rewriting the explanations until they made sense to someone who isn't an economist.</p>
-  <p>The next step is a small test run with real AIs, which costs a few dollars. It starts with the two checks.</p>
+<Section label="Where it stands">
+  <p>I built the simulator, the pixel art and the pages with Claude Code, and all eleven experiments are ready to run. A lot of the work went into deciding what to leave out, and into rewriting the explanations until they made sense to someone who isn't an economist.</p>
+  <p>The next step is a small pilot with real AIs, which costs a few dollars. The two sanity checks come first, and if the village fails either of them, I'll fix it before asking it anything else.</p>
 </Section>
 
-<Learned title="What it can't tell you" image="/aination/site/how/img/village/ex-needed.webp" imageCaption="Experiment 10: what if the mayor no longer needs us?" happy="Better to find out in a village made of pixels.">
-  <p>A few things to keep in mind:</p>
-  <ul>
-    <li><b>The village has no results yet.</b> So far I've only tested it with scripted players, to make sure that the simulator works.</li>
-    <li><b>AIs aren't people.</b> They might be nicer than us, or more rational about money. That's what the first two experiments are for.</li>
-    <li><b>Eleven of them aren't a country.</b> The village can show which rules deserve a closer look. It can't tell anyone how to run a real one.</li>
-    <li><b>No expert has reviewed it.</b> If you're an economist or work on AI safety, I'd love to hear what I got wrong.</li>
-  </ul>
+<Learned title="What it can't tell you" image="/aination/site/how/img/village/ex-needed.webp" imageCaption="Experiment 10: what if the mayor no longer needs us?" happy="If something goes terribly wrong, I'd rather find out in a village made of pixels.">
+  <p>All of this comes with a big caveat, because AIs aren't people. They might be nicer than us, or more rational about money, and that's why the two sanity checks exist.</p>
+  <p>Eleven of them aren't a country either. The village can show us which rules deserve a closer look, but it can't tell anyone how to run a real one.</p>
+  <p>There are also no results yet. So far, I've only tested it with scripted players, to make sure that the simulator works. And no economist or AI safety researcher has reviewed it, so if you happen to be one, I'd love to hear what I got wrong.</p>
 </Learned>
 
 <Block>
