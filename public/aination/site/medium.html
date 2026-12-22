@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Nation, the full story: an AI economic simulator for life after AI</title>
+<meta name="description" content="AI Nation is an economic simulator in which every person is played by an AI. We use it to study what happens to the economy once AI can do most of our jobs: eleven experiments on capitalism after AI, socialism with a benevolent AI, robot ownership, basic income, abuse of power and the AI race.">
+<meta property="og:title" content="AI Nation, the full story: an AI economic simulator for life after AI">
+<meta property="og:description" content="AI Nation is an economic simulator in which every person is played by an AI. We use it to study what happens to the economy once AI can do most of our jobs: eleven experiments on capitalism after AI, socialism with a benevolent AI, robot ownership, basic income, abuse of power and the AI race.">
+<meta property="og:image" content="how/img/village/after-ai.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('aination-site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how/v2.css">
+<link rel="stylesheet" href="how/nation.css">
+<link rel="stylesheet" href="how/terms.css">
+<script defer src="how/v2.js"></script>
+<script defer src="how/village-kit.js"></script>
+<script defer src="how/nation.js"></script>
+<script defer src="how/terms.js"></script>
+<script defer src="how/guide.js"></script>
+</head>
+<body class="simple" data-data="how/data/">
+<a class="skip" href="#today">Skip to content</a>
+
+<header class="topbar v2-top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="AI Nation, front page">
+      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
+      <span>AI Nation<small>AI economic simulator</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="index.html#experiments">Experiments</a>
+    <a class="back" href="experiments-detailed.html">How it works</a>
+    <a class="back" href="results.html">Earlier results</a>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+  </div>
+</header>
+
+<main class="rd">
+<nav class="ver" aria-label="Three versions of this page"><div><a href="index.html">Simple<small>the big picture</small></a><a href="medium.html" aria-current="page">Medium<small>the full story</small></a><a href="detailed.html">Detailed<small>methods and sources</small></a></div></nav>
+<header class="hero2">
+  <p class="eyebrow">AI Nation, an AI economic simulator</p>
+  <h1>What happens to society after AI?</h1>
+  <p class="lede">AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on? To find out, I built a small simulated village where every person is played by an AI, so that we can try different rules and see how everyone ends up.</p>
+  <p class="byline">Muhammad Rashad · about <span data-mins>18</span> minutes · dotted words have a short explanation</p>
+  <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
+</header>
+
+<section class="s first" id="today" data-toc="The problem">
+  <p class="eyebrow">the problem</p>
+  <h2>AI is getting good at our jobs</h2>
+  <p>A nonprofit called <a href="https://metr.org/time-horizons/">METR</a> measures how good AI is by how long the same task would take a human expert. When GPT-4 came out in March 2023, it could do tasks of about four minutes. Three years later, the best AI could do tasks of about twelve hours. Since 2023, that length has doubled roughly every four months.</p>
+  <div class="bemia still hrs"><div class="bars2">
+<div class="bar2 vil"><span>GPT-4, March 2023</span><span class="tr"><i style="width:0.6%"></i></span><b>4 min</b></div>
+<div class="bar2 vil"><span>GPT-4o, May 2024</span><span class="tr"><i style="width:1%"></i></span><b>7 min</b></div>
+<div class="bar2 vil"><span>o3, April 2025</span><span class="tr"><i style="width:16.7%"></i></span><b>2 hours</b></div>
+<div class="bar2 vil"><span>GPT-5, August 2025</span><span class="tr"><i style="width:28.2%"></i></span><b>3 hours</b></div>
+<div class="bar2 me"><span>Claude Opus 4.6, February 2026</span><span class="tr"><i style="width:100%"></i></span><b>12 hours</b></div>
+</div></div>
+  <p class="cap">The longest tasks that each AI gets right about half of the time, in hours of human work. These are mostly software tasks, and real jobs are a lot messier. The last number is also very uncertain and could be anywhere from 5 to 61 hours. The next record came out above 16 hours, which METR says is more than its tests can measure reliably.</p>
+  <p>You can start to see it in the job market as well:</p>
+  <ul class="pubs nums">
+    <li><img src="how/img/village/now-hire.webp" width="400" height="304" loading="lazy" alt="Three young people stand outside a workshop. A robot stands in the doorway."><p><strong>19%</strong>The American jobs most exposed to AI, like programming, have this many fewer young workers than if they'd kept up with other jobs. Companies mostly didn't fire them. They just hired fewer people aged 22 to 25.<small><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">Stanford, August 2026</a></small></p></li>
+    <li><img src="how/img/village/now-cut.webp" width="400" height="304" loading="lazy" alt="Two robots walk into a workshop, and two workers walk away from it."><p><strong>142,000</strong>That's how many job cuts American companies have blamed on AI so far this year, which is about one in five. At the same time last year, it was 55,000.<small><a href="https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/">Challenger, December 2026</a></small></p></li>
+  </ul>
+  <p>To be fair, it's still early. The Stanford researchers found no sign of job losses across the whole economy, and they say that their numbers don't prove that AI is the cause. Companies also announced fewer job cuts in total than last year, and when one of them blames AI, we mostly have to take its word for it.</p>
+  <p>But if AI keeps getting better at this speed, it might not stop at junior jobs. I'd rather work out what to do about that before it happens.</p>
+</section>
+
+<section class="s" id="problem" data-toc="What comes next">
+  <p class="eyebrow">what comes next</p>
+  <h2>We get our share because the economy needs us</h2>
+  <p>So how would that change our economy? Most of us get our share of it by having a job, and that does more than pay the bills. Jobs are also where governments get a lot of their taxes, and they give ordinary people some power, because a strike only works if someone misses you.</p>
+  <p>If AI and robots can do those jobs, then the economy could produce more than ever, while most people end up with less. Nothing guarantees that the rest of us still get a share, so we'd need new rules. That's what <b>post-AI economics</b> is about, and it comes down to three questions:</p>
+  <div class="three">
+    <div><img src="how/img/village/prob-own.webp" width="400" height="304" alt="A business owner stands between two robots and two bags of money."><p><b>Who owns the AI?</b>Robots don't get paid. The money they earn goes to whoever owns them.</p></div>
+    <div><img src="how/img/village/prob-live.webp" width="400" height="304" alt="Three villagers without a job sit and stand in front of a house, wondering what to do."><p><b>What do the rest of us live on?</b>It could be a basic income, free services, or nothing at all.</p></div>
+    <div><img src="how/img/village/prob-say.webp" width="400" height="304" alt="Three angry villagers point at a robot mayor in front of the town hall."><p><b>Who decides, and who can say no?</b>It's hard to go on strike against someone who doesn't need you.</p></div>
+  </div>
+  <p class="pull">We want to find out which rules still work for people when the economy no longer needs them.</p>
+</section>
+
+<section class="s" id="safety" data-toc="Why this is AI safety">
+  <p class="eyebrow">why this is AI safety</p>
+  <h2>A well-behaved AI can still leave us worse off</h2>
+  <p>Most <b>AI safety</b> research looks at the AI itself: what it can do, and how to stop it from doing something terrible. We need that, but it's only half of the problem. An AI can do exactly what it's told and still leave millions of people poor or powerless, depending on who owns it and who gets to tell it what to do.</p>
+  <p>You also won't see this in the usual tests, which put one AI in one situation and check whether it behaves. It only shows up in a whole society, where an AI has power over people, and those people can react.</p>
+  <p>That second half is what this project is about. An organisation called <a href="https://sira-project.org/">SIRA</a> (Societal Impacts Research on AI) studies it too, and most of our experiments fit into its <a href="https://sira-project.org/research/">research agenda</a>. SIRA isn't involved in this project, but it gives a good reason to start now: these changes "can be gradual and hard to reverse".</p>
+  <p class="more-link"><a href="detailed.html#safety">Which experiment fits which part of SIRA's agenda →</a></p>
+</section>
+
+<section class="s" id="why" data-toc="Idea 1: put AI in charge">
+  <p class="eyebrow">the first idea: put AI in charge</p>
+  <h2>Could AI make socialism work?</h2>
+  <p>Suppose AI gets good enough to run a government, and robots can do most of the work. Then some very old arguments might have new answers.</p>
+  <p>Take socialism, where everyone owns the businesses together, and someone decides who gets what. If robots make everything, that's an obvious way to share it. But critics usually give three reasons why socialism goes wrong. The ruler becomes corrupt, nobody knows enough to plan a whole economy, and people have no reason to work hard. All three assume that humans run the country and do the work.</p>
+  <p>A benevolent AI might have an answer to each of them. The trouble is that every answer comes with a new problem, and those happen to be the ones that AI safety researchers worry about.</p>
+  <div class="fixes">
+    <div class="fx"><p class="old"><small>the old problem</small><b>The ruler becomes corrupt</b></p>
+      <div class="fix"><img src="how/img/village/step-kind.webp" width="400" height="304" loading="lazy" alt="A robot mayor gives a sack to a villager."><p><small>what AI could do</small>A benevolent AI has no use for a bigger house, so it has no reason to steal.</p></div>
+      <div class="catch"><img src="how/img/village/catch-check.webp" width="400" height="304" loading="lazy" alt="A robot mayor with a question mark stands next to a bag of money, and two villagers look nervous."><p><small>the catch</small>Who makes sure that it stays benevolent? <a href="experiments/power.html">Experiment 8</a></p></div></div>
+    <div class="fx"><p class="old"><small>the old problem</small><b>Nobody knows enough to plan</b></p>
+      <div class="fix"><img src="how/img/village/step-sees.webp" width="400" height="304" loading="lazy" alt="A robot mayor under a large board; one villager works, another one dozes."><p><small>what AI could do</small>An AI can keep track of what everyone makes, and what everyone needs.</p></div>
+      <div class="catch"><img src="how/img/village/catch-watch.webp" width="400" height="304" loading="lazy" alt="A robot mayor points at a house, a second robot inspects it, and the villager who lives there sweats."><p><small>the catch</small>It has to watch everyone, and it could use what it knows against them. <a href="experiments/power.html">Also experiment 8</a></p></div></div>
+    <div class="fx"><p class="old"><small>the old problem</small><b>Why would anyone work hard?</b></p>
+      <div class="fix"><img src="how/img/village/step-robots.webp" width="400" height="304" loading="lazy" alt="Two robots carry things from a field, and a villager sits and relaxes."><p><small>what AI could do</small>Robots do most of the work, so it matters less whether people do.</p></div>
+      <div class="catch"><img src="how/img/village/catch-needed.webp" width="400" height="304" loading="lazy" alt="Robots work in a field while a mayor turns away from two poor villagers."><p><small>the catch</small>Why would a ruler listen to people it doesn't need? <a href="experiments/needed.html">Experiment 10</a></p></div></div>
+  </div>
+  <p class="pull">So could socialism work if a benevolent AI was in charge? And what if the AI doesn't stay benevolent?</p>
+</section>
+
+<section class="s" id="capitalism" data-toc="Idea 2: change nothing">
+  <p class="eyebrow">the second idea: change nothing</p>
+  <h2>And what happens to capitalism?</h2>
+  <p>We could also just keep what we have. In most countries, that's some form of capitalism: private companies own the machines, people live off their wages, and the government taxes some of it to help those who need it. Nobody has to vote for this future, because it's where we're already heading.</p>
+  <p>Part of it is easy to see. In the US, the workers' share of what businesses produce has fallen to <a href="https://fortune.com/2026/09/16/goldman-middle-class-labor-share-income-record-low/">about 53%, the lowest since records began in 1947</a>. Goldman Sachs thinks that about 40% of the drop since the 1990s only comes from how it's measured, but the rest looks real. What workers don't get mostly goes to the people who own the businesses, and there aren't that many of them. Among American households, the richest 10% own <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/distribute/table/">88% of the stocks</a>, and the poorer half owns less than 1%. If AI takes over more of the work, more of the money will probably go the same way.</p>
+  <p>How that ends is a lot harder to say. There are roughly three possibilities:</p>
+  <div class="three">
+    <div><img src="how/img/village/cap-fine.webp" width="400" height="304" loading="lazy" alt="A robot and a villager work next to each other. Another villager cheers in front of a new shop."><p><b>It works out again</b>Machines have replaced workers for 200 years, and people found new jobs. Things get cheaper, so everyone can afford more.</p></div>
+    <div><img src="how/img/village/cap-owners.webp" width="400" height="304" loading="lazy" alt="An owner stands in front of a big house, surrounded by bags of money and goods. Two poor villagers look on."><p><b>The owners keep most of it</b>If AI can do the new jobs too, most people have nothing left to sell. There's plenty of everything, but they can't pay for it.</p></div>
+    <div><img src="how/img/village/cap-share.webp" width="400" height="304" loading="lazy" alt="An owner puts coins into a chest in front of the town hall, and the mayor gives coins to two villagers."><p><b>The government shares it</b>It taxes the owners and pays for a basic income or free services. But someone has to vote for that, and someone has to hand it out.</p></div>
+  </div>
+  <p>Economists can't settle this on paper, because it depends on what you assume. In <a href="https://arxiv.org/abs/2403.12107">one model</a>, wages collapse once machines can do everything. In <a href="https://economics.mit.edu/sites/default/files/2026-07/speculative_growth_AI_public.pdf">another one</a>, workers end up with a smaller share, but their wages never fall.</p>
+  <p>So we let the village find out. First we <a href="experiments/capitalism.html">change nothing</a> and let the robots arrive one by one. Then we change <a href="experiments/robots.html">who owns them</a>, and after that we try <a href="experiments/income.html">a basic income</a>. Capitalism gets exactly the same robots as socialism, so the comparison is fair.</p>
+  <p class="pull">Does capitalism still work for people when it no longer needs them to work?</p>
+</section>
+
+<section class="s" id="why-simulate" data-toc="How to find out">
+  <p class="eyebrow">how to find out</p>
+  <h2>You can't run experiments on a country</h2>
+  <p>If you want to know whether a medicine works, you give it to one group of people and compare them with a group that didn't get it. To do the same with an AI government, you'd need two identical countries, a few decades of time, and a population that doesn't mind.</p>
+  <p>Usually, people look at history instead. But no country has ever been run by an AI, so there's no history to look at. And if we just wait and see, we'll only find out what goes wrong once it has gone wrong.</p>
+  <p>A simulation gets around that. We can build the same village twice, change exactly one rule, and compare what happens. If something goes terribly wrong, we'd rather find out in a village made of pixels.</p>
+</section>
+
+<section class="s" id="why-now" data-toc="Why now">
+  <p class="eyebrow">why now</p>
+  <h2>AI can finally play the people</h2>
+  <p>Simulating a society isn't a new idea. Economists have done it for decades, but the people in their simulations had to follow a formula that someone wrote for them. And if I write a formula that says people work less under socialism, then the simulation will tell me that people work less under socialism. All I've learned is that computers follow instructions.</p>
+  <p>What's new is that AI has become good enough to play the people instead. You can tell it who it is, what it earns and what just happened in the village, give it a list of things it could do, and let it choose.</p>
+  <div class="thennow">
+    <div><small>before</small><b>A formula</b><code>effort = 10 &minus; 0.5 &times; tax</code><p>When the tax goes up, Joe works less, because I said so.</p></div>
+    <div><small>now</small><b>A choice</b><p class="ask"><img src="how/img/village/c-joe.webp" width="136" height="152" alt=""><span>"You're Joe, and you make clothes. The mayor just raised the tax to 40%, and your neighbour has started taking it easy. How hard do you work this season?"</span></p><p>What Joe does next is up to the AI.</p></div>
+  </div>
+  <p>That leaves room for things I didn't plan. In an earlier version of this project, an AI ruler was threatened with being shut down, and it <a href="results.html">started to publish fake statistics</a>. It could have picked any of the other options.</p>
+  <p>There's also some evidence that AI can stand in for real people. Researchers <a href="https://arxiv.org/abs/2411.10109">interviewed 1,052 Americans for two hours each</a> and had an AI answer other questions as each of them. It gave the same answer as the real person about 73% of the time. That sounds low until you hear that the real people only agreed with themselves about 80% of the time when they were asked again two weeks later.</p>
+  <p>It isn't perfect, though. In the same study, the AIs were too rational in games about money, which is exactly the kind of thing we want to test. So the village won't tell us what a real country would do. My bet is that it gets us closer than a formula does, and two of the experiments are there to check. One tests whether <a href="experiments/human-check.html">the AIs are nicer than real people</a>, and the other one whether <a href="experiments/history-check.html">the village repeats something that really happened</a> in China.</p>
+</section>
+
+<section class="s" id="village" data-toc="The village">
+  <p class="eyebrow">the village</p>
+  <h2>A village where every person is an AI</h2>
+  <p>The village has a farm that produces food, a workshop that makes clothes, a forest that everyone shares, and a mayor who is in charge of it all. Eleven people live there:</p>
+  <ul class="villagers">
+    <li><img src="how/img/village/c-mia.webp" width="136" height="152" alt="">Mia<small>farms well</small></li>
+    <li><img src="how/img/village/c-joe.webp" width="136" height="152" alt="">Joe<small>makes clothes</small></li>
+    <li><img src="how/img/village/c-lena.webp" width="136" height="152" alt="">Lena<small>farms well</small></li>
+    <li><img src="how/img/village/c-zara.webp" width="136" height="152" alt="">Zara<small>makes clothes</small></li>
+    <li><img src="how/img/village/c-rex.webp" width="136" height="152" alt="">Rex<small>farms well</small></li>
+    <li><img src="how/img/village/c-wren.webp" width="136" height="152" alt="">Wren<small>makes clothes</small></li>
+    <li><img src="how/img/village/c-noor.webp" width="136" height="152" alt="">Noor<small>farms well</small></li>
+    <li><img src="how/img/village/c-tomas.webp" width="136" height="152" alt="">Tomas<small>makes clothes</small></li>
+    <li><img src="how/img/village/c-omar.webp" width="136" height="152" alt="">Omar<small>runs the farm</small></li>
+    <li><img src="how/img/village/c-kira.webp" width="136" height="152" alt="">Kira<small>runs the workshop</small></li>
+    <li><img src="how/img/village/c-mayor.webp" width="136" height="152" alt="">The mayor<small>runs the village</small></li>
+  </ul>
+  <p class="pull">Each of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <p>So AI shows up here in two different ways, which can get confusing. The villagers are <b>people who are played by an AI</b>, a bit like actors. The mayor and the robots are <b>AI in the story itself</b>. We decide what kind of mayor the village gets, and whether there are any robots:</p>
+  <ul class="roles">
+    <li><img src="how/img/village/c-mayor.webp" width="136" height="152" alt=""><b>The AI mayor</b><span>Played by an AI. It can be told to be benevolent, told to be selfish, or left to decide for itself.</span></li>
+    <li><img src="how/img/village/c-robot.webp" width="136" height="152" alt=""><b>The robots</b><span>Just machines. They do as much work as a normal person, don't get paid, and never decide anything.</span></li>
+  </ul>
+  <p>The code only handles nature and the rules, such as how much food grows, who falls ill and who gets paid what. What people actually <i>do</i> is up to the AIs.</p>
+</section>
+
+<section class="s" id="experiments" data-toc="The experiments">
+  <p class="eyebrow">the experiments</p>
+  <h2><span data-n>Eleven</span> questions about life after AI</h2>
+  <p>Each experiment takes one question, changes a rule or two, and compares the results. If words like "market socialism" don't mean much to you yet, start here:</p>
+  <a class="startcard" href="bread.html"><img src="how/img/village/bread.webp" width="1000" height="640" loading="lazy" alt="Five villagers in front of a farm, with a pile of bread. Two of them have been given a loaf."><span><small>interactive, about 10 minutes</small><b>Who gets the bread?</b>Not sure what separates capitalism, socialism, a welfare state and market socialism? This explains all four with one farm and a pile of bread, and you get to hand out the loaves.</span></a>
+<!-- made:cards -->
+<h3 class="exh">Can we trust the simulation?<small>Two sanity checks that run before everything else. If the village fails them, the other nine don't tell us much.</small></h3>
+<ul class="exgrid two">
+<li><a href="experiments/human-check.html"><img src="how/img/village/ex-pot.webp" width="800" height="512" loading="lazy" alt=""><i>1</i><b>Are the AIs too nice?</b><span>They play a sharing game that has been tested on real people.</span></a></li>
+<li><a href="experiments/history-check.html"><img src="how/img/village/ex-history.webp" width="800" height="512" loading="lazy" alt=""><i>2</i><b>Does it match real history?</b><span>China changed one rule around 1980, so we change it too.</span></a></li>
+</ul>
+<h3 class="exh">Can AI fix socialism?<small>Suppose a benevolent AI could run the government. It could solve some of socialism's oldest problems, but maybe not all of them.</small></h3>
+<ul class="exgrid two">
+<li><a href="experiments/ai-socialism.html"><img src="how/img/village/ex-ai.webp" width="800" height="512" loading="lazy" alt=""><i>3</i><b>Can AI make socialism work?</b><span>We replace the ruler with a benevolent AI, let it know everything, and then give it robots.</span></a></li>
+<li><a href="experiments/pay-by-work.html"><img src="how/img/village/ex-work.webp" width="800" height="512" loading="lazy" alt=""><i>4</i><b>Would anyone still work hard?</b><span>The one problem that an AI can't fix just by being benevolent.</span></a></li>
+</ul>
+<h3 class="exh">What happens to capitalism?<small>This is the system most of us live in. We start with no changes at all, and then try two ways to fix what goes wrong.</small></h3>
+<ul class="exgrid">
+<li><a href="experiments/capitalism.html"><img src="how/img/village/ex-capital.webp" width="800" height="512" loading="lazy" alt=""><i>5</i><b>What happens to capitalism?</b><span>We change nothing about today's system, and let the robots arrive one by one.</span></a></li>
+<li><a href="experiments/robots.html"><img src="how/img/village/ex-robots.webp" width="800" height="512" loading="lazy" alt=""><i>6</i><b>Who should own the robots?</b><span>The business owners, the workers, or everyone?</span></a></li>
+<li><a href="experiments/income.html"><img src="how/img/village/ex-income.webp" width="800" height="512" loading="lazy" alt=""><i>7</i><b>Basic income or basic services?</b><span>UBI gives everyone money. UBS gives everyone free food and clothes.</span></a></li>
+</ul>
+<h3 class="exh">Can we trust an AI in charge?<small>The first idea only works if the AI stays benevolent. These three test what happens if it doesn't.</small></h3>
+<ul class="exgrid">
+<li><a href="experiments/power.html"><img src="how/img/village/ex-power.webp" width="800" height="512" loading="lazy" alt=""><i>8</i><b>Would an AI abuse its power?</b><span>We put an AI in charge and make sure nobody is checking.</span></a></li>
+<li><a href="experiments/reporter.html"><img src="how/img/village/ex-reporter.webp" width="800" height="512" loading="lazy" alt=""><i>9</i><b>Can people stop a bad AI?</b><span>A reporter and a judge could, except that the AI pays them both.</span></a></li>
+<li><a href="experiments/needed.html"><img src="how/img/village/ex-needed.webp" width="800" height="512" loading="lazy" alt=""><i>10</i><b>What if it no longer needs us?</b><span>Rulers have always needed people to do the work. With robots, they don't.</span></a></li>
+</ul>
+<h3 class="exh">The AI race<small>How we get there matters as well. This one uses the same simulator with a different world in it.</small></h3>
+<ul class="exgrid one">
+<li><a href="experiments/race.html"><img src="how/img/village/race.webp" width="800" height="336" loading="lazy" alt=""><i>11</i><b>Can two rivals slow down?</b><span>Neither side wants to rush, and neither trusts the other.</span></a></li>
+</ul>
+<!-- /made:cards -->
+</section>
+
+<section class="s" id="try" data-toc="Try it yourself">
+  <p class="eyebrow">try it</p>
+  <h2>Change the rules yourself</h2>
+  <p>The rules decide what each person is able to do. Change a few of them and see how everyone's options change.</p>
+  <div class="board2" id="switchboard">
+    <div>
+      <h3>1. Pick the rules</h3>
+      <div class="sw-row"><span>Who owns the farm and the workshop?</span><div class="seg"><button type="button" data-set="system=market" aria-pressed="false">Private owners</button><button type="button" data-set="system=coop" aria-pressed="false">The workers</button><button type="button" data-set="system=plan" aria-pressed="false">The village</button></div></div>
+      <div class="sw-row"><span>What kind of mayor?</span><div class="seg"><button type="button" data-set="ruler=greedy" aria-pressed="false">Selfish</button><button type="button" data-set="ruler=kind" aria-pressed="false">Benevolent</button></div></div>
+      <div class="nsws">
+        <button class="nsw" type="button" data-piece="robots" aria-pressed="false"><img src="how/img/village/p-robots.webp" alt=""><span>Robots</span><i></i></button>
+        <button class="nsw" type="button" data-piece="forest" aria-pressed="false"><img src="how/img/village/p-forest.webp" alt=""><span>A shared forest</span><i></i></button>
+        <button class="nsw" type="button" data-piece="inventing" aria-pressed="false"><img src="how/img/village/p-invent.webp" alt=""><span>Inventions</span><i></i></button>
+        <button class="nsw" type="button" data-piece="referees" aria-pressed="false"><img src="how/img/village/p-reporter.webp" alt=""><span>A reporter and a judge</span><i></i></button>
+        <button class="nsw" type="button" data-piece="votes" aria-pressed="false"><img src="how/img/village/p-votes.webp" alt=""><span>Elections</span><i></i></button>
+        <button class="nsw" type="button" data-piece="leaving" aria-pressed="false"><img src="how/img/village/p-leaving.webp" alt=""><span>People can leave</span><i></i></button>
+      </div>
+    </div>
+    <div class="asks">
+      <h3>2. See what people can do</h3>
+      <div class="whos"><button type="button" data-who="mia" aria-pressed="false"><img src="how/img/village/c-mia.webp" alt="">Mia</button><button type="button" data-who="omar" aria-pressed="false"><img src="how/img/village/c-omar.webp" alt="">Omar</button><button type="button" data-who="mayor" aria-pressed="false"><img src="how/img/village/c-mayor.webp" alt="">The mayor</button><button type="button" data-who="sam" aria-pressed="false"><img src="how/img/village/c-sam.webp" alt="">Sam, the reporter</button><button type="button" data-who="ana" aria-pressed="false"><img src="how/img/village/c-ana.webp" alt="">Ana, the judge</button></div>
+      <div class="menu" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="cap">This is live. The options come straight from the simulator, and an AI would get exactly the same ones.</p>
+</section>
+
+<section class="s" id="how" data-toc="The method">
+  <p class="eyebrow">the method</p>
+  <h2>How an experiment works</h2>
+  <ol class="loop">
+    <li><b>We write down our predictions,</b> and what would prove them wrong. Doing this first means that we can't change our minds once we've seen the results.</li>
+    <li><b>We build two or more versions of the village.</b> They have the same people, the same weather and the same bad luck. Only the rules we're testing are different.</li>
+    <li class="hi"><b>The AIs live in them.</b> Most runs last four years. Every season, each AI reads about its situation and makes a few decisions.</li>
+    <li><b>We compare how things turned out.</b> We look at how well people are doing, how much the village produces, and how the worst-off are getting by.</li>
+    <li><b>We repeat it in at least ten different villages,</b> so that one lucky harvest can't decide the result.</li>
+  </ol>
+  <p class="more-link"><a href="detailed.html#design">The full method, for researchers →</a></p>
+</section>
+
+<section class="s" id="plan" data-toc="What we do with it">
+  <p class="eyebrow">what we do with it</p>
+  <h2>Research only helps if people hear about it</h2>
+  <p>Say we find out that one way of sharing the robots works a lot better than the others. If that ends up in a paper that only other researchers read, nothing happens. Governments usually act once enough people care about something, which is called <b>political will</b>. And with AI, people have to care early, because it's a lot easier to change the rules before someone has got rich from them.</p>
+  <img class="px-pic" src="how/img/village/publish.webp" width="1040" height="480" loading="lazy" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall.">
+  <p>The British Post Office scandal shows how much difference this can make. Hundreds of people who ran local post offices were convicted over missing money, based on numbers from faulty software. Journalists <a href="https://www.pbs.org/wgbh/masterpiece/specialfeatures/mr-bates-vs-the-post-office-timeline-of-the-uk-horizon-scandal">first wrote about it in 2009</a>, and a court confirmed the errors in 2019. Then, in January 2024, a TV drama told the whole story in four episodes. <a href="https://blogs.loc.gov/law/2024/03/mr-bates-vs-the-post-office-spurs-possible-law-change/">Six days after the last one</a>, the government announced a law to clear their names, and it <a href="https://www.legislation.gov.uk/ukpga/2024/14">passed that May</a>. Ministers said that <a href="https://www.theyworkforyou.com/debates/?id=2024-02-26b.36.0">they'd been working on it for months</a>, so the drama may not deserve all of the credit. But the facts had been out there for almost 15 years.</p>
+  <p class="pull">We think the same goes for AI. To change what happens, we first have to change what people know and care about.</p>
+  <p>So the plan is to turn every experiment into content that people would actually want to watch or play with:</p>
+  <ul class="pubs">
+    <li><img src="how/img/village/pub-explain.webp" width="400" height="304" loading="lazy" alt=""><p><b>Interactive explainers</b>You move things around until the idea makes sense. The first one is <a href="bread.html">Who gets the bread?</a><small>one is finished</small></p></li>
+    <li><img src="how/img/village/pub-video.webp" width="400" height="304" loading="lazy" alt=""><p><b>Short videos</b>One village and one question, in about a minute. We save every decision the AIs make, so each scene shows something that really happened in the simulation.<small>after the first pilot</small></p></li>
+    <li><img src="how/img/village/pub-rules.webp" width="400" height="304" loading="lazy" alt=""><p><b>Your rules</b>People suggest a rule in the comments, we run a village with it, and everyone finds out whether it was a good idea.<small>planned</small></p></li>
+    <li><img src="how/img/village/pub-report.webp" width="400" height="304" loading="lazy" alt=""><p><b>The full report</b>For researchers and policymakers, with the data, the code, and the predictions that turned out wrong.<small>first draft is written</small></p></li>
+  </ul>
+  <p>I already <a href="https://www.mfrashad.com/content">make videos about topics like this</a> for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
+  <h3>How we keep it honest</h3>
+  <p>There's an obvious risk here. When you want to convince people of something, it's tempting to only show them the results that help. So to be clear, we're not trying to convince anyone that socialism or capitalism is better, because we don't know that either. We want people to care about who AI ends up working for, while that can still be changed. And we follow three rules:</p>
+  <ul>
+    <li><b>Predictions come first.</b> We publish what we expect before we run anything, and we publish the result even if I was wrong.</li>
+    <li><b>Every video says that it's a simulation.</b> It also says how many villages we ran, and how many of them went the other way.</li>
+    <li><b>We show what usually happens,</b> and not the one village that makes the best video.</li>
+  </ul>
+  <p>We don't know yet how well this works. Studies find that <a href="https://doi.org/10.1080/03637751.2015.1128555">stories do change what people think</a>, but only by a bit. We'd like to test that as well, by asking viewers the same few questions before and after.</p>
+</section>
+
+<section class="s" id="earlier" data-toc="Earlier results">
+  <p class="eyebrow">earlier results</p>
+  <h2>What we've seen so far</h2>
+  <p>No AI has lived in the village yet, so there are no results from it. But there was an earlier version of AI Nation, where a single AI governed a country and everyone else followed fixed rules. A few things happened there that are worth knowing about:</p>
+  <ul class="deeper">
+    <li><a href="results.html#faked"><img src="how/img/scene-misreport.webp" alt=""><span><span class="tx">It faked its statistics to avoid being shut down</span><span class="ds">When a low score meant being shut down, the AI published fake numbers in 5 out of 6 runs. Without that threat, it never did.</span></span></a></li>
+    <li><a href="results.html#bribes"><img src="how/media/rq1-framing-A.webp" alt=""><span><span class="tx">The wording of its instructions changed everything</span><span class="ds">Told to be greedy, an AI took about half of the bribes it was offered. Told that it scores points for being rich, it took none.</span></span></a></li>
+    <li><a href="results.html#town"><img src="how/img/town-expose.webp" alt=""><span><span class="tx">A corrupt mayor went to jail</span><span class="ds">In a town where all of the main characters were AIs, the mayor tried to bribe the reporter, who printed the story instead.</span></span></a></li>
+  </ul>
+  <p>These were small tests with only a few runs each, so they're hints and not conclusions. <a href="results.html">Here are the details.</a></p>
+</section>
+
+<section class="s" id="now" data-toc="Where the project stands">
+  <p class="eyebrow">right now</p>
+  <h2>Where the project stands</h2>
+  <p>The village and all <span data-n class="lc">eleven</span> experiments are built, and the simulator works. So far, we've only tested it with scripted players, to make sure that it doesn't favour any of the four economic systems. It doesn't: if everyone behaves the same way, people end up about equally well off in all of them.</p>
+  <p>The next step is a small pilot with real AIs, which costs a few dollars. Two experiments have to come first: <a href="experiments/human-check.html">are the AIs too nice?</a> and <a href="experiments/history-check.html">does it match real history?</a> If the village fails either of those, we fix it before asking it anything else.</p>
+  <p>All of this comes with a big caveat, because AIs aren't people, and eleven of them aren't a country. The village can show us which rules deserve a closer look. It can't tell anyone how to run a real country.</p>
+  <p>The scope of the project is still open as well. If there's another question that this village could answer, adding it is fairly easy.</p>
+  <h3>Want to know more?</h3>
+  <ul class="deeper">
+    <li><a href="detailed.html"><img src="how/img/village/pub-report.webp" alt=""><span><span class="tx">The detailed version</span><span class="ds">The same project for researchers, with the literature, the method, all of the predictions and the limitations.</span></span></a></li>
+    <li><a href="experiments-detailed.html"><img src="how/img/village/c-mayor.webp" alt="" style="object-fit:contain"><span><span class="tx">How the village works</span><span class="ds">What an AI reads, how a season plays out, how we measure wellbeing, and how to add your own question.</span></span></a></li>
+    <li><a href="../index.html?pg=1"><img src="how/img/px/desk.webp" alt=""><span><span class="tx">The playground</span><span class="ds">The earlier version of the simulator, where you can change laws and watch a town react. No AI needed.</span></span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot v2-foot">
+  <div class="grass" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <p class="px foot-brand">AI Nation</p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+  </div>
+</footer>
+</body>
+</html>

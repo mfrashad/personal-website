@@ -29,6 +29,7 @@
 <script defer src="how/village-kit.js"></script>
 <script defer src="how/nation.js"></script>
 <script defer src="how/terms.js"></script>
+<script defer src="how/guide.js"></script>
 </head>
 <body class="simple" data-data="how/data/">
 <a class="skip" href="#problem">Skip to content</a>
@@ -48,7 +49,7 @@
 </header>
 
 <main class="rd">
-<nav class="ver" aria-label="Two versions of this page"><div><a href="index.html" aria-current="page">Simple<small>the big picture</small></a><a href="detailed.html">Detailed<small>methods and sources</small></a></div></nav>
+<nav class="ver" aria-label="Three versions of this page"><div><a href="index.html" aria-current="page">Simple<small>the big picture</small></a><a href="medium.html">Medium<small>the full story</small></a><a href="detailed.html">Detailed<small>methods and sources</small></a></div></nav>
 <header class="hero2">
   <p class="eyebrow">AI Nation, an AI economic simulator</p>
   <h1>What happens to society after AI?</h1>
@@ -57,7 +58,7 @@
   <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
 </header>
 
-<section class="s first" id="problem">
+<section class="s first" id="problem" data-toc="The problem">
   <p class="eyebrow">the problem</p>
   <h2>AI is getting good at our jobs</h2>
   <p>In 2023, the best AI could do software tasks that take a person about four minutes. Three years later, it could do ones that take about twelve hours. It still gets about half of those wrong, but it's improving quickly.</p>
@@ -68,10 +69,10 @@
     <div><img src="how/img/village/prob-say.webp" width="400" height="304" alt="Three angry villagers point at a robot mayor in front of the town hall."><p><b>Who gets to decide?</b>It's hard to go on strike against someone who doesn't need you.</p></div>
   </div>
   <p>This is called <b>post-AI economics</b>, and it's a part of <b>AI safety</b> that's easy to forget. Even an AI that does exactly what it's told can leave most people worse off, depending on who gets to tell it what to do.</p>
-  <p class="more-link"><a href="detailed.html#motivation">The evidence, with sources and caveats →</a></p>
+  <p class="more-link"><a href="medium.html#today">The evidence, and why this is AI safety →</a></p>
 </section>
 
-<section class="s" id="ideas">
+<section class="s" id="ideas" data-toc="Two ideas">
   <p class="eyebrow">two ideas</p>
   <h2>Put AI in charge, or change nothing</h2>
   <p>There are lots of possible answers. We start with two that couldn't be more different.</p>
@@ -84,9 +85,10 @@
       <p>Maybe people find new jobs, like they did with earlier machines. But what if they don't, and the money only goes to whoever owns the robots?</p></div></div>
   </div>
   <p class="pull">Nobody knows how either of them would turn out. No country has ever been run by an AI, and none has robots that can do most of the work.</p>
+  <p class="more-link"><a href="medium.html#why">Both ideas in more detail →</a></p>
 </section>
 
-<section class="s" id="village">
+<section class="s" id="village" data-toc="The village">
   <p class="eyebrow">how to find out</p>
   <h2>So we try it in a village first</h2>
   <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In a simulation, it's a lot easier. We build the same village twice, change one rule, and compare how people are doing.</p>
@@ -115,7 +117,7 @@
   <p>That doesn't make them real people, of course. So the first two experiments only check whether they behave enough like us.</p>
 </section>
 
-<section class="s" id="experiments">
+<section class="s" id="experiments" data-toc="The experiments">
   <p class="eyebrow">the experiments</p>
   <h2><span data-n>Eleven</span> questions about life after AI</h2>
   <p>Each experiment takes one question, changes a rule or two, and compares the results. If words like "market socialism" don't mean much to you yet, start here:</p>
@@ -150,7 +152,7 @@
 <!-- /made:cards -->
 </section>
 
-<section class="s" id="try">
+<section class="s" id="try" data-toc="Try it yourself">
   <p class="eyebrow">try it</p>
   <h2>Change the rules yourself</h2>
   <p>The rules decide what each person is able to do. Change a few of them and see how everyone's options change.</p>
@@ -177,7 +179,7 @@
   <p class="cap">This is live. The options come straight from the simulator, and an AI would get exactly the same ones.</p>
 </section>
 
-<section class="s" id="how">
+<section class="s" id="how" data-toc="The method">
   <p class="eyebrow">the method</p>
   <h2>How an experiment works</h2>
   <ol class="loop">
@@ -190,7 +192,7 @@
   <p class="more-link"><a href="detailed.html#design">The full method, for researchers →</a></p>
 </section>
 
-<section class="s" id="now">
+<section class="s" id="now" data-toc="Where the project stands">
   <p class="eyebrow">right now</p>
   <h2>Where the project stands</h2>
   <p>The village and all <span data-n class="lc">eleven</span> experiments are built. But no AI has lived in it yet, so there are no results. The next step is a small test run that costs a few dollars.</p>
@@ -203,15 +205,16 @@
   <p>Those were small tests, so they're hints and not conclusions. The village will have its limits as well, because AIs aren't people, and eleven of them aren't a country. It can show us which rules deserve a closer look, but it can't tell anyone how to run a real country.</p>
 </section>
 
-<section class="s" id="plan">
+<section class="s" id="plan" data-toc="What we do with it">
   <p class="eyebrow">what we do with it</p>
   <h2>Research only helps if people hear about it</h2>
   <img class="px-pic" src="how/img/village/publish.webp" width="1040" height="480" loading="lazy" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall.">
   <p>Governments usually act once enough people care about something. With AI, that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
   <p>So we want to turn every experiment into something that people would actually watch or play with, like short videos and interactive explainers. All of them will say that it's a simulation, and we publish what we find even if I was wrong.</p>
-  <p class="more-link"><a href="detailed.html#plan">Why we think this works, and how we keep it honest →</a></p>
+  <p class="more-link"><a href="medium.html#plan">Why we think this works, and how we keep it honest →</a></p>
   <h3>Want to know more?</h3>
   <ul class="deeper">
+    <li><a href="medium.html"><img src="how/img/village/publish.webp" alt=""><span><span class="tx">The full story</span><span class="ds">Still in plain words, but with the evidence, both ideas in full, and why this is only possible now.</span></span></a></li>
     <li><a href="detailed.html"><img src="how/img/village/pub-report.webp" alt=""><span><span class="tx">The detailed version</span><span class="ds">The same project for researchers, with the literature, the method, all of the predictions and the limitations.</span></span></a></li>
     <li><a href="experiments-detailed.html"><img src="how/img/village/c-mayor.webp" alt="" style="object-fit:contain"><span><span class="tx">How the village works</span><span class="ds">What an AI reads, how a season plays out, how we measure wellbeing, and how to add your own question.</span></span></a></li>
     <li><a href="../index.html?pg=1"><img src="how/img/px/desk.webp" alt=""><span><span class="tx">The playground</span><span class="ds">The earlier version of the simulator, where you can change laws and watch a town react. No AI needed.</span></span></a></li>
