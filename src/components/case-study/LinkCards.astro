@@ -1,0 +1,49 @@
+---
+// Groups of picture cards that each link somewhere, e.g. a numbered list of experiments.
+interface Item { n?: number | string; img: string; title: string; text: string; href: string }
+interface Group { title: string; text?: string; items: Item[] }
+interface Props { groups: Group[] }
+const { groups } = Astro.props;
+---
+<div class="cs-lc">
+    {groups.map((g) => (
+        <section>
+            <h3>{g.title}</h3>
+            {g.text && <p class="cs-lc-text">{g.text}</p>}
+            <ul>
+                {g.items.map((i) => (
+                    <li>
+                        <a href={i.href}>
+                            <img src={i.img} alt="" loading="lazy" decoding="async" />
+                            <span class="cs-lc-body">
+                                <strong>{i.n != null && <span class="cs-lc-n">{i.n}</span>}{i.title}</strong>
+                                <span>{i.text}</span>
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
+</div>
+<style>
+    .cs-lc { display: grid; gap: 34px; margin-top: 28px; }
+    .cs-lc h3 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; }
+    .cs-lc .cs-lc-text { margin: 4px 0 0; color: var(--cs-ink-2); }
+    .cs-lc ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cs-lc li { margin: 0; display: flex; }
+    .cs-lc a { display: flex; flex-direction: column; width: 100%; background: #fffef8; border: 2px solid #2b2b2b; border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .cs-lc a:hover { transform: translateY(-3px); box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .35); }
+    .cs-lc a:focus-visible { outline: 3px solid var(--cs-accent); outline-offset: 2px; }
+    .cs-lc img { display: block; width: 100%; aspect-ratio: 25 / 16; object-fit: cover; image-rendering: pixelated; border-bottom: 2px solid #2b2b2b; margin: 0; }
+    .cs-lc-body { display: block; padding: 12px 14px 14px; font-size: 15px; line-height: 1.45; color: var(--cs-ink-2); }
+    .cs-lc-body strong { display: block; margin-bottom: 4px; font-size: 16.5px; line-height: 1.3; color: var(--cs-ink, #1e1e1e); }
+    .cs-lc-n { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--cs-accent); color: #fff; font-size: 13px; vertical-align: 1px; }
+    @media (max-width: 860px) { .cs-lc ul { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+        .cs-lc ul { grid-template-columns: 1fr; }
+        .cs-lc a { flex-direction: row; }
+        .cs-lc img { width: 38%; flex: none; aspect-ratio: auto; border-bottom: 0; border-right: 2px solid #2b2b2b; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cs-lc a { transition: none; } .cs-lc a:hover { transform: none; } }
+</style>
