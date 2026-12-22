@@ -4,8 +4,8 @@ export interface Person {
     name: string;
     /** How we worked together, e.g. "Founding engineer at Cleve". */
     role: string;
-    /** One or two sentences, shown at the top of their page. */
-    note: string;
+    /** Optional one or two sentences, shown in bold at the top of their page. */
+    note?: string;
     /** The full recommendation, one string per paragraph. */
     recommendation: string[];
     links: { label: string; url: string }[];
@@ -17,7 +17,6 @@ export const people: Person[] = [
         slug: "faw",
         name: "Faw",
         role: "Founding engineer at Cleve",
-        note: "A great engineer who is just as good at teaching. Ask him anything about AI agents.",
         recommendation: [
             "I had the pleasure of working with Faw for a year at Cleve, where he was our founding engineer. He impressed me before he even joined: as part of his application, he sent us a review of a security vulnerability he had found in our product.",
             "Faw led the rebuild of our web app and built most of the AI search, memory and agent infrastructure behind a product with over 40,000 users. Much of that field was new to him, but he learned quickly and tested his work carefully. He also raised our engineering standards, from introducing AI code review to constantly improving how we worked as a team.",
