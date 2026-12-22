@@ -33,8 +33,8 @@ export const people: Person[] = [
         note: "Some of the best design taste I've come across, and she can build what she designs.",
         recommendation: [
             "Janelle has some of the best design taste I've come across. I first noticed her at an AWS hackathon, where the learning app she was making, mascot and all, immediately stood out. Then I saw her portfolio, which was beautifully polished, and I knew I wanted her on our team.",
-            "She was everything I had hoped for. Janelle made Cleve feel more polished, more playful and more human. She helped design our onboarding, built features directly into the product, and turned our mascot into stickers that people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",
-            "She is also a joy to work with. She is proactive, needs very little management, and is always the one volunteering to help. She interviewed students about our product on her own initiative and brought real energy to our community events.",
+            "At Cleve, Janelle made our product feel more polished, more playful and more human. She helped design our onboarding, built features directly into the product, and turned our mascot into stickers that people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",
+            "She is also a joy to work with. She is proactive, needs very little management, and interviewed students about our product on her own initiative. She likes to help, always volunteers herself for our community events, and even helped manage the other volunteers.",
             "AI has made it easier for anyone to build, which makes taste like Janelle's even more valuable. Any team would be lucky to have her, and I can't wait to see what she does next.",
         ],
         links: [{ label: "janelleis.online", url: "https://janelleis.online" }, { label: "GitHub", url: "https://github.com/nokzon" }],
