@@ -16,7 +16,7 @@ if (!person) {
 }
 ---
 
-<Layout title={`${person.name}, recommended by Fathy Rashad`} description={person.note ?? `${person.name}, ${person.role}. A recommendation by Fathy Rashad.`}>
+<Layout title={`${person.name}, recommended by Fathy Rashad`} description={`${person.name}, ${person.role}. A recommendation by Fathy Rashad.`}>
     <Grid>
         <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
             <article class="mx-auto w-full max-w-[720px]">
@@ -25,8 +25,7 @@ if (!person) {
                 </a>
                 <h1 class="text-xl font-bold md:text-2xl">{person.name}</h1>
                 <p class="mt-1 text-sm text-content-muted">{person.role}</p>
-                {person.note && <p class="mt-8 text-base font-bold">{person.note}</p>}
-                <div class="mt-6 space-y-4 text-base text-content-body">
+                <div class="mt-8 space-y-4 text-base text-content-body">
                     {person.recommendation.map((paragraph) => <p>{paragraph}</p>)}
                 </div>
                 <p class="mt-8 text-sm text-content-muted">Fathy Rashad</p>

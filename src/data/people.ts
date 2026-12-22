@@ -4,8 +4,6 @@ export interface Person {
     name: string;
     /** How we worked together, e.g. "Founding engineer at Cleve". */
     role: string;
-    /** Optional one or two sentences, shown in bold at the top of their page. */
-    note?: string;
     /** The full recommendation, one string per paragraph. */
     recommendation: string[];
     links: { label: string; url: string }[];
@@ -29,7 +27,6 @@ export const people: Person[] = [
         slug: "janelle-tan",
         name: "Janelle Tan",
         role: "Product engineer intern at Cleve",
-        note: "Some of the best design taste I've come across, and she can build what she designs.",
         recommendation: [
             "Janelle has some of the best design taste I've come across. I first noticed her at an AWS hackathon, where the learning app she was making, mascot and all, immediately stood out. Then I saw her portfolio, which was beautifully polished, and I knew I wanted her on our team.",
             "At Cleve, Janelle made our product feel more polished, more playful and more human. She helped design our onboarding, built features directly into the product, and turned our mascot into stickers that people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",
@@ -42,7 +39,6 @@ export const people: Person[] = [
         slug: "ashvin-praveen",
         name: "Ashvin Praveen",
         role: "Co-founder at Cleve",
-        note: "One of the most helpful people I know, a brilliant speaker, and someone who brings people together.",
         recommendation: [
             "Ashvin and I have been building Cleve together for almost three years, and he is one of the kindest and most generous people I know.",
             "He is also one of the best networkers I have met, because he genuinely cares about people. He is always happy to make an introduction or lend a hand, and he replies faster than almost anyone I work with. Almost everyone who knows him knows him as the person who is happy to help.",
@@ -56,7 +52,6 @@ export const people: Person[] = [
         slug: "lizzie-tan",
         name: "Lizzie Tan",
         role: "Co-founder at Cleve",
-        note: "Give her something new and she'll get good at it. She writes, designs, makes videos, rebuilt our homepage, and picked up our finances along the way.",
         recommendation: [
             "Lizzie and I have been building Cleve together for almost three years. If you give her something new, she will figure it out, and before long she will be good at it.",
             "Her range is hard to describe in one job title. She writes our blog, emails and newsletters, and she has become really good at making videos. She has great design taste, and although she doesn't come from a technical background, she learned to build with AI and rebuilt our latest homepage herself. She even took on our finances without having done it before.",
