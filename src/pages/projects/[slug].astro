@@ -36,7 +36,7 @@ const schema = caseStudySchema(entry, pageURL, new URL(d.ogImage ?? d.thumb, Ast
 const dates = caseStudyDates[entry.slug];
 ---
 
-<CaseStudyLayout title={`${d.name}: ${d.title}`} description={d.tagline} ogImage={d.ogImage ?? d.thumb} theme={d.theme} nav={d.nav}>
+<CaseStudyLayout title={d.seoTitle ?? `${d.name}: ${d.title}`} description={d.tagline} ogImage={d.ogImage ?? d.thumb} theme={d.theme} nav={d.nav}>
     <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
     <div id="overview">
         {

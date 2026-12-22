@@ -85,6 +85,7 @@ const caseStudiesCollection = defineCollection({
     schema: z.object({
         name: z.string(), // short project name, e.g. "ClothingGAN"
         title: z.string(), // the case-study headline
+        seoTitle: z.string().optional(), // short <title> for search results; the page keeps `title` as its H1
         tagline: z.string(), // one sentence, used on cards and meta description
         year: z.string(),
         order: z.number().default(100), // lower = earlier in lists

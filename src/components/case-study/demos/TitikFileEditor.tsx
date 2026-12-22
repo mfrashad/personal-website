@@ -7,7 +7,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 const PRESETS: { id: string; label: string; file: string; text: string }[] = [
     {
         id: 'scaffold',
-        label: 'My template · 28 Jun',
+        label: 'Starting template · 28 Jun',
         file: 'content/titik/tabawan.md',
         text: `---
 name: Tabawan
