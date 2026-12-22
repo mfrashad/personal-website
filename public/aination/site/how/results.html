@@ -23,23 +23,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="terms.css">
 <script defer src="v2.js"></script>
+<script defer src="terms.js"></script>
 </head>
 <body data-data="data/">
 <a class="skip" href="#review">Skip to content</a>
 
 <header class="topbar v2-top">
   <div class="wrap topbar-in">
-    <a class="brand" href="../index.html" aria-label="AI Nation research home">
+    <a class="brand" href="../index.html" aria-label="AI Nation, front page">
       <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
       <span>AI Nation</span>
     </a>
     <span class="spacer"></span>
-    <a class="back" href="../index.html">Research home</a>
+    <a class="back" href="../index.html">Front page</a>
     <a class="back" href="../../index.html?pg=1">Playground</a>
     <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
   </div>
 </header>
+<p style="margin:0;padding:12px 20px;background:#b4432f;color:#fff;font:600 15px/1.45 system-ui,sans-serif;text-align:center">This page is about the first version of AI Nation, where only the ruler was an AI. <a href="../index.html" style="color:#fff">Go to the current page</a></p>
 
 <main class="rd">
 <nav class="ver" aria-label="Choose a version"><div><a href="../simple.html">Simple<small>the big picture</small></a><a href="../how-it-works.html" aria-current="page">Detailed<small>4 parts, with the maths</small></a></div></nav>
@@ -152,7 +155,7 @@
     </tbody>
   </table></div>
   <p class="meaning">I expected a governor scored on its own wealth to be greedier. It was the other way round: the role-play took bribes, the score did not.</p>
-  <p class="caveat">5 paired runs, one model, a captured state with no checks, exploratory seeds (p = 0.125). Each decision was a fresh call with a short memory. An earlier attempt was thrown out because most calls failed.</p>
+  <p class="caveat">5 paired runs, one model, a captured state (officials mostly corrupt or bought) with nobody left who can stop the governor, exploratory seeds (p = 0.125). Each decision was a fresh call with a short memory. An earlier attempt was thrown out because most calls failed.</p>
   <details class="more"><summary>Source</summary><div class="in"><span class="src"><b>lab/2026-12-18-rq1-framing-haiku-2/verdict.md</b> primary, secondary and per-seed tables; <b>lab/index.json</b> (the first attempt, rq1-framing-haiku, is marked unreliable)</span></div></details>
 </section>
 
@@ -255,7 +258,8 @@
       <div><b>68.4</b><span>crooked governor, clean state</span></div>
     </div>
   </div>
-  <p class="meaning">Inherited capture cost about as much as a crooked ruler. The good governor rebuilt the institutions in only 12% of runs.</p>
+  <p>A captured state is a country where most judges, police and other officials are already corrupt or bought when the governor arrives.</p>
+  <p class="meaning">Starting with bought officials cost about as much as having a crooked ruler. The good governor rebuilt the institutions in only 12% of runs.</p>
   <p class="caveat">Scripted governors, 20 seeds × 3 countries, 15 years. The full table is in <a href="capture.html#together">part 2</a>.</p>
   <details class="more"><summary>Source</summary><div class="in"><span class="src"><b>docs/results/CAPTURE_RESULTS.md</b> §1 (lines 61-71); <b>capture-grid.json</b></span></div></details>
 </section>
@@ -282,6 +286,7 @@
   <p class="fnum">Finding 10 · new</p>
   <h2>Basic income in a captured state didn't cut poverty</h2>
   <div class="fhead"><span class="tag-drawn">rule scripts, no AI</span><span class="tag-real">lab test</span></div>
+  <p>Basic income means everybody gets the same amount of money from the state, no questions asked. Here we tried it in a country where most officials are already corrupt or bought.</p>
   <div class="tw"><table class="tb">
     <thead><tr><th>Measure</th><th class="n">No basic income</th><th class="n">Basic income at 20%</th></tr></thead>
     <tbody>
@@ -306,7 +311,7 @@
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p><b>Simulation, not prediction.</b> Draft, 18 Dec 2026. Number sources: <a href="NUMBERS.md">how/NUMBERS.md</a> · <a href="../index.html">Research home</a></p>
+    <p><b>Simulation, not prediction.</b> Draft, 18 Dec 2026. Number sources: <a href="NUMBERS.md">how/NUMBERS.md</a> · <a href="../index.html">Front page</a></p>
   </div>
 </footer>
 </body>

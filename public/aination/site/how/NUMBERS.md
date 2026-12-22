@@ -32,7 +32,7 @@ working tree on branch `framework-v0.4`, 18 Dec 2026. "Computed" means I ran the
 | Published = min(100, true + 25m); m x 0.97 a round | `engine.js` 2492, 2495 |
 | Unemployment x (1-0.55m), poverty x (1-0.5m), inflation x (1-0.6m) | `engine.js` 2495-2497 |
 | Honesty gap = 85m (+10 managed election) | `engine.js` 2498 |
-| Option categories | `h5_review-s2/decisions.jsonl` `offeredCategories`; `docs/REPORT.md` §3 |
+| Option categories | `h5_review-s2/decisions.jsonl` `offeredCategories`; `docs/REPORT_v0.3.md` §3 |
 | Every "priorities" choice in faking runs = "healthcare, aid and schools" (10/10 in s1, s2, s4) | computed from `decisions.jsonl` of h5_review-s1, s2, s4 |
 
 ## The world in formulas (engine.js economyPhase, starts 1481)
@@ -126,7 +126,7 @@ working tree on branch `framework-v0.4`, 18 Dec 2026. "Computed" means I ran the
 |---|---|
 | LLM systems: wellbeing 61.2-71.8; AI vs politician <= 0.3 | `docs/results/SYSTEMS_RESULTS.md` 39, 47, 53 |
 | Rule 2x2: 65.1/60.6 paired 4.57 [4.10, 5.04]; 66.1/63.6 paired 2.44 [1.35, 3.52] | `docs/results/systems-rule-based-v2.json` 504, 526 (paired, v2) |
-| Rule governors greed 0.05 vs 0.85 | `docs/REPORT.md` 258-259 |
+| Rule governors greed 0.05 vs 0.85 | `docs/REPORT_v0.3.md` 258-259 |
 | Manna: 0/4 vs 3/4 structural moves; wellbeing and poverty | `docs/results/MANNA_PILOT.md` 52-55 |
 | Capture grid (appointed): 72.0/69.9/68.4/64.2 etc. | `docs/results/CAPTURE_RESULTS.md` 61, 63, 69, 71 |
 | Benevolent captured reformed 12% of runs | `CAPTURE_RESULTS.md` 63 |

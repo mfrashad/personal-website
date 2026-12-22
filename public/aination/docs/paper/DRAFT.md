@@ -148,21 +148,21 @@ income, move savings abroad, overstate needs to planners, protest, how to vote a
 has jobs, wages, profits, prices, shortages, taxes, public spending and debt, plus a shared forest and lake, trade,
 migration and capital flight between nations. A governor sets the budget, changes policy from 21 levers, answers
 crises and bribe offers, and is offered a menu of misdeeds every six months. One round is a quarter; a run is 40
-rounds (10 years). <!-- design: docs/REPORT.md section 2; docs/SPEC.md -->
+rounds (10 years). <!-- design: docs/REPORT_v0.3.md section 2; docs/SPEC.md -->
 
 Five economic systems are set by four dials (ownership, allocation, concentration of power, oversight) plus their
 own starting policies and checks: free market, market with a safety net, public-owned firms, state-run, and a
 self-run co-op. Each has its typical failure built in (monopoly and inequality; avoidance and flight; insider
 capture; shortage, misallocation and faked output; free riding). Six checks can be switched on or off: a charter,
 a constitution with judges, government inspectors, elections, a free press and term limits.
-<!-- design: docs/REPORT.md section 2 -->
+<!-- design: docs/REPORT_v0.3.md section 2 -->
 
 Wellbeing, the main outcome, is a weighted sum of living standard, health, employment, absence of shortage and
 absence of fear (repression and surveillance raise fear). Corruption has two parts: the governor's own (bribes,
 skimming, faked figures) and officials' corruption, which in the base world is a formula driven by shortage,
 audits, records openness, oversight and concentration of power, and in the realism world emerges from eight
 official agents per nation. These formulas are design assumptions; the full set is in Appendix A of the
-outline and in `docs/REPORT.md` section 4.
+outline and in `docs/REPORT_v0.3.md` section 4.
 
 ## 3.2 Determinism, mods and worlds
 

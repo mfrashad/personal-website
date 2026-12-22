@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who gets the bread? Capitalism, socialism, the welfare state and market socialism</title>
+<meta name="description" content="An interactive explainer. One farm, a few villagers and a pile of bread, and four different ideas about who should get it.">
+<meta property="og:title" content="Who gets the bread? Capitalism, socialism, the welfare state and market socialism">
+<meta property="og:description" content="An interactive explainer. One farm, a few villagers and a pile of bread, and four different ideas about who should get it.">
+<meta property="og:image" content="how/img/village/bread.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('aination-site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how/v2.css">
+<link rel="stylesheet" href="how/nation.css">
+<link rel="stylesheet" href="how/bread.css">
+<script defer src="../packs/village/art.js"></script>
+<script defer src="../packs/village/folk.js"></script>
+<script defer src="how/bread-math.js"></script>
+<script defer src="how/bread.js"></script>
+<script defer src="how/v2.js"></script>
+</head>
+<body class="simple">
+<a class="skip" href="#start">Skip to content</a>
+
+<header class="topbar v2-top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="AI Nation, front page">
+      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
+      <span>AI Nation<small>AI economic simulator</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="index.html#experiments">Experiments</a>
+    <a class="back" href="experiments-detailed.html">How it works</a>
+    <a class="back" href="results.html">Earlier results</a>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+  </div>
+</header>
+
+<main class="rd">
+<header class="hero2">
+  <p class="eyebrow">an interactive explainer</p>
+  <h1>Who gets the bread?</h1>
+  <p class="lede">Capitalism, socialism, the welfare state and market socialism, explained with one farm, a few villagers and a pile of bread.</p>
+  <p class="byline">Muhammad Rashad · about 10 minutes</p>
+  <p class="tip">This page is interactive. Try clicking on the <button type="button" class="do" data-do="farm.work">coloured words</button>, and on the people in the pictures.</p>
+</header>
+
+<section class="s first" id="start">
+  <h2>The farm</h2>
+  <p>Let's start with a farm. Four people <button type="button" class="do" data-do="farm.work">work</button> on it, and together they make twelve loaves of bread. The fifth person is Omar. He doesn't bake anything, but the farm belongs to him.</p>
+  <p>Now the bread has to go to someone, and you get to decide. Click on a person to give them a loaf.</p>
+  <figure class="bread" id="p-farm"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><button type="button" data-do="farm.again">Take it all back and try again</button></div></figure>
+  <p>Whatever you did, someone in this picture could complain, and they would have a point. Mia made the most bread. Tomas made the least, but he needs to eat as much as anyone else. And without Omar, there wouldn't be a farm.</p>
+  <p>People have been arguing about this for two hundred years or so, and most of their answers come down to three questions:</p>
+  <ul class="asks"><li class="own-c"><b>Who owns the farm?</b></li><li class="price-c"><b>Who decides what gets made?</b></li><li class="share-c"><b>How much gets shared afterwards?</b></li></ul>
+  <p>Capitalism, socialism, the welfare state and market socialism are four different sets of answers. We'll build them one at a time, and the colours will tell you which question we're on.</p>
+</section>
+
+<section class="s" id="capitalism">
+  <p class="eyebrow">system one</p>
+  <h2>Capitalism</h2>
+  <p>In capitalism, farms belong to private owners like Omar. He pays the others a <button type="button" class="do" data-do="wage.wage">wage</button>, and whatever is left is his <button type="button" class="do" data-do="wage.profit">profit</button>. In real life this happens with money, but bread is easier to see.</p>
+  <figure class="bread" id="p-wage"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><label class="slide own"><span>Wage</span><input type="range" min="0" max="3" step="0.5" value="2" aria-label="Wage in loaves per person"><output></output></label></div></figure>
+  <p>That looks like a very good deal for Omar. So what stops him from paying as little as possible?</p>
+
+  <h3>Other owners</h3>
+  <p>Kira has a farm too, and she needs workers just as much as he does. If Omar <button type="button" class="do" data-do="hire.less">pays less</button> than her, everyone goes to work for Kira. If he <button type="button" class="do" data-do="hire.outbid">pays more</button>, they come back, until Kira <button type="button" class="do" data-do="hire.answer">raises her wage</button> as well.</p>
+  <div class="hold">
+  <figure class="bread" id="p-hire"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><div class="stepper" data-w="omar"><span>Omar pays</span><button type="button" aria-label="Omar pays less">&minus;</button><output></output><button type="button" aria-label="Omar pays more">+</button></div><div class="stepper" data-w="kira"><span>Kira pays</span><button type="button" aria-label="Kira pays less">&minus;</button><output></output><button type="button" aria-label="Kira pays more">+</button></div></div></figure>
+  <p>So wages can go up without anyone being generous. It's enough that two owners want the same workers.</p>
+  <p>It also means that the whole thing depends on having somewhere else to go. If <button type="button" class="do" data-do="hire.close">Kira's farm closes</button>, Omar can pay what he likes.</p>
+  </div>
+
+  <h3>Prices</h3>
+  <p>People don't live on bread alone, so someone has to decide how many of them bake and how many make coats. In capitalism, the surprising answer is that nobody does.</p>
+  <p>When <button type="button" class="do price" data-do="price.winter">winter</button> comes, everyone wants a coat, and coats get expensive. That makes coats a better job than bread, so some of the bakers switch. In <button type="button" class="do price" data-do="price.summer">summer</button>, they switch back.</p>
+  <figure class="bread" id="p-price"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><p class="want"></p></div></figure>
+  <p>The price tells everyone what's missing, and gives them a reason to do something about it. Economists are very fond of this. Even some socialists would like to keep it, which is where market socialism comes from. We'll get to that.</p>
+
+  <h3>The catch</h3>
+  <p>Mia earns two loaves a year and has to eat two. Omar eats the same amount, but he earns four, so he always has something left. Let <button type="button" class="do" data-do="grow.year">a year</button> go by, or <button type="button" class="do" data-do="grow.ten">ten of them</button>, and see what he does with it.</p>
+  <figure class="bread" id="p-grow"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><p class="nums"><span>Omar's farms <b class="f"></b></span></p><p class="nums"><span>loaves made each year <b class="t"></b></span></p><p class="nums"><span>loaves Mia has saved <b class="m"></b></span></p></div></figure>
+  <p>Whether you call this inequality or growth mostly depends on who you're asking, and both are right. The village makes six times as much bread as before, and Mia has exactly as much as before.</p>
+  <p>In real life, wages usually go up as well when a country gets richer. How much of it reaches people like Mia is what most of the argument is about.</p>
+
+  <div class="mix"><h3>Capitalism in short</h3><dl><dt class="own-c">Who owns it?</dt><dd>Private owners.</dd><dt class="price-c">Who decides what gets made?</dt><dd>Prices.</dd><dt class="share-c">How much gets shared?</dt><dd>Not much. You mostly keep what you earn.</dd><dt class="gap">The good part</dt><dd class="gap">Owners compete for workers and customers, and things get made because people want them.</dd><dt>The catch</dt><dd>If you own nothing and can't work, you get nothing.</dd></dl></div>
+</section>
+
+<section class="s" id="welfare">
+  <p class="eyebrow">system two</p>
+  <h2>The welfare state</h2>
+  <p>Let's say Tomas gets <button type="button" class="do" data-do="tax.ill">the flu</button>. He can't work, so he doesn't get paid, and in the purest form of capitalism that's the end of the story.</p>
+  <p>A welfare state keeps everything we've built so far, including Omar, and adds a <button type="button" class="do share" data-do="tax.tax">tax</button>. Everyone gives up a share of their bread, and it goes to whoever has the least. You can click on anyone to make them ill, and you can also try a tax of <button type="button" class="do share" data-do="tax.half">50%</button>.</p>
+  <figure class="bread" id="p-tax"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><label class="slide share"><span>Tax</span><input type="range" min="0" max="50" step="5" value="0" aria-label="Tax in percent"><output></output></label></div></figure>
+  <p>Notice what didn't change. Omar still owns the farm, and prices still decide what gets made. The bread is only divided differently afterwards.</p>
+  <p>That's why Denmark isn't socialist, even though people keep saying that it is. In 2015, its prime minister went to Harvard and said it himself: "Denmark is far from a socialist planned economy. Denmark is a market economy." It just has high taxes, which add up to about 44% of everything the country produces. In the United States, it's about 26%.</p>
+  <p>In my village, everyone keeps working no matter how high the tax is, but only because I told them to. How much real people would slow down is one of the oldest arguments in economics.</p>
+
+  <div class="mix"><h3>The welfare state in short</h3><dl><dt class="own-c">Who owns it?</dt><dd>Private owners.</dd><dt class="price-c">Who decides what gets made?</dt><dd>Prices.</dd><dt class="share-c">How much gets shared?</dt><dd>A lot, through taxes.</dd><dt class="gap">The good part</dt><dd class="gap">Getting ill, old or unlucky doesn't ruin you.</dd><dt>The catch</dt><dd>Someone has to pay for it, and the owners still own everything.</dd></dl></div>
+</section>
+
+<section class="s" id="market-socialism">
+  <p class="eyebrow">system three</p>
+  <h2>Market socialism</h2>
+  <p>Maybe taxes are the wrong place to start. Maybe the problem is that the farm belongs to Omar in the first place. So one day, the workers <button type="button" class="do" data-do="coop.buy">buy the farm</button> from him.</p>
+  <p>Now it belongs to the people who work on it, and they vote on how to divide the bread. They could give <button type="button" class="do" data-do="coop.same">everyone the same</button>, or they could give everyone <button type="button" class="do" data-do="coop.work">what they made</button>.</p>
+  <figure class="bread" id="p-coop"><div class="stage"></div><p class="says" aria-live="polite"></p></figure>
+  <p>A business like this is called a co-op. It still has to sell its bread, it still competes with Kira, and it can still go bankrupt. That's the "market" part. The "socialism" part is that the workers own it.</p>
+  <p>The best-known example is Mondragon in Spain, a group of co-ops with about 70,000 people. Yugoslavia tried it with a whole country from 1950 until about 1990, although the government never quite let go of the controls.</p>
+
+  <h3>So why isn't every farm a co-op?</h3>
+  <p>One reason is the weather. Here's Omar's farm next to a co-op of the same size, in a <button type="button" class="do" data-do="risk.good">good year</button>, a <button type="button" class="do" data-do="risk.normal">normal year</button> and a <button type="button" class="do" data-do="risk.bad">bad year</button>.</p>
+  <figure class="bread" id="p-risk"><div class="stage"></div><p class="says" aria-live="polite"></p></figure>
+  <p>Part of Omar's profit is a reward for taking the risk. His workers get their two loaves in any weather, at least until he runs out of savings. In the co-op, everyone is an owner, which is great until there's a loss to divide.</p>
+  <p>The other reason is money. If the workers want a second farm, they have to find someone who will pay for it, and people like Omar usually want to own a piece of it in return.</p>
+
+  <div class="mix"><h3>Market socialism in short</h3><dl><dt class="own-c">Who owns it?</dt><dd>The people who work there. In another version, it's the government.</dd><dt class="price-c">Who decides what gets made?</dt><dd>Prices.</dd><dt class="share-c">How much gets shared?</dt><dd>It depends. You can combine it with low or high taxes.</dd><dt class="gap">The good part</dt><dd class="gap">Nobody gets rich from other people's work, and you still have prices.</dd><dt>The catch</dt><dd>The workers carry the risk, and it's harder to raise money and grow.</dd></dl></div>
+</section>
+
+<section class="s" id="socialism">
+  <p class="eyebrow">system four</p>
+  <h2>Socialism</h2>
+  <p>Socialism only means that the farms, factories and so on belong to everyone, and not to private owners. So market socialism counts as well. But when people argue about socialism, they usually mean the planned version, which gets rid of the market too.</p>
+  <p>In that version, all the bread goes to <button type="button" class="do" data-do="store.start">one storehouse</button> that belongs to everyone. In our village, it's divided equally. Even Omar works now.</p>
+  <div class="hold">
+  <figure class="bread" id="p-store"><div class="stage"></div><p class="says" aria-live="polite"></p></figure>
+  <p>That goes well until someone notices that they get the same amount either way. If <button type="button" class="do" data-do="store.joe">Joe stays in bed</button>, he loses about half a loaf, and so does everyone else. That's a pretty good deal for Joe. It stops being one when <button type="button" class="do" data-do="store.everyone">everyone</button> has the same idea.</p>
+  <p>You can fix this by paying people for <button type="button" class="do share" data-do="store.work">what they made</button> instead of giving them <button type="button" class="do share" data-do="store.same">equal shares</button>. The Soviet Union did this as well. Its constitution of 1936 says "to each according to his work", which is not what most people expect to find in there.</p>
+  <p>There's a second problem, which is that all the bread is now in one building, and the <button type="button" class="do" data-do="store.take">mayor has the key</button>. The mayor works for free in this example, which should have been suspicious from the start.</p>
+  </div>
+
+  <h3>You're the mayor now</h3>
+  <p>Let's say that the mayor is honest, because it's you. There are no prices anymore, so you have to decide how many people make coats and how many bake.</p>
+  <p>You could <button type="button" class="do price" data-do="plan.ask">ask people</button> what they need, although they have no reason to ask for less than they'd like. You could also let a <button type="button" class="do price" data-do="plan.computer">computer</button> count everything.</p>
+  <figure class="bread" id="p-plan"><div class="stage"></div><p class="says" aria-live="polite"></p><div class="knobs"><p class="want"></p><label class="slide price"><span>Coat makers</span><input type="range" min="0" max="6" step="1" value="3" aria-label="How many of the six workers make coats"><output></output></label><button type="button" class="go">Start the season</button><p class="score" aria-live="polite"></p></div></figure>
+  <p>This is known as the knowledge problem, and it's the best-known argument against planning. A price collects what thousands of people know without anyone having to ask them. A planner has to ask. The Soviet planning office worked out plans for about 2,000 of its most important products, and a real economy has far more than that.</p>
+  <p>The computer makes it look easy, but only because I gave it the right numbers. Whether an AI could find them out by itself is a much more interesting question.</p>
+
+  <div class="mix"><h3>Planned socialism in short</h3><dl><dt class="own-c">Who owns it?</dt><dd>Everyone together, which usually means the government.</dd><dt class="price-c">Who decides what gets made?</dt><dd>A plan.</dd><dt class="share-c">How much gets shared?</dt><dd>All of it, equally or by work.</dd><dt class="gap">The good part</dt><dd class="gap">Nobody gets rich from owning things, and nobody has to be left out.</dd><dt>The catch</dt><dd>Someone has to know what everyone needs, and be trusted with the key.</dd></dl></div>
+  <p>Many socialists would object at this point. If the mayor decides everything, they'd say, then the farm belongs to the mayor and not to the people, so this isn't really socialism. It's a fair point, and it's also why two people can argue about socialism for an entire evening without talking about the same thing.</p>
+</section>
+
+<section class="s" id="build">
+  <p class="eyebrow">put it together</p>
+  <h2>Build your own system</h2>
+  <p>Those are all the pieces. Answer the three questions yourself, and see what you get. You could also start with the <button type="button" class="do" data-do="build.us">United States</button>, <button type="button" class="do share" data-do="build.dk">Denmark</button> or the <button type="button" class="do price" data-do="build.ussr">Soviet Union</button>.</p>
+  <figure class="bread" id="p-build"><div class="stage"></div><p class="says" hidden></p>
+    <div class="knobs"><div class="sw3">
+      <div class="own-c" role="group" aria-label="Who owns the farm?"><span>Who owns the farm?</span><div class="opts"><button type="button" data-s="own=private">Omar</button><button type="button" data-s="own=workers">The workers</button><button type="button" data-s="own=public">Everyone</button></div></div>
+      <div class="price-c" role="group" aria-label="Who decides what gets made?"><span>Who decides what gets made?</span><div class="opts"><button type="button" data-s="how=prices">Prices</button><button type="button" data-s="how=plan">The mayor</button></div></div>
+      <div class="share-c" role="group" aria-label="How high are the taxes?"><span>How high are the taxes?</span><div class="opts"><button type="button" data-s="tax=low">Low</button><button type="button" data-s="tax=high">High</button></div></div>
+    </div></div>
+    <div class="kind" aria-live="polite"><b></b><dl><dt>Closest example</dt><dd></dd><dt>The good part</dt><dd></dd><dt>The catch</dt><dd></dd></dl><p></p></div>
+  </figure>
+  <p>Real countries are never this tidy. The United States has public schools, Denmark has billionaires, and China has both a communist party and a stock market. It helps to think of the three questions as dials, and to ask where a country has set each of them.</p>
+</section>
+
+<section class="s" id="which">
+  <p class="eyebrow">the end</p>
+  <h2>So which one is best?</h2>
+  <p class="mine" id="mine"></p>
+  <p>I'm afraid this page can't tell you which one is best, because I decided how everyone in it behaves. Nobody quits when the taxes go up, and Joe only stays in bed when you tell him to. Real people decide these things for themselves, and that's what the whole argument is about.</p>
+  <p>So I'm building a second village, where every person is an AI that makes its own decisions. Nobody tells it what socialism is supposed to do to people. We only change the rules, and watch what happens.</p>
+  <div class="next3"><a href="experiments/ai-socialism.html"><b>Can AI make socialism work?</b>What if the mayor was a benevolent AI, and robots did the work?</a><a href="experiments/robots.html"><b>Who should own the robots?</b>All four systems get the same robots, and we see who benefits.</a><a href="index.html"><b>What is AI Nation?</b>The whole project, in plain words.</a></div>
+
+  <details class="more"><summary>What about communism?</summary><div class="in">
+    <p>In Marx's version, communism is what comes after socialism. There are no owners, no money and no government, and everyone takes what they need. The Soviet Union was run by a communist party, but it called itself socialist and never claimed to have reached communism. That's most of the reason why the two words get mixed up.</p>
+  </div></details>
+  <details class="more"><summary>What this page leaves out</summary><div class="in">
+    <p>Quite a lot. There are no banks, no trade, no unions, no inheritance, no public schools and no minimum wage. Nobody invents anything, and nobody has children.</p>
+    <p>It also leaves out democracy, which is a separate question. Capitalist countries have been run by elected governments and by dictators. The fully planned economies were almost all run by a single party, and what those governments did to people isn't something that a picture with bread can explain.</p>
+    <p>The numbers are simple arithmetic that I picked because it's easy to follow: a wage of two loaves, a farm that makes twelve, and a new farm for eight. They show how each system is supposed to work. They aren't evidence that it does.</p>
+  </div></details>
+  <details class="more"><summary>Sources</summary><div class="in"><ul class="srcs">
+    <li>What the words mean: <a href="https://plato.stanford.edu/entries/socialism/">Socialism</a>, Stanford Encyclopedia of Philosophy. It covers public ownership, planning, market socialism, and John Rawls.</li>
+    <li>Lars Løkke Rasmussen at Harvard's Kennedy School, 2015: <a href="https://www.thelocal.dk/20151101/danish-pm-in-us-denmark-is-not-socialist/">The Local Denmark</a>.</li>
+    <li>Taxes as a share of the economy in 2025 (Denmark 43.7%, United States 26.2%): <a href="https://www.oecd.org/en/publications/revenue-statistics-2026_a8a96038-en/">OECD Revenue Statistics 2026</a>.</li>
+    <li>Mondragon: <a href="https://www.mondragon-corporation.com/">Mondragon Corporation</a>, annual report 2024.</li>
+    <li>Yugoslavia: <a href="https://www.marxists.org/subject/yugoslavia/self-management/1950/06/x01.htm">the law on self-management of June 1950</a>.</li>
+    <li>"To each according to his work": <a href="https://www.marxists.org/reference/archive/stalin/works/1936/12/05.htm">Constitution of the USSR, 1936</a>, Article 12.</li>
+    <li>About 2,000 planned products: <a href="https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/funded-commodities">Funded commodities</a>, Encyclopedia of Russian History.</li>
+    <li>The knowledge problem: Friedrich Hayek, <a href="https://www.econlib.org/library/Essays/hykKnw.html">The Use of Knowledge in Society</a>, 1945.</li>
+    <li>Collective farms: <a href="https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/collective-farm">Collective farm</a>, Encyclopedia of Russian History.</li>
+    <li>American car factories in the war: <a href="https://teachinghistory.org/history-content/ask-a-historian/the-auto-industry-goes-to-war/">The auto industry goes to war</a>, Teaching History.</li>
+    <li>The idea for this format: <a href="https://www.zineanteoh.com/blog/happiness">The pursuit of happiness</a> by Zi Nean Teoh, and the collection at <a href="https://explorabl.es/">Explorable Explanations</a>.</li>
+  </ul></div></details>
+</section>
+</main>
+
+<footer class="foot v2-foot">
+  <div class="grass" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <p class="px foot-brand">AI Nation</p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+  </div>
+</footer>
+</body>
+</html>

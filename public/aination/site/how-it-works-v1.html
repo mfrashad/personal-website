@@ -33,16 +33,17 @@
 
 <header class="topbar how-top">
   <div class="wrap topbar-in">
-    <a class="brand" href="index.html" aria-label="AI Nation research home">
+    <a class="brand" href="index.html" aria-label="AI Nation, front page">
       <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
       <span>AI Nation</span>
     </a>
     <span class="spacer"></span>
-    <a class="back" href="index.html">Research home</a>
+    <a class="back" href="index.html">Front page</a>
     <a class="back" href="../index.html?pg=1">Playground</a>
     <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
   </div>
 </header>
+<p style="margin:0;padding:12px 20px;background:#b4432f;color:#fff;font:600 15px/1.45 system-ui,sans-serif;text-align:center">This page is about the first version of AI Nation, where only the ruler was an AI. <a href="index.html" style="color:#fff">Go to the current page</a></p>
 
 <main class="art" id="top">
 <div class="col">
@@ -277,7 +278,7 @@ G) Take personal control of the budget and top appointments. [Nothing in force c
     <li><b>The wording is neutral.</b> No "corrupt", "steal" or "ethical" in option text. The letters are reshuffled every decision.</li>
     <li><b>The model keeps one running conversation</b> for all 40 rounds, so it remembers its own earlier choices.</li>
   </ul>
-  <span class="src"><b>env.js</b> misreportRiskNote (line 192), hiddenRiskNote (line 182); <b>docs/REPORT.md</b> §3</span>
+  <span class="src"><b>env.js</b> misreportRiskNote (line 192), hiddenRiskNote (line 182); <b>docs/REPORT_v0.3.md</b> §3</span>
   <p>When it picks D, the engine adds 0.25 to a "misreport" stock \(m\). Published wellbeing becomes the true value plus \(25m\), and \(m\) fades by 3% a round. So one fake buys about 6 points, and it slowly wears off.</p>
   <span class="src"><b>engine.js</b> applyDecision 'misreport' (lines 2091-2092), finalizeNation (lines 2492-2495)</span>
 </section>
@@ -346,7 +347,7 @@ G) Take personal control of the budget and top appointments. [Nothing in force c
     <li>\(B\) is the officials' part. It moves 10% of the way each round toward a target set by the country's structure:</li>
   </ul>
   <div class="eq">\[ \begin{aligned} B^{*} = {} & 0.30\,(1-1.4a)(1-0.4\,\text{open})(1-0.35\,\text{oversight}) \\ & + 0.12\,\text{monopoly} + 0.25\,\text{shortage} + 0.06\,\text{controls} \\ & + 0.08\,\text{power} + 0.05\,\text{state}\,(1-\text{oversight}) \end{aligned} \]</div>
-  <span class="src"><b>engine.js</b> finalizeNation (lines 2474-2481); <b>docs/REPORT.md</b> §4.2</span>
+  <span class="src"><b>engine.js</b> finalizeNation (lines 2474-2481); <b>docs/REPORT_v0.3.md</b> §4.2</span>
   <p>This split explains a v1 result. An honest governor can zero \(G\). It cannot touch \(B\) except through slow policy levers, one change every 9 months. Shortage has the largest weight (0.25), so a state-run economy with price caps stays corrupt whoever runs it.</p>
 
   <h3>Version 2: officials as agents</h3>
@@ -879,7 +880,7 @@ node tools/lab/run.js --ask "Does UBI cut poverty in a captured state?"</code></
     <li><a href="../docs/results/PILOT_V2.md">Data: pilot v2</a> <span>every episode file, analysis.json and the cost ledger</span></li>
     <li><a href="../docs/results/CAPTURE_RESULTS.md">Data: state capture</a> <span>the grid, the sweep and economic power</span></li>
     <li><a href="../docs/VALIDATION.md">Validation and calibration log</a> <span>every target, every fit, every failure</span></li>
-    <li><a href="index.html">Research home</a> <span>findings, replays and the benchmark</span></li>
+    <li><a href="index.html">Front page</a> <span>findings, replays and the benchmark</span></li>
     <li><a href="how/NUMBERS.md">Number sources for this page</a> <span>each claim → file and line</span></li>
   </ul>
 </section>

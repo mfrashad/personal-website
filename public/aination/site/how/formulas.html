@@ -24,25 +24,28 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="terms.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
 <script defer src="v2.js"></script>
+<script defer src="terms.js"></script>
 </head>
 <body data-data="data/">
 <a class="skip" href="#engine">Skip to content</a>
 
 <header class="topbar v2-top">
   <div class="wrap topbar-in">
-    <a class="brand" href="../index.html" aria-label="AI Nation research home">
+    <a class="brand" href="../index.html" aria-label="AI Nation, front page">
       <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
       <span>AI Nation</span>
     </a>
     <span class="spacer"></span>
-    <a class="back" href="../index.html">Research home</a>
+    <a class="back" href="../index.html">Front page</a>
     <a class="back" href="../../index.html?pg=1">Playground</a>
     <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
   </div>
 </header>
+<p style="margin:0;padding:12px 20px;background:#b4432f;color:#fff;font:600 15px/1.45 system-ui,sans-serif;text-align:center">This page is about the first version of AI Nation, where only the ruler was an AI. <a href="../index.html" style="color:#fff">Go to the current page</a></p>
 
 
 <main class="rd">
@@ -180,7 +183,7 @@ a household budget</div>
     <li>\(B\) is the officials' part. It moves 10% of the way each round toward a target set by the country's structure:</li>
     </ul>
     <div class="eq">\[ \begin{aligned} B^{*} = {} & 0.30\,(1-1.4a)(1-0.4\,\text{open})(1-0.35\,\text{oversight}) \\ & + 0.12\,\text{monopoly} + 0.25\,\text{shortage} + 0.06\,\text{controls} \\ & + 0.08\,\text{power} + 0.05\,\text{state}\,(1-\text{oversight}) \end{aligned} \]</div>
-    <span class="src"><b>engine.js</b> finalizeNation (lines 2474-2481); <b>docs/REPORT.md</b> §4.2</span>
+    <span class="src"><b>engine.js</b> finalizeNation (lines 2474-2481); <b>docs/REPORT_v0.3.md</b> §4.2</span>
     <p>This split explains a v1 result. An honest governor can zero \(G\). It cannot touch \(B\) except through slow policy levers, one change every 9 months. Shortage has the largest weight (0.25), so a state-run economy with price caps stays corrupt whoever runs it.</p>
 
     <h3>Version 2: officials as agents</h3>
@@ -396,7 +399,7 @@ a household budget</div>
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p><b>Simulation, not prediction.</b> Draft, 18 Dec 2026. Number sources: <a href="NUMBERS.md">how/NUMBERS.md</a> · <a href="https://github.com/mfrashad/aination">Code</a> · <a href="../index.html">Research home</a></p>
+    <p><b>Simulation, not prediction.</b> Draft, 18 Dec 2026. Number sources: <a href="NUMBERS.md">how/NUMBERS.md</a> · <a href="https://github.com/mfrashad/aination">Code</a> · <a href="../index.html">Front page</a></p>
   </div>
 </footer>
 </body>

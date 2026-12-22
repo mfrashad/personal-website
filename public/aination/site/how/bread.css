@@ -1,0 +1,55 @@
+/* site/bread.html: the interactive explainer. Three colours run through the page: red is who owns it, blue is who decides what gets made, green is what gets shared. */
+[data-theme='light'] { --own: #a3301b; --own-bg: #fbdcd0; --price: #1d4f91; --price-bg: #d5e5fa; --share: #2b6317; --share-bg: #d8edc7; }
+[data-theme='dark'] { --own: #ffb79f; --own-bg: #4c2317; --price: #acd2ff; --price-bg: #17324f; --share: #b9e695; --share-bg: #223f17; }
+.own-c { color: var(--own); } .price-c { color: var(--price); } .share-c { color: var(--share); } .rd b.own-c, .rd b.price-c, .rd b.share-c { font-weight: 600; }
+
+/* words that do something */
+.do { display: inline; font: inherit; font-weight: 600; line-height: inherit; color: var(--own); background: var(--own-bg); border: 0; border-bottom: 2px solid currentColor; border-radius: 5px 5px 0 0; margin: 0; padding: 1px 5px 0; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-align: inherit; transition: filter .12s; }
+.do.price { color: var(--price); background: var(--price-bg); } .do.share { color: var(--share); background: var(--share-bg); }
+.do:hover { filter: brightness(.95) saturate(1.25); } [data-theme='dark'] .do:hover { filter: brightness(1.18); }
+.do:active { transform: translateY(1px); } .do[aria-pressed='true'] { color: var(--bg); background: var(--own); border-bottom-color: var(--own); } .do.price[aria-pressed='true'] { background: var(--price); border-bottom-color: var(--price); } .do.share[aria-pressed='true'] { background: var(--share); border-bottom-color: var(--share); }
+.do:focus-visible, .bread button:focus-visible, .bread input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.tip { display: inline-block; margin: 6px 0 0 !important; padding: 10px 16px; background: var(--cream); color: var(--cream-ink) !important; border-radius: 12px; font-size: 17px !important; line-height: 1.5 !important; }
+
+/* the picture and its controls */
+.bread { width: min(720px, calc(100vw - 24px)); margin: 24px 0 30px 50%; transform: translateX(-50%); background: var(--paperbg); border: 2px solid var(--sketch); border-radius: 16px; overflow: hidden; }
+.bread, .stage { scroll-margin: 14px 0; }
+.stage { position: relative; width: 100%; background: #86a660; overflow: hidden; -webkit-user-select: none; user-select: none; } .stage canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; } .over { position: absolute; inset: 0; }
+.lab { position: absolute; transform: translate(-50%, 3px); display: block; max-width: 104px; margin: 0; padding: 2px 7px 3px; border: 0; border-radius: 8px; background: rgba(255, 251, 240, .93); color: #1f2618; font: 500 13px/1.2 var(--sans); text-align: center; pointer-events: none; }
+.lab b { font-weight: 600; } .lab i { font: 700 15px/1.2 var(--display); font-style: normal; margin-left: 5px; color: #a3541c; } .lab i:empty, .lab small:empty { display: none; } .lab small { display: block; font-size: 11.5px; line-height: 1.2; color: #5a5f4c; }
+.lab.hit { pointer-events: auto; cursor: pointer; box-shadow: 0 2px 0 #8a7a55; } .lab.hit::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 76px; height: 128px; transform: translateX(-50%); } .lab.hit:hover { background: #fff; box-shadow: 0 2px 0 #a3301b; } .lab[hidden], .lab i[hidden] { display: none; }
+.stage .tag { text-transform: none; letter-spacing: 0; position: absolute; transform: translate(-50%, 0); padding: 3px 9px; border-radius: 7px; background: rgba(255, 251, 240, .95); color: #1f2618; font: 600 13px/1.25 var(--sans); white-space: nowrap; pointer-events: none; } .stage .tag[hidden] { display: none; }
+.stage .tag.own, .stage .tag.cost, .stage .tag.tax { box-shadow: 0 0 0 2px rgba(255, 251, 240, .85); }
+.stage .tag.own { background: #a3301b; color: #fff; } .stage .tag.cost { background: #1d4f91; color: #fff; } .stage .tag.cost.up::after { content: ' \2191'; } .stage .tag.cost.down::after { content: ' \2193'; } .stage .tag.tax { background: #2b6317; color: #fff; } .stage .tag.off { background: #3a3a38; color: #e6e2d6; }
+.stage .tag.pop { animation: tagpop .32s ease-out; } @keyframes tagpop { 0% { transform: translate(-50%, 0) scale(.8); } 60% { transform: translate(-50%, 0) scale(1.1); } 100% { transform: translate(-50%, 0) scale(1); } }
+.rd .bread .says { margin: 0; padding: 14px 20px 15px; min-height: 5.2em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 17.5px; line-height: 1.45; border-top: 2px solid var(--sketch); text-wrap: balance; }
+.rd .bread .says[hidden] { display: none; }
+.knobs { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; justify-content: center; padding: 14px 20px 16px; border-top: 1px solid var(--line); background: var(--bg-alt); font-size: 16px; color: var(--ink); } .knobs[hidden] { display: none; }
+.knobs button, .nums button { font: 600 16px/1.2 var(--sans); color: var(--ink); background: var(--paperbg); border: 2px solid var(--sketch); border-radius: 10px; padding: 9px 15px; cursor: pointer; } .knobs button:hover:not(:disabled) { background: var(--cream); } .knobs button:disabled { opacity: .35; cursor: default; }
+.slide { display: flex; align-items: center; gap: 14px; flex: 1 1 320px; max-width: 520px; } .slide span { font-weight: 600; white-space: nowrap; } .slide output { min-width: 5.2em; font-weight: 600; font-variant-numeric: tabular-nums; } .slide input { flex: 1; min-width: 90px; height: 32px; margin: 0; accent-color: var(--own); cursor: pointer; } .slide.price input { accent-color: var(--price); } .slide.share input { accent-color: var(--share); } .slide.own span, .slide.own output { color: var(--own); } .slide.price span, .slide.price output { color: var(--price); } .slide.share span, .slide.share output { color: var(--share); }
+.stepper { display: flex; align-items: center; gap: 10px; } .stepper span { font-weight: 600; } .stepper output { min-width: 5.6em; text-align: center; font-weight: 600; } .knobs .stepper button { width: 42px; height: 42px; padding: 0; font-size: 22px; line-height: 1; border-radius: 50%; }
+.rd .knobs p { margin: 0; font-size: 16px; line-height: 1.45; text-align: center; } .rd .knobs p.want { flex: 1 1 100%; min-height: 2.9em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
+.nums span { display: inline-flex; gap: 8px; align-items: baseline; } .nums b { font: 800 22px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* what each system answers to the three questions */
+.mix { margin: 34px 0 26px; border: 2px solid var(--sketch); border-radius: 16px; background: var(--paperbg); padding: 18px 22px 20px; } .rd .mix h3 { margin: 0 0 12px; font-size: 25px; } .mix dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 18px; font-size: 17px; line-height: 1.45; } .mix dt { font-weight: 600; } .mix dd { margin: 0; }
+.mix dt.gap, .mix dd.gap { padding-top: 11px; border-top: 1px solid var(--line); position: relative; } .mix dt.gap::after { content: ''; position: absolute; left: 100%; top: -1px; width: 18px; border-top: 1px solid var(--line); }
+.asks { list-style: none; padding: 0 !important; margin: 22px 0 !important; display: grid; gap: 10px; } .rd .asks li { margin: 0; padding: 13px 18px; border-radius: 12px; font-size: 19px; line-height: 1.4; } .asks .own-c { background: var(--own-bg); } .asks .price-c { background: var(--price-bg); } .asks .share-c { background: var(--share-bg); }
+
+/* three switches */
+.sw3 { flex: 1 1 100%; display: grid; gap: 12px; } .sw3 > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: center; } .sw3 span { font-weight: 600; line-height: 1.3; } .sw3 .opts { display: flex; gap: 8px; } .sw3 .opts button { flex: 1 1 0; min-width: 0; padding: 10px 8px; font-size: 15.5px; }
+.sw3 .own-c button[aria-pressed='true'] { background: var(--own); border-color: var(--own); color: var(--bg); } .sw3 .price-c button[aria-pressed='true'] { background: var(--price); border-color: var(--price); color: var(--bg); } .sw3 .share-c button[aria-pressed='true'] { background: var(--share); border-color: var(--share); color: var(--bg); }
+.kind { padding: 18px 22px 20px; border-top: 2px solid var(--sketch); min-height: 292px; } .kind > b { display: block; font: 800 28px/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 12px; color: var(--ink); } .kind dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 17px; line-height: 1.45; } .kind dt { font-weight: 600; } .kind dd { margin: 0; } .rd .kind p { margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-dim); } .kind p:empty { display: none; }
+.mine { padding: 18px 22px; border-radius: 14px; background: var(--cream); color: var(--cream-ink) !important; } .mine b { font-weight: 700; } .mine a { color: inherit; font-weight: 600; }
+.next3 { display: grid; gap: 12px; margin: 22px 0 8px; } .next3 a { display: block; padding: 15px 18px; border: 2px solid var(--sketch); border-radius: 14px; background: var(--paperbg); color: var(--ink); text-decoration: none; font-size: 17px; line-height: 1.4; } .next3 a b { display: block; font: 700 20px/1.25 var(--display); margin: 0 0 3px; } .next3 a:hover { background: var(--cream); }
+
+.simple .rd .s > h3 { margin-top: 46px; }
+/* when the clickable words come after the picture, the picture stays on screen until they are read */
+@media (min-height: 780px) { .hold > .bread { position: sticky; top: 64px; z-index: 5; box-shadow: 0 0 0 12px var(--bg); } }
+
+@media (max-width: 620px) {
+  .bread { margin-top: 20px; } .lab { font-size: 11px; padding: 1px 4px 2px; max-width: 74px; white-space: nowrap; } .lab i { font-size: 12.5px; margin-left: 3px; } .lab small { font-size: 10.5px; } .lab.hit::before { width: 56px; height: 84px; } .stage .tag { font-size: 11px; padding: 2px 6px; }
+  .rd .bread .says { font-size: 16.5px; padding: 12px 14px; min-height: 7.4em; } .knobs { padding: 13px 14px 15px; gap: 12px 18px; } .slide { flex-basis: 100%; gap: 10px; } .slide output { min-width: 4.8em; } .rd .knobs p.want { min-height: 4.4em; }
+  .mix { padding: 16px 16px 18px; } .mix dl, .kind dl { grid-template-columns: minmax(0, 1fr); gap: 1px; } .mix dd, .kind dd { margin: 0 0 10px; } .mix dd.gap { padding-top: 0; border-top: 0; } .mix dt.gap::after { display: none; } .sw3 > div { grid-template-columns: minmax(0, 1fr); gap: 7px; } .sw3 .opts { gap: 6px; } .sw3 .opts button { font-size: 14.5px; padding: 10px 4px; } .kind { padding: 16px; min-height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) { .stage .tag.pop { animation: none; } }

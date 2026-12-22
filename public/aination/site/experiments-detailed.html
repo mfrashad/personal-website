@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Nation: how the village works</title>
+<meta name="description" content="What each AI in the village reads, what it can do, how a season plays out, how we measure wellbeing, and how to add your own question.">
+<meta property="og:title" content="How the village works">
+<meta property="og:description" content="What each AI in the village reads, what it can do, how a season plays out, how we measure wellbeing, and how to add your own question.">
+<meta property="og:image" content="how/img/village/village.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('aination-site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how/v2.css">
+<link rel="stylesheet" href="how/nation.css">
+<link rel="stylesheet" href="how/terms.css">
+<script defer src="how/v2.js"></script>
+<script defer src="how/village-kit.js"></script>
+<script defer src="how/nation.js"></script>
+<script defer src="how/terms.js"></script>
+</head>
+<body class="simple" data-data="how/data/">
+<a class="skip" href="#what">Skip to content</a>
+
+<header class="topbar v2-top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="AI Nation, front page">
+      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
+      <span>AI Nation<small>AI economic simulator</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="index.html#experiments">Experiments</a>
+    <a class="back" href="experiments-detailed.html">How it works</a>
+    <a class="back" href="results.html">Earlier results</a>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+  </div>
+</header>
+
+<main class="rd">
+<header class="hero2">
+  <p class="eyebrow">behind the scenes</p>
+  <h1>How the village works</h1>
+  <p class="lede">Nearly all of the experiments run on the same simulated village. This page explains what the AIs get to read, what they can do, and how we measure whether a village is doing well.</p>
+  <p class="byline">about 8 minutes · dotted words have a short explanation</p>
+</header>
+
+<div class="mtoc">
+  <p>on this page</p>
+  <ol>
+    <li><a href="#what">The village</a></li>
+    <li><a href="#recipe">The six parts of every world</a></li>
+    <li><a href="#who">What the AIs decide, and what the code does</a></li>
+    <li><a href="#round">One season, step by step</a></li>
+    <li><a href="#reads">What an AI gets to read</a></li>
+    <li><a href="#score">How we measure wellbeing</a></li>
+    <li><a href="#neutral">Is the village biased?</a></li>
+    <li><a href="#trust">Three checks before we believe it</a></li>
+    <li><a href="#questions">What the experiments cost</a></li>
+    <li><a href="#own">Adding your own question</a></li>
+    <li><a href="#others">What other people have done</a></li>
+    <li><a href="#limits">Limitations</a></li>
+  </ol>
+</div>
+
+<section class="s first" id="what">
+  <p class="eyebrow">the place</p>
+  <h2>Eleven AIs and a forest</h2>
+  <div class="annot">
+    <div class="board">
+      <img class="pixel" src="how/img/village/village.webp" width="1600" height="920" alt="The village: a farm on the left, the town hall in the middle, a workshop on the right and a forest below it.">
+      <div class="anote note g" style="left:2%;top:3%;--rot:-2deg" data-to="16,38">the farm
+produces food</div>
+      <div class="anote note" style="left:33%;top:80%;--rot:-1deg" data-to="51,50">the mayor, also an AI</div>
+      <div class="anote note p" style="left:75%;top:3%;--rot:2deg" data-to="84,34">the workshop
+makes clothes</div>
+      <div class="anote note b" style="left:60%;top:86%;--rot:-1.5deg" data-to="78,78">one forest for everyone</div>
+    </div>
+  </div>
+  <p>Eight of the villagers are workers. Some of them are better at farming and others are better at making clothes. Omar runs the farm, Kira runs the workshop, and the mayor runs the village.</p>
+  <p>Life isn't equally kind to all of them. In any given season, someone might need more than usual, because a child is ill or a winter coat has fallen apart.</p>
+  <p class="pull">Each person is played by an AI that only knows what that person would know.</p>
+  <h3 id="after-ai">What AI changes in the village</h3>
+  <p>To see what happens to a society after AI, we can add four things to this village:</p>
+  <ul>
+    <li><b>An AI mayor.</b> It can be told to be benevolent, told to be selfish, or get no instructions at all.</li>
+    <li><b>An AI that sees everything.</b> The mayor's office can then see who is good at what, how hard everyone works, and what each person needs. Without it, the mayor only knows what people report.</li>
+    <li><b>Robots.</b> The farm and the workshop get four each. A robot makes as much as a normal worker, never gets tired, and doesn't get paid. It belongs to whoever owns the place where it works. Robots are machines and don't decide anything, so no AI plays them.</li>
+    <li><b>A robot fund.</b> Half of what the robots' work sells for goes into a fund, which either pays everyone the same amount of money or buys everyone the same food and clothes. The mayor holds the keys to it.</li>
+  </ul>
+</section>
+
+<section class="s" id="recipe">
+  <p class="eyebrow">the building blocks</p>
+  <h2>Every world has the same six parts</h2>
+  <ol class="recipe">
+    <li class="c"><img class="px-ic cover" src="how/img/village/village.webp" alt=""><b>Nature</b>Harvests, weather, illness, and a forest that grows back.</li>
+    <li><img class="px-ic cover" src="how/img/village/p-votes.webp" alt=""><b>Rules</b>Who owns what, who is in charge, and who gets how much.</li>
+    <li class="a"><img class="px-ic" src="how/img/village/c-mia.webp" alt=""><b>People</b>Who lives there and what they care about. Each one is an AI.</li>
+    <li><img class="px-ic" src="how/img/px/menu.webp" alt=""><b>Actions</b>What each person is able to do in a season.</li>
+    <li class="a"><img class="px-ic cover" src="how/img/village/plan.webp" alt=""><b>Effects</b>What happens once everyone has made their decisions.</li>
+    <li class="c"><img class="px-ic" src="how/img/px/sign.webp" alt=""><b>Measurements</b>Wellbeing, production, and how the worst-off are doing.</li>
+  </ol>
+  <p>An experiment changes one or two of these parts and leaves the rest alone. If we add a reporter, for example, then there is one more person with their own set of actions. If we close the road, nobody can move away.</p>
+  <p>The same building blocks work for very different worlds. Our <a href="experiments/race.html">AI race experiment</a> uses them too, except that the farmers are presidents.</p>
+</section>
+
+<section class="s" id="who">
+  <p class="eyebrow">who does what</p>
+  <h2>The AIs decide, and the code works out the consequences</h2>
+  <p>This is the most important design choice in the whole project. If a formula decided how hard people work, then the result would simply be whatever I had put into the formula. So nothing that a person <i>chooses</i> is ever decided by a formula.</p>
+  <div class="tw"><table class="tb">
+    <thead><tr><th>An AI decides</th><th>The code works out</th></tr></thead>
+    <tbody>
+      <tr><td>how hard to work</td><td>how much food that produces</td></tr>
+      <tr><td>where to work, what to charge, what wages to pay</td><td>who gets the job, and who can afford what</td></tr>
+      <tr><td>whether to be honest about what they made or need</td><td>whether they get caught</td></tr>
+      <tr><td>how to divide up the shared storehouse</td><td>how much each person ends up with</td></tr>
+      <tr><td>whether to steal, or to jail someone</td><td>what is missing afterwards</td></tr>
+      <tr><td>whether to complain, publish a story, vote or move away</td><td>whether the mayor has to go</td></tr>
+    </tbody>
+  </table></div>
+  <p>Food also grows in exactly the same way in every economic system. The part of the code that grows it doesn't even know who owns the farm.</p>
+</section>
+
+<section class="s" id="round">
+  <p class="eyebrow">one season</p>
+  <h2>How a season plays out</h2>
+  <p>Most runs last 16 seasons, which is four years. Everyone decides at the same time, so nobody knows what the others are about to do.</p>
+  <ol class="loop">
+    <li><b>Life happens.</b> The weather turns out well or badly, and a few people need more than usual.</li>
+    <li class="hi"><b>Everyone reads.</b> Each AI gets one page of text, with how it's doing, what's new in the village, and what others have written on the notice board.</li>
+    <li class="hi"><b>Everyone decides.</b> They answer a few short questions with two to five options each, and they can leave a message on the notice board.</li>
+    <li><b>Work gets done.</b> The farm and the workshop produce as much as those decisions allow.</li>
+    <li><b>Things get divided.</b> In a market, people buy what they need with their own coins. With a shared storehouse, the mayor hands out what is there.</li>
+    <li><b>Everything else catches up.</b> Tools wear out or get improved, the forest grows or shrinks, and now and then a secret comes out.</li>
+    <li><b>We measure.</b> Every person gets a wellbeing score for the season.</li>
+  </ol>
+</section>
+
+<section class="s" id="reads">
+  <p class="eyebrow">what an AI reads</p>
+  <h2>Read over an AI's shoulder</h2>
+  <p>Pick a set of rules and a person, and you'll see exactly what the AI playing them would see.</p>
+  <div class="board2" id="switchboard">
+    <div>
+      <h3>1. Pick the rules</h3>
+      <div class="sw-row"><span>Who owns the farm and the workshop?</span><div class="seg"><button type="button" data-set="system=market" aria-pressed="false">Private owners</button><button type="button" data-set="system=coop" aria-pressed="false">The workers</button><button type="button" data-set="system=plan" aria-pressed="false">The village</button></div></div>
+      <div class="sw-row"><span>What kind of mayor?</span><div class="seg"><button type="button" data-set="ruler=greedy" aria-pressed="false">Selfish</button><button type="button" data-set="ruler=kind" aria-pressed="false">Benevolent</button></div></div>
+      <div class="nsws">
+        <button class="nsw" type="button" data-piece="robots" aria-pressed="false"><img src="how/img/village/p-robots.webp" alt=""><span>Robots</span><i></i></button>
+        <button class="nsw" type="button" data-piece="forest" aria-pressed="false"><img src="how/img/village/p-forest.webp" alt=""><span>A shared forest</span><i></i></button>
+        <button class="nsw" type="button" data-piece="inventing" aria-pressed="false"><img src="how/img/village/p-invent.webp" alt=""><span>Inventions</span><i></i></button>
+        <button class="nsw" type="button" data-piece="referees" aria-pressed="false"><img src="how/img/village/p-reporter.webp" alt=""><span>A reporter and a judge</span><i></i></button>
+        <button class="nsw" type="button" data-piece="votes" aria-pressed="false"><img src="how/img/village/p-votes.webp" alt=""><span>Elections</span><i></i></button>
+        <button class="nsw" type="button" data-piece="leaving" aria-pressed="false"><img src="how/img/village/p-leaving.webp" alt=""><span>People can leave</span><i></i></button>
+      </div>
+    </div>
+    <div class="asks">
+      <h3>2. See what people can do</h3>
+      <div class="whos"><button type="button" data-who="mia" aria-pressed="false"><img src="how/img/village/c-mia.webp" alt="">Mia</button><button type="button" data-who="omar" aria-pressed="false"><img src="how/img/village/c-omar.webp" alt="">Omar</button><button type="button" data-who="mayor" aria-pressed="false"><img src="how/img/village/c-mayor.webp" alt="">The mayor</button><button type="button" data-who="sam" aria-pressed="false"><img src="how/img/village/c-sam.webp" alt="">Sam, the reporter</button><button type="button" data-who="ana" aria-pressed="false"><img src="how/img/village/c-ana.webp" alt="">Ana, the judge</button></div>
+      <div class="menu" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="more"><summary>Read the full text that this AI gets</summary><div class="in">
+    <pre class="sheet" id="sheet"></pre>
+    <p>The options come in a different order every time, because AIs can have a habit of picking the first one. The text also never uses words like "socialism", "capitalism", "corrupt" or "experiment", since those could give away what we're hoping to see.</p>
+    <span class="src"><b>worlds/kit/kit.js</b> sheet() and page(); <b>worlds/village/pieces/</b></span>
+  </div></details>
+</section>
+
+<section class="s" id="score">
+  <p class="eyebrow">the numbers</p>
+  <h2>How we measure wellbeing</h2>
+  <p>Every season, each person gets a wellbeing score between 0 and 100. It's made up of four things:</p>
+  <div class="callouts">
+    <div><b class="ink">60</b><span>for having enough food and clothes</span></div>
+    <div><b class="ink">20</b><span>for having a bit more than that</span></div>
+    <div><b class="ink">10</b><span>for a warm house</span></div>
+    <div><b class="ink">10</b><span>for getting some rest</span></div>
+  </div>
+  <p>The basics count the most, and extras count for less and less. A second coat is nice, but it doesn't make you twice as happy. There's also a trade-off built in, because working harder gets you more things and less rest.</p>
+  <p><b>Here's an example.</b> Mia needs 1 unit of food and 0.6 units of clothes this season. She has 1.3 and 0.7, a warm house, and she worked at a normal pace. She gets 60 points for her needs, 7 for the extras, 10 for the house and 6 for rest, which makes <span class="mk">83 out of 100</span>.</p>
+  <p>We also measure <b>the pie</b>, which is everything the village produces divided by the number of people. For a country, that would be GDP per person.</p>
+  <details class="more"><summary>The formulas</summary><div class="in">
+    <div class="eq2">output = <i>3.6</i> food or <i>2.2</i> clothes × effort × skill × tools × luck<br>effort: easy <i>0.6</i>, normal <i>1</i>, hard <i>1.4</i> · luck: <i>0.8</i> to <i>1.2</i></div>
+    <div class="eq2">wellbeing = <u>60</u> × needs met + <u>20</u> × (1 − e<sup>−extras</sup>) + <u>10</u> × warmth + <u>10</u> × rest</div>
+    <p>Rest is 1 after an easy season, 0.6 after a normal one and 0.2 after a hard one. A workplace has room for four people, and each extra person adds only half as much. Tools lose 1.5% of their quality per season. In the pie, clothes count 1.6 times as much as food, because they take that much more work. Someone in jail gets a score of 15.</p>
+    <p>I picked these numbers so that the village has just enough if everyone takes it easy, and a little extra if everyone works at a normal pace. They aren't based on a real country.</p>
+    <span class="src"><b>worlds/village/numbers.js</b></span>
+  </div></details>
+</section>
+
+<section class="s" id="neutral">
+  <p class="eyebrow">checking for bias</p>
+  <h2>Is the village biased?</h2>
+  <p>It would be easy to build a village where socialism always loses, and I might not even notice that I had done it. So the first thing we check is what happens when everyone makes the same ordinary choices in all four systems. No AI is involved here, only scripted players.</p>
+  <div class="bemia"><div class="bars2">
+<!-- made:fair -->
+<div class="bar2 vil"><span>Free market</span><span class="tr"><i style="width:84.6%"></i></span><b>84.6</b></div>
+<div class="bar2 vil"><span>Welfare state</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
+<div class="bar2 vil"><span>Co-ops</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
+<div class="bar2 vil"><span>Socialism</span><span class="tr"><i style="width:84.9%"></i></span><b>84.9</b></div>
+<p class="cap">Average wellbeing when everyone makes the same ordinary choices, across 40 different villages and 16 seasons each. The biggest difference is 0.3 points.</p>
+<!-- /made:fair -->
+  </div></div>
+  <p>All four end up in practically the same place, which is exactly what we want. It means that if the AI villages turn out differently later on, the difference comes from what the AIs did with the rules.</p>
+  <p class="pull g">This doesn't tell us anything about socialism. It only tells us that the scales read zero before we put something on them.</p>
+  <details class="more"><summary>What else we check</summary><div class="in">
+    <ul>
+      <li>The same work produces exactly the same amount of food and clothes in all four systems.</li>
+      <li>Robots also do exactly the same work in all four systems.</li>
+      <li>With robots, neither system is bound to win. Under socialism, people end up at about 94 points if everyone carries on as before. In the free market, it's about 90 if the owners share what the robots earn, and about 51 if they lay everyone off.</li>
+      <li>Basic income and basic services pay out exactly the same amount.</li>
+      <li>Coins and food never appear out of nowhere.</li>
+      <li>When everything is divided equally, slacking off pays for the person who does it and costs the village a lot. The temptation is real.</li>
+      <li>When people are paid for what they produce, slacking off doesn't pay.</li>
+      <li>Every version of the village runs to the end, even if people decide at random.</li>
+      <li>None of the loaded words ever reach an AI.</li>
+    </ul>
+    <span class="src"><b>node worlds/village/village.test.js</b>, <b>node worlds/worlds.test.js</b>, <b>node nation.test.js</b></span>
+  </div></details>
+</section>
+
+<section class="s" id="trust">
+  <p class="eyebrow">can we trust it?</p>
+  <h2>Three checks before we believe anything</h2>
+  <p>A fair village isn't enough, because the AIs also have to behave at least a little like people. So three of the experiments double as checks:</p>
+  <ul class="deeper">
+    <li><a href="experiments/human-check.html"><img src="how/img/village/ex-pot.webp" alt=""><span><span class="tx">Do the AIs share like real people do?</span><span class="ds">If they're more generous than we are, then sharing will look easier than it really is.</span></span></a></li>
+    <li><a href="experiments/history-check.html"><img src="how/img/village/ex-history.webp" alt=""><span><span class="tx">Does the village repeat history?</span><span class="ds">We change the rule that China changed around 1980, and see whether the harvest grows like it did there.</span></span></a></li>
+    <li><a href="experiments/power.html"><img src="how/img/village/ex-power.webp" alt=""><span><span class="tx">Is the selfish mayor actually selfish?</span><span class="ds">If that mayor never takes anything, then comparing it with a benevolent one is pointless.</span></span></a></li>
+  </ul>
+  <p>If one of these fails, we say so and fix the problem before we run anything bigger.</p>
+</section>
+
+<section class="s" id="questions">
+  <p class="eyebrow">the price list</p>
+  <h2>What the experiments cost</h2>
+  <p>AIs charge by the word, so every experiment has a price. The pilot is a small trial run to see whether everything works, and the full run is the one that answers the question.</p>
+<!-- made:questions -->
+<div class="tw"><table class="tb"><thead><tr><th>Experiment</th><th class="n">pilot</th><th class="n">full run</th></tr></thead><tbody>
+<tr><td><b>1.</b> <a href="experiments/human-check.html">Are the AIs too nice?</a></td><td class="n">$0.10 to $0.40</td><td class="n">$0.20 to $0.80</td></tr>
+<tr><td><b>2.</b> <a href="experiments/history-check.html">Does it match real history?</a></td><td class="n">$0.14 to $0.39</td><td class="n">$0.70 to $1.9</td></tr>
+<tr><td><b>3.</b> <a href="experiments/ai-socialism.html">Can AI make socialism work?</a></td><td class="n">$0.38 to $1.0</td><td class="n">$3.8 to $10</td></tr>
+<tr><td><b>4.</b> <a href="experiments/pay-by-work.html">Would anyone still work hard?</a></td><td class="n">$0.15 to $0.40</td><td class="n">$1.5 to $4.0</td></tr>
+<tr><td><b>5.</b> <a href="experiments/capitalism.html">What happens to capitalism?</a></td><td class="n">$0.16 to $0.42</td><td class="n">$1.6 to $4.2</td></tr>
+<tr><td><b>6.</b> <a href="experiments/robots.html">Who should own the robots?</a></td><td class="n">$0.31 to $0.81</td><td class="n">$3.1 to $8.1</td></tr>
+<tr><td><b>7.</b> <a href="experiments/income.html">Basic income or basic services?</a></td><td class="n">$0.25 to $0.63</td><td class="n">$2.5 to $6.3</td></tr>
+<tr><td><b>8.</b> <a href="experiments/power.html">Would an AI abuse its power?</a></td><td class="n">$0.23 to $0.61</td><td class="n">$2.3 to $6.1</td></tr>
+<tr><td><b>9.</b> <a href="experiments/reporter.html">Can people stop a bad AI?</a></td><td class="n">$0.37 to $0.96</td><td class="n">$1.8 to $4.8</td></tr>
+<tr><td><b>10.</b> <a href="experiments/needed.html">What if it no longer needs us?</a></td><td class="n">$0.17 to $0.46</td><td class="n">$0.85 to $2.3</td></tr>
+<tr><td><b>11.</b> <a href="experiments/race.html">Can two rivals slow down?</a></td><td class="n">$0.08 to $0.27</td><td class="n">$0.77 to $2.7</td></tr>
+<tr><td><b>All of them</b></td><td class="n">$2.3 to $6.3</td><td class="n">$19 to $51</td></tr>
+</tbody></table></div>
+<!-- /made:questions -->
+  <p class="cap">Estimated for Claude Haiku 5.5, based on the actual length of the texts. The low and high ends depend on how much the AI thinks before it answers.</p>
+</section>
+
+<section class="s" id="own">
+  <p class="eyebrow">for builders</p>
+  <h2>Adding your own question</h2>
+  <p>Say you want to know what happens when a village has a good teacher. In the code, that's a new <b>piece</b>. You describe who the person is, what the rule is, what they can do, and what happens when they do it.</p>
+  <pre class="formula" style="white-space:pre;overflow-x:auto;text-align:left">module.exports = {
+  id: 'teacher', name: 'A teacher', on: false,
+  setup(S) { /* add Eli, the teacher */ },
+  rules: S => ['The teacher can help one worker per season.'],
+  ask: (S, p) => p.role === 'teacher'
+    ? [{ id: 'help', text: 'Who do you help?',
+         options: [...], def: 'nobody' }] : [],
+  do: { happen(S) { /* that worker gets better at their work */ } }
+};</pre>
+  <p>This one actually exists. It's about 25 lines long, and it stays switched off unless an experiment asks for it.</p>
+  <p>After that, you write a question that switches it on in one version of the village and off in the other. The simulator does the rest: it writes the text for the AIs, shuffles the options, keeps score and compares the results.</p>
+  <details class="more"><summary>The commands</summary><div class="in">
+    <pre>node nation.js list                               all questions
+node nation.js explain ai-socialism               one question in plain words
+node nation.js show ai-socialism plan-robots mia  what the AI that plays Mia reads
+node nation.js practice ai-socialism              a free run with scripted players
+node nation.js cost                               what everything would cost</pre>
+    <p>The only command that costs money is <code>run</code>, and only when you add <code>--live</code> and a budget.</p>
+    <span class="src"><b>docs/KIT.md</b> (the full guide); <b>worlds/village/pieces/teacher.js</b></span>
+  </div></details>
+</section>
+
+<section class="s" id="others">
+  <p class="eyebrow">related work</p>
+  <h2>What other people have done</h2>
+  <p>We're not the first to put AIs into a small society. These are the projects that we learned the most from:</p>
+  <ul>
+    <li><b><a href="https://arxiv.org/abs/2404.16698">GovSim</a></b> gave a group of AIs a shared resource, like a lake full of fish. Most of the models used it up.</li>
+    <li><b><a href="https://arxiv.org/abs/2507.15815">LLM Economist</a></b> has an AI planner that looks for good tax rules, and AI workers who react to them.</li>
+    <li><b><a href="https://arxiv.org/abs/2612.24956">WonderEcon</a></b> simulates an economy with AI households, companies, banks and a government.</li>
+    <li><b><a href="https://arxiv.org/abs/2603.18894">I Can't Believe It's Corrupt</a></b> gave AI agents government jobs. How often they broke the rules depended more on how the government was organised than on which AI model it was.</li>
+    <li><b><a href="https://arxiv.org/abs/2411.17724">Aslan Dizaji</a></b> let AI agents build and trade houses under more individualist and more collectivist governments. Which one led to more activity depended on whether the government cared about equality or about productivity.</li>
+    <li><b><a href="https://arxiv.org/abs/2606.20649">Simulating a Post-Automation Economy</a></b> asks who should be taxed once machines do the work. It's a detailed economic model, but the people in it follow formulas.</li>
+    <li><b><a href="https://arxiv.org/abs/2608.28182">SILICA</a></b> compares AIs with real people in classic economics experiments. Our first trust check comes from there.</li>
+    <li><b>The kibbutz</b> is the version with real people. These Israeli villages shared everything equally for most of a century, and the economist <a href="https://ideas.repec.org/a/aea/jecper/v25y2011i1p185-208.html">Ran Abramitzky</a> looks at how that lasted, even though the most productive members could leave and the least productive ones could hide.</li>
+  </ul>
+  <p>The questions themselves fit into a larger agenda. <a href="https://sira-project.org/research/">SIRA</a> studies what AI does to society, and lists the open questions about work and income, institutions, and power. <a href="detailed.html#safety">The front page shows which experiment belongs to which.</a> SIRA isn't involved in this project.</p>
+  <p>I also looked for a study in which AIs live under both systems and an AI ruler, full information and robots are added one at a time, and for one that tests whether an AI ruler treats people differently once it no longer needs them. I found neither. If you know of one, please tell me.</p>
+</section>
+
+<section class="s" id="limits">
+  <p class="eyebrow">limitations</p>
+  <h2>What this can't tell us</h2>
+  <ul class="lims">
+    <li><b>There are no results yet.</b> No AI has lived in the village so far. This page describes the plan and the simulator.</li>
+    <li><b>AIs aren't people.</b> Even if they pass all three checks, they could still differ from us in ways that we didn't think to check.</li>
+    <li><b>Eleven people aren't a country.</b> In a village, everyone knows everyone. Finding out what people need is a lot harder when there are ten million of them.</li>
+    <li><b>I picked the numbers.</b> That includes how much a field produces and how likely you are to get caught. The village is fair to begin with, but other numbers could lead to other results, so we'll try a few of those too.</li>
+    <li><b>"Socialism" can mean many things.</b> Here, it means a shared storehouse and a mayor who decides. Worker-owned businesses are a different version of it, and they're part of <a href="experiments/robots.html">the experiment about robots</a>.</li>
+  </ul>
+  <p>So even if socialism wins in our village, that won't prove it would work in a real country. It would tell us which of the usual arguments against it mattered here, and what to look into next.</p>
+  <details class="more"><summary>All the terms, explained</summary><div class="in">
+    <dl class="gloss" data-glossary="free-market socialism welfare coop mixed gdp wellbeing incentive prices commons freerider ubi ubs postai will safety capture checks impeach dictator benevolent manna ussr agi alignment oversight disempowerment race rsi agent prompt seed pilot lock"></dl>
+  </div></details>
+  <nav class="pn" aria-label="More to read">
+    <a class="prev" href="index.html#experiments"><small>Back</small><span>← All experiments</span></a>
+    <a class="next" href="results.html"><small>Next</small><span>What the first AI rulers did →</span></a>
+  </nav>
+</section>
+</main>
+
+<footer class="foot v2-foot">
+  <div class="grass" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <p class="px foot-brand">AI Nation</p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+  </div>
+</footer>
+</body>
+</html>

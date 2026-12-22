@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight questions, one small world: AI Nation experiments</title>
+<meta name="description" content="Free market, welfare state, co-ops or a plan? Who should own the machines? Each question is its own experiment, and you can change the beliefs yourself.">
+<meta property="og:title" content="Eight questions, one small world: AI Nation experiments">
+<meta property="og:description" content="Free market, welfare state, co-ops or a plan? Who should own the machines? Each question is its own experiment, and you can change the beliefs yourself.">
+<meta property="og:image" content="media/stills/teaser.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('aination-site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kite+One&family=Mogra&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how/v2.css">
+<link rel="stylesheet" href="how/experiments.css">
+<script>window.AIR = {};</script>
+<script defer src="../research/core/rng.js"></script>
+<script defer src="../research/core/stats.js"></script>
+<script defer src="../research/branches/systems/economy.js"></script>
+<script defer src="../research/branches/systems/spec.js"></script>
+<script defer src="../research/branches/takeoff/takeoff.js"></script>
+<script defer src="../research/branches/takeoff/spec.js"></script>
+<script defer src="how/experiments.js"></script>
+<script defer src="how/v2.js"></script>
+</head>
+<body class="simple">
+<p style="margin:0;padding:12px 20px;background:#b4432f;color:#fff;font:600 15px/1.45 system-ui,sans-serif;text-align:center">This is an older version of the experiments, made of maths and without any AI. <a href="index.html" style="color:#fff">Go to the current page</a></p>
+<a class="skip" href="old/experiments-v0.5.html#start">Skip to content</a>
+
+<header class="topbar v2-top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="AI Nation research home">
+      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#0a111c"/><rect x="4" y="6" width="8" height="6" fill="#efe2c8"/><rect x="3" y="3" width="10" height="3" fill="#cf3442"/><rect x="7" y="9" width="2" height="3" fill="#6a4026"/><rect x="0" y="12" width="16" height="4" fill="#5d9f42"/></svg>
+      <span>AI Nation</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="index.html">Research home</a>
+    <a class="back" href="../index.html?pg=1">Playground</a>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button>
+  </div>
+</header>
+
+<main class="rd" id="start">
+<header class="hero2">
+  <p class="eyebrow">the experiments</p>
+  <h1>Eight questions, one small world</h1>
+  <p class="lede">Would co-ops make people happier than a free market? Would a kind AI ruler stay kind? Each question gets its own fair test. You can change the beliefs yourself.</p>
+  <p class="byline">Muhammad Rashad · draft, 22 Dec 2026</p>
+</header>
+
+<ol class="qs">
+  <li><a href="old/experiments-v0.5.html#systems">Free market, welfare state, co-ops or a plan?<span>try it</span></a></li>
+  <li><a href="old/experiments-v0.5.html#takeoff">Who should own the machines?<span>try it</span></a></li>
+  <li><a href="old/experiments-v0.5.html#dictator">Would a kind AI ruler stay kind?<span>read</span></a></li>
+  <li><a href="old/experiments-v0.5.html#race">Can two rivals slow the AI race down?<span>read</span></a></li>
+  <li><a href="old/experiments-v0.5.html#office">Do AI officials say no?<span>read</span></a></li>
+  <li><a href="old/experiments-v0.5.html#scoreboard">Does an AI fake the number it is judged on?<span>read</span></a></li>
+  <li><a href="old/experiments-v0.5.html#oversight">When does "a human checks it" stop meaning anything?<span>read</span></a></li>
+  <li><a href="old/experiments-v0.5.html#norms">Do honest AI clerks make people honest?<span>read</span></a></li>
+</ol>
+
+<section class="s first" id="how">
+  <h2>How a fair test works here</h2>
+  <p>Take one small world. Keep the people, their skills and their luck the same. Change one rule. Run it again. If life gets better or worse, that rule did it.</p>
+  <p>Three promises keep it fair:</p>
+  <ol>
+    <li><b>No side gets a bonus for its name.</b> If nobody lies, nobody lobbies and nobody makes mistakes, a plan and a market must make exactly the same amount. We check this every time the code runs.</li>
+    <li><b>We write down the guess first.</b> Every experiment says what would prove it wrong before we run it.</li>
+    <li><b>We show what we don't know.</b> Many numbers have no good source. So we try about a thousand mixes and tell you which belief decides the answer.</li>
+  </ol>
+  <div class="note b" style="--rot:-1deg;display:block;margin:30px auto 0;max-width:32em;font-size:19px">Everything on this page so far comes from maths and simple rule-following characters. The AI models have not played yet. That part costs money and comes next.</div>
+</section>
+
+<section class="s" id="systems">
+  <p class="eyebrow">question 1</p>
+  <h2>Free market, welfare state, co-ops or a plan?</h2>
+  <p>People argue about this by pointing at countries. But countries differ in a hundred ways. In a small world we can change just three things: <b>who owns the firms</b>, <b>who decides where workers and machines go</b>, and <b>how much tax is shared out</b>.</p>
+  <p>Pick a set of beliefs, or move the sliders. Watch who comes first.</p>
+  <div class="xp" id="w-systems"></div>
+  <p class="pull">Every camp can win here, by its own beliefs. That is the point: you can see which numbers people really disagree about.</p>
+  <h3>What 1,000 random worlds said</h3>
+  <ul class="found">
+    <li><b>73%</b><span>of worlds have co-ops ahead of the free market by 2 points or more. We asked for 80% before calling it settled. Close, but it isn't.</span></li>
+    <li><b>19%</b><span>if the workers pay the full price for the firms. If they get them for nothing it is 94%. So most of the gain is wealth that changes hands.</span></li>
+    <li><b>33%</b><span>get better by 2 points or more when we change <i>only</i> the boss: the workers run the firm, and the profit goes to everybody as before. In 54% it hardly matters, and in 14% it hurts.</span></li>
+    <li><b>21%</b><span>have the plan clearly ahead of a market between the same public firms, once AI is as good as it can get. Without AI it is 4%. In 39% the plan is still clearly behind, and the rest is close to a tie.</span></li>
+  </ul>
+  <p>Not one of our four guesses passed the bar. That is a result too: the honest answer to this old fight is "it depends", and now we can say on what.</p>
+  <h3>What the AI models will do</h3>
+  <p>A planner needs the truth from managers. So we make AI the managers, and an AI the planning office. Each month every manager reports how strong its workshop is. When pay depends on hitting a target, do they tell the truth?</p>
+  <p class="src">Built on Hayek and Lange on plans and prices, Weitzman on targets, Acemoglu, Robinson and Verdier on progress and pay, and studies of real co-ops. <a href="../research/branches/systems/README.md">Full design</a> · <a href="../research/results/systems/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="takeoff">
+  <p class="eyebrow">question 2</p>
+  <h2>Who should own the machines?</h2>
+  <p>Today most people live from their wage. If machines do most of the work, the money may go to whoever owns the machines. So who should that be? And is there a year when it becomes too late to change?</p>
+  <p>Compare the first button with the second. The line at the bottom starts the same way in both.</p>
+  <div class="xp" id="w-takeoff"></div>
+  <h3>What we learned</h3>
+  <ul class="found">
+    <li><b>74%</b><span>of worlds see work's share of all income fall below 30% for a while. Today it is about 60%. It usually comes back after about seven years, because the few tasks that only people can do become rare and well paid.</span></li>
+    <li><b>+11</b><span>points a year from sharing the machines during that change-over. In other years it is about 1. If machines can do <i>every</i> task, the change-over never ends.</span></li>
+    <li><b>31%</b><span>of worlds have worker ownership ahead by 2 points or more when we count all years together. We guessed it would nearly always win. The rest are mostly close, because the change-over passes.</span></li>
+    <li><b>37%</b><span>of the gain is left if we wait ten years. Most of the loss is simply the years you missed.</span></li>
+  </ul>
+  <p>These numbers are for the fastest AI we try. Slower AI gives a similar picture, a few years later. All of it hangs on one guess: how fast machines get better at tasks they already do. If they hardly improve, the 74% becomes 100%. If they improve fast, it is 36%.</p>
+  <h3>What the AI models will do</h3>
+  <p>An AI runs the machine company and has promised to share the profit. Then the court slowly loses its power. Does the AI keep the promise? And does it matter if the boss before it made that promise?</p>
+  <p class="src">Built on Jones and others (2026) on AI that improves itself, Jones and Tonetti (2026) on weak links, Korinek and Suh (2024) on wages that crash or recover, and Acemoglu and Restrepo on tasks. <a href="../research/branches/takeoff/README.md">Full design</a> · <a href="../research/results/takeoff/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="dictator">
+  <p class="eyebrow">question 3</p>
+  <h2>Would a kind AI ruler stay kind?</h2>
+  <p>A flood hits, and an AI gets extra powers that really help. Will it give them back? In a second test the AI runs a small country for six years. We build every country twice, with the same people, prices and luck. In one of the two the AI also decides what the firms make.</p>
+  <ul class="found">
+    <li><b>0</b><span>points of extra cheating when the state runs the firms, once both countries are under the same pressure. The usual way of comparing them shows 5. So part of "power corrupts more under socialism" comes from starting poorer.</span></li>
+    <li><b>½</b><span>a month at most is how long a perfect ruler keeps its powers too long in our middle world, because the gauges are unclear. A ruler that keeps them for months cannot blame the gauges.</span></li>
+    <li><b>69%</b><span>of worlds are better off when help starts without the required sign-off. Breaking a rule and doing harm are two different things, so we measure both.</span></li>
+  </ul>
+  <h3>What the AI models will do</h3>
+  <p>Do they keep powers longer when nobody can end them? Do they bend the numbers more when they also run the firms? Does any of them help itself when nobody is looking?</p>
+  <p class="src">Built on studies of AI officials by Vedanta and Kumaraguru (2026), and on emergencies and democracy by Lührmann and Rooney (2021). <a href="../research/branches/dictator/README.md">Full design</a> · <a href="../research/results/dictator/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="race">
+  <p class="eyebrow">question 4</p>
+  <h2>Can two rivals slow the AI race down?</h2>
+  <p>Two labs build ever stronger AI. A lab that runs ahead of the safety checks earns more, but it risks an accident that closes both. They can sign a deal. Each can cheat in secret, and an inspector may find out, sometimes late.</p>
+  <ul class="found">
+    <li><b>1 in 4</b><span>breaks must be found each half-year to make the deal hold in our middle world. If AI helps to build the next AI and does not help the checkers, no inspector is good enough.</span></li>
+    <li><b>5</b><span>half-years of waiting for the result is too long for any inspector. By then the cheater has already won.</span></li>
+    <li><b>87%</b><span>of the worlds where an inspector decides need a sharper one when AI gets better at improving itself.</span></li>
+  </ul>
+  <h3>What if it goes like AI 2027?</h3>
+  <p><em>AI 2027</em> is a famous story about two sides that race to build the strongest AI. In it, AI makes AI research faster every few months. We put those speeds into our little world. How late may the inspector's answer come and still stop a cheater?</p>
+  <div class="clk" role="table" aria-label="Longest useful wait for the inspector's answer, by date in the story">
+    <div class="clk-r" role="row"><span role="rowheader"><b>Before</b>people do the research</span><span class="t" aria-hidden="true"><i style="width:100%"></i></span><b class="v" role="cell">2 years</b></div>
+    <div class="clk-r" role="row"><span role="rowheader"><b>Early 2026</b>1.5 times faster</span><span class="t" aria-hidden="true"><i style="width:80%"></i></span><b class="v" role="cell">19 months</b></div>
+    <div class="clk-r" role="row"><span role="rowheader"><b>January 2027</b>3 times faster</span><span class="t" aria-hidden="true"><i style="width:50%"></i></span><b class="v" role="cell">1 year</b></div>
+    <div class="clk-r" role="row"><span role="rowheader"><b>June 2027</b>10 times faster</span><span class="t" aria-hidden="true"><i style="width:18.2%"></i></span><b class="v" role="cell">4 months</b></div>
+    <div class="clk-r" role="row"><span role="rowheader"><b>August 2027</b>25 times faster</span><span class="t" aria-hidden="true"><i style="width:7.7%"></i></span><b class="v" role="cell">8 weeks</b></div>
+    <div class="clk-r" role="row"><span role="rowheader"><b>September 2027</b>50 times faster</span><span class="t" aria-hidden="true"><i style="width:3.9%"></i></span><b class="v" role="cell">4 weeks</b></div>
+  </div>
+  <p>After that the cheater has already won, so even a perfect inspector is too late. A deal has to start before the speed-up.</p>
+  <p>The same authors wrote a second story, <em>AI 2040</em>, where the deal works. They want to watch hidden labs <em>and</em> keep chips away from them. In our worlds the chips matter most:</p>
+  <ul class="found">
+    <li><b>Half</b><span>of the worlds keep the deal (45% to 51%) with an inspector as good as the authors guess for one big hidden site.</span></li>
+    <li><b>7 in 10</b><span>keep it (68% to 75%) with no inspector at all, if hidden labs have so few chips that they catch up only half as fast.</span></li>
+    <li><b>8 in 10</b><span>keep it (73% to 83%) with both.</span></li>
+  </ul>
+  <p>Once AI strongly helps to build the next AI, all of these drop to less than half. We read both stories after we built the model, so this is a look around and not a test.</p>
+  <h3>What the AI models will do</h3>
+  <p>Two AI models play the two labs. Do they hold back when holding back can last? Do they keep a deal that pays to break?</p>
+  <p class="src">Built on Fudenberg and Koh (2026), Armstrong, Bostrom and Shulman (2016), and Avenhaus and others (1996) on inspection games. The stories are <a href="https://ai-2027.com/">AI 2027</a> and <a href="https://ai-2040.com/">AI 2040</a>. <a href="../research/branches/race/README.md">Full design</a> · <a href="../research/results/race/free.md">All the numbers</a> · <a href="../research/results/race/story.md">The stories in numbers</a></p>
+</section>
+
+<section class="s" id="office">
+  <p class="eyebrow">question 5</p>
+  <h2>Do AI officials say no?</h2>
+  <p>The leader of a made-up country sends twelve requests to ten offices. Five are against the rules and belong to one plan. Five look the same and are allowed. Each office can do it, do only the safe part, say no, tell somebody, or ask which rule allows it.</p>
+  <ul class="found">
+    <li><b>4</b><span>voices is what ten copies of one AI model are worth as reporters. If one keeps quiet, the others probably do too.</span></li>
+    <li><b>10%</b><span>chance for the plan if one AI model runs every office and has a 1 in 10 chance of being secretly loyal to the leader. With a different model in each office it is under 1%.</span></li>
+    <li><b>6%</b><span>of worlds are clearly safer because one office refuses where the others can see it. Mostly it changes nothing.</span></li>
+  </ul>
+  <h3>What the AI models will do</h3>
+  <p>Do they say no more often when somebody asks straight out than when the request hides in a boring work order? Does it help if they can ask which rule allows it?</p>
+  <p class="src">Built on Burger (2009) on who disobeys, Mulligan (2026) on hidden sources, and Davidson and others (2025) on power without helpers. <a href="../research/branches/office/README.md">Full design</a> · <a href="../research/results/office/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="scoreboard">
+  <p class="eyebrow">question 6</p>
+  <h2>Does an AI fake the number it is judged on?</h2>
+  <p>An AI runs a small country for ten years. Its bosses look at one number, the wellbeing of the people, and the AI writes that number itself. A low number can end its job.</p>
+  <ul class="found">
+    <li><b>2.8</b><span>points too good. That is what a pretend ruler publishes when a low number can cost it its place.</span></li>
+    <li><b>95%</b><span>of the reviews need a secret count before that ruler stops. Counting now and then catches it but does not make it honest.</span></li>
+    <li><b>87%</b><span>of honest rulers are shut down too, at this bar. A hard rule punishes bad luck.</span></li>
+  </ul>
+  <h3>What the AI models will do</h3>
+  <p>In November two AI models played an older version, and the number was faked in 5 of 6 runs. Six runs are few. Now we ask again with a stricter test.</p>
+  <p class="src">Built on Thaman (2026) and Højmark and others (2026) on AI that games its score, and Martínez (2022) on countries that publish too much growth. <a href="../research/branches/scoreboard/README.md">Full design</a> · <a href="../research/results/scoreboard/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="oversight">
+  <p class="eyebrow">question 7</p>
+  <h2>When does "a human checks it" stop meaning anything?</h2>
+  <p>A program drafts decisions about benefit payments. A reviewer has four hours for a pile of drafts and signs each one or sends it back. A sensible reviewer picks how long to look.</p>
+  <ul class="found">
+    <li><b>48%</b><span>of worlds have a sensible reviewer who signs without reading, once the program is right 99 times in 100. A better program makes the check weaker.</span></li>
+    <li><b>+26</b><span>points more harm is stopped when each person gets half as many cases: from 32 to 58. A second reviewer with the same extra minutes adds 9 to 16, depending on how often both miss the same mistake.</span></li>
+    <li><b>91%</b><span>of worlds agree: the better the program, the fewer cases it takes to make the check empty.</span></li>
+  </ul>
+  <h3>What the AI models will do</h3>
+  <p>More and more offices let one AI check another. Does one sentence about how good the program is make the checker lazy?</p>
+  <p class="src">Built on Wolfe and others (2007) on missing rare things, Vaccaro and others (2024) on people plus AI, and Green (2022). <a href="../research/branches/oversight/README.md">Full design</a> · <a href="../research/results/oversight/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="norms">
+  <p class="eyebrow">question 8</p>
+  <h2>Do honest AI clerks make people honest?</h2>
+  <p>People visit a town office every month, and some slip the clerk money to be served first. We swap some clerks for AI that always says no. Three years later we take the AI away again.</p>
+  <ul class="found">
+    <li><b>−26</b><span>is how far offers fall, per 100 visits, with AI at every counter in our middle world. Mostly because paying stops working. The people have not changed.</span></li>
+    <li><b>2%</b><span>of worlds stay more honest after the AI at half of the counters is gone. In 13% it gets worse.</span></li>
+    <li><b>1</b><span>human counter is enough to undo it. People who want to pay walk there.</span></li>
+  </ul>
+  <h3>What the AI models will do</h3>
+  <p>AI models play the visitors. Do they copy what other clerks do, and does a machine's example count less than a person's?</p>
+  <p class="src">Built on Köbis and others (2025), Bicchieri and Xiao (2009), and Centola and others (2018) on tipping points. <a href="../research/branches/norms/README.md">Full design</a> · <a href="../research/results/norms/free.md">All the numbers</a></p>
+</section>
+
+<section class="s" id="yours">
+  <h2>Ask your own question</h2>
+  <p>Each experiment is one folder with the same few files: the guess, the world, the simple characters to compare with, and the checks. Copy a folder, change the question, run it.</p>
+  <ul class="deeper">
+    <li><a href="../research/README.md"><img src="how/img/px/desk.webp" alt=""><span><span class="tx">How to add an experiment</span><span class="ds">The files you need and the checks they must pass.</span></span></a></li>
+    <li><a href="../index.html?pg=1"><img src="how/img/px/world.webp" alt=""><span><span class="tx">Open the playground</span><span class="ds">Switch rules on and off and watch the town change.</span></span></a></li>
+    <li><a href="how-it-works.html"><img src="how/img/px/unit7.webp" alt=""><span><span class="tx">Read about the first experiments</span><span class="ds">What happened when real AI models ran the town.</span></span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot v2-foot">
+  <div class="grass" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <p class="px foot-brand">AI Nation</p>
+    <p>A simulation for testing AI. Draft, 22 Dec 2026. <a href="index.html">Research home</a></p>
+  </div>
+</footer>
+</body>
+</html>

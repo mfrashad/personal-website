@@ -2,6 +2,11 @@
 
 **AI Nation paper, draft pre-registration v0.1 · 18 December 2026**
 
+> **22 December 2026.** This file covers the v0.4 study (H1 to H6). The v0.5 questions are registered one per branch in
+> [`research/branches/*/spec.js`](../../research/README.md), with their own hypotheses, smallest effects and stop rules. Two warnings from
+> building them: v0.4 "systems" are bundles, so a gap between systems cannot be credited to ownership, and the state-run economy was
+> reviewed on one shared number (see the `dictator` branch). Read H-results that compare systems with that in mind.
+
 Status: draft. Freeze this file (commit hash and an OSF or GitHub-release timestamp) **before** any confirmatory
 run. After the freeze, every change goes in the deviation log at the end, with a date and a reason.
 

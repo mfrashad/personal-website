@@ -1,7 +1,7 @@
 # Numbers on the page and where they come from
 
-Every number in `site/index.html` and `site/media/videos.json`, with the file it was checked against
-(18 December 2026). Paths are relative to the repo root. "DRAFT" = `docs/paper/DRAFT.md`.
+Every number in `site/old/home.html` (the front page until 23 December 2026) and `site/media/videos.json`, with the file it was
+checked against (18 December 2026). `site/results.html` uses the same numbers and names its sources under "How sure are we?". Paths are relative to the repo root. "DRAFT" = `docs/paper/DRAFT.md`.
 
 ## Hero
 

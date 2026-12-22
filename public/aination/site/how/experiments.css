@@ -1,0 +1,82 @@
+/* Live panels and question cards on site/experiments.html. Extends style.css and v2.css. One hue for bars; the winner is darker and named in words, so colour is never the only cue. */
+[data-theme='light'] { --xp-bar: #9dbfe6; --xp-best: #2e6fb5; }
+[data-theme='dark'] { --xp-bar: #35557c; --xp-best: #6aa7ea; }
+
+.xp { width: min(960px, calc(100vw - 32px)); margin: 26px 0 30px 50%; transform: translateX(-50%); background: var(--surface); border: 2px solid var(--sketch); border-radius: 14px; padding: 20px 22px 18px; }
+.xp-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
+.xp-pl { font: 600 15px/1.3 var(--sans); color: var(--ink-dim); margin-right: 4px; }
+.xp-presets button { font: 500 14.5px/1.2 var(--sans); color: var(--ink); background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; min-height: 36px; cursor: pointer; }
+.xp-presets button:hover { border-color: var(--ink-faint); }
+.xp-presets button[aria-pressed='true'] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.xp button:focus-visible, .xp input:focus-visible, .xp summary:focus-visible, .xp-b:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.xp-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; }
+.xp-s { margin: 0 0 16px; }
+.xp-s label { display: block; font: 600 15px/1.35 var(--sans); margin: 0 0 4px; }
+.xp-s input { width: 100%; margin: 0; height: 28px; accent-color: var(--xp-best); cursor: pointer; }
+.xp-ends { display: flex; justify-content: space-between; gap: 12px; font: 400 13px/1.3 var(--sans); color: var(--ink-faint); }
+.xp-more { margin-top: 10px; }
+.xp-more > summary { font: 600 14.5px/1.4 var(--sans); color: var(--link); cursor: pointer; padding: 6px 0; margin-bottom: 8px; }
+.xp-more table { border-collapse: collapse; width: 100%; font: 400 13.5px/1.35 var(--sans); }
+.xp-more th, .xp-more td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.xp-more th { font-weight: 600; color: var(--ink-dim); }
+.xp-more th:first-child, .xp-more td:first-child { text-align: left; }
+
+.xp-out { position: relative; }
+.rd p.xp-t { font: 600 16px/1.35 var(--sans); margin: 0 0 12px; }
+.rd p.xp-g { font: 600 13.5px/1.3 var(--sans); color: var(--ink-dim); margin: 12px 0 2px; }
+.rd p.xp-g:first-child { margin-top: 0; }
+.xp-b { display: grid; grid-template-columns: minmax(0, 9.6em) minmax(0, 1fr) 3em; gap: 10px; align-items: center; padding: 5px 0; font: 400 15px/1.25 var(--sans); border-radius: 6px; }
+.xp-b .t { display: block; height: 18px; padding: 0; border-radius: 0; border-left: 2px solid var(--ink-faint); }
+.xp-b .t i { display: block; height: 100%; background: var(--xp-bar); border-radius: 0 4px 4px 0; transition: width .18s ease-out; }
+.xp-b.best .t i { background: var(--xp-best); }
+.xp-b.best .n, .xp-b.best .v { font-weight: 700; }
+.xp-b .v { text-align: right; font-variant-numeric: tabular-nums; }
+.rd p.xp-say { font: 600 17px/1.45 var(--sans); margin: 16px 0 8px; min-height: 2.9em; }
+.xp-tip { position: absolute; left: 0; right: 0; z-index: 3; background: var(--ink); color: var(--surface); font: 400 14px/1.4 var(--sans); padding: 8px 11px; border-radius: 8px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .xp-b .t i { transition: none; } }
+
+/* the line over the years */
+.xp-film { margin: 14px 0 4px; }
+.xp-film svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.xp-film text { font: 400 12px/1 var(--sans); fill: var(--ink-faint); }
+.xp-film .g { stroke: var(--line); } .xp-film .ax { stroke: var(--ink-faint); } .xp-film .cr { stroke: var(--ink-faint); stroke-dasharray: 3 3; }
+.xp-film .ln { fill: none; stroke: var(--xp-best); stroke-width: 2.5; stroke-linejoin: round; } .xp-film .dt { fill: var(--xp-best); stroke: var(--surface); stroke-width: 2; }
+.rd p.xp-read { font: 400 14px/1.4 var(--sans); color: var(--ink-dim); margin: 4px 0 0; min-height: 2.8em; }
+
+/* what we found: one finding per line, number first */
+.found { list-style: none; padding: 0 !important; margin: 18px 0 24px !important; }
+.found li { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; margin: 0 !important; border-top: 1px solid var(--line); }
+.found li b:first-child { font: 800 28px/1 var(--display); letter-spacing: -0.02em; white-space: nowrap; color: var(--accent); }
+.found li:last-child { border-bottom: 1px solid var(--line); }
+
+/* AI 2027: how late the inspector's answer may come */
+.clk { margin: 20px 0 22px; }
+.clk-r { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 6em; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font: 400 14px/1.35 var(--sans); color: var(--ink-dim); }
+.clk-r:last-child { border-bottom: 1px solid var(--line); }
+.clk-r > span > b { display: block; font: 600 16px/1.3 var(--sans); color: var(--ink); }
+.clk-r .t { display: block; height: 18px; padding: 0; border-radius: 0; border-left: 2px solid var(--ink-faint); }
+.clk-r .t i { display: block; height: 100%; background: var(--xp-best); border-radius: 0 4px 4px 0; }
+.clk-r .v { font: 700 16px/1.3 var(--sans); color: var(--ink); text-align: right; white-space: nowrap; }
+
+/* the list of questions at the top */
+.qs { list-style: none; padding: 0 !important; margin: 22px 0 8px !important; }
+.qs li { margin: 0 !important; border-top: 1px solid var(--line); }
+.qs li:last-child { border-bottom: 1px solid var(--line); }
+.qs a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 13px 4px; color: var(--ink); text-decoration: none; font: 600 18px/1.4 var(--sans); }
+.qs a:hover { color: var(--link); }
+.qs a span { font: 400 14px/1.4 var(--sans); color: var(--ink-faint); white-space: nowrap; }
+
+.src { font-size: 15px !important; color: var(--ink-dim) !important; }
+.src a { color: var(--link); }
+
+@media (max-width: 760px) {
+  .xp { padding: 16px 14px; }
+  .xp-cols { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .xp-out { order: -1; }
+  .xp-b { grid-template-columns: minmax(0, 8.2em) minmax(0, 1fr) 2.7em; font-size: 14px; gap: 8px; }
+  .clk-r { grid-template-columns: minmax(0, 8.4em) minmax(0, 1fr) 6em; gap: 10px; }
+  .found li { grid-template-columns: 4.4em minmax(0, 1fr); gap: 10px; }
+  .found li b:first-child { font-size: 22px; }
+  .qs a { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

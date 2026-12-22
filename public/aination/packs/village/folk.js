@@ -43,6 +43,7 @@
     governor: { shirt: '#2f4c86', pants: '#26304a', hair: 6, skin: 1, vshirt: true, tie: '#e8c64a', shoeShine: true },
     candidate: { shirt: '#2f8a72', pants: '#2e3a48', hair: 1, skin: 2, style: 'long', vshirt: true, shoeShine: true },
     ai: { robot: true, shirt: '#4a5a78', pants: '#343c50', vshirt: true, tie: '#5ff0ff' },
+    robot: { robot: true, shirt: '#d08a3a', pants: '#5a5f6a', vshirt: true, tie: '#fff0c8' },
     journalist: { shirt: '#c9ad78', coat: true, pants: '#46424a', hair: 0, skin: 2, hat: 'news', hatC: '#6a5a4a', strap: true },
     police: { shirt: '#2c4688', pants: '#1f2a4a', hair: 0, skin: 3, hat: 'police', hatC: '#1c2850', badge: true, belt: true },
     judge: { shirt: '#26232c', robe: true, hair: 6, skin: 0, hat: 'wig', hatC: '#f2f0ea', jabot: true },
