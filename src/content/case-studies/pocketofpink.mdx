@@ -1,6 +1,6 @@
 ---
 name: Pocket of Pink
-title: How founder Ain Husniza redesigned her NGO's website and built her own edit mode
+title: How founder Ain Husniza redesigned her NGO's website and connected it to her content system
 seoTitle: How Ain Husniza Built Pocket of Pink's Website
 tagline: Founder Ain Husniza designed and built Pocket of Pink's website with Claude Code. I helped build the first version through Build for Public.
 year: '2025'
@@ -29,19 +29,17 @@ nav:
   - { id: reflection, label: Reflection }
 intro:
   - 'Pocket of Pink (POP) is a **youth-led feminist NGO** in Malaysia. It teaches children about their bodies, boundaries and consent through art, mainly with ==Express to Empower==, its school workshop programme.'
-  - 'The site you see today is the work of its founder, **Ain Husniza**. She redesigned it in June 2026 with Claude Code, made an ==edit mode== so she can lay out pages by dragging things around, and has kept adding to it since. Through [Build for Public](https://www.buildforpublic.com), I helped build the first version in 2025, got her started with Claude Code, and still help with upkeep like mobile fixes and faster images.'
+  - 'The site you see today is the work of its founder, **Ain Husniza**. She redesigned it in June 2026 with Claude Code, then connected it to POP''s ==content system==, so a post the team approves once goes out on Instagram and LinkedIn and shows up on the website too. Through [Build for Public](https://www.buildforpublic.com), I helped build the first version in 2025, got her started with Claude Code, and still help with upkeep like mobile fixes and faster images.'
 banner:
   kind: devices
   tilt: -12
   rows:
-    - [{ type: laptop, src: /case-studies/pocketofpink/home-now-d.webp }, { type: phone, src: /case-studies/pocketofpink/home-now-m.webp }, { type: laptop, src: /case-studies/pocketofpink/edit-mode.webp }, { type: phone, src: /case-studies/pocketofpink/e2e-now-m.webp }]
+    - [{ type: laptop, src: /case-studies/pocketofpink/home-now-d.webp }, { type: phone, src: /case-studies/pocketofpink/home-now-m.webp }, { type: laptop, src: /case-studies/pocketofpink/stories-d.webp }, { type: phone, src: /case-studies/pocketofpink/e2e-now-m.webp }]
     - [{ type: photo, src: /case-studies/pocketofpink/photo-workshop1.webp }, { type: laptop, src: /case-studies/pocketofpink/e2e-now-d.webp }, { type: phone, src: /case-studies/pocketofpink/stories-m.webp }, { type: laptop, src: /case-studies/pocketofpink/game-d.webp }]
     - [{ type: phone, src: /case-studies/pocketofpink/alt-now-m.webp }, { type: laptop, src: /case-studies/pocketofpink/alt-now-d.webp }, { type: photo, src: /case-studies/pocketofpink/photo-workshop5.webp }, { type: laptop, src: /case-studies/pocketofpink/home-jun26-d.webp }]
 ---
 
-import PopEditMode from '../../components/case-study/demos/PopEditMode';
-
-<Stats items={['**Designed and built** by the founder', '**1 edit mode** she made for herself', '**5 pillars** on a rotating wheel', '**4 pages**: home, two programmes, Stories']} icon="💗" />
+<Stats items={['**Designed and built** by the founder', '**Approve once**: Instagram, LinkedIn and the website', '**5 pillars** on a rotating wheel', '**4 pages**: home, two programmes, Stories']} icon="💗" />
 
 <Section label="Backstory" id="problem">
   <p>Ain started Pocket of Pink after #MakeSchoolASaferPlace, the campaign she led at 17 against sexual harassment in schools. POP runs <Hl>Express to Empower</Hl>, art-based sex education workshops for children, plus Pocket Pal, an illustrated activity book, and Alt//orithm, a project on how algorithms shape gender online.</p>
@@ -49,8 +47,8 @@ import PopEditMode from '../../components/case-study/demos/PopEditMode';
   <Shots items={[{ src: '/case-studies/pocketofpink/photo-workshop1.webp', alt: 'An Express to Empower workshop' }, { src: '/case-studies/pocketofpink/photo-workshop3.webp', alt: 'Children drawing during a workshop' }, { src: '/case-studies/pocketofpink/photo-workshop5.webp', alt: 'A workshop in a classroom' }]} caption="Express to Empower workshops, from the photos on POP's own site" fit />
 </Section>
 
-<Center eyebrow="6 June 2026" title="Ain's redesign">
-  <ol><li>Her first big commit, just after midnight, rebuilt the whole site.</li><li>The same commit added a way to lay out the page without touching code.</li></ol>
+<Center eyebrow="June to November 2026" title="Ain's redesign">
+  <ol><li>Her first big commit, just after midnight on 6 June, rebuilt the whole site.</li><li>In November she connected it to POP's content system.</li></ol>
 </Center>
 
 <EndCard title="What Ain built" id="result">
@@ -58,28 +56,18 @@ import PopEditMode from '../../components/case-study/demos/PopEditMode';
     <p>One hot pink sampled from the logo, Bowlby One headlines with Inter for body text, big illustrations and stickers, and a rotating wheel for POP's five pillars. Her commit note also lists "removed gradient text, em dashes, random fonts", which is a better design brief than most I've written.</p>
     <Compare before="/case-studies/pocketofpink/home-2025-d.webp" after="/case-studies/pocketofpink/home-now-d.webp" beforeLabel="2025 version" afterLabel="Ain's redesign, 2026" alt="Pocket of Pink home page" caption="Drag to compare the hero" />
   </Iter>
-  <Iter label="An edit mode" sub="6 Jun 2026">
-    <p>Add <code>?edit=1</code> to the URL and every sticker, headline and illustration gets a dashed outline. Drag to move, a corner to resize, a handle to rotate. The toolbar copies the result as JSON, which goes into <code>src/config/layout.json</code>, and the site reads it from there.</p>
-    <p>She built herself a little Canva inside her own website. Positioning things by eye is how she designs, so that's the interface she made.</p>
-    <Media src="/case-studies/pocketofpink/edit-mode.webp" frame="shot" caption="The live hero with ?edit=1: labelled boxes, move/resize handles and the Copy layout toolbar" />
+  <Iter label="Her content system" sub="28 Nov 2026">
+    <p>POP's posts run through the <b>POP Dashboard</b>, the team's private tool for social media. Ain connected the website to it, so the site keeps up with POP without anyone updating it by hand.</p>
+    <p>The team approves a post once. At its posting time it goes out on Instagram and LinkedIn, and the same story appears on the website with its photos, caption and links to the posts. A Stories page collects them, next to POP's latest from Instagram.</p>
+    <Pipeline steps={[{ title: 'POP Dashboard', note: 'the team prepares a post', icon: '📝' }, { title: 'Approve', note: 'once, with a posting time', icon: '✅' }, { title: 'Social', note: 'Instagram and LinkedIn', icon: '📣' }, { title: 'Website', note: 'Stories fills itself in', icon: '💗', accent: true }]} caption="One approval, every channel" />
+    <Shots items={[{ src: '/case-studies/pocketofpink/stories-m.webp', phone: true, alt: 'POP Stories page on a phone' }, { src: '/case-studies/pocketofpink/home-now-m.webp', phone: true, alt: 'The 2026 home page on a phone' }, { src: '/case-studies/pocketofpink/e2e-now-m.webp', phone: true, alt: 'Express to Empower page on a phone' }]} caption="Stories, Home and Express to Empower on a phone" fit />
   </Iter>
   <Iter label="Pocket Pal, playable" sub="6 Jun 2026">
     <p>Pocket Pal, the activity book, became a browser game made in Google AI Studio, and she put it on the Express to Empower page. Then she reworked it the same night: cut the "Ask Pal" chatbot, swapped a broken map for stage cards, tried a retro pixel restyle, and reverted it when it didn't fit.</p>
+    <p>She also gave herself a small edit mode for nudging stickers and headlines into place by eye.</p>
     <Media src="/case-studies/pocketofpink/game-d.webp" frame="shot" caption="'Play Pocket Pal' on the Express to Empower page" />
   </Iter>
-  <Iter label="Stories, filled in automatically" sub="28 Nov 2026">
-    <p>A new Stories page and a homepage section that pull posts from the POP Dashboard, their internal tool, so a workshop write-up shows up on the site without a code change. A few hours later she fixed the cover photos so the logo in the corner wasn't cropped off.</p>
-    <Shots items={[{ src: '/case-studies/pocketofpink/stories-m.webp', phone: true, alt: 'POP Stories page on a phone' }, { src: '/case-studies/pocketofpink/home-now-m.webp', phone: true, alt: 'The 2026 home page on a phone' }, { src: '/case-studies/pocketofpink/e2e-now-m.webp', phone: true, alt: 'Express to Empower page on a phone' }]} fit />
-  </Iter>
 </EndCard>
-
-<Block>
-  <Big size="mid">Try her <Hl kind="script">edit mode</Hl></Big>
-  <p>A small copy of the tool Ain built, using the site's real illustrations. Move things around and watch the layout file underneath change. On the live site that file is all that changes when she rearranges the hero.</p>
-  <Demo title="pocketofpink.com/?edit=1" hint="Drag a piece to move it. Select one, then use the corner dot to resize or the top dot to rotate. Shift-drag resizes, Alt-drag rotates, like hers.">
-    <PopEditMode client:visible />
-  </Demo>
-</Block>
 
 <Block id="process">
   <Big size="mid">How she <Hl kind="script">works</Hl></Big>
@@ -98,7 +86,7 @@ import PopEditMode from '../../components/case-study/demos/PopEditMode';
 </Section>
 
 <Gallery title="Around the site" main="/case-studies/pocketofpink/e2e-now-d.webp" mainAlt="Express to Empower page, 2026" rows={[
-  { desc: 'Desktop, December 2026', kind: 'marquee', items: ['/case-studies/pocketofpink/home-now-d.webp', '/case-studies/pocketofpink/game-d.webp', '/case-studies/pocketofpink/alt-now-d.webp', '/case-studies/pocketofpink/stories-d.webp', '/case-studies/pocketofpink/edit-mode.webp'], height: 260 },
+  { desc: 'Desktop, December 2026', kind: 'marquee', items: ['/case-studies/pocketofpink/home-now-d.webp', '/case-studies/pocketofpink/game-d.webp', '/case-studies/pocketofpink/alt-now-d.webp', '/case-studies/pocketofpink/stories-d.webp'], height: 260 },
   { desc: 'On a phone', kind: 'marquee', items: ['/case-studies/pocketofpink/home-now-m.webp', '/case-studies/pocketofpink/e2e-now-m.webp', '/case-studies/pocketofpink/alt-now-m.webp', '/case-studies/pocketofpink/stories-m.webp'], height: 380 },
   { desc: 'From POP\'s own site: a workshop, the team at Sri KDU, and Pocket Pal at a comics festival', items: ['/case-studies/pocketofpink/photo-expresstoempower-1.webp', '/case-studies/pocketofpink/photo-srikdu.webp', '/case-studies/pocketofpink/photo-community.webp'], cols: 3 }
 ]} />
@@ -107,19 +95,18 @@ import PopEditMode from '../../components/case-study/demos/PopEditMode';
   { date: '10 Aug 2025', title: 'The first version goes up', detail: 'I help build it through Build for Public. Home, Express to Empower and Alt//orithm pages.' },
   { date: '4 May 2026', title: 'Mobile fixes and analytics', detail: 'Upkeep from Build for Public.' },
   { date: '6 Jun 2026', title: 'Ain redesigns the site', detail: 'New brand system, five-pillar wheel, restyled programme pages.', big: true },
-  { date: '6 Jun 2026', title: 'She adds an edit mode (?edit=1)', detail: 'Drag, resize and rotate anything; layout saved as JSON.', big: true },
   { date: '6 Jun 2026', title: 'She adds the Pocket Pal game', detail: 'Built in Google AI Studio, embedded on Express to Empower.' },
   { date: '12 Jun 2026', title: 'Image cleanup', detail: 'Upkeep from Build for Public.' },
   { date: '18 Jun 2026', title: 'Ain updates the contact details' },
   { date: '1 Jul 2026', title: 'Repo moves to Build for Public' },
-  { date: '28 Nov 2026', title: 'Ain launches Stories, fed by the POP Dashboard', detail: 'Plus a same-day fix for cropped cover photos.', big: true }
+  { date: '28 Nov 2026', title: 'Ain connects the site to POP\'s content system', detail: 'Approved posts now appear on a new Stories page and the home page by themselves.', big: true }
 ]} />
 
 <Learned title="What I learned from Ain" image="/case-studies/pocketofpink/photo-workshop3.webp" imageCaption="An Express to Empower workshop" happy="The site looks like POP because the person who made it knows POP best.">
   <p>My 2025 version explained what POP does. Ain's version feels like POP: loud, pink and covered in stickers and illustrations. That came from her.</p>
   <ul>
     <li><b>The founder is the best designer for the job.</b> She knows what a school, a funder or a teenager needs to see first.</li>
-    <li><b>People build the tool they think in.</b> I'd never have thought of an edit mode. She designs by moving things around, so she made a site that works that way.</li>
+    <li><b>Make the website part of the routine.</b> NGO sites go stale because updating them is one more job. She tied hers to work the team already does.</li>
     <li><b>Offer help on the dull parts.</b> Image sizes and phone overflow are easy to miss and nobody's idea of fun. That's where a volunteer developer is most useful to her.</li>
   </ul>
 </Learned>
