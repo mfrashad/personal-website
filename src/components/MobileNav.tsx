@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { label: 'Achievements', href: '/achievements', emoji: '🏆' },
   { label: 'Diving', href: '/diving', emoji: '🌊' },
   { label: 'Hackathons', href: '/hackathons', emoji: '💻' },
+  { label: 'Talented folks', href: '/people', emoji: '🫂' },
 ];
 
 function matchesRoute(pathname: string, href: string): boolean {

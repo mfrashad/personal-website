@@ -30,7 +30,8 @@ export default defineConfig({
     redirects: {
         '/brand': '/media',
         '/brand-kit': '/media',
-        '/create': '/content'
+        '/create': '/content',
+        '/friends': '/people'
     },
     vite: {
         resolve: {

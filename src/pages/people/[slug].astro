@@ -1,0 +1,50 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Grid from '@components/Grid.astro';
+import GridBox from '@components/GridBox.astro';
+import { people } from '@data/people';
+
+export function getStaticPaths() {
+    return people.map((person) => ({ params: { slug: person.slug } }));
+}
+
+const person = people.find((p) => p.slug === Astro.params.slug);
+
+// SSR route: unknown slugs must 404 rather than throw below.
+if (!person) {
+    return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+---
+
+<Layout title={`${person.name}, recommended by Fathy Rashad`} description={person.note}>
+    <Grid>
+        <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
+            <article class="mx-auto w-full max-w-[720px]">
+                <a href="/people" class="mb-6 inline-block text-sm text-content-muted hover:text-content-body">
+                    &larr; Talented folks
+                </a>
+                <h1 class="text-xl font-bold md:text-2xl">{person.name}</h1>
+                <p class="mt-1 text-sm text-content-muted">{person.role}</p>
+                <p class="mt-8 text-base font-bold">{person.note}</p>
+                <div class="mt-6 space-y-4 text-base text-content-body">
+                    {person.recommendation.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <p class="mt-8 text-sm text-content-muted">Fathy Rashad</p>
+                <p class="mt-8 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-6 text-sm">
+                    {
+                        person.links.map((link) => (
+                            <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="underline underline-offset-4 transition-colors hover:text-content-muted"
+                            >
+                                {link.label}
+                            </a>
+                        ))
+                    }
+                </p>
+            </article>
+        </GridBox>
+    </Grid>
+</Layout>
