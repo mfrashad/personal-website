@@ -197,6 +197,10 @@ html:has(.cs-body) {
 .cs-devices-row:nth-child(3) {
     transform: translateX(6%);
 }
+/* A row with a featured device isn't shifted, so the device sits in the middle of the banner. */
+.cs-devices-row.cs-devices-row--feature {
+    transform: none;
+}
 .cs-device {
     flex: 0 0 auto;
     background: #111;
@@ -222,6 +226,9 @@ html:has(.cs-body) {
 .cs-device--laptop {
     width: clamp(280px, 34vw, 600px);
     aspect-ratio: 16 / 10;
+}
+.cs-device--laptop.cs-device--feature {
+    width: clamp(310px, 41vw, 740px);
 }
 .cs-device--phone {
     width: clamp(90px, 11vw, 190px);
@@ -278,6 +285,7 @@ html:has(.cs-body) {
     line-height: 1.15;
     letter-spacing: -0.01em;
     max-width: 22ch;
+    text-wrap: balance;
 }
 .cs-byline {
     font-size: 14px;

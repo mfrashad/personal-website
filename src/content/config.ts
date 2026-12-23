@@ -136,6 +136,7 @@ const caseStudiesCollection = defineCollection({
                                 type: z.enum(['laptop', 'tablet', 'phone', 'photo']).default('laptop'),
                                 src: z.string(),
                                 pos: z.string().optional(), // object-position
+                                feature: z.boolean().optional(), // bigger, and its row stays centred on it
                             }),
                         ),
                     )
