@@ -1,0 +1,59 @@
+/* Build your own village (how/builder.js). A page can give it other colours by setting these variables somewhere around it. --vb-pin is where the picture sticks on a phone. */
+:root { --vb-ink: #2a2418; --vb-dim: #6f6753; --vb-bg: #fff; --vb-line: #e6dfcc; --vb-off: #e9e3d2; --vb-on: #4c8a3f; --vb-focus: #a63d24; --vb-pin: 60px;
+  --vb-new: #eef3e2; --vb-new-ink: #3b6e31; --vb-new-line: #c5d3b0; --vb-old: #f5efe4; --vb-old-ink: #93452f; --vb-old-line: #ddd2bd; }
+.vb, .vb-fail { color: var(--vb-ink); }
+.vb { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr); grid-template-areas: 'pic sw' 'says sw' 'list sw'; grid-template-rows: auto auto 1fr; gap: 14px 26px; font-size: 15px; line-height: 1.45; text-align: left; }
+.vb p.vb-says, .vb p.vb-dim { margin: 0; }
+.vb-top { display: contents; }
+
+/* the picture */
+.vb-pic { grid-area: pic; position: relative; overflow: hidden; border: 3px solid var(--vb-ink); border-radius: 14px; background: #86a660; }
+.vb-pic canvas { display: block; width: 100%; height: auto; }
+.vb-tag { position: absolute; padding: 1px 7px 2px; border: 2px solid #2a2418; border-radius: 7px; background: #fffdf5; color: #2a2418; font-weight: 700; font-size: 13px; line-height: 1.3; white-space: nowrap; pointer-events: none; }
+.vb-tag-a { left: 1.5%; top: 7%; } .vb-tag-b { right: 1.5%; top: 2%; } .vb-tag-road { left: 21%; bottom: 4%; } .vb-tag-fund { left: 54%; top: 64.5%; translate: -50%; }
+.vb-tag-road, .vb-tag-fund { animation: vb-in 0.35s 0.45s both; }
+.vb-wait { position: absolute; inset: 0; display: grid; place-items: center; color: #2a2418; font-weight: 700; }
+.vb p.vb-says { grid-area: says; min-height: 3em; font-size: 17px; line-height: 1.45; color: var(--vb-ink); }
+
+/* the switches */
+.vb-sw { grid-area: sw; display: flex; flex-direction: column; gap: 18px; }
+.vb-h { display: block; margin-bottom: 7px; font-size: 14px; }
+.vb-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.vb-pills button, .vb-rand { min-height: 38px; padding: 7px 13px; border: 2px solid var(--vb-ink); border-radius: 999px; background: var(--vb-bg); color: var(--vb-ink); font: inherit; font-weight: 600; font-size: 14px; line-height: 1.2; cursor: pointer; }
+.vb-pills button[aria-pressed='true'] { background: var(--vb-ink); color: var(--vb-bg); }
+.vb-rand { align-self: flex-start; border-style: dashed; }
+.vb-row { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 46px; padding: 4px 0; border: 0; border-top: 1px solid var(--vb-line); background: none; color: var(--vb-ink); font: inherit; font-weight: 600; font-size: 15px; line-height: 1.25; text-align: left; cursor: pointer; }
+.vb-row small { font-weight: 400; font-size: 13px; color: var(--vb-dim); }
+.vb-row:disabled { cursor: default; color: var(--vb-dim); } .vb-row:disabled .vb-ic, .vb-row:disabled .vb-t { opacity: 0.45; }
+.vb-ic { flex: 0 0 36px; height: 36px; display: grid; place-items: center; }
+.vb-ic img { width: auto; height: auto; max-width: 32px; max-height: 34px; margin: 0; image-rendering: pixelated; }
+.vb-l { flex: 1 1 0; min-width: 0; }
+.vb-t { flex: 0 0 46px; box-sizing: border-box; height: 26px; border: 2px solid var(--vb-ink); border-radius: 99px; background: var(--vb-off); position: relative; transition: background 0.15s; }
+.vb-t::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--vb-ink); transition: transform 0.18s; }
+.vb-row[aria-checked='true'] .vb-t { background: var(--vb-on); } .vb-row[aria-checked='true'] .vb-t::after { transform: translateX(20px); background: #fff; }
+.vb button:focus-visible { outline: 3px solid var(--vb-focus); outline-offset: 2px; }
+
+/* the decisions */
+.vb-list { grid-area: list; min-height: 150px; } .vb-list:empty { min-height: 272px; }   /* room for the cards that are still loading */
+.vb p.vb-dim { color: var(--vb-dim); font-size: 14px; line-height: 1.45; }
+.vb-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 9px; padding: 0; list-style: none; }
+.vb-list li { margin: 0; padding: 9px 12px 10px; border-radius: 10px; background: var(--vb-new); font-size: 14px; line-height: 1.35; animation: vb-in 0.3s both; }
+.vb-list li small { display: block; margin-bottom: 2px; font: inherit; font-weight: 700; font-size: 13px; color: var(--vb-new-ink); }
+.vb-list li b { display: block; margin-bottom: 6px; }
+.vb-list li i { display: inline-block; margin: 0 5px 5px 0; padding: 3px 8px; border: 1px solid var(--vb-new-line); border-radius: 7px; background: var(--vb-bg); font-style: normal; font-size: 13px; }
+.vb-list li.gone, .vb-list li.optiongone { background: var(--vb-old); } .vb-list li.gone small, .vb-list li.optiongone small { color: var(--vb-old-ink); }
+.vb-list li.gone b, .vb-list li.gone i, .vb-list li.optiongone i { color: var(--vb-dim); text-decoration: line-through; } .vb-list li.gone i, .vb-list li.optiongone i { border-color: var(--vb-old-line); }
+@keyframes vb-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-width: 700px) {
+  .vb { display: flex; flex-direction: column; gap: 12px; }
+  .vb-top { display: block; z-index: 2; margin: -6px -6px 0; padding: 6px 6px 8px; border-bottom: 1px solid var(--vb-line); background: var(--vb-bg); }
+  .vb p.vb-says { margin-top: 10px; font-size: 15px; line-height: 1.4; } .vb-list { min-height: 0; } .vb-list:empty { min-height: 380px; }
+}
+@media (max-width: 480px) and (min-height: 600px), (max-width: 700px) and (min-height: 900px) { .vb-top { position: sticky; top: var(--vb-pin); } }
+@media (max-width: 560px) {
+  .vb p.vb-says { min-height: 7em; font-size: 14.5px; } .vb-tag { padding: 0 5px 1px; border-width: 1.5px; border-radius: 5px; font-size: 10.5px; }
+  .vb-list ul { grid-template-columns: minmax(0, 1fr); } .vb-row { min-height: 44px; }
+}
+@media (min-width: 701px) and (max-width: 900px) { .vb { gap: 12px 18px; } .vb-tag { padding: 0 5px 1px; font-size: 11px; } .vb-list ul { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .vb-tag, .vb-list li { animation: none; } .vb-t, .vb-t::after { transition: none; } }

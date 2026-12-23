@@ -215,3 +215,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .guide, .guide-btn { transition: none; } }
 @media print { .guide, .guide-btn, .guide-bar { display: none; } }
+
+/* build your own village (how/builder.js), in the colours of this site */
+.vbox { --vb-ink: var(--ink); --vb-dim: var(--ink-dim); --vb-bg: var(--paperbg); --vb-line: var(--line); --vb-off: var(--bg-alt); --vb-focus: var(--accent); --vb-pin: 58px;
+  width: min(1000px, calc(100vw - 36px)); margin: 24px 0 14px 50%; transform: translateX(-50%); padding: 18px; border: 2px solid var(--sketch); border-radius: 18px 6px 18px 6px / 6px 18px 6px 18px; background: var(--paperbg); }
+[data-theme='dark'] .vbox { --vb-on: #5d9f42; --vb-new: #1c2f24; --vb-new-ink: #9cc67a; --vb-new-line: #3b5a3c; --vb-old: #30241f; --vb-old-ink: #f0a07a; --vb-old-line: #57402f; }
+@media (max-width: 640px) { .vbox { padding: 12px; } }

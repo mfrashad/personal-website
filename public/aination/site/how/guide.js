@@ -26,7 +26,9 @@
     // a wide panel that scrolls through the margin gets the space for itself
     var g = nav.getBoundingClientRect(), busy = getComputedStyle(btn).display === 'none' && wide.some(function (w) { var r = w.getBoundingClientRect(); return r.left < g.right + 8 && r.top < g.bottom + 8 && r.bottom > g.top - 8; });
     nav.classList.toggle('away', busy);
-    document.body.classList.toggle('guide-on', hero.getBoundingClientRect().bottom < h * 0.6 && m.bottom > h * 0.35);
+    // on a phone, the button would cover the switches of the village (how/builder.js)
+    var v = main.querySelector('.vb'), r = v && getComputedStyle(btn).display !== 'none' && v.getBoundingClientRect(), covers = r && r.top < h - 20 && r.bottom > h - 70;
+    document.body.classList.toggle('guide-on', !covers && hero.getBoundingClientRect().bottom < h * 0.6 && m.bottom > h * 0.35);
     if (at === now) return; now = at; count.textContent = (at + 1) + '/' + secs.length;
     links.forEach(function (a, i) { a.classList.toggle('past', i < at); if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     var a = links[at]; if (nav.scrollHeight > nav.clientHeight) nav.scrollTop = a.offsetTop - nav.clientHeight / 2;

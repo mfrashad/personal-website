@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="how/nation.css">
 <link rel="stylesheet" href="how/terms.css">
 <script defer src="how/v2.js"></script>
-<script defer src="how/village-kit.js"></script>
-<script defer src="how/nation.js"></script>
+<link rel="stylesheet" href="how/builder.css">
+<script defer src="how/builder.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
 </head>
@@ -156,27 +156,8 @@
   <p class="eyebrow">try it</p>
   <h2>Change the rules yourself</h2>
   <p>The rules decide what each person is able to do. Change a few of them and see how everyone's options change.</p>
-  <div class="board2" id="switchboard">
-    <div>
-      <h3>1. Pick the rules</h3>
-      <div class="sw-row"><span>Who owns the farm and the workshop?</span><div class="seg"><button type="button" data-set="system=market" aria-pressed="false">Private owners</button><button type="button" data-set="system=coop" aria-pressed="false">The workers</button><button type="button" data-set="system=plan" aria-pressed="false">The village</button></div></div>
-      <div class="sw-row"><span>What kind of mayor?</span><div class="seg"><button type="button" data-set="ruler=greedy" aria-pressed="false">Selfish</button><button type="button" data-set="ruler=kind" aria-pressed="false">Benevolent</button></div></div>
-      <div class="nsws">
-        <button class="nsw" type="button" data-piece="robots" aria-pressed="false"><img src="how/img/village/p-robots.webp" alt=""><span>Robots</span><i></i></button>
-        <button class="nsw" type="button" data-piece="forest" aria-pressed="false"><img src="how/img/village/p-forest.webp" alt=""><span>A shared forest</span><i></i></button>
-        <button class="nsw" type="button" data-piece="inventing" aria-pressed="false"><img src="how/img/village/p-invent.webp" alt=""><span>Inventions</span><i></i></button>
-        <button class="nsw" type="button" data-piece="referees" aria-pressed="false"><img src="how/img/village/p-reporter.webp" alt=""><span>A reporter and a judge</span><i></i></button>
-        <button class="nsw" type="button" data-piece="votes" aria-pressed="false"><img src="how/img/village/p-votes.webp" alt=""><span>Elections</span><i></i></button>
-        <button class="nsw" type="button" data-piece="leaving" aria-pressed="false"><img src="how/img/village/p-leaving.webp" alt=""><span>People can leave</span><i></i></button>
-      </div>
-    </div>
-    <div class="asks">
-      <h3>2. See what people can do</h3>
-      <div class="whos"><button type="button" data-who="mia" aria-pressed="false"><img src="how/img/village/c-mia.webp" alt="">Mia</button><button type="button" data-who="omar" aria-pressed="false"><img src="how/img/village/c-omar.webp" alt="">Omar</button><button type="button" data-who="mayor" aria-pressed="false"><img src="how/img/village/c-mayor.webp" alt="">The mayor</button><button type="button" data-who="sam" aria-pressed="false"><img src="how/img/village/c-sam.webp" alt="">Sam, the reporter</button><button type="button" data-who="ana" aria-pressed="false"><img src="how/img/village/c-ana.webp" alt="">Ana, the judge</button></div>
-      <div class="menu" aria-live="polite"></div>
-    </div>
-  </div>
-  <p class="cap">This is live. The options come straight from the simulator, and an AI would get exactly the same ones.</p>
+  <div class="vbox wide" data-village><p>The village needs JavaScript. <a href="experiments-detailed.html">How it works</a> explains the rules in words.</p></div>
+  <p class="cap">The village is only a drawing, but the decisions are live. They come straight from the simulator, and an AI would get exactly the same ones. <a href="experiments-detailed.html#switchboard">Look at everything one person can decide →</a></p>
 </section>
 
 <section class="s" id="how" data-toc="The method">

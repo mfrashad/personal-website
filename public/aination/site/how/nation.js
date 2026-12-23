@@ -1,4 +1,4 @@
-/* The live parts of index.html and experiments-detailed.html. They run the real kit (village-kit.js), so what you see is what an AI would read. */
+/* The live parts of experiments-detailed.html and of some experiment pages. They run the real kit (village-kit.js), so what you see is what an AI would read. */
 (function () {
   'use strict';
   var A = window.AINation; if (!A) return; var Kit = A.Kit, W = A.village, $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
