@@ -276,10 +276,10 @@ export const claims: Claim[] = [
         title: 'Founded an AI consulting practice',
         patterns: ['founded an AI consulting company(?: at 21)?'],
         tooltip:
-            "After graduating I worked as an independent AI consultant for clients abroad, mostly on generative AI, until I went full-time on Cleve. About 90% of my clients found me through my free tutorials. I never pitched.",
+            "After graduating I worked as an independent AI consultant for clients in the US, Singapore, Italy, Taiwan and elsewhere, mostly on generative AI, until I went full-time on Cleve. About 90% of my clients found me through my free tutorials. I never pitched.",
         strength: 'partial',
         story: [
-            'From late 2021 I consulted for companies outside Malaysia on generative AI projects, from building the models to advising on strategy. I never cold-pitched anyone. About 90% of clients came from the free technical tutorials I had written, which have over 500,000 views on Medium.',
+            'From late 2021 I consulted for companies outside Malaysia, in the US, Singapore, Italy, Taiwan and elsewhere, on generative AI projects, from building the models to advising on strategy. I never cold-pitched anyone. About 90% of clients came from the free technical tutorials I had written, which have over 500,000 views on Medium.',
             'When my About page says I earned "over 10K a month" at my peak, that\'s ringgit, not dollars: about RM12,000 a month, across three remote contracts at once.',
         ],
         proof: [
