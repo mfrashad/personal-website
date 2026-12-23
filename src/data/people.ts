@@ -7,6 +7,8 @@ export interface Person {
     /** The full recommendation, one string per paragraph. */
     recommendation: string[];
     links: { label: string; url: string }[];
+    /** Set when I was their direct manager; shown under my name. */
+    managed?: boolean;
 }
 
 /** Shown on /people. Ask each person before adding them. */
@@ -15,6 +17,7 @@ export const people: Person[] = [
         slug: "faw",
         name: "Faw",
         role: "Founding engineer at Cleve",
+        managed: true,
         recommendation: [
             "I had the pleasure of working with Faw for a year at Cleve, where he was our founding engineer. He impressed me before he even joined: as part of his application, he sent us a review of a security vulnerability he had found in our product.",
             "Faw led the rebuild of our web app and built most of the AI search, memory and agent infrastructure behind a product with over 40,000 users. Much of that field was new to him, but he learned quickly and tested his work carefully. He also raised our engineering standards, from introducing AI code review to constantly improving how we worked as a team.",
@@ -27,6 +30,7 @@ export const people: Person[] = [
         slug: "janelle-tan",
         name: "Janelle Tan",
         role: "Product engineer intern at Cleve",
+        managed: true,
         recommendation: [
             "Janelle has some of the best design taste I've come across. I first noticed her at a hackathon, where the app she was making, mascot and all, immediately stood out. Then I saw her portfolio, which was beautifully polished, and I knew I wanted her on our team.",
             "At Cleve, Janelle made our product feel more polished, more playful and more human. She helped design our onboarding, built features directly into the product, and turned our mascot into stickers that people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",

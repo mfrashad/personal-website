@@ -42,7 +42,11 @@ if (!person) {
                 <div class="mt-8 space-y-4 text-base text-content-body">
                     {person.recommendation.map((paragraph) => <p>{paragraph}</p>)}
                 </div>
-                <p class="mt-8 text-sm text-content-muted">Fathy Rashad</p>
+                <div class="mt-8 text-sm text-content-muted">
+                    <p class="font-bold text-content-body">Fathy Rashad</p>
+                    <p>Co-founder & CTO at Cleve</p>
+                    {person.managed && <p>{person.name.split(' ')[0]}'s direct manager</p>}
+                </div>
             </article>
         </GridBox>
     </Grid>
