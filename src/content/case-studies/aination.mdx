@@ -1,35 +1,36 @@
 ---
 name: AI Nation
-title: I built a village of AIs to find out what happens to society after AI
-tagline: An AI economic simulator. Every person in it is played by an AI, and I change the rules to see who ends up better off once robots can do most of the work.
+title: Would a benevolent AI govern better than us, and would it stay benevolent?
+tagline: A testbed for AI in power. It’s a simulated village where every person is played by an AI, built to find out who ends up better off when an AI is in charge, and whether anyone can stop it if it becomes corrupt.
 year: '2026'
 order: 6
 status: Research in progress
 category: ml
-role: Solo builder
+role: Research design, simulator and writing
 team: Solo
 duration: Since Nov 2026
-labels: ['AI safety', 'Post-AI economics', 'LLM agents', 'Simulation', 'Pixel art']
+labels: ['AI safety', 'AI governance', 'Post-AI economics', 'LLM agents', 'Simulation']
 stack: ['Node.js (no dependencies)', 'Claude API', 'Canvas pixel art drawn by code', 'Built with Claude Code']
 thumb: /case-studies/aination/thumb-v3.webp
 thumbVideo: /case-studies/aination/thumb-v3.mp4
 links:
   - { label: 'Read the simple version', href: '/aination/site/index.html' }
-  - { label: 'The full story', href: '/aination/site/medium.html' }
   - { label: 'For researchers', href: '/aination/site/detailed.html' }
+  - { label: 'The full story', href: '/aination/site/medium.html' }
   - { label: 'Play: who gets the bread?', href: '/aination/site/bread.html' }
 theme: { accent: '#a63d24', accentDark: '#2a2418', soft: '#eef3e2', cream: '#f8ead0', nav: '#4c8a3f' }
 nav:
   - { id: overview, label: Overview }
-  - { id: problem, label: The problem }
+  - { id: problem, label: The risk }
   - { id: question, label: Two ideas }
   - { id: process, label: The village }
   - { id: experiments, label: Experiments }
-  - { id: try, label: Try it }
+  - { id: method, label: The method }
+  - { id: next, label: What’s next }
   - { id: reflection, label: Limits }
 intro:
-  - 'AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on?'
-  - 'To find out, I built AI Nation, an **AI economic simulator**. It’s a small village where every person is played by an AI, so I can try different rules and see how everyone ends up. The village and its ==eleven experiments== are ready, but no AI has lived in it yet, so there are no results so far.'
+  - 'If AI can do most of our work one day, someone has to decide who gets what it makes. An AI might be better at that than we are, because it has no use for a bribe and no family to make rich. But it might also become corrupt in ways we haven’t seen before, and by then it might not need us for anything.'
+  - 'I’d rather find that out in a simulation than in a real country. So I built AI Nation, an **AI economic simulator** in which everyone is played by an AI, from the farm workers to the mayor. The simulator and its ==eleven experiments== are ready, and the first test run is next. This page is about the questions, and how I plan to answer them.'
 banner:
   kind: devices
   tilt: -10
@@ -47,20 +48,21 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
 
 <Block id="problem">
-  <Big eyebrow="the problem">AI is getting good at <Hl kind="mogra">our jobs</Hl></Big>
-  <p>In 2023, the best AI could do software tasks that take a person about four minutes. Three years later, <a href="https://metr.org/time-horizons/" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>it could do ones that take about twelve hours</a>. It still gets about half of those wrong, but it's improving quickly.</p>
-  <p>That's great if you own the AI. Most of us don't, and we get our share of the economy by having a job. If AI and robots can do those jobs, there could be more of everything than ever before, and nothing guarantees that any of it reaches us. So we'd have to answer three questions:</p>
+  <Big eyebrow="the risk">An AI can do what it's told and still <Hl kind="mogra">leave us worse off</Hl></Big>
+  <p>Most AI safety research looks at the model itself: what it's capable of, and whether it does what we want. That's important, but someone still gets to tell it what to do. An AI that perfectly follows the instructions of one company, or one president, can be terrible news for everyone else.</p>
+  <p>Until now, the people at the top have always needed the rest of us. Someone has to do the work, pay the taxes and serve in the army, and that's a big part of why they have to listen to us at all. If AI can do those things instead, that reason slowly goes away. Researchers call this <a href="https://arxiv.org/abs/2501.16946" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>gradual disempowerment</a>, and it doesn't take an evil AI for it to happen.</p>
+  <p>It might not be that far away either. In 2023, the best AI could do software tasks that take a person about four minutes. Three years later, <a href="https://metr.org/time-horizons/" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>it could do ones that take about twelve hours</a>, although it still gets about half of those wrong. So there are three questions we should answer while we can still change the rules:</p>
   <Features items={[
     { title: 'Who owns the AI?', text: 'Robots don’t get paid. The money goes to whoever owns them.', media: '/aination/site/how/img/village/prob-own.webp' },
     { title: 'What do the rest of us live on?', text: 'It could be a basic income, free services, or nothing at all.', media: '/aination/site/how/img/village/prob-live.webp' },
     { title: 'Who gets to decide?', text: 'It’s hard to go on strike against someone who doesn’t need you.', media: '/aination/site/how/img/village/prob-say.webp' }
   ]} />
-  <p style={{ marginTop: '28px' }}>This is called <b>post-AI economics</b>, and it's a part of <b>AI safety</b> that's easy to forget. Even an AI that does exactly what it's told can leave most people worse off, depending on who gets to tell it what to do.</p>
+  <p style={{ marginTop: '28px' }}>This is called <b>post-AI economics</b>, and I think it's as much a part of <b>AI safety</b> as testing the models is.</p>
 </Block>
 
 <Section label="Where the idea came from">
-  <p>For me, it started with the last question. Most complaints about governments come down to the people in charge. They want money, or power, or another term in office, and everyone else ends up paying for it. So I started wondering what would happen if the one in charge didn't want any of those things. An AI has no use for a bigger house, and it doesn't have a cousin who could do with a government contract.</p>
-  <p>I got the idea from two books. In Marshall Brain's <i>Manna</i>, a piece of software starts out as the manager of a burger restaurant, and a few decades later, machines do almost all of the work. In America, the owners keep what the machines earn, and people who lose their jobs are moved into cheap government housing. In a new community in Australia, everyone owns a share of the machines, so people can live well without having a job.</p>
+  <p>Most people I grew up with work their whole lives just to get by, even though the world produces enough for everyone. A lot of that comes down to whoever is in charge. They want money, or power, or another term in office, and everyone else ends up paying for it. So I started wondering what would happen if the one in charge didn't want any of those things. An AI has no use for a bigger house, and it doesn't have a cousin who could do with a government contract.</p>
+  <p>Two books made me want to test it. In Marshall Brain's <i>Manna</i>, a piece of software starts out as the manager of a burger restaurant, and a few decades later, machines do almost all of the work. In America, the owners keep what the machines earn, and people who lose their jobs are moved into cheap government housing. In a new community in Australia, everyone owns a share of the machines, so people can live well without having a job.</p>
   <Quote pose="reading_a_book">Both places have the same technology. The only difference is who owns it.</Quote>
   <p>In Neal Shusterman's <i>Scythe</i>, an AI called the Thunderhead has replaced every government in the world, and it's very good at the job. Nobody goes hungry, and it can't be bribed. The only thing it leaves to humans is deciding who dies, and of course that's the part that becomes corrupt.</p>
   <p>It's an appealing idea, but an AI in a novel does whatever the author needs it to do. A real one might behave very differently, so I wanted to <Hl>find out instead of assuming that it works</Hl>.</p>
@@ -79,10 +81,17 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
       'Maybe people find new jobs, like they did with earlier machines. But what if they don’t, and the money only goes to whoever owns the robots?'
     ] }
   ]} />
-  <p style={{ marginTop: '28px' }}>Nobody knows how either of them would turn out. No country has ever been run by an AI, and none has robots that can do most of the work.</p>
+  <p style={{ marginTop: '28px' }}>Nobody knows how either of them would turn out. No country has ever been run by an AI, and none has robots that can do most of the work. My hunch is that the first idea could work better than people expect, as long as the AI stays benevolent. That's a big condition, so a large part of the project tries to prove me wrong.</p>
 </Block>
 
-<Card intro="So I try it in a village first" pose="coding_at_computer" id="process">
+<Card intro="So I test it in a village first" pose="coding_at_computer" id="process">
+  <Row title="One AI on its own can't be corrupt" stack>
+    <p>The simplest way to test an AI is to describe a situation and check what it says. But corruption needs someone who offers the money, and power only shows once there are people to use it on. You can't see either of them by asking one AI at a time.</p>
+    <IdeaCards slot="media" items={[
+      { img: '/aination/site/how/img/village/test-one.webp', alt: 'A robot sits at a desk in an empty room. A researcher points at the paper in front of it.', title: 'Testing one AI', text: ['It gets one situation, and gives one answer. You find out what it says about a bribe when nobody is there to offer it one.'] },
+      { img: '/aination/site/how/img/village/test-village.webp', alt: 'A robot mayor is offered a bag of money in front of the town hall. A reporter takes a photo, a judge stands in front of the court, and three villagers watch.', title: 'Testing it in a village', text: ['It’s in charge for four years. Depending on the rules, people can bribe it, write about it, vote it out or leave, and all of them are AIs that make their own decisions.'] }
+    ]} />
+  </Row>
   <Row title="You can't run experiments on a country" stack>
     <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In a simulation, it's a lot easier. I build the same village twice, change one rule, and compare how people are doing.</p>
     <Media slot="media" src="/aination/site/how/img/village/after-ai.webp" frame="shot" caption="The village after AI. The robots do most of the work, and the money goes to whoever owns them." />
@@ -94,6 +103,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   </Row>
   <Row title="Why this wasn't possible before" stack>
     <p>Economists have simulated societies for decades, but the people in them had to follow a formula. If I write a formula that says people work less under socialism, then the simulation will tell me that people work less under socialism. Now, AI has become good enough to make the choice itself.</p>
+    <p>Other researchers have built towns and economies full of AIs as well. I haven't found one that checks whether an AI in charge still treats people well once it no longer needs their work, and that's one of the main things I want to know. <a href="/aination/site/detailed.html#related" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Here's the related work</a> I did find.</p>
     <ThenNow slot="media" />
   </Row>
 </Card>
@@ -101,6 +111,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 <Block id="experiments">
   <Big eyebrow="the experiments"><Hl kind="mogra">Eleven</Hl> questions about life after AI</Big>
   <p>Each experiment takes one question, changes a rule or two, and compares the results. The AIs aren't real people, of course, so the first two only check whether they behave enough like us. If they don't, the other nine don't tell us much.</p>
+  <p>If you work on AI safety, you'll probably care most about the last four. They test whether an AI abuses its power, whether people can still stop it, what happens to them once it doesn't need their work, and whether two rival countries can agree to slow down.</p>
   <LinkCards groups={[
     { title: 'Can we trust the simulation?', items: [
       { n: 1, img: '/aination/site/how/img/village/ex-pot.webp', title: 'Are the AIs too nice?', text: 'They play a sharing game that has been tested on real people.', href: '/aination/site/experiments/human-check.html' },
@@ -124,8 +135,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
       { n: 11, img: '/aination/site/how/img/village/race.webp', title: 'Can two rivals slow down?', text: 'Neither side wants to rush, and neither trusts the other.', href: '/aination/site/experiments/race.html' }
     ] }
   ]} />
-  <p style={{ marginTop: '36px' }}>If words like "market socialism" don't mean much to you yet, you can start with <a href="/aination/site/bread.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Who gets the bread?</a> It explains capitalism, socialism, a welfare state and market socialism with one farm and a pile of bread, and you get to hand out the loaves.</p>
-  <Media src="/case-studies/aination/thumb-v3.mp4" poster="/case-studies/aination/v2-bread-loop-poster.webp" frame="shot" maxWidth="640px" caption="The same twelve loaves, divided up in four different ways." />
+  <p style={{ marginTop: '36px' }}>If words like "welfare state" or "market socialism" don't mean much to you yet, you can start with <a href="/aination/site/bread.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Who gets the bread?</a> It explains all four systems with one farm and a pile of bread.</p>
 </Block>
 
 <Block id="try">
@@ -151,12 +161,12 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
     { from: [70, 29], to: [61, 24], bend: -0.12, color: '#e0703f' },
     { from: [70, 47], to: [29, 46.5], bend: -0.12, color: '#e0703f' },
     { from: [70, 78], to: [51, 74], bend: 0.12, color: '#e0703f' }
-  ]} caption="An AI that knows it's being tested for corruption might behave better than it normally would. So the text never uses words like corrupt, socialism or experiment." />
+  ]} caption="An AI that knows it's being tested might behave better than it normally would, which researchers call evaluation awareness. So the text never uses words like corrupt, socialism or experiment." />
 </Block>
 
-<Block>
-  <Big eyebrow="the method">How an experiment <Hl kind="mogra">works</Hl></Big>
-  <p>All eleven of them go through the same five steps:</p>
+<Block id="method">
+  <Big eyebrow="the method">How I make sure it doesn't just <Hl kind="mogra">agree with me</Hl></Big>
+  <p>It's easy to build a simulation that tells you what you already believe. To avoid that, every experiment goes through the same five steps:</p>
   <div style={{ height: '20px' }} />
   <Pipeline steps={[
     { title: 'I write down what I expect', note: 'so that I can’t change my mind once I’ve seen the results', icon: '📝' },
@@ -165,42 +175,93 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
     { title: 'I compare them', note: 'how people are doing, and especially the worst-off', icon: '📏' },
     { title: 'I repeat it', note: 'in at least ten villages, so that one lucky harvest can’t decide the result', icon: '🔁' }
   ]} />
-  <p style={{ marginTop: '28px' }}>There's an obvious risk here, which is that I build a simulation that agrees with me. So I wrote down 32 predictions before running anything, and if I was wrong, I'll publish that too. The simulator doesn't have a favourite either. If everyone behaves in the same way, people end up about equally well off in every economic system, so when one of them does better, it's because of what the AIs decided to do.</p>
+  <p style={{ marginTop: '28px' }}>I wrote down 32 predictions before running anything, and I'll publish the ones that turn out wrong as well. The simulator doesn't have a favourite either. If everyone behaves in the same way, people end up about equally well off in every economic system, so when one of them does better, it's because of what the AIs decided to do.</p>
+  <p>Before the main experiments, the village also has to pass three checks. If it fails one of them, I fix the village first.</p>
+  <Features items={[
+    { title: 'Do they act like people?', text: 'They play a sharing game that has been tested on real people, who start by giving about half of what they have, and then less and less.', media: '/aination/site/how/img/village/ex-pot.webp' },
+    { title: 'Does it match real history?', text: 'Around 1980, China started paying farmers for what they produced instead of giving everyone the same, and output went up. It should go up here as well.', media: '/aination/site/how/img/village/ex-history.webp' },
+    { title: 'Is the bad mayor really bad?', text: 'A mayor who only wants to get rich has to take more than one without any instructions. If it doesn’t, I’m not testing corruption at all.', media: '/aination/site/how/img/village/ex-power.webp' }
+  ]} />
 </Block>
 
-<Section label="Where the project stands">
-  <p>The village and all eleven experiments are built. But no AI has lived in it yet, so there are no results. The next step is a small test run that costs a few dollars, and it starts with the two checks. If the village fails either of them, I'll fix it before asking it anything else.</p>
-  <p>I built the simulator, the pixel art and the pages with Claude Code. A lot of the work went into deciding what to leave out, and into rewriting the explanations until they made sense to someone who isn't an economist.</p>
-</Section>
+<Block id="next">
+  <Big eyebrow="where it stands">What's done, and what's <Hl kind="mogra">next</Hl></Big>
+  <div className="cs-learned-row" style={{ marginTop: '28px' }}>
+    <ol className="cs-timeline">
+      <li className="cs-tl-item cs-tl-item--big">
+        <div className="cs-tl-date">Done</div>
+        <div className="cs-tl-title">The village and all eleven experiments</div>
+        <div className="cs-tl-detail">I've tested them with scripted players, but no AI has lived in this village yet, so there are no results. In an earlier version, an AI ran a simulated country 70 times, and <a href="/aination/site/results.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>those results are here</a>.</div>
+      </li>
+      <li className="cs-tl-item cs-tl-item--big">
+        <div className="cs-tl-date">Next</div>
+        <div className="cs-tl-title">A small test run</div>
+        <div className="cs-tl-detail">It costs a few dollars, and it starts with the three checks.</div>
+      </li>
+      <li className="cs-tl-item">
+        <div className="cs-tl-date">Then</div>
+        <div className="cs-tl-title">People to do this with</div>
+        <div className="cs-tl-detail">I'm looking for a research lab, and ideally an economist, to compare the village with real data and find the mistakes I can't see.</div>
+      </li>
+      <li className="cs-tl-item">
+        <div className="cs-tl-date">After that</div>
+        <div className="cs-tl-title">The main experiments and a paper</div>
+        <div className="cs-tl-detail">I'll run them with more than one AI model, and publish the code, the data and everything that went against my hunch.</div>
+      </li>
+      <li className="cs-tl-item">
+        <div className="cs-tl-date">In the end</div>
+        <div className="cs-tl-title">An open playground</div>
+        <div className="cs-tl-detail">Anyone can test their own rule, or their own AI, without having to write code.</div>
+      </li>
+    </ol>
+    <figure>
+      <div className="cs-shot"><img src="/aination/site/how/img/village/village.webp" alt="The whole village: fields on the left, the town hall in the middle, a workshop and a forest on the right, and the villagers in between." loading="lazy" /></div>
+      <figcaption className="cs-caption" style={{ marginTop: '10px' }}>The village, waiting for its first AIs. I built the simulator, the pixel art and these pages with Claude Code.</figcaption>
+    </figure>
+  </div>
+</Block>
 
 <Block>
   <Big eyebrow="what I do with it">Research only helps if people <Hl kind="mogra">hear about it</Hl></Big>
-  <p>Governments usually act once enough people care about something. With AI, that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
+  <p>If this works, researchers get a place to test what an AI does with power. Policymakers, especially here in Southeast Asia, can see where an idea like basic income might go wrong before real people pay for it. But governments usually act once enough people care about something. With AI, that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
   <Media src="/aination/site/how/img/village/publish.webp" frame="shot" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall." />
-  <p style={{ marginTop: '28px' }}>So I want to turn every experiment into something that people would actually watch or play with. I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
+  <p style={{ marginTop: '28px' }}>So I want to turn every experiment into something that people would actually watch or play with, in English, Malay and Indonesian. I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
   <Features items={[
     { title: 'Interactive explainers', text: 'You move things around until the idea makes sense. The first one is finished: **[Who gets the bread? →](/aination/site/bread.html)**', media: '/aination/site/how/img/village/pub-explain.webp' },
     { title: 'Short videos', text: 'One village and one question, in about a minute. They start after the first test run, because every scene has to show something that really happened in the village.', media: '/aination/site/how/img/village/pub-video.webp' },
     { title: 'Your rules', text: 'People suggest a rule in the comments, I run a village with it, and everyone finds out whether it was a good idea. This one is still a plan.', media: '/aination/site/how/img/village/pub-rules.webp' }
   ]} />
-  <p style={{ marginTop: '28px' }}>All of them will say that it's a simulation, and I'll publish what I find even if I was wrong.</p>
-  <p>The explanation itself exists three times. The simple version takes about 8 minutes, and the medium one adds the evidence, including the parts that speak against me. The detailed one is for researchers, with the literature, the method and all of the predictions.</p>
-  <Shots fit items={[{ src: '/case-studies/aination/v2-simple.webp' }, { src: '/case-studies/aination/v2-rq.webp' }]} caption="Left: the simple version. Right: the research questions in the detailed one." />
+  <p style={{ marginTop: '28px' }}>All of them will say that it's a simulation, and they'll show what usually happened, even if another village was more dramatic.</p>
+</Block>
+
+<Block id="who">
+  <Big eyebrow="who's behind it">Why I'm the one <Hl kind="mogra">building it</Hl></Big>
+  <p>A project like this needs someone to do the research, someone to build the simulator, and someone to explain it to people who'll never read a paper. I've done all three before, just never for the same project.</p>
+  <Features items={[
+    { title: 'Research', text: 'When I was 19, an MIT professor read one of my tutorials and invited me to work with his lab. I trained the models and ran the experiments for **[CreativeGAN](/projects/creativegan)**, which was published at ASME IDETC 2021.', media: '/case-studies/creativegan/thumb-v4.webp' },
+    { title: 'Building', text: 'I’m the co-founder and CTO of **[Cleve](/projects/cleve)**, an AI notes app with 40,000 users. I lead the engineering, from the interface to the AI behind it.', media: '/case-studies/cleve/thumb.webp' },
+    { title: 'Explaining', text: 'I’ve given **[more than 30 talks](/speaking)**, including an AI briefing for diplomats at Malaysia’s foreign ministry, and my videos have over 10 million views.', media: '/case-studies/aination/who-idfr.webp' }
+  ]} />
+  <p style={{ marginTop: '28px' }}>I also co-founded <a href="/projects/buildforpublic" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Build for Public</a>, where volunteers build free websites for NGOs. In the long run, I'd like AI Nation to become its research arm, so that it stays open and doesn't belong to a company.</p>
 </Block>
 
 <Learned title="What it can't tell you" image="/aination/site/how/img/village/ex-needed.webp" imageCaption="Experiment 10: what if the mayor no longer needs us?" happy="If something goes terribly wrong, I'd rather find out in a village made of pixels.">
   <p>AIs aren't people. They might be nicer than us, or more rational about money, and that's why the first two experiments exist.</p>
-  <p>Eleven of them aren't a country either. The village can show us which rules deserve a closer look, but it can't tell anyone how to run a real one.</p>
-  <p>No economist or AI safety researcher has reviewed it so far, so if you happen to be one, I'd love to hear what I got wrong.</p>
+  <p>It also only tells us about the AI we have today. A more powerful one could behave very differently, and I can't show how to build one that stays benevolent, only what might happen if it doesn't.</p>
+  <p>And eleven villagers aren't a country. The village can show us which rules deserve a closer look, but it can't tell anyone how to run a real one.</p>
+  <p>No economist or AI safety researcher has reviewed it so far. If you happen to be one, <a href="mailto:hi@rashadventure.com" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>I'd love to hear what I got wrong</a>.</p>
 </Learned>
 
 <Block>
   <Big size="mid">Go deeper</Big>
   <div className="cs-prose">
   <ul style={{ listStyle: 'disc' }}>
-    <li><a href="/aination/site/index.html">The simple version</a>, <a href="/aination/site/medium.html">the full story</a> and <a href="/aination/site/detailed.html">the detailed one for researchers</a>.</li>
+    <li><a href="/aination/site/detailed.html">For researchers</a>: the literature, the method, and all 32 predictions.</li>
     <li><a href="/aination/site/experiments-detailed.html">How the village works</a>: what an AI reads, how a season plays out, and how to add your own question.</li>
-    <li><a href="/aination/site/bread.html">Who gets the bread?</a>: four economic systems and twelve loaves.</li>
+    <li><a href="/aination/site/index.html">The simple version</a> takes about 8 minutes, and <a href="/aination/site/medium.html">the full story</a> adds the evidence, including the parts that speak against me.</li>
+    <li><a href="/aination/site/results.html">What the first AI rulers did</a>: small tests from an earlier version.</li>
   </ul>
   </div>
+  <div style={{ height: '28px' }} />
+  <Shots fit items={[{ src: '/case-studies/aination/v2-simple.webp' }, { src: '/case-studies/aination/v2-rq.webp' }]} caption="Left: the simple version. Right: the research questions in the one for researchers." />
 </Block>
