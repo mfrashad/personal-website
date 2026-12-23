@@ -38,7 +38,7 @@ banner:
     - [{ type: phone, src: /case-studies/aination/v2-m-ideas.webp }, { type: laptop, src: /case-studies/aination/v2-capitalism.webp }, { type: photo, src: /aination/site/how/img/village/ex-reporter.webp }, { type: laptop, src: /case-studies/aination/v2-detailed.webp }, { type: phone, src: /case-studies/aination/v2-m-needed.webp }]
 ---
 
-import VillageRules from '../../components/case-study/demos/VillageRules';
+import VillageBuilder from '../../components/case-study/demos/VillageBuilder';
 import LinkCards from '../../components/case-study/LinkCards.astro';
 
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
@@ -78,10 +78,13 @@ import LinkCards from '../../components/case-study/LinkCards.astro';
     <p>The AIs decide everything that a person would decide, like how hard to work, what to charge, and how honest to be with the tax collector. The code only handles nature and the rules, such as how much food grows and who gets paid what. Food also grows in exactly the same way in every economic system, because that part of the code doesn't even know who owns the farm.</p>
     <Media slot="media" src="/aination/site/how/img/village/after-ai.webp" frame="shot" caption="The village after AI. The robots do most of the work, and the money goes to whoever owns them." />
   </Row>
-  <Row title="The rules are switches" reverse mediaWidth="46%">
-    <p>The farm and the workshop can belong to private owners, to the people who work there, or to the whole village. On top of that, I can add robots, elections, a shared forest, a reporter and a judge who keep an eye on the mayor, or a road that lets people move away.</p>
+  <Row title="The rules are switches" stack>
+    <p>I can add a rule to the village, or take one away, and leave everything else alone. The farm and the workshop can belong to private owners, to the people who work there, or to everyone. There can be robots, elections, a reporter who checks on the mayor, or a road that lets people move away.</p>
     <p>For an experiment, I build the village at least twice and change one of those rules. Every version has the same people, the same weather and the same bad luck, so if one of them keeps ending up better off, it's probably because of the rule.</p>
-    <Media slot="media" src="/case-studies/aination/v2-villagers.webp" frame="shot" caption="The villagers, and what they're good at." />
+    <p>Here's the village without any extra rules. Flip a few switches, and see what changes for the people who live there.</p>
+    <Demo slot="media" title="Build your own village" hint="The village is only a drawing, but the decisions underneath come straight from the simulator. An AI would get exactly the same ones.">
+      <VillageBuilder client:visible />
+    </Demo>
   </Row>
 </Card>
 
@@ -111,14 +114,6 @@ import LinkCards from '../../components/case-study/LinkCards.astro';
     { from: [70, 47], to: [29, 46.5], bend: -0.12, color: '#e0703f' },
     { from: [70, 78], to: [51, 74], bend: 0.12, color: '#e0703f' }
   ]} caption="An AI that knows it's being tested for corruption might behave better than it normally would. So the text never uses words like corrupt, socialism or experiment." />
-</Block>
-
-<Block>
-  <Big size="mid">Change the rules <Hl kind="mogra">yourself</Hl></Big>
-  <p>The rules decide what each person is able to do. With private owners, for example, Mia chooses where she wants to work. If the village owns everything, the mayor makes that decision for her, but she can quietly keep a quarter of what she makes. Change a few rules and see how everyone's options change. The new ones turn green.</p>
-  <Demo title="What can each person decide?" hint="This is live. The options come straight from the simulator, and an AI would get exactly the same ones.">
-    <VillageRules client:visible />
-  </Demo>
 </Block>
 
 <Block id="experiments">
