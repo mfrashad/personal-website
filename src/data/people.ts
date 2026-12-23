@@ -20,10 +20,10 @@ export const people: Person[] = [
         managed: true,
         recommendation: [
             "I had the pleasure of working with Faw for a year at Cleve, where he was our founding engineer. He impressed me before he even joined: as part of his application, he sent us a review of a security vulnerability he had found in our product.",
-            "Faw led the rebuild of our web app and built most of the AI search, memory and agent infrastructure behind a product with over 40,000 users. Some of that work was new to him, and he learned it remarkably quickly. He also cares deeply about code quality. He constantly refactored our codebase to keep it clean as it grew, wrote tests for the features we relied on, and introduced AI code review, which raised the standard for the whole team.",
+            "Faw led the rebuild of our web app and built most of the AI search, memory and agent infrastructure behind a product with over 40,000 users. Some of that work was new to him, and he learned it remarkably quickly. He also cares deeply about code quality. He constantly refactored our codebase to keep it clean as it grew, wrote tests for the features we relied on, and introduced AI code review.",
             "What makes Faw rare is that he is both an excellent engineer and an excellent communicator. He is patient and generous with his knowledge, and he helped my non-technical co-founders become much more confident building the product themselves. He is ambitious and has high agency: he needed very little oversight, often suggested improvements before anyone asked, and was never afraid to respectfully challenge my ideas.",
             "Faw is also deeply curious and always learning, which is why he is always up to date with the latest tech. He is the person I'd go to first with a question about AI. That curiosity goes well beyond his job. While he was at Cleve, I watched him go from joining hackathons to organising them and building a developer community in Malaysia. He also cares a lot about AI safety, and builds his own projects to test how safely AI agents behave.",
-            "He was one of the best hires we made. I'd gladly work with him again, and I highly recommend him to any team.",
+            "Faw is someone who raises the bar for everyone around him. He was one of the best hires we made. I'd gladly work with him again, and I highly recommend him to any team.",
         ],
         links: [{ label: "faw.dev", url: "https://www.faw.dev" }, { label: "LinkedIn", url: "https://www.linkedin.com/in/mfak" }],
     },
