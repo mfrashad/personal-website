@@ -23,7 +23,7 @@ interface Props {
 const { title, description, ogimageName, showLoader = false, noindex = false } = Astro.props;
 // Pages that already name me keep their title as is; the rest get my name after it.
 const adjustedTitle = !title ? 'Muhammad Fathy Rashad' : /rashad/i.test(title) ? title : `${title} | Fathy Rashad`;
-const adjustedDescription = description ? description : 'Muhammad Fathy Rashad (Rashad, @rashadventure, mfrashad): AI engineer, entrepreneur and speaker. Co-founder & CTO at Cleve (Antler-backed, 40K+ users), co-author of CreativeGAN with MIT, founder of Build for Public, and creator with 40K followers. 30+ talks on AI, technology and careers.';
+const adjustedDescription = description ? description : 'Muhammad Fathy Rashad (Rashad, @rashadventure, mfrashad): AI engineer, entrepreneur and speaker. Co-founder & CTO at Cleve (Antler-backed, 40K+ users), author of two AI papers (CreativeGAN with MIT, and a first-author Gold Award paper at ISIE 2021), founder of Build for Public, and creator with 40K followers. 30+ talks on AI, technology and careers.';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const imageFileName = ogimageName ? `/opengraph/${ogimageName}` : '/opengraph.png';

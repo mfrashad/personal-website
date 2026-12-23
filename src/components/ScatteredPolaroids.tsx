@@ -23,8 +23,20 @@ interface PolaroidData {
     srcVar?: string;
     alt: string;
     caption: string;
+    /** Hero polaroids (no anchor): page position, X at REFERENCE_WIDTH. */
     initialX?: number;
-    initialY: number;
+    initialY?: number;
+    /**
+     * CSS selector of the section (or row) this polaroid belongs to. It follows that element,
+     * so sections can be reordered or change height without touching the numbers here.
+     */
+    anchor?: string;
+    /** Which page margin it sits in, beside the content column. */
+    side?: 'left' | 'right';
+    /** Pixels from the anchor's top edge. Negative = above it (used for full-width rows). */
+    offsetY?: number;
+    /** Preferred pixels between the content column and the polaroid. Shrinks on narrow screens. */
+    gap?: number;
     rotation: number;
     zIndex: number;
     enabled?: boolean;
@@ -65,8 +77,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'contentImg.src',
         alt: 'Shooting interview',
         caption: 'Shooting interview',
-        initialX: 45,
-        initialY: 1203,
+        anchor: '#media-mentions',
+        side: 'left',
+        offsetY: -60,
+        gap: 84,
         rotation: -4,
         zIndex: 102,
         enabled: true
@@ -76,8 +90,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'polaroidImg.src',
         alt: 'Polaroid moment',
         caption: 'In podcast',
-        initialX: 55,
-        initialY: 1460,
+        anchor: '#media-mentions',
+        side: 'left',
+        offsetY: 200,
+        gap: 72,
         rotation: 6,
         zIndex: 103,
         enabled: true
@@ -87,8 +103,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'judgingImg.src',
         alt: 'Judging hackathon',
         caption: 'Judging competition',
-        initialX: 59,
-        initialY: 2261,
+        anchor: '#stats',
+        side: 'left',
+        offsetY: -20,
+        gap: 70,
         rotation: -3,
         zIndex: 104,
         enabled: true
@@ -98,8 +116,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'speakingImg.src',
         alt: 'Speaking at conference',
         caption: 'Speaking at a conference',
-        initialX: 1455,
-        initialY: 2907,
+        anchor: '#speaking',
+        side: 'right',
+        offsetY: -100,
+        gap: 84,
         rotation: 5,
         zIndex: 105,
         enabled: true
@@ -120,8 +140,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'talkImg.src',
         alt: 'Giving a talk',
         caption: 'Tech talk',
-        initialX: 31,
-        initialY: 2843,
+        anchor: '#speaking',
+        side: 'left',
+        offsetY: -160,
+        gap: 98,
         rotation: 4,
         zIndex: 107,
         enabled: true
@@ -164,8 +186,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'coding2Img.src',
         alt: 'Coding session',
         caption: 'Building projects',
-        initialX: 45,
-        initialY: 4778,
+        anchor: '#projects .slider-wrapper',
+        side: 'left',
+        offsetY: -290,
+        gap: 72,
         rotation: 6,
         zIndex: 111,
         enabled: true
@@ -241,8 +265,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'readingImg.src',
         alt: 'Reading',
         caption: 'i love reading :)',
-        initialX: 1422,
-        initialY: 6646,
+        anchor: '#hobbies .skill-scroll-container',
+        side: 'right',
+        offsetY: -290,
+        gap: 60,
         rotation: -5,
         zIndex: 118,
         enabled: true
@@ -263,8 +289,10 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'speaking4Img.src',
         alt: 'Presenting',
         caption: 'Sharing knowledge',
-        initialX: 38,
-        initialY: 3118,
+        anchor: '#speaking',
+        side: 'left',
+        offsetY: 115,
+        gap: 92,
         rotation: -4,
         zIndex: 120,
         enabled: true
@@ -274,13 +302,28 @@ const polaroidsConfig: PolaroidData[] = [
         srcVar: 'ontvImg.src',
         alt: 'On TV',
         caption: 'TV appearance',
-        initialX: 1455,
-        initialY: 1264,
+        anchor: '#media-mentions',
+        side: 'right',
+        offsetY: 0,
+        gap: 84,
         rotation: 5,
         zIndex: 121,
         enabled: true
     }
 ];
+
+const CONTENT_WIDTH = 1024; // max-w-screen-lg, see Grid.astro
+const POLAROID_WIDTH = 200;
+const MIN_GAP = 28; // leaves room for the rotated corners
+const EDGE_INSET = 20;
+const MIN_VISIBLE = 72; // hide a polaroid when less than this would show
+
+/** Layout position, ignoring transforms (sections animate in with translateY). */
+const pageTop = (el: HTMLElement) => {
+    let top = 0;
+    for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+    return top;
+};
 
 export default function ScatteredPolaroids() {
     const [screenWidth, setScreenWidth] = useState(0);
@@ -288,7 +331,8 @@ export default function ScatteredPolaroids() {
     const [isDev, setIsDev] = useState(false);
     const [showDevPanel, setShowDevPanel] = useState(false);
     const [enabledPolaroids, setEnabledPolaroids] = useState<Map<number, boolean>>(new Map());
-    const currentPositions = useRef<Map<number, { x: number; y: number }>>(new Map());
+    // Dragged polaroids, already converted back to config values (dev save)
+    const draggedPlacements = useRef<Map<number, Partial<PolaroidData>>>(new Map());
     const defaultPolaroidStackPositions = new Map<number, { x: number; y: number }>([
         [0, { x: 788, y: 206 }],
         [1, { x: 450, y: 72 }],
@@ -297,65 +341,31 @@ export default function ScatteredPolaroids() {
     const stackPositionsRef = useRef(stackPositions);
     stackPositionsRef.current = stackPositions;
 
-    // Y position threshold - polaroids below this should be affected by bio slider
-    const HERO_THRESHOLD = 700;
-
     // Reference viewport width that positions were designed for
     const REFERENCE_WIDTH = 1692;
 
-    // BioSlider's default starting level (must match BioSlider.tsx)
-    const DEFAULT_BIO_LEVEL = 8;
+    // Page-space top of each anchor element, measured from the live layout
+    const [anchorTops, setAnchorTops] = useState<Record<string, number>>({});
 
-    // Calculate offset based on bio level (20 levels: 0-19)
-    // Map 20 levels to appropriate offsets
-    const calculateOffset = (level: number) => {
-        // Level 0: Minimal (shortest)
-        // Levels 1-4: Brief
-        // Levels 5-9: Standard
-        // Levels 10-14: Detailed
-        // Levels 15-19: Complete (longest)
+    const heroScale = screenWidth / REFERENCE_WIDTH;
 
-        //if (level === 0) return -150;
-
-        if (level <= 5) return -250;
-
-        if (level <= 9) return -100;
-
-        if (level <= 14) return 200;
-
-        if (level <= 17) return 600;
-
-        return 900;
-    };
-
-    // Initialize bioOffset to match BioSlider's default level
-    const [bioOffset, setBioOffset] = useState(() => calculateOffset(DEFAULT_BIO_LEVEL));
-
-    // Scale X position based on current viewport width
-    const scaleXPosition = (originalX: number, pushOutward: boolean = false) => {
-        if (screenWidth === 0) return originalX;
-        const scale = screenWidth / REFERENCE_WIDTH;
-        let scaledX = originalX * scale;
-
-        // For polaroids below the hero, push them further outward on smaller screens
-        // so they don't obscure page content
-        if (pushOutward && screenWidth < REFERENCE_WIDTH) {
-            const shrinkRatio = 1 - (screenWidth / REFERENCE_WIDTH);
-            const midpoint = screenWidth / 2;
-            const extraPush = shrinkRatio * 400;
-            if (scaledX < midpoint) {
-                scaledX -= extraPush;
-            } else {
-                scaledX += extraPush;
-            }
-        }
-
-        return scaledX;
+    /** Final page position, or null when it isn't measured yet or the margin is too narrow for it. */
+    const resolvePosition = (p: PolaroidData): { x: number; y: number } | null => {
+        if (!p.anchor) return { x: (p.initialX ?? 100) * heroScale, y: p.initialY ?? 0 };
+        const top = anchorTops[p.anchor];
+        if (top === undefined) return null;
+        const margin = (screenWidth - CONTENT_WIDTH) / 2;
+        // Never touch the content: on narrow screens the polaroid slides off the page edge instead
+        const preferred = p.gap ?? MIN_GAP;
+        const gap = Math.min(preferred, Math.max(MIN_GAP, margin - POLAROID_WIDTH - EDGE_INSET));
+        if (margin - gap < MIN_VISIBLE) return null;
+        const x = p.side === 'right' ? margin + CONTENT_WIDTH + gap : margin - gap - POLAROID_WIDTH;
+        return { x, y: top + (p.offsetY ?? 0) };
     };
 
     useEffect(() => {
         // Set initial width
-        setScreenWidth(window.innerWidth);
+        setScreenWidth(document.documentElement.clientWidth);
 
         // Check if we're in development
         setIsDev(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -372,14 +382,8 @@ export default function ScatteredPolaroids() {
         }
 
         // Update on resize
-        const handleResize = () => setScreenWidth(window.innerWidth);
+        const handleResize = () => setScreenWidth(document.documentElement.clientWidth);
         window.addEventListener('resize', handleResize);
-
-        // Listen for bio level changes
-        const handleBioLevelChange = (event: CustomEvent) => {
-            const newOffset = calculateOffset(event.detail.level);
-            setBioOffset(newOffset);
-        };
 
         // Listen for save-stack-positions event from decorations
         const handleSaveStack = () => {
@@ -388,26 +392,42 @@ export default function ScatteredPolaroids() {
             localStorage.setItem('polaroidStackPositions', JSON.stringify(obj));
         };
 
-        window.addEventListener('bioLevelChange', handleBioLevelChange as EventListener);
         window.addEventListener('save-stack-positions', handleSaveStack);
 
         return () => {
             window.removeEventListener('resize', handleResize);
-            window.removeEventListener('bioLevelChange', handleBioLevelChange as EventListener);
             window.removeEventListener('save-stack-positions', handleSaveStack);
         };
     }, []);
 
-    // Initialize enabled state and positions from config
+    // Keep anchored polaroids beside their section whenever the page layout changes
+    // (bio length, late images, fonts, resizing)
+    useEffect(() => {
+        const selectors = [...new Set(polaroidsConfig.flatMap((p) => (p.anchor ? [p.anchor] : [])))];
+        const measure = () => {
+            const next: Record<string, number> = {};
+            for (const selector of selectors) {
+                const el = document.querySelector<HTMLElement>(selector);
+                if (el) next[selector] = pageTop(el);
+            }
+            setAnchorTops((prev) => (selectors.every((k) => prev[k] === next[k]) ? prev : next));
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(document.body);
+        // Sections can trade height without the body changing size
+        selectors.forEach((selector) => {
+            const section = document.querySelector(selector)?.closest('[id]');
+            if (section) observer.observe(section);
+        });
+        return () => observer.disconnect();
+    }, []);
+
+    // Initialize enabled state from config
     useEffect(() => {
         const initialEnabled = new Map<number, boolean>();
         polaroidsConfig.forEach((config, index) => {
             initialEnabled.set(index, config.enabled !== false);
-            // Initialize currentPositions with the initial values
-            currentPositions.current.set(index, {
-                x: config.initialX || 100,
-                y: config.initialY
-            });
         });
         setEnabledPolaroids(initialEnabled);
     }, []);
@@ -417,7 +437,19 @@ export default function ScatteredPolaroids() {
 
     // Handle position changes
     const handlePositionChange = (index: number, x: number, y: number) => {
-        currentPositions.current.set(index, { x, y });
+        const { anchor } = polaroidsConfig[index];
+        if (!anchor) {
+            draggedPlacements.current.set(index, { initialX: Math.round(x / heroScale), initialY: Math.round(y) });
+            return;
+        }
+        const margin = (screenWidth - CONTENT_WIDTH) / 2;
+        const side = x + POLAROID_WIDTH / 2 < screenWidth / 2 ? 'left' : 'right';
+        const gap = side === 'left' ? margin - POLAROID_WIDTH - x : x - margin - CONTENT_WIDTH;
+        draggedPlacements.current.set(index, {
+            side,
+            gap: Math.max(MIN_GAP, Math.round(gap)),
+            offsetY: Math.round(y - (anchorTops[anchor] ?? 0))
+        });
     };
 
     // Toggle polaroid visibility
@@ -434,32 +466,11 @@ export default function ScatteredPolaroids() {
         setIsSaving(true);
         try {
             // Convert current positions to config format
-            const updatedConfig = polaroidsConfig.map((config, index) => {
-                const enabled = enabledPolaroids.get(index) !== false;
-                const pos = currentPositions.current.get(index);
-                if (pos) {
-                    return {
-                        srcVar: config.srcVar,
-                        alt: config.alt,
-                        caption: config.caption,
-                        initialX: Math.round(pos.x),
-                        initialY: Math.round(pos.y),
-                        rotation: config.rotation,
-                        zIndex: config.zIndex,
-                        enabled
-                    };
-                }
-                return {
-                    srcVar: config.srcVar,
-                    alt: config.alt,
-                    caption: config.caption,
-                    initialX: config.initialX,
-                    initialY: config.initialY,
-                    rotation: config.rotation,
-                    zIndex: config.zIndex,
-                    enabled
-                };
-            });
+            const updatedConfig = polaroidsConfig.map(({ src, ...config }, index) => ({
+                ...config,
+                ...draggedPlacements.current.get(index),
+                enabled: enabledPolaroids.get(index) !== false
+            }));
 
             const response = await fetch('/api/save-polaroids', {
                 method: 'POST',
@@ -502,15 +513,11 @@ export default function ScatteredPolaroids() {
                 const isEnabled = enabledPolaroids.get(index) !== false;
                 if (!isEnabled) return null;
 
-                // Apply offset to polaroids positioned below the hero section
-                const shouldOffset = polaroid.initialY > HERO_THRESHOLD;
-                const adjustedY = shouldOffset ? polaroid.initialY + bioOffset + 400 : polaroid.initialY;
+                const position = resolvePosition(polaroid);
+                if (!position) return null;
 
-                // Scale X position based on viewport width
-                const scaledX = scaleXPosition(polaroid.initialX || 100, shouldOffset);
-
-                // Only animate from center stack for hero-area polaroids
-                const isHeroArea = polaroid.initialY <= HERO_THRESHOLD;
+                // Only hero polaroids fly in; the rest just sit beside their section
+                const isHeroArea = !polaroid.anchor;
                 const savedStack = stackPositions.get(index);
                 const itemStackX = savedStack?.x ?? defaultStackX;
                 const itemStackY = savedStack?.y ?? defaultStackY;
@@ -521,8 +528,8 @@ export default function ScatteredPolaroids() {
                         src={polaroid.src}
                         alt={polaroid.alt}
                         caption={polaroid.caption}
-                        initialX={scaledX}
-                        initialY={adjustedY}
+                        initialX={position.x}
+                        initialY={position.y}
                         rotation={polaroid.rotation}
                         zIndex={polaroid.zIndex}
                         hoverMessage={polaroid.hoverMessage}

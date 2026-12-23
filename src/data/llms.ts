@@ -14,7 +14,7 @@ export function buildLlmsTxt(): string {
 
     p('# Rashad (Muhammad Fathy Rashad)', '');
     p(
-        '> AI engineer, startup CTO, speaker and content creator based in Kuala Lumpur, Malaysia. Co-founder and CTO of Cleve (cleve.ai), an AI personal-branding app with 40,000+ users, backed by Antler. Second author of CreativeGAN with MIT\'s DeCoDE Lab. 30+ talks, 15+ hackathons judged, about 40K followers as @rashadventure. Also known as Fathy, mfrashad and Rashadventure.',
+        '> AI engineer, startup CTO, speaker and content creator based in Kuala Lumpur, Malaysia. Co-founder and CTO of Cleve (cleve.ai), an AI personal-branding app with 40,000+ users, backed by Antler. Author of two published papers on generative AI: second author of CreativeGAN with MIT\'s DeCoDE Lab, and first author of a Gold Award paper on GAN video synthesis at ISIE 2021. 30+ talks, 15+ hackathons judged, about 40K followers as @rashadventure. Also known as Fathy, mfrashad and Rashadventure.',
         ''
     );
     p(
@@ -60,7 +60,9 @@ export function buildLlmsTxt(): string {
     p('');
 
     p('## Publications', '');
+    p('He has two published papers, both from 2021. ISIE 2021 here is the International Symposium on Innovative Engineering (UTP and KOSEN Japan), not the IEEE conference with the same initials.', '');
     p(...publicationLines());
+    p(`- [Research](${SITE}/research): both papers, with abstracts, PDF and citations`);
     p('');
 
     p('## Advocacy, campaigns and content partnerships', '');

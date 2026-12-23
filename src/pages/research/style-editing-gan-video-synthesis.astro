@@ -1,0 +1,168 @@
+---
+// The ISIE 2021 paper as a readable page. Every figure here comes from the paper itself.
+export const prerender = true;
+
+import Layout from '@layouts/Layout.astro';
+import Grid from '@components/Grid.astro';
+import GridBox from '@components/GridBox.astro';
+import { PUBLICATIONS } from '@data/claims';
+import { publicationSchema } from '@data/publications';
+
+const SITE = 'https://www.mfrashad.com';
+const paper = PUBLICATIONS.find((p) => p.doi === '10.5281/zenodo.25332332')!;
+const [firstPage, lastPage] = paper.pages!.split('-');
+
+// Google Scholar reads these tags (https://scholar.google.com/intl/en/scholar/inclusion.html#indexing).
+const citation: [string, string][] = [
+    ['citation_title', paper.title],
+    ['citation_author', 'Rashad, Muhammad Fathy'],
+    ['citation_author', 'Ho, Tatt Wei'],
+    ['citation_publication_date', paper.date.replace(/-/g, '/')],
+    ['citation_conference_title', 'International Symposium on Innovative Engineering 2021 (ISIE 2021)'],
+    ['citation_publisher', 'UTP Press'],
+    ['citation_firstpage', firstPage],
+    ['citation_lastpage', lastPage],
+    ['citation_doi', paper.doi],
+    ['citation_language', 'en'],
+    ['citation_pdf_url', `${SITE}${paper.pdf}`],
+    ['citation_abstract_html_url', `${SITE}${paper.page}`],
+];
+
+const facts: [string, string][] = [
+    ['Authors', 'Muhammad Fathy Rashad (first author) and Ho Tatt Wei (Eric Tatt Wei Ho), Universiti Teknologi PETRONAS'],
+    ['Published in', 'Proceedings of the International Symposium on Innovative Engineering 2021 (ISIE 2021), the 5th UTP–KOSEN Joint Symposium, UTP Press, pp. 100–106'],
+    ['Presented', '21–22 December 2021'],
+    ['Award', 'Gold Award, ISIE 2021'],
+];
+
+const steps: [string, string][] = [
+    ['Generate a person', 'StyleGAN2-ADA, trained on each dataset at 512 × 512, creates the face or full-body image.'],
+    ['Edit how they look', 'GANSpace finds directions in the model that change one thing, such as gender, realism or amount of clothing. We kept the top 14 and labelled what they appeared to change.'],
+    ['Make them move', 'First Order Motion Model (faces) or Impersonator++ (full body) copies the motion from a driving video.'],
+    ['Make them speak', 'SC-GlowTTS turns typed text into speech, and Wav2Lip matches the lips to it.'],
+];
+
+const datasets = [
+    ['Portrait art', '16,000', '20 hours', '2.82'],
+    ['2D characters', '6,588', '45 hours', '8.08'],
+    ['Fashion models', '52,833', '117 hours', '3.29'],
+];
+
+const bibtex = `@inproceedings{rashad2021style,
+  title     = {Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis},
+  author    = {Rashad, Muhammad Fathy and Ho, Tatt Wei},
+  booktitle = {Proceedings of the International Symposium on Innovative Engineering 2021 (ISIE 2021)},
+  pages     = {100--106},
+  year      = {2021},
+  publisher = {UTP Press},
+  doi       = {10.5281/zenodo.25332332}
+}`;
+
+const link = 'underline underline-offset-2 hover:opacity-70';
+const h2 = 'text-lg font-bold text-content-headings mt-12 mb-3';
+---
+
+<Layout
+    title={`${paper.title} | Rashad & Ho, ISIE 2021`}
+    description="First-author paper by Muhammad Fathy Rashad with Ho Tatt Wei. A GAN framework for generating video where the look, motion and speech can be edited. Gold Award, ISIE 2021."
+>
+    <Fragment slot="head">
+        {citation.map(([name, content]) => <meta name={name} content={content} />)}
+        <script type="application/ld+json" set:html={JSON.stringify(publicationSchema(paper))} />
+    </Fragment>
+    <Grid>
+        <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
+            <article class="mx-auto w-full max-w-[760px] text-content-body">
+                <p class="mb-4 text-sm"><a href="/research" class={link}>Research</a></p>
+                <h1 class="text-2xl font-bold text-content-headings mb-4">{paper.title}</h1>
+                <p class="mb-6">
+                    This is my first-author paper, written with my supervisor Ho Tatt Wei from my final-year project at Universiti Teknologi PETRONAS.
+                    It describes a way to generate video of a person and then edit how they look, how they move and what they say. It won a Gold Award
+                    at ISIE 2021.
+                </p>
+                <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm mb-8">
+                    <a href={paper.pdf} class={link}>Read the PDF</a>
+                    <a href={`https://doi.org/${paper.doi}`} class={link}>DOI: {paper.doi}</a>
+                    <a href="/awards/isie-2021-gold-certificate.webp" class={link}>Gold Award certificate</a>
+                </p>
+
+                <dl class="border-y border-border divide-y divide-border text-sm">
+                    {facts.map(([k, v]) => (
+                        <div class="py-3 sm:grid sm:grid-cols-[120px_1fr] sm:gap-4">
+                            <dt class="text-content-muted">{k}</dt>
+                            <dd>{v}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <p class="mt-3 text-sm text-content-muted">
+                    This ISIE is the International Symposium on Innovative Engineering, run by UTP with Japan's KOSEN colleges. It is a different event
+                    from the IEEE International Symposium on Industrial Electronics, which has the same initials.
+                </p>
+
+                <h2 class={h2}>Abstract</h2>
+                <p>{paper.abstract}</p>
+
+                <h2 class={h2}>How it works</h2>
+                <p class="mb-4">
+                    Most tools in 2021 did one of these jobs: copy motion, edit a face or sync lips. The paper joins them into one pipeline. Because the
+                    video is made from an image, editing the image first also edits the video.
+                </p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    {steps.map(([t, d]) => <li><strong>{t}.</strong> {d}</li>)}
+                </ol>
+                <figure class="mt-6">
+                    <img src="/research/isie-2021-figure-1-framework.webp" alt="Diagram of the video synthesis framework: semantic editing and image synthesis feed a video synthesis model, then a lip sync model driven by text-to-speech" class="w-full rounded-lg border border-border bg-white" />
+                    <figcaption class="mt-2 text-sm text-content-muted">Figure 1 from the paper: the full pipeline.</figcaption>
+                </figure>
+
+                <h2 class={h2}>Results</h2>
+                <p class="mb-4">
+                    We collected three image datasets and trained a model on each with two Tesla V100 GPUs. FID measures how close generated images are to
+                    real ones, and lower is better. The character model scored worst, possibly because it had the fewest images.
+                </p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead>
+                            <tr class="border-b border-border text-content-muted">
+                                <th class="py-2 pr-4 font-medium">Dataset</th><th class="py-2 pr-4 font-medium">Images</th><th class="py-2 pr-4 font-medium">Training time</th><th class="py-2 font-medium">FID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {datasets.map((row) => <tr class="border-b border-border">{row.map((c) => <td class="py-2 pr-4">{c}</td>)}</tr>)}
+                        </tbody>
+                    </table>
+                </div>
+                <figure class="mt-6">
+                    <img src="/research/isie-2021-figure-6-editing.webp" alt="Grids of video frames: a face whose gender is edited while following a driving video, and a full-body figure whose clothing colour is edited" loading="lazy" class="w-full rounded-lg border border-border bg-white" />
+                    <figcaption class="mt-2 text-sm text-content-muted">Figure 6 from the paper: editing gender in a face video (left) and clothing colour in a full-body video (right).</figcaption>
+                </figure>
+                <figure class="mt-6">
+                    <img src="/research/isie-2021-figure-7-speech.webp" alt="Five video frames before and after lip syncing to the words She sells on sea shore" loading="lazy" class="mx-auto w-full max-w-[460px] rounded-lg border border-border bg-white" />
+                    <figcaption class="mt-2 text-center text-sm text-content-muted">Figure 7 from the paper: changing what the person says.</figcaption>
+                </figure>
+
+                <h2 class={h2}>What's new, and what isn't</h2>
+                <p>
+                    The individual models are other people's work, cited in the paper. Our contribution is the combined framework and the three datasets.
+                    The FID scores cover the generated images only. The video results are shown as examples, without a numerical comparison to other methods.
+                </p>
+
+                <h2 class={h2}>Cite this paper</h2>
+                <p class="mb-4 text-sm">
+                    Rashad, M. F., & Ho, T. W. (2021). {paper.title}. In <em>Proceedings of the International Symposium on Innovative Engineering 2021 (ISIE 2021)</em> (pp. 100–106). UTP Press. <a href={`https://doi.org/${paper.doi}`} class={link}>https://doi.org/{paper.doi}</a>
+                </p>
+                <pre class="overflow-x-auto rounded-lg border border-border bg-surface-secondary p-4 text-xs"><code set:text={bibtex} /></pre>
+
+                <h2 class={h2}>Related work</h2>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><a href="/projects/creativegan" class={link}>CreativeGAN</a>, my other 2021 paper, with MIT.</li>
+                    <li><a href="/projects/charactergan" class={link}>CharacterGAN</a>, a 2021 prototype that also uses GANSpace sliders and Impersonator++.</li>
+                    <li><a href="/projects/clothinggan" class={link}>ClothingGAN</a>, the same slider idea applied to clothes.</li>
+                </ul>
+                <p class="mt-10 text-xs text-content-muted">
+                    © 2021 International Symposium on Innovative Engineering and Universiti Teknologi PETRONAS. Posted with permission.
+                </p>
+            </article>
+        </GridBox>
+    </Grid>
+</Layout>

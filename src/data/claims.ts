@@ -74,7 +74,7 @@ export const VERIFY_IDENTITY: { label: string; value: string }[] = [
 ];
 
 // Papers, with DOIs, for the /verify JSON-LD, verify.md and llms.txt (so search engines and agents can match them to me).
-export const PUBLICATIONS: { title: string; authors: string[]; venue: string; pages?: string; date: string; doi: string; url?: string; note?: string }[] = [
+export const PUBLICATIONS: { title: string; authors: string[]; venue: string; pages?: string; date: string; doi: string; url?: string; note?: string; award?: string; abstract?: string; /** Page about it on this site */ page?: string; pdf?: string }[] = [
     {
         title: 'CreativeGAN: Editing Generative Adversarial Networks for Creative Design Synthesis',
         authors: ['Amin Heyrani Nobari', 'Muhammad Fathy Rashad', 'Faez Ahmed'],
@@ -83,6 +83,7 @@ export const PUBLICATIONS: { title: string; authors: string[]; venue: string; pa
         doi: '10.1115/DETC2021-68103',
         url: 'https://arxiv.org/abs/2103.06242',
         note: 'With the MIT DeCoDE Lab.',
+        page: '/projects/creativegan',
     },
     {
         title: 'Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis',
@@ -92,7 +93,12 @@ export const PUBLICATIONS: { title: string; authors: string[]; venue: string; pa
         date: '2021-12-21',
         doi: '10.5281/zenodo.25332332',
         url: 'https://zenodo.org/records/25332332',
-        note: 'Gold Award at ISIE 2021. Based on the final-year project, with the supervisor as co-author.',
+        note: 'First author. Gold Award at ISIE 2021. Based on the final-year project, with the supervisor as co-author.',
+        award: 'Gold Award, ISIE 2021',
+        page: '/research/style-editing-gan-video-synthesis',
+        pdf: '/research/rashad-ho-2021-style-editing-gan-video-synthesis.pdf',
+        abstract:
+            'This paper studies the problem of video synthesis for face and full body animation where a given source image is animated by the motion of a driving video. Current video synthesis methods can condition the style and motion of the generated video through image and video input. However, these methods cannot continuously edit the speech or the semantic attributes of the video. This paper proposes a video synthesis framework where the motion, style and speech of the generated video can be semantically edited by integrating existing image synthesis, latent space semantic editing, speech synthesis, and video synthesis methods. To do semantic editing, an image synthesis network is trained on the domain of the source image, and semantic manipulation is performed in its latent space. A video synthesis module then uses the edited image as the source image that will be animated and uses a lip sync model to match the video with a generated speech. This paper also contributes new image datasets of face portrait arts, 2D character designs, and fashion models to demonstrate the proposed method’s capability in synthesizing facial and full-body animation.',
     },
 ];
 
@@ -213,7 +219,7 @@ export const claims: Claim[] = [
             'I was writing AI tutorials on Medium to learn in public. On 25 Sep 2020, Towards Data Science published my article "Generating Novel Content without Dataset". Two days later, Prof. Faez Ahmed from MIT emailed me about it and invited me to a call.',
             'He gave me his lab\'s bicycle design dataset and one goal: generate novel bike designs. I sent back my first results ten days later. For the next eight months I joined the lab meetings across a 12-hour time difference, trained the generative, segmentation and novelty-detection models, ran the experiments on MIT SuperCloud and made the figures, alongside my final year and an internship.',
             'The work became "CreativeGAN: Editing Generative Adversarial Networks for Creative Design Synthesis", published at ASME IDETC-CIE 2021, with me as second author. I released the code and a demo notebook on GitHub.',
-            'It\'s my first paper but not my only one. Later in 2021 my final-year project, on editing and generating videos with GANs, became a paper with my supervisor Dr Ho Tatt Wei, with me as first author: "Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis", in the proceedings of the International Symposium on Innovative Engineering 2021 (UTP Press, pp. 100–106). I presented it at the symposium, which UTP ran online with nine KOSEN colleges in Japan on 21–22 December 2021, as one of 34 papers, and it won a Gold Award (see [valedictorian](#valedictorian)).',
+            'It\'s my first paper but not my only one. Later in 2021 my final-year project, on editing and generating videos with GANs, became a paper with my supervisor Dr Ho Tatt Wei, with me as first author: ["Style Editing and Semantic Manipulation in Generative Adversarial Network for Video Synthesis"](/research/style-editing-gan-video-synthesis), in the proceedings of the International Symposium on Innovative Engineering 2021 (UTP Press, pp. 100–106). I presented it at the symposium, which UTP ran online with nine KOSEN colleges in Japan on 21–22 December 2021, as one of 34 papers, and it won a Gold Award (see [valedictorian](#valedictorian)).',
         ],
         proof: [
             { label: 'arXiv: 2103.06242', href: 'https://arxiv.org/abs/2103.06242' },

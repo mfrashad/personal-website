@@ -45,7 +45,7 @@ export default function DraggablePolaroid({
     const [isHovered, setIsHovered] = useState(false);
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
     const polaroidRef = useRef<HTMLDivElement>(null);
-    const prevInitialY = useRef(initialY);
+    const prevInitial = useRef({ x: initialX, y: initialY });
     // Hero polaroids fly in from outside the screen instead of starting in a stack
     const [fly] = useState(() => (hasStackMode ? flyInOffset(initialX, initialY, 200, 250) : null));
     const [entryDone, setEntryDone] = useState(!fly);
@@ -86,14 +86,14 @@ export default function DraggablePolaroid({
         return () => window.removeEventListener('toggle-spread', handler as EventListener);
     }, []);
 
-    // Update spread position when initialY changes (e.g., from bio slider offset)
+    // Follow the parent's position when the layout moves, keeping any drag offset
     useEffect(() => {
-        if (prevInitialY.current !== initialY) {
-            const delta = initialY - prevInitialY.current;
-            setSpreadPos(prev => ({ ...prev, y: prev.y + delta }));
-            prevInitialY.current = initialY;
-        }
-    }, [initialY]);
+        const dx = initialX - prevInitial.current.x;
+        const dy = initialY - prevInitial.current.y;
+        if (dx === 0 && dy === 0) return;
+        prevInitial.current = { x: initialX, y: initialY };
+        setSpreadPos(prev => ({ x: prev.x + dx, y: prev.y + dy }));
+    }, [initialX, initialY]);
 
     // Mouse position for tilt effect
     const mouseX = useMotionValue(0);

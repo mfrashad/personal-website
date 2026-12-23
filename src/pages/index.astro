@@ -355,6 +355,11 @@ import BookSection from '@components/books/BookSection.astro';
 
     <div class="flex flex-col gap-16 py-12 lg:gap-24 lg:py-20">
 
+        <!-- Projects Section -->
+        <SideProjectSection />
+
+        <AnimatedDivider variant="gradient" client:visible />
+
         <!-- Media Mentions Section -->
         <section id="media-mentions">
             <SectionContent title="Media Mentions">
@@ -371,7 +376,7 @@ import BookSection from '@components/books/BookSection.astro';
         <AnimatedDivider variant="wave" client:visible />
 
         <!-- Stats Section -->
-        <section>
+        <section id="stats">
             <SectionContent title="Stats & Metrics">
                 A quick snapshot of my journey and impact across different areas.
             </SectionContent>
@@ -385,7 +390,7 @@ import BookSection from '@components/books/BookSection.astro';
         <AnimatedDivider variant="dots" client:visible />
 
         <!-- Speaking Section -->
-        <section>
+        <section id="speaking">
             <SectionContent title="Speaking">
                 <SpriteCharacter config={SPRITES.drinking_coffee} scale={0.35} slot="icon" client:visible />
                 I speak at conferences and meetups about AI, startups, entrepreneurship, and careers in tech. <a href="/media" class="underline hover:text-content-body transition-colors">Speaker kit →</a>
@@ -440,15 +445,10 @@ import BookSection from '@components/books/BookSection.astro';
             </Grid>
         </section>
 
-        <AnimatedDivider variant="gradient" client:visible />
-
-        <!-- Projects Section -->
-        <SideProjectSection />
-
         <AnimatedDivider variant="dots" client:visible />
 
         <!-- Hobbies Section -->
-        <section>
+        <section id="hobbies">
             <SectionContent title="Hobbies">
                 <SpriteCharacter config={SPRITES.watching_movies} scale={0.35} slot="icon" client:visible />
                 A collection of everything I've tried, learned, and obsessed over. Read more about my <a href="/blog/2024_01_15-bucket-list-phase" class="underline hover:text-content-body transition-colors">bucket list phase</a>.

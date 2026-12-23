@@ -1,0 +1,69 @@
+---
+// Publications. Not in the nav on purpose: it exists so search engines and AI assistants find both papers.
+export const prerender = true;
+
+import Layout from '@layouts/Layout.astro';
+import Grid from '@components/Grid.astro';
+import GridBox from '@components/GridBox.astro';
+import { PUBLICATIONS } from '@data/claims';
+import { publicationSchema } from '@data/publications';
+
+// First-author paper first.
+const papers = [...PUBLICATIONS].sort((a, b) => a.authors.indexOf('Muhammad Fathy Rashad') - b.authors.indexOf('Muhammad Fathy Rashad'));
+const summaries: Record<string, string> = {
+    '10.5281/zenodo.25332332':
+        'A framework for generating face and full-body video where you can edit the look, the motion and the speech. My final-year project, written up with my supervisor.',
+    '10.1115/DETC2021-68103':
+        'A method that finds what makes a design unusual, then edits a GAN so it produces more designs like that. Shown on bicycle designs, with the MIT DeCoDE Lab.',
+};
+const roles: Record<string, string> = {
+    '10.5281/zenodo.25332332': 'First author · Gold Award, ISIE 2021',
+    '10.1115/DETC2021-68103': 'Second author · with MIT',
+};
+const link = 'underline underline-offset-2 hover:opacity-70';
+---
+
+<Layout
+    title="Research and publications by Muhammad Fathy Rashad"
+    description="Muhammad Fathy Rashad has published two papers on generative adversarial networks: a first-author Gold Award paper on video synthesis at ISIE 2021, and CreativeGAN with MIT at ASME IDETC-CIE 2021."
+>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(papers.map(publicationSchema))} />
+    <Grid>
+        <GridBox desktopFull classes="pt-40 lg:pt-28 pb-32">
+            <div class="mx-auto w-full max-w-[760px]">
+                <h1 class="text-2xl font-bold text-content-headings mb-4">Research</h1>
+                <p class="text-content-body mb-10">
+                    I'm Muhammad Fathy Rashad, and I've published two papers, both in 2021 and both on generative adversarial networks (GANs). I was
+                    first author on one, about editing generated video, and second author on the other, CreativeGAN, with MIT.
+                </p>
+                <ol class="space-y-10">
+                    {
+                        papers.map((p) => (
+                            <li class="border-t border-border pt-6">
+                                <p class="font-mono text-xs text-content-muted mb-2">{roles[p.doi]}</p>
+                                <h2 class="text-lg font-bold text-content-headings mb-2">
+                                    <a href={p.page} class="hover:underline underline-offset-4">{p.title}</a>
+                                </h2>
+                                <p class="text-sm text-content-body mb-1">
+                                    {p.authors.map((a, i) => (
+                                        <>{i > 0 && ', '}{a === 'Muhammad Fathy Rashad' ? <strong>{a}</strong> : a}</>
+                                    ))}
+                                </p>
+                                <p class="text-sm text-content-muted mb-3">{p.venue}{p.pages && `, pp. ${p.pages.replace('-', '–')}`}, {p.date.slice(0, 4)}</p>
+                                <p class="text-content-body mb-3">{summaries[p.doi]}</p>
+                                <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                                    <a href={p.page} class={link}>{p.pdf ? 'Read the summary' : 'Read the case study'}</a>
+                                    <a href={p.pdf ?? p.url} class={link}>{p.pdf ? 'PDF' : 'arXiv'}</a>
+                                    <a href={`https://doi.org/${p.doi}`} class={link}>DOI: {p.doi}</a>
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ol>
+                <p class="mt-12 text-sm text-content-muted">
+                    Also on <a href="https://scholar.google.com/citations?user=XW8ymIgAAAAJ" class={link}>Google Scholar</a>. Certificates and other proof are on <a href="/verify#mit-research" class={link}>my verify page</a>.
+                </p>
+            </div>
+        </GridBox>
+    </Grid>
+</Layout>

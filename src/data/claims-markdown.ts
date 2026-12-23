@@ -15,7 +15,7 @@ const abs = (href: string) => (href.startsWith('/') ? `${SITE}${href}` : href.st
 
 export function publicationLines(): string[] {
     return PUBLICATIONS.map(
-        (p) => `- ${p.authors.join(', ')}. "${p.title}". ${p.venue}${p.pages ? `, pp. ${p.pages}` : ''}, ${p.date.slice(0, 4)}. DOI: [${p.doi}](https://doi.org/${p.doi})${p.note ? `. ${p.note}` : ''}`
+        (p) => `- ${p.authors.join(', ')}. "${p.title}". ${p.venue}${p.pages ? `, pp. ${p.pages}` : ''}, ${p.date.slice(0, 4)}. DOI: [${p.doi}](https://doi.org/${p.doi})${p.note ? `. ${p.note}` : ''}${p.page ? ` Summary: ${SITE}${p.page}` : ''}`
     );
 }
 

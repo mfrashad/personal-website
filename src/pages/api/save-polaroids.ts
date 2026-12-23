@@ -64,20 +64,15 @@ export const POST: APIRoute = async ({ request }) => {
             });
         }
 
-        // Build new config array
-        const newConfig = `const polaroidsConfig: PolaroidData[] = [
-${positions.map((pos: any) => `    {
-        src: ${pos.srcVar},
-        srcVar: '${pos.srcVar}',
-        alt: '${pos.alt}',
-        caption: '${pos.caption.replace(/'/g, "\\'")}',
-        initialX: ${pos.initialX},
-        initialY: ${pos.initialY},
-        rotation: ${pos.rotation},
-        zIndex: ${pos.zIndex},
-        enabled: ${pos.enabled}
-    }`).join(',\n')}
-];`;
+        // Build new config array, keeping every field the component sent
+        const quote = (value: string) => `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+        const entries = positions.map((pos: Record<string, unknown>) => {
+            const fields = Object.entries(pos).map(([key, value]) => `        ${key}: ${typeof value === 'string' ? quote(value) : value}`);
+            // Disabled polaroids have no imported image, so they keep the placeholder
+            const imported = content.includes(`import ${String(pos.srcVar).split('.')[0]} from`);
+            return `    {\n${[`        src: ${imported ? pos.srcVar : 'DISABLED.src'}`, ...fields].join(',\n')}\n    }`;
+        });
+        const newConfig = `const polaroidsConfig: PolaroidData[] = [\n${entries.join(',\n')}\n];`;
 
         // Replace the config
         content = content.substring(0, configStart) + newConfig + content.substring(configEnd);
