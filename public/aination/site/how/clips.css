@@ -1,0 +1,42 @@
+/* A mock video page and a mock reel (how/clips.js). Sizes are in em, and one em follows the width of the whole thing. */
+.cl { container-type: inline-size; margin: 22px 0 26px; padding: 0; }
+.cl > img { display: block; width: 100%; height: auto; border: 2px solid #2b2b2b; border-radius: 14px; image-rendering: pixelated; } .cl.is-on > img { display: none; }
+.cl > figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; opacity: .9; text-align: center; }
+.cl-set { display: grid; grid-template-columns: minmax(0, 1fr) 27%; gap: 2.4%; align-items: center; font: 400 clamp(11.5px, 1.6cqw, 16px)/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: 0; color: #0f0f0f; text-align: left; }
+.cl-set button { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer; } .cl-set b { font-weight: 700; } .cl-set i { font-style: normal; }
+.cl-i { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; flex: none; } .cl-i svg { width: 100%; height: 100%; display: block; }
+.cl-face { display: block; flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; image-rendering: pixelated; }
+
+/* both screens */
+.cl-film { position: relative; width: 100%; overflow: hidden; background: #86a660; } .cl-shot { position: absolute; inset: 0; visibility: hidden; } .cl-shot.is-on { visibility: visible; } .cl-shot canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; } .cl-shot .over { display: none; }
+.cl-hit { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; z-index: 2; } .cl-hit:focus-visible, .cl-like:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.cl-big { color: #fff; } .cl-big[hidden] { display: none; }
+.cl-line { height: 3px; background: rgba(255, 255, 255, .4); overflow: hidden; } .cl-line i { display: block; height: 100%; width: 0; background: #f03; }
+
+/* the video page */
+.cl-yt { min-width: 0; border: 2px solid #2b2b2b; border-radius: .9em; overflow: hidden; background: #fff; box-shadow: 0 1.2em 2.2em -1.4em rgba(0, 0, 0, .45); }
+.cl-yt-top { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .6em .9em; } .cl-yt-top .cl-face { width: 1.8em; height: 1.8em; }
+.cl-yt-logo { display: inline-flex; align-items: center; gap: .3em; font-size: 1.12em; letter-spacing: -.04em; } .cl-yt-logo i { display: grid; place-items: center; width: 1.65em; height: 1.16em; border-radius: .32em; background: #f03; color: #fff; } .cl-yt-logo .cl-i { width: .95em; height: .95em; }
+.cl-yt-find { flex: 0 1 21em; display: flex; align-items: center; justify-content: space-between; padding: .28em .8em .28em 1em; border: 1px solid #ccc; border-radius: 99px; color: #555; font-size: .92em; white-space: nowrap; overflow: hidden; } .cl-yt-find .cl-i { width: 1.2em; height: 1.2em; }
+.cl-vid { position: relative; } .cl-vid .cl-big { width: 4.4em; height: 3.1em; padding: .55em; border-radius: .9em; background: #f03; }
+.cl-cc { position: absolute; left: 50%; bottom: 3.3em; transform: translateX(-50%); width: max-content; max-width: 88%; padding: .16em .6em .22em; border-radius: .2em; background: rgba(8, 8, 8, .8); color: #fff; font-size: 1.3em; line-height: 1.35; text-align: center; }
+.cl-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4em .8em .35em; background: linear-gradient(transparent, rgba(0, 0, 0, .62)); color: #fff; } .cl-ctl { display: flex; align-items: center; gap: .7em; padding-top: .35em; font-size: .92em; font-variant-numeric: tabular-nums; } .cl-pp { display: inline-flex; } .cl-end { margin-left: auto; }
+.cl-yt-info { padding: .75em 1em 1em; } .cl-yt-title { font-size: 1.3em; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.cl-yt-ch { display: flex; align-items: center; gap: .6em; margin-top: .55em; } .cl-sub { margin-left: .5em; padding: .38em 1em .42em; border-radius: 99px; background: #0f0f0f; color: #fff; font-weight: 600; font-size: .92em; }
+.cl-yt-talk { display: grid; gap: .55em; margin-top: .85em; padding-top: .85em; border-top: 1px solid #e3e3e3; } .cl-yt-talk > div { display: flex; align-items: center; gap: .6em; } .cl-yt-talk .cl-face { width: 1.8em; height: 1.8em; } .cl-yt-talk b { margin-right: .5em; }
+
+/* the phone */
+.cl-ph { container-type: inline-size; padding: 3.2%; border-radius: 13cqw / 6.4cqw; background: #17181b; border-radius: 2.6em; box-shadow: 0 1.4em 2.4em -1.2em rgba(0, 0, 0, .55), inset 0 0 0 2px #3b3d43; }
+.cl-glass { position: relative; border-radius: 2.1em; overflow: hidden; color: #fff; font-size: 5.4cqw; background: #000; }
+.cl-glass::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .42), transparent 17%, transparent 70%, rgba(0, 0, 0, .72)); pointer-events: none; z-index: 1; }
+.cl-glass .cl-big { width: 4.2em; height: 4.2em; padding: 1em .9em 1em 1.1em; border-radius: 50%; background: rgba(0, 0, 0, .5); }
+.cl-isle { position: absolute; top: 1.4%; left: 50%; width: 27%; height: 3.4%; transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 3; }
+.cl-ph-top { position: absolute; top: 6.4%; left: 6%; right: 6%; display: flex; align-items: center; justify-content: space-between; z-index: 3; pointer-events: none; } .cl-ph-top b { font-size: 1.5em; } .cl-ph-top .cl-i { width: 1.8em; height: 1.8em; }
+.cl-hook { position: absolute; top: 18%; left: 7%; right: 7%; z-index: 1; text-align: center; font-size: 1.42em; font-weight: 800; line-height: 1.42; letter-spacing: -.01em; text-wrap: balance; } .cl-hook span { padding: .1em .42em .16em; border-radius: .34em; background: #fff; color: #111; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cl-rail { position: absolute; right: 4.5%; bottom: 13%; display: grid; gap: 1.05em; justify-items: center; z-index: 3; } .cl-rail .cl-i { width: 2em; height: 2em; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); } .cl-like { display: grid; } .cl-like[aria-pressed='true'] svg { fill: #ff3040; stroke: #ff3040; animation: clpop .3s ease-out; } @keyframes clpop { 40% { transform: scale(1.35); } }
+.cl-ph-foot { position: absolute; left: 5.5%; right: 18%; bottom: 4.6%; z-index: 3; pointer-events: none; } .cl-ph-who { display: flex; align-items: center; gap: .45em; font-size: .93em; white-space: nowrap; } .cl-ph-who .cl-face { width: 2em; height: 2em; } .cl-follow { padding: .1em .6em .16em; border: 1px solid rgba(255, 255, 255, .85); border-radius: .5em; font-weight: 600; font-size: .92em; } .cl-ph-cap { margin-top: .4em; line-height: 1.35; }
+.cl-glass > .cl-line { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; } .cl-glass > .cl-line i { background: #fff; }
+
+/* on a phone, only the phone */
+@container (max-width: 560px) { .cl-set { display: block; } .cl-yt { display: none; } .cl-ph { width: min(270px, 78%); margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .cl-like[aria-pressed='true'] svg { animation: none; } }
