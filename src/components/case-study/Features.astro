@@ -1,7 +1,8 @@
 ---
 // Feature cards. icon = emoji or image path; media = optional image/video under the text.
+// mock = one of AI Nation's small mock-ups (aination/site/how/clips.js) in place of the image, which stays as the fallback.
 import { rich } from '../../lib/rich';
-interface F { icon?: string; title: string; text: string; wide?: boolean; full?: boolean; media?: string }
+interface F { icon?: string; title: string; text: string; wide?: boolean; full?: boolean; media?: string; mock?: 'explainer' | 'player' | 'comments' }
 interface Props { items: F[] }
 const { items } = Astro.props;
 const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
@@ -15,10 +16,15 @@ const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
             </div>
             <p set:html={rich(f.text)} />
             {f.media && (
-                <div class="cs-feature-media">
+                <div class:list={['cs-feature-media', f.mock && 'cs-feature-media--mock']} data-mock={f.mock}>
                     {isVideo(f.media) ? <video src={f.media} muted loop playsinline preload="metadata" data-autoplay></video> : <img src={f.media} alt="" loading="lazy" />}
                 </div>
             )}
         </article>
     ))}
 </div>
+{items.some((f) => f.mock) && <link rel="stylesheet" href="/aination/site/how/clips.css" />}
+{items.some((f) => f.mock) && <script is:inline defer src="/aination/site/how/clips.js"></script>}
+<style>
+    .cs-feature-media--mock { margin-top: auto; border: 2px solid #2b2b2b; transform: translateY(8px); }
+</style>
