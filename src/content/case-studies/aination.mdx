@@ -37,7 +37,7 @@ banner:
   tilt: -10
   rows:
     - [{ type: photo, src: /aination/site/how/img/village/ex-reporter.webp }, { type: laptop, src: /case-studies/aination/v2-simple.webp }, { type: phone, src: /case-studies/aination/v2-m-experiments.webp }, { type: laptop, src: /case-studies/aination/v2-experiments.webp }, { type: photo, src: /aination/site/how/img/village/after-ai.webp }]
-    - [{ type: phone, src: /case-studies/aination/v2-m-bread.webp }, { type: laptop, src: /case-studies/aination/v2-bread.webp }, { type: laptop, src: /case-studies/aination/cover-ideas.webp, feature: true }, { type: laptop, src: /case-studies/aination/cover-detailed.webp }, { type: phone, src: /case-studies/aination/v2-m-village.webp }]
+    - [{ type: phone, src: /case-studies/aination/v2-m-bread.webp }, { type: laptop, src: /case-studies/aination/v2-bread.webp }, { type: laptop, src: /case-studies/aination/cover-detailed.webp, feature: true }, { type: laptop, src: /case-studies/aination/cover-ideas.webp }, { type: phone, src: /case-studies/aination/v2-m-village.webp }]
     - [{ type: photo, src: /aination/site/how/img/village/ex-robots.webp }, { type: laptop, src: /case-studies/aination/v2-capitalism.webp }, { type: photo, src: /aination/site/how/img/village/village.webp }, { type: phone, src: /case-studies/aination/v2-m-needed.webp }, { type: laptop, src: /case-studies/aination/v2-rq.webp }]
 ---
 
@@ -61,22 +61,22 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 </Block>
 
 <Section label="Where the idea came from">
-  <p>For me, it started with the question of who gets to decide. Most complaints about governments come down to the people in charge. They want money, or power, or another term in office, and everyone else ends up paying for it. So I started wondering what would happen if the one in charge didn't want any of those things. An AI has no use for a bigger house, and it doesn't have a cousin who could do with a government contract.</p>
-  <p>I got the idea from two books. In Marshall Brain's <i>Manna</i>, a piece of software starts out as the manager of a burger restaurant, and a few decades later, machines do almost all of the work. In America, the owners keep what the machines earn, and people who lose their jobs are moved into cheap government housing. In a new community in Australia, everyone owns a share of the machines, so people can live well without having a job.</p>
+  <p>Many of the problems we blame on an economic system come from the people who run it. Politicians have interests of their own, such as personal wealth, re-election or loyalty to whoever funded their campaign, and those often conflict with the interests of the public. This happens under capitalism as well as socialism, and electing a different government rarely solves it. So I began to wonder what would happen if an AI made those decisions instead. In principle, it has no wealth to accumulate and no relatives to favour, so the usual reasons for corruption wouldn't apply.</p>
+  <p>Two books shaped the idea. In Marshall Brain's <i>Manna</i>, a piece of software starts out as the manager of a burger restaurant, and a few decades later, machines do almost all of the work. In America, the owners keep what the machines earn, and people who lose their jobs are moved into cheap government housing. In a new community in Australia, everyone owns a share of the machines, so people can live well without having a job.</p>
   <Quote pose="reading_a_book">Both places have the same technology. The only difference is who owns it.</Quote>
   <p>In Neal Shusterman's <i>Scythe</i>, an AI called the Thunderhead has replaced every government in the world, and it's very good at the job. Nobody goes hungry, and it can't be bribed. The only thing it leaves to humans is deciding who dies, and of course that's the part that becomes corrupt.</p>
   <p>It's an appealing idea, but an AI in a novel does whatever the author needs it to do. A real one might behave very differently, so I wanted to <Hl>find out instead of assuming that it works</Hl>.</p>
 </Section>
 
 <Block id="question">
-  <Big eyebrow="two ideas">Put AI in charge, or <Hl kind="mogra">change nothing</Hl></Big>
+  <Big eyebrow="two ideas">Socialism run by AI, or capitalism <span style={{ whiteSpace: 'nowrap' }}><Hl kind="mogra">as we know it</Hl></span></Big>
   <p>There are lots of possible answers to those three questions. I start with two that couldn't be more different.</p>
   <IdeaCards items={[
-    { img: '/aination/site/how/img/village/ex-ai.webp', alt: 'A robot mayor with a heart stands in front of the town hall. Robots bring in sacks, and three villagers are happy.', title: 'Put AI in charge', text: [
+    { img: '/aination/site/how/img/village/ex-ai.webp', alt: 'A robot mayor with a heart stands in front of the town hall. Robots bring in sacks, and three villagers are happy.', title: 'Socialism, run by AI', text: [
       'If robots make everything, we could own them together and share what they make. That’s **socialism**, and critics say it fails for three reasons: rulers become corrupt, nobody knows enough to plan a whole economy, and people stop working hard.',
       'A benevolent AI with a lot of robots might fix all three. But what if it doesn’t stay benevolent?'
     ] },
-    { img: '/aination/site/how/img/village/ex-capital.webp', alt: 'Three robots walk into a workshop. The owner stands at the door, and three workers walk away from it. A ballot box stands next to the town hall.', title: 'Change nothing', text: [
+    { img: '/aination/site/how/img/village/ex-capital.webp', alt: 'Three robots walk into a workshop. The owner stands at the door, and three workers walk away from it. A ballot box stands next to the town hall.', title: 'Capitalism as we know it', text: [
       'We could also keep what most countries have now, which is some form of **capitalism**. Private companies own the robots, people live off their wages, and taxes help those who need it.',
       'Maybe people find new jobs, like they did with earlier machines. But what if they don’t, and the money only goes to whoever owns the robots?'
     ] }
