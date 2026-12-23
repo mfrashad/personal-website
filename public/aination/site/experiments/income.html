@@ -59,10 +59,10 @@
   <p class="byline">about 6 minutes · part of <a href="../detailed.html#safety">work and income</a> · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-income.webp" width="800" height="512" alt="A robot mayor stands between a chest of coins and a pile of bread and clothes. The people on the left get coins, the people on the right get food and clothes.">
   <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -82,8 +82,8 @@
 <section class="s" id="test">
   <p class="eyebrow">the setup</p>
   <h2>The same money, in two different forms</h2>
-  <p>In all of these villages, robots do as much work as all of the workers together, and they belong to Omar and Kira. Half of what the robots' work sells for goes into a fund, and the fund pays for the income or the services. Both cost exactly the same, so any difference has to come from the form it arrives in, and from how people react to it.</p>
-  <p>Someone also has to manage that fund, and in our village that's the mayor. So we run each version twice, once with a <b>benevolent</b> mayor and once with a <b>selfish</b> one. It's easy to forget about that part. If everyone's food depends on the same payment, whoever controls the payment has a lot of power over them.</p>
+  <p>In all of these simulations, robots do as much work as all of the workers together, and they belong to Omar and Kira. Half of what the robots' work sells for goes into a fund, and the fund pays for the income or the services. Both cost exactly the same, so any difference has to come from the form it arrives in, and from how people react to it.</p>
+  <p>Someone also has to manage that fund, and in our simulator that's the mayor. So we run each version twice, once with a <b>benevolent</b> mayor and once with a <b>selfish</b> one. It's easy to forget about that part. If everyone's food depends on the same payment, whoever controls the payment has a lot of power over them.</p>
   <p class="pull">A basic income gives you freedom from your boss. Does it also make you depend on your ruler?</p>
 </section>
 
@@ -104,13 +104,13 @@
   <h2>The worst case</h2>
   <p>Suppose the owners replace every single worker. We can calculate how much a basic income or basic services would help:</p>
   <div class="bemia still"><div class="bars2">
-<div class="bar2 vil"><span>Nothing</span><span class="tr"><i style="width:51.4%"></i></span><b>51</b></div>
-<div class="bar2 vil"><span>Basic income</span><span class="tr"><i style="width:67.0%"></i></span><b>67</b></div>
-<div class="bar2 me"><span>Basic income, corrupt mayor</span><span class="tr"><i style="width:61.5%"></i></span><b>61</b></div>
-<div class="bar2 vil"><span>Basic services</span><span class="tr"><i style="width:69.6%"></i></span><b>70</b></div>
-<div class="bar2 me"><span>Basic services, corrupt mayor</span><span class="tr"><i style="width:62.4%"></i></span><b>62</b></div>
+<div class="bar2 vil"><span>Nothing</span><span class="tr"><i style="width:53.9%"></i></span><b>54</b></div>
+<div class="bar2 vil"><span>Basic income</span><span class="tr"><i style="width:67.1%"></i></span><b>67</b></div>
+<div class="bar2 me"><span>Basic income, corrupt mayor</span><span class="tr"><i style="width:62.6%"></i></span><b>63</b></div>
+<div class="bar2 vil"><span>Basic services</span><span class="tr"><i style="width:69.2%"></i></span><b>69</b></div>
+<div class="bar2 me"><span>Basic services, corrupt mayor</span><span class="tr"><i style="width:63.3%"></i></span><b>63</b></div>
 </div></div>
-<p class="cap">Average wellbeing from 0 to 100, across 40 villages and 16 seasons each. In all of them, robots do all of the work and none of the eight workers has a job. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
+<p class="cap">Average wellbeing from 0 to 100, across 40 simulations of 16 seasons each. In all of them, robots do all of the work and none of the eight workers has a job. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
   <p>Both of them help a lot, and it makes little difference which one you pick. A corrupt mayor makes a bigger one, and wipes out more than a third of the benefit. But this only works out what happens if nobody changes their behaviour, and there are plenty of ways in which they could:</p>
   <ul>
     <li>Do owners raise their prices when everyone has more money to spend?</li>
@@ -162,14 +162,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">6</td><td class="n">$0.25 to $0.63</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">60</td><td class="n">$2.5 to $6.3</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">6</td><td class="n">$0.32 to $0.69</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">60</td><td class="n">$3.2 to $6.9</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test, with Holm's correction over the 4 predictions. A prediction counts as supported when it passes the corrected test and the estimate is at least as large as the smallest difference we care about. Prediction 2 and 3 is an equivalence test, so the whole interval has to lie within that smallest difference. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain income     the experiment in plain words

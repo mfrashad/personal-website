@@ -605,7 +605,7 @@
     let v = START, A = null, scene = null, watch, size, near, gone = false;
     const root = el('div', 'vb'), top = el('div', 'vb-top', null, root), pic = el('div', 'vb-pic', null, top);
     const canvas = el('canvas', null, null, pic); canvas.setAttribute('role', 'img'); canvas.style.aspectRatio = `${W} / ${H}`;
-    const wait = el('span', 'vb-wait', 'Loading the village…', pic), signs = [];
+    const wait = el('span', 'vb-wait', 'Loading the simulator…', pic), signs = [];
     const says = el('p', 'vb-says', OPENING, top); says.setAttribute('aria-live', 'polite');
 
     const sw = el('div', 'vb-sw', null, root), press = [];
@@ -623,7 +623,7 @@
       el('span', 'vb-t', null, b).setAttribute('aria-hidden', 'true');
       return { id: p.id, b, ic, why };
     });
-    button('vb-rand', 'Give me a random village', sw, shuffle);
+    button('vb-rand', 'Give me random rules', sw, shuffle);
     const list = el('div', 'vb-list', null, root);
 
     // everything on the page that depends on the rules
@@ -668,7 +668,7 @@
         to = tidy(x);
       }
       v = to; show(); scene.set(v);
-      tell(`That\'s one of the ${countVillages()} villages you can build with these switches. These are three of the decisions in this one.`, today(A, v), 0);
+      tell(`That\'s one of the ${countVillages()} economies you can simulate with these switches. These are three of the decisions in this one.`, today(A, v), 0);
     }
 
     function start() {
@@ -684,7 +684,7 @@
       }).catch(() => {
         if (gone) return;
         root.remove();
-        const p = el('p', 'vb-fail', 'The village didn\'t load here. You can switch the same rules on ', host), a = el('a', null, 'the page about how it works', p);
+        const p = el('p', 'vb-fail', 'The simulator didn\'t load here. You can switch the same rules on ', host), a = el('a', null, 'the page about how it works', p);
         a.href = file('../experiments-detailed.html#switchboard'); p.append('.');
       });
     }

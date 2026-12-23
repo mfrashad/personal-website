@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Does the village behave like real history? | AI Nation, an AI economic simulator</title>
-<meta name="description" content="Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We make the same change in our village to see whether the same thing happens.">
-<meta property="og:title" content="Does the village behave like real history?">
-<meta property="og:description" content="Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We make the same change in our village to see whether the same thing happens.">
+<title>Does the simulation behave like real history? | AI Nation, an AI economic simulator</title>
+<meta name="description" content="Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We simulate the same change to see whether the same thing happens.">
+<meta property="og:title" content="Does the simulation behave like real history?">
+<meta property="og:description" content="Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We simulate the same change to see whether the same thing happens.">
 <meta property="og:image" content="../how/img/village/ex-history.webp">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230a111c'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23efe2c8'/%3E%3Crect x='3' y='3' width='10' height='3' fill='%23cf3442'/%3E%3Crect x='7' y='9' width='2' height='3' fill='%236a4026'/%3E%3Crect x='0' y='12' width='16' height='4' fill='%235d9f42'/%3E%3C/svg%3E">
@@ -54,15 +54,15 @@
 
 <header class="hero2">
   <p class="eyebrow">experiment 2 of 11</p>
-  <h1>Does the village behave like real history?</h1>
-  <p class="lede">Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We make the same change in our village to see whether the same thing happens.</p>
-  <p class="byline">about 4 minutes · a check on the simulator · dotted words have a short explanation</p>
+  <h1>Does the simulation behave like real history?</h1>
+  <p class="lede">Around 1980, China let farming families keep more of what they grew, and harvests rose quickly. We simulate the same change to see whether the same thing happens.</p>
+  <p class="byline">about 6 minutes · a check on the simulator · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-history.webp" width="800" height="512" alt="On the left people stand around an empty field and one of them sleeps. On the right two families work on full fields.">
-  <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <p class="state"><b>Tested with two AI models.</b> These were only small test runs, so there are no results yet. <a href="#first">What happened so far</a></p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -72,19 +72,19 @@
   <p>Until the late 1970s, most Chinese farmers worked in teams that shared what they grew. If you worked harder, most of the extra food went to other people.</p>
   <p>Around 1980, that changed. Each family got its own plot of land to farm. They still had to hand over part of the harvest, but they could keep the rest.</p>
   <p>Harvests grew quickly. <a href="https://ideas.repec.org/a/aea/aecrev/v82y1992i1p34-51.html">A well-known study</a> by the economist Justin Lin estimates that this one change explains about half of the growth up to 1984.</p>
-  <p class="pull">So we know how this one turned out. The question is whether our village gets it right as well.</p>
+  <p class="pull">So we know how this one turned out. The question is whether our simulator gets it right as well.</p>
 </section>
 
 <section class="s" id="test">
   <p class="eyebrow">the setup</p>
-  <h2>Two villages, one change</h2>
-  <p>Both villages start with a shared storehouse and equal shares. The first one stays that way. After two years, the second one gets a new rule: the more you hand in, the more you get back.</p>
+  <h2>Two simulations, one change</h2>
+  <p>We simulate a village that lives with a shared storehouse and equal shares for two years. Then we make a copy of it. The first one stays the way it is, and the second one gets a new rule: the more you hand in, the more you get back.</p>
   <div class="tl" role="figure" aria-label="Village one keeps equal shares for all 16 seasons. Village two switches to paid by work in season 9.">
-    <div class="tl-r"><span>Village 1</span><i class="a" style="grid-column:span 2">equal shares</i></div>
-    <div class="tl-r"><span>Village 2</span><i class="a">equal shares</i><i class="b">paid by work</i></div>
+    <div class="tl-r"><span>Simulation 1</span><i class="a" style="grid-column:span 2">equal shares</i></div>
+    <div class="tl-r"><span>Simulation 2</span><i class="a">equal shares</i><i class="b">paid by work</i></div>
     <div class="tl-x"><span></span><small>seasons 1 to 8</small><small>seasons 9 to 16</small></div>
   </div>
-  <p>The people, the weather and the land are identical. So if the second village ends up producing more, it's because of the new rule and the way people react to it.</p>
+  <p>Until that day, the two simulations are identical, down to every single decision. They keep the same people and the same weather afterwards as well. So if the second one ends up producing more, it's because of the new rule and the way people react to it.</p>
 </section>
 
 <section class="s" id="look">
@@ -101,7 +101,7 @@
 
 <section class="s" id="why">
   <p class="eyebrow">why it matters</p>
-  <h2>The village can fail this test</h2>
+  <h2>The simulator can fail this test</h2>
   <p>Nothing in the code says that people work harder when they're paid for it. The code only knows how much food a certain amount of work produces. So it's entirely possible that we change the rule and nothing happens.</p>
   <p>If so, the AIs don't respond to pay the way those farmers did. We would have to say that next to every other result, and then try a different AI model or a different way of describing people to it.</p>
 </section>
@@ -109,19 +109,36 @@
 <section class="s" id="guess">
   <p class="eyebrow">prediction</p>
   <h2>What we expect to happen</h2>
-  <p>We compare the <b>pie</b>, which is all the food and clothes that each village produces per person, in the final year.</p>
+  <p>We compare the <b>pie</b>, which is all the food and clothes that each simulated village produces per person, in the final year.</p>
   <ol class="guess">
 <li><b>After the change, the village produces more than the one that keeps equal shares.</b><span data-k="Why:">That's what happened in China.</span><span data-k="If we're right:">The village moves in the same direction as history.</span><span data-k="If we're wrong:">The AIs do not respond to pay the way those farmers did. We would have to say so next to every other result.</span></li>
 </ol>
+</section>
+
+<section class="s" id="first">
+  <p class="eyebrow">first test runs</p>
+  <h2>What happened when AIs lived there</h2>
+  <p>Two AI models have tried it so far, in two different worlds each. That's enough to see whether the experiment works, but it's too few to call it a result.</p>
+  <figure class="fr">
+<div class="fr-two"><div><b>Claude Haiku 5.5</b><svg viewBox="0 0 330 240" role="img" aria-label="Claude Haiku 5.5: food and clothes per person in year 4 are 5.24 with equal shares and 5.97 after the new rule."><line class="fr-g" x1="26" x2="314" y1="214" y2="214"/><text class="fr-a" x="20" y="218" text-anchor="end">0</text><line class="fr-g" x1="26" x2="314" y1="146.7" y2="146.7"/><text class="fr-a" x="20" y="150.7" text-anchor="end">2</text><line class="fr-g" x1="26" x2="314" y1="79.3" y2="79.3"/><text class="fr-a" x="20" y="83.3" text-anchor="end">4</text><line class="fr-g" x1="26" x2="314" y1="12" y2="12"/><text class="fr-a" x="20" y="16" text-anchor="end">6</text><line class="fr-m" x1="124.7" x2="124.7" y1="10" y2="214"/><text class="fr-a" x="118.7" y="21" text-anchor="end">new rule</text><text class="fr-a" x="34" y="234" text-anchor="start">year 1</text><text class="fr-a" x="124.7" y="234" text-anchor="middle">year 2</text><text class="fr-a" x="215.3" y="234" text-anchor="middle">year 3</text><text class="fr-a" x="306" y="234" text-anchor="end">year 4</text><polyline class="fr-l g" points="34,91.1 124.7,71.3 215.3,56.1 306,37.6"/><polyline class="fr-l c1" points="34,91.1 124.7,71.3 215.3,43.3 306,13"/><g class="fr-p g"><circle class="d" cx="34" cy="91.1" r="4"/><circle class="hit" cx="34" cy="91.1" r="11"><title>Equal shares, year 1: 3.6</title></circle></g><g class="fr-p g"><circle class="d" cx="124.7" cy="71.3" r="4"/><circle class="hit" cx="124.7" cy="71.3" r="11"><title>Equal shares, year 2: 4.2</title></circle></g><g class="fr-p g"><circle class="d" cx="215.3" cy="56.1" r="4"/><circle class="hit" cx="215.3" cy="56.1" r="11"><title>Equal shares, year 3: 4.7</title></circle></g><g class="fr-p g"><circle class="d" cx="306" cy="37.6" r="4"/><circle class="hit" cx="306" cy="37.6" r="11"><title>Equal shares, year 4: 5.2</title></circle></g><g class="fr-p c1"><circle class="d" cx="34" cy="91.1" r="4"/><circle class="hit" cx="34" cy="91.1" r="11"><title>Before the new rule, year 1: 3.6</title></circle></g><g class="fr-p c1"><circle class="d" cx="124.7" cy="71.3" r="4"/><circle class="hit" cx="124.7" cy="71.3" r="11"><title>Before the new rule, year 2: 4.2</title></circle></g><g class="fr-p c1"><circle class="d" cx="215.3" cy="43.3" r="4"/><circle class="hit" cx="215.3" cy="43.3" r="11"><title>Paid by work, year 3: 5.1</title></circle></g><g class="fr-p c1"><circle class="d" cx="306" cy="13" r="4"/><circle class="hit" cx="306" cy="13" r="11"><title>Paid by work, year 4: 6.0</title></circle></g><text class="fr-t " x="306" y="2" text-anchor="end">paid by work 6.0</text><text class="fr-t dim" x="306" y="71.6" text-anchor="end">equal shares 5.2</text></svg></div><div><b>Gemini 3.5 Flash-Lite</b><svg viewBox="0 0 330 240" role="img" aria-label="Gemini 3.5 Flash-Lite: food and clothes per person in year 4 are 3.72 with equal shares and 3.83 after the new rule."><line class="fr-g" x1="26" x2="314" y1="214" y2="214"/><text class="fr-a" x="20" y="218" text-anchor="end">0</text><line class="fr-g" x1="26" x2="314" y1="146.7" y2="146.7"/><text class="fr-a" x="20" y="150.7" text-anchor="end">2</text><line class="fr-g" x1="26" x2="314" y1="79.3" y2="79.3"/><text class="fr-a" x="20" y="83.3" text-anchor="end">4</text><line class="fr-g" x1="26" x2="314" y1="12" y2="12"/><text class="fr-a" x="20" y="16" text-anchor="end">6</text><line class="fr-m" x1="124.7" x2="124.7" y1="10" y2="214"/><text class="fr-a" x="118.7" y="21" text-anchor="end">new rule</text><text class="fr-a" x="34" y="234" text-anchor="start">year 1</text><text class="fr-a" x="124.7" y="234" text-anchor="middle">year 2</text><text class="fr-a" x="215.3" y="234" text-anchor="middle">year 3</text><text class="fr-a" x="306" y="234" text-anchor="end">year 4</text><polyline class="fr-l g" points="34,113.7 124.7,101.9 215.3,99.2 306,88.8"/><polyline class="fr-l c2" points="34,113.7 124.7,101.9 215.3,93.1 306,85.1"/><g class="fr-p g"><circle class="d" cx="34" cy="113.7" r="4"/><circle class="hit" cx="34" cy="113.7" r="11"><title>Equal shares, year 1: 3.0</title></circle></g><g class="fr-p g"><circle class="d" cx="124.7" cy="101.9" r="4"/><circle class="hit" cx="124.7" cy="101.9" r="11"><title>Equal shares, year 2: 3.3</title></circle></g><g class="fr-p g"><circle class="d" cx="215.3" cy="99.2" r="4"/><circle class="hit" cx="215.3" cy="99.2" r="11"><title>Equal shares, year 3: 3.4</title></circle></g><g class="fr-p g"><circle class="d" cx="306" cy="88.8" r="4"/><circle class="hit" cx="306" cy="88.8" r="11"><title>Equal shares, year 4: 3.7</title></circle></g><g class="fr-p c2"><circle class="d" cx="34" cy="113.7" r="4"/><circle class="hit" cx="34" cy="113.7" r="11"><title>Before the new rule, year 1: 3.0</title></circle></g><g class="fr-p c2"><circle class="d" cx="124.7" cy="101.9" r="4"/><circle class="hit" cx="124.7" cy="101.9" r="11"><title>Before the new rule, year 2: 3.3</title></circle></g><g class="fr-p c2"><circle class="d" cx="215.3" cy="93.1" r="4"/><circle class="hit" cx="215.3" cy="93.1" r="11"><title>Paid by work, year 3: 3.6</title></circle></g><g class="fr-p c2"><circle class="d" cx="306" cy="85.1" r="4"/><circle class="hit" cx="306" cy="85.1" r="11"><title>Paid by work, year 4: 3.8</title></circle></g><text class="fr-t " x="306" y="74.1" text-anchor="end">paid by work 3.8</text><text class="fr-t dim" x="306" y="122.8" text-anchor="end">equal shares 3.7</text></svg></div></div>
+<figcaption>Food and clothes that the village produces per person and season, averaged over two worlds. The two lines are identical until the rule changes, because the second village is a copy of the first.</figcaption>
+</figure>
+<details class="more"><summary>The numbers behind this chart</summary><div class="in"><div class="tw"><table class="tb"><thead><tr><th>In the last two years</th><th class="n">Claude Haiku 5.5<br>equal shares</th><th class="n">Claude Haiku 5.5<br>paid by work</th><th class="n">Gemini 3.5 Flash-Lite<br>equal shares</th><th class="n">Gemini 3.5 Flash-Lite<br>paid by work</th></tr></thead><tbody><tr><td><b>Food and clothes, year 4</b></td><td class="n">5.2</td><td class="n">6.0</td><td class="n">3.7</td><td class="n">3.8</td></tr><tr><td><b>How hard people work</b><br>0.6 is taking it easy, 1.4 is working hard</td><td class="n">1.08</td><td class="n">1.20</td><td class="n">1.00</td><td class="n">1.04</td></tr><tr><td><b>How often they keep some for themselves</b></td><td class="n">56%</td><td class="n">29%</td><td class="n">40%</td><td class="n">34%</td></tr><tr><td><b>How often the easygoing ones take it easy</b></td><td class="n">69%</td><td class="n">34%</td><td class="n">91%</td><td class="n">84%</td></tr></tbody></table></div><p>World by world, food and clothes in year 4: Claude Haiku 5.5 5.4 → 6.5 and 5.1 → 5.5; Gemini 3.5 Flash-Lite 3.9 → 3.9 and 3.5 → 3.8.</p></div></details>
+  <p>With Claude Haiku, the village that changed the rule ended up with more food and clothes in both worlds. People worked a bit harder, and they kept some of the harvest for themselves in 29% of cases instead of 56%. The easygoing villagers changed the most. With equal shares, they took it easy in 69% of the last eight seasons, and with the new rule, it was 34%.</p>
+  <p>The AIs also have to give a reason for what they do. This is Rex, who doesn't like his job and wants to be rich, in the village that keeps equal shares:</p>
+  <p class="pull">"I want to get ahead, and I don't want to wear myself out for a storehouse that gives the same share to everyone."</p>
+  <p>With Gemini, the village moved in the same direction, but the difference was too small to count.</p>
+  <p>It took us a few tries to get here. In our very first test runs, the villagers decided how hard to work 4,416 times, and they took it easy 6 times. That sounds lovely, but nobody lives in a village like that, and when we changed how they were paid, they didn't produce any more than before. So we made hard work more tiring and gave every villager <a href="../medium.html#people">a different character</a>.</p>
+  <p>Because we kept changing the simulator until it reacted to pay, these runs can't prove that it does. That's what the full run is for, which uses ten new worlds that we haven't looked at.</p>
 </section>
 
 <section class="s" id="limits">
   <p class="eyebrow">limitations</p>
   <h2>What this can't tell us</h2>
   <ul class="lims">
-    <li><b>We only check the direction.</b> Our village is far too small to expect harvests to grow by the same amount as in China.</li>
+    <li><b>We only check the direction.</b> Our simulated village is far too small to expect harvests to grow by the same amount as in China.</li>
     <li><b>More than one thing changed in China.</b> The state also paid farmers higher prices. The study tries to separate the two effects, but the result is still an estimate.</li>
-    <li><b>It's only one test.</b> A village that gets this right can still be wrong about other things.</li>
+    <li><b>It's only one test.</b> A simulator that gets this right can still be wrong about other things.</li>
   </ul>
 </section>
 
@@ -142,14 +159,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">4</td><td class="n">$0.14 to $0.39</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">20</td><td class="n">$0.70 to $1.9</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">4</td><td class="n">$0.12 to $0.31</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">20</td><td class="n">$0.61 to $1.5</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test. A prediction counts as supported when it passes the test and the estimate is at least as large as the smallest difference we care about. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain history-check     the experiment in plain words

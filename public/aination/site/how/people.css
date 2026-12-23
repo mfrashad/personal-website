@@ -1,0 +1,38 @@
+/* Who lives in the village (how/people.js). The colours follow the page: --ink, --line, --paperbg and so on come from v2.css and nation.css. */
+.pp { margin: 20px 0 8px; text-align: left; }
+.pp.wide { width: min(980px, calc(100vw - 36px)); margin-left: 50%; transform: translateX(-50%); }
+.pp { --t-drive: #f2c14e; --t-calling: #8fc7e8; --t-diligence: #f0a08a; --t-talent: #a9d18e; --t-money: #c9b3ea; }
+.pp-top { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.pp-sw { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 2px 8px; align-content: start; align-items: center; padding: 9px 11px 10px; text-align: left; border: 2px solid var(--sketch); border-radius: 12px; background: var(--paperbg); color: var(--ink); font: 700 15px/1.25 var(--sans); cursor: pointer; }
+.pp-sw b { padding: 0 4px; margin-left: -4px; justify-self: start; border-radius: 5px; background: color-mix(in srgb, var(--c) 62%, transparent); }
+.pp-sw small { grid-column: 1 / -1; font-weight: 400; font-size: 13px; line-height: 1.35; color: var(--ink-dim); }
+.pp-sw i { position: relative; width: 42px; height: 24px; border-radius: 99px; background: var(--ink-faint); opacity: .55; transition: background .15s; }
+.pp-sw i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.pp-sw[aria-checked='true'] i { background: #4c8a3f; opacity: 1; } .pp-sw[aria-checked='true'] i::after { transform: translateX(18px); }
+.pp-sw[aria-checked='false'] b { background: none; } .pp-sw[aria-checked='false'] b, .pp-sw[aria-checked='false'] small { opacity: .6; }
+.pp button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.pp-all { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.pp-one, .pp-new { min-width: 0; padding: 8px 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--paperbg); color: var(--ink); font: 400 13px/1.3 var(--sans); text-align: center; cursor: pointer; }
+.pp-one { display: flex; flex-direction: column; align-items: center; }
+.pp-one:hover, .pp-new:hover { border-color: var(--ink-faint); } .pp-one[aria-pressed='true'] { border-color: var(--sketch); box-shadow: inset 0 0 0 1px var(--sketch); }
+.pp-one img { display: block; width: 60px; height: 67px; margin: 0 auto; image-rendering: pixelated; } .pp-one strong { display: block; font-size: 15px; }
+.pp-one em { display: block; font-style: normal; color: var(--ink-faint); margin-bottom: 5px; }
+.pp-tags { display: flex; flex-direction: column; align-items: center; gap: 3px; } .pp-tags span { padding: 1px 6px 2px; border-radius: 6px; background: color-mix(in srgb, var(--c) 55%, transparent); animation: pp-in .25s both; }
+.pp-new { display: grid; place-content: center; justify-items: center; gap: 8px; border-style: dashed; border-color: var(--sketch); font-weight: 700; font-size: 14px; } .pp-new svg { width: 34px; height: 34px; }
+
+.pp-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 8px 26px; margin-top: 10px; padding: 16px 18px 17px; border: 2px solid var(--sketch); border-radius: 14px; background: var(--paperbg); }
+.pp-sheet h4 { margin: 0 0 6px; font: 700 14px/1.3 var(--sans); color: var(--ink-dim); }
+.rd .pp-text { margin: 0; font-size: 17px; line-height: 1.62; } .pp-text mark { padding: 1px 3px; margin: 0 -1px; border-radius: 4px; background: color-mix(in srgb, var(--c) 48%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pp-rest div { display: grid; grid-template-columns: 58px minmax(0, 1fr) 22px; gap: 8px; align-items: center; margin: 0 0 5px; font-size: 14px; }
+.pp-rest div i { display: block; height: 14px; border-radius: 4px; background: var(--bg-alt); overflow: hidden; } .pp-rest div i u { display: block; height: 100%; border-radius: 4px; background: #4c8a3f; transition: width .3s; } .pp-rest div b { text-align: right; font-variant-numeric: tabular-nums; }
+.rd .pp-rest p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-dim); }
+@keyframes pp-in { from { opacity: 0; transform: translateY(4px); } }
+[data-theme='dark'] .pp { --t-drive: #a87a12; --t-calling: #2f7298; --t-diligence: #a8523b; --t-talent: #4f7d36; --t-money: #6d53a0; }
+
+@media (max-width: 860px) { .pp-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pp-sw:first-child { grid-column: 1 / -1; } .pp-all { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pp-sheet { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .pp-all { gap: 6px; } .pp-one, .pp-new { padding: 4px 2px 7px; border-radius: 10px; } .pp-one img { width: 48px; height: 54px; } .pp-one strong { font-size: 13px; } .pp-one em { display: none; } .pp-new { font-size: 12px; }
+  /* only dots here: the words are in the box below, next to the text they belong to */
+  .pp-tags { flex-direction: row; min-height: 9px; margin-top: 4px; } .pp-tags span { width: 9px; height: 9px; padding: 0; border-radius: 50%; font-size: 0; background: var(--c); }
+  .pp-sw { font-size: 14px; } .pp-sw small { display: none; } .rd .pp-text { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .pp-tags span { animation: none; } .pp-sw i, .pp-sw i::after, .pp-rest div i u { transition: none; } }

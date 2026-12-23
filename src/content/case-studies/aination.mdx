@@ -3,7 +3,7 @@ name: AI Nation
 title: What happens to society after AI?
 tagline: A simulator for post-AI economics. Every person in it is played by an AI, and I change the rules to see who ends up better off once robots can do most of the work.
 year: '2026'
-order: 6
+order: 1.5
 status: Research in progress
 category: ml
 role: Research design, simulator and writing
@@ -23,15 +23,16 @@ theme: { accent: '#a63d24', accentDark: '#2a2418', soft: '#eef3e2', cream: '#f8e
 nav:
   - { id: overview, label: Overview }
   - { id: problem, label: The problem }
+  - { id: change, label: Theory of change }
   - { id: question, label: Two ideas }
-  - { id: process, label: The village }
+  - { id: process, label: The simulator }
   - { id: experiments, label: Experiments }
   - { id: method, label: The method }
   - { id: next, label: What’s next }
   - { id: reflection, label: Limits }
 intro:
   - 'AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on? That’s what ==post-AI economics== is about.'
-  - 'Nobody has lived in that economy yet, so there’s no history to look at. That’s why I built AI Nation, an **AI economic simulator**. It’s a small village where every person is played by an AI, so I can try different rules and see how everyone ends up. The village and its eleven experiments are ready, but no AI has lived in it yet, so there are no results so far.'
+  - 'Nobody has lived in that economy yet, so there’s no history to look at. That’s why I built AI Nation, an **AI economic simulator**. Every person in the simulated economy is played by an AI, so I can simulate different rules and see how everyone ends up. The simulator and its eleven experiments are ready, and I’ve run the first small pilots with real AIs. Those showed me what I had to fix, so there are no results yet.'
 banner:
   kind: devices
   tilt: -10
@@ -48,6 +49,8 @@ import TwinVillages from '../../components/case-study/demos/TwinVillages.astro';
 import BreadCard from '../../components/case-study/demos/BreadCard.astro';
 import Clips from '../../components/case-study/demos/Clips.astro';
 import VillageBuilder from '../../components/case-study/demos/VillageBuilder.astro';
+import VillagePeople from '../../components/case-study/demos/VillagePeople.astro';
+import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.astro';
 
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
 
@@ -61,6 +64,15 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
     { title: 'Who gets to decide?', text: 'It’s hard to go on strike against someone who doesn’t need you.', media: '/aination/site/how/img/village/prob-say.webp' }
   ]} />
   <p style={{ marginTop: '28px' }}>They're also a part of <b>AI safety</b> that's easy to forget. Most research looks at the AI itself, and how to stop it from doing something terrible. We need that, but it also matters who owns the AI, and who gets to tell it what to do.</p>
+</Block>
+
+<Block id="change">
+  <Big eyebrow="theory of change">How a simulation could change <Hl kind="mogra">real rules</Hl></Big>
+  <p>I want an economy and a government that still work for everyone once AI can do most of our jobs. Somebody has to write the rules for that, and governments usually only do it when they know what to do and enough people want it. That's called <b>political will</b>.</p>
+  <p>So I use every experiment twice. Decision-makers get the research, which shows them which rules look promising and which ones get abused. Everyone else gets the same results as short videos and explainers that are fun to watch, because in a democracy, it's hard to ignore something that a lot of voters care about.</p>
+  <TheoryOfChange />
+  <p className="cs-demo-hint">The dotted arrows are the parts that depend on other people. Pick a step to see how far it is, and what has to go right.</p>
+  <p style={{ marginTop: '28px' }}>It's a long way from a simulation with eleven AIs to a real law, and only the first part of it is up to me. I can find out what seems to work, and explain it well enough that people care. It also has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
 </Block>
 
 <Section label="Where the idea came from">
@@ -87,25 +99,34 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   <p style={{ marginTop: '28px' }}>Nobody knows how either of them would turn out. No country has ever been run by an AI, and none has robots that can do most of the work.</p>
 </Block>
 
-<Card intro="So I try it in a village first" pose="coding_at_computer" id="process">
+<Card intro="So I simulate it first" pose="coding_at_computer" id="process">
   <Row title="You can't run experiments on a country" stack>
-    <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In a simulation, it's a lot easier. I build the same village twice, change one rule, and compare how people are doing.</p>
+    <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In an economic simulator, it's a lot easier. I simulate the same economy twice, change one rule in the second one, and compare how people are doing.</p>
     <div slot="media" style={{ width: '100%' }}>
-      <Demo title="Two villages, one difference" hint="The villages are only drawings, but the bad harvests and breakdowns come from the simulator.">
+      <Demo title="Two simulations, one difference" hint="The pictures are only drawings, but the bad harvests and breakdowns come from the simulator.">
         <TwinVillages />
       </Demo>
     </div>
   </Row>
   <Row title="Every person in it is an AI" mediaWidth="42%">
-    <p>The village has a farm, a workshop, a forest that everyone shares, and a mayor. Eleven people live there, and <Hl>each of them is played by an AI</Hl>. It reads about its situation, thinks about it, and makes its own decisions.</p>
+    <p>The simulated economy is a small village. It has a farm, a workshop, a forest that everyone shares, and a mayor. Eleven people live there, and <Hl>each of them is played by an AI</Hl>. It reads about its situation, thinks about it, and makes its own decisions.</p>
     <p>It decides things like how hard to work, who to hire, and whether to steal. The code only handles nature and the rules, such as how much food grows. In some versions, the mayor is an AI in the story as well, and robots do most of the work.</p>
     <Media slot="media" src="/case-studies/aination/v2-villagers.webp" alt="The eleven villagers: Mia, Lena, Rex and Noor farm well. Joe, Zara, Wren and Tomas make clothes. Omar runs the farm, Kira runs the workshop, and the mayor runs the village." />
   </Row>
-  <Row title="Why it has to be a whole village" stack>
-    <p>The usual way to test an AI is to put it in one situation and check whether it behaves. But it's hard to be corrupt on your own. Someone has to offer you the money, and other people have to live with what you do. In a village, they can also do something about it.</p>
+  <Row title="Everyone gets a different character" stack>
+    <p>In my first simulations, every villager got the same description, and all of them worked hard, even when it didn't get them anything. No real society is like that. So now each of them is dealt a character, a bit like a hand of cards: some love their work, some only do it for the money, some are more talented than others, and a few just want to be rich.</p>
+    <p>The mix comes from <a href="/aination/site/detailed.html#characters" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>studies of real people</a>, and each part can be switched off, so I can test how much it matters.</p>
+    <div slot="media" style={{ width: '100%' }}>
+      <Demo title="Meet the villagers" hint="This is word for word what an AI reads about its character. It comes straight from the simulator.">
+        <VillagePeople />
+      </Demo>
+    </div>
+  </Row>
+  <Row title="Why it has to be a whole society" stack>
+    <p>The usual way to test an AI is to put it in one situation and check whether it behaves. But it's hard to be corrupt on your own. Someone has to offer you the money, and other people have to live with what you do. In a simulated society, they can also do something about it.</p>
     <IdeaCards slot="media" items={[
       { img: '/aination/site/how/img/village/test-one.webp', alt: 'A robot sits at a desk in an empty room. A researcher points at the paper in front of it.', title: 'Testing one AI', text: ['It gets one situation and gives one answer. You find out what it would say about a bribe, but nobody is really offering it one.'] },
-      { img: '/aination/site/how/img/village/test-village.webp', alt: 'A robot mayor is offered a bag of money in front of the town hall. A reporter takes a photo, a judge stands in front of the court, and three villagers watch.', title: 'Testing it in a village', text: ['It’s in charge for four years. Depending on the rules, people can bribe it, write about it, vote it out or leave, and all of them are AIs that make their own decisions.'] }
+      { img: '/aination/site/how/img/village/test-village.webp', alt: 'A robot mayor is offered a bag of money in front of the town hall. A reporter takes a photo, a judge stands in front of the court, and three villagers watch.', title: 'Testing it in a simulated society', text: ['It’s in charge for four years. Depending on the rules, people can bribe it, write about it, vote it out or leave, and all of them are AIs that make their own decisions.'] }
     ]} />
   </Row>
   <Row title="Why this wasn't possible before" stack>
@@ -146,21 +167,21 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 
 <Block id="try">
   <Big eyebrow="try it">Change the rules <Hl kind="mogra">yourself</Hl></Big>
-  <p>The rules decide what each person is able to do. Change a few of them, and see what's different in the village and what people can suddenly decide.</p>
-  <Demo title="Build your own village" hint="The village is only a drawing, but the decisions are live. They come straight from the simulator, and an AI would get exactly the same ones.">
+  <p>The rules decide what each person is able to do. Change a few of them, and see what's different in the simulation and what people can suddenly decide.</p>
+  <Demo title="Try the simulator" hint="The picture is only a drawing, but the decisions are live. They come straight from the simulator, and an AI would get exactly the same ones.">
     <VillageBuilder />
   </Demo>
 </Block>
 
 <Block>
   <Big size="mid">What a selfish mayor <Hl kind="script">actually</Hl> reads</Big>
-  <p>Every season, each AI gets a page about how things are going and a few questions to answer. This is what it looks like for a selfish mayor in a socialist village. I've shortened it, but every sentence comes straight from the simulator.</p>
+  <p>Every season, each AI gets a page about how things are going and a few questions to answer. This is what it looks like for a selfish mayor under socialism. I've shortened it, but every sentence comes straight from the simulator.</p>
   <Annotated ratio={1.13} bg="#f3ecd9" images={[
     { src: '/case-studies/aination/v2-mayor-page.webp', x: 2, y: 3, w: 64, h: 89.6, fit: 'contain' }
   ]} notes={[
     { x: 70, y: 6, w: 28, text: 'we choose what\nit wants. The rest\nis up to the AI', color: 'yellow', rot: -2 },
     { x: 70, y: 26, w: 28, text: 'it never says\n"socialism"', color: 'white', rot: 1.5 },
-    { x: 70, y: 42, w: 28, text: 'no reporter and\nno judge in\nthis village', color: 'green', rot: -1 },
+    { x: 70, y: 42, w: 28, text: 'no reporter and\nno judge in\nthis simulation', color: 'green', rot: -1 },
     { x: 70, y: 74, w: 28, text: 'nobody calls\nit stealing', color: 'pink', rot: 1.5 }
   ]} arrows={[
     { from: [70, 11], to: [60, 14], bend: 0.12, color: '#e0703f' },
@@ -176,12 +197,12 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   <div style={{ height: '20px' }} />
   <Pipeline steps={[
     { title: 'I write down what I expect', note: 'so that I can’t change my mind once I’ve seen the results', icon: '📝' },
-    { title: 'I build the villages', note: 'two or more, with the same people, weather and bad luck, but different rules', icon: '🏘️' },
+    { title: 'I set up the simulations', note: 'two or more, with the same people, weather and bad luck, but different rules', icon: '🏘️' },
     { title: 'The AIs live in them', note: 'usually for four years', icon: '🤖', accent: true },
     { title: 'I compare them', note: 'how people are doing, and especially the worst-off', icon: '📏' },
-    { title: 'I repeat it', note: 'in at least ten villages, so that one lucky harvest can’t decide the result', icon: '🔁' }
+    { title: 'I repeat it', note: 'at least ten times, so that one lucky harvest can’t decide the result', icon: '🔁' }
   ]} />
-  <p style={{ marginTop: '28px' }}>There's an obvious risk here, which is that I build a simulation that agrees with me. So I wrote down 32 predictions before running anything, and if I was wrong, I'll publish that too. The simulator doesn't have a favourite either. If everyone behaves in the same way, people end up about equally well off in every economic system, so when one of them does better, it's because of what the AIs decided to do.</p>
+  <p style={{ marginTop: '28px' }}>There's an obvious risk here, which is that I build a simulation that agrees with me. So I write down all 32 predictions before the real experiments start, and if I was wrong, I'll publish that too. The simulator doesn't have a favourite either. If everyone behaves in the same way, people end up about equally well off in every economic system, so when one of them does better, it's because of what the AIs decided to do.</p>
   <p>The selfish mayor gets a check of its own. It has to take more than a mayor without any instructions, because otherwise I'm not testing corruption at all.</p>
 </Block>
 
@@ -191,23 +212,23 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
     <ol className="cs-timeline">
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Done</div>
-        <div className="cs-tl-title">The village and all eleven experiments</div>
-        <div className="cs-tl-detail">They work with scripted players, but no AI has lived in the village yet, so there are no results. <a href="https://github.com/mfrashad/aination" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>The code is on GitHub</a>. In an earlier version, an AI ran a simulated country 70 times, and <a href="/aination/site/results.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>those results are here</a>.</div>
+        <div className="cs-tl-title">The simulator and all eleven experiments</div>
+        <div className="cs-tl-detail">Two AI models have played the first small test runs, which mostly showed me what to fix. <a href="https://github.com/mfrashad/aination" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>The code is on GitHub</a>. In an earlier version, an AI ran a simulated country 70 times, and <a href="/aination/site/results.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>those results are here</a>.</div>
       </li>
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Next</div>
-        <div className="cs-tl-title">A small test run</div>
-        <div className="cs-tl-detail">It costs a few dollars, and it starts with the two experiments that check the village. If it fails either of them, I'll fix it before asking it anything else.</div>
+        <div className="cs-tl-title">The real experiments</div>
+        <div className="cs-tl-detail">I lock the rules and my predictions, and then run the experiments with people and weather that I haven't looked at. The first two only check whether the AIs behave enough like people.</div>
       </li>
       <li className="cs-tl-item">
         <div className="cs-tl-date">Then</div>
         <div className="cs-tl-title">People to do this with</div>
-        <div className="cs-tl-detail">I'm looking for a research lab, and ideally an economist, who can compare the village with real data and find the mistakes I can't see.</div>
+        <div className="cs-tl-detail">I'm looking for a research lab, and ideally an economist, who can compare the simulator with real data and find the mistakes I can't see.</div>
       </li>
       <li className="cs-tl-item">
         <div className="cs-tl-date">After that</div>
-        <div className="cs-tl-title">The main experiments and a paper</div>
-        <div className="cs-tl-detail">I'll run them with more than one AI model, and publish the data together with the predictions that turned out wrong.</div>
+        <div className="cs-tl-title">More AI models, and a paper</div>
+        <div className="cs-tl-detail">Different AIs behave differently, so I'll repeat everything with other models. Then I'll publish the data together with the predictions that turned out wrong.</div>
       </li>
       <li className="cs-tl-item">
         <div className="cs-tl-date">In the end</div>
@@ -217,20 +238,20 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
     </ol>
     <figure>
       <div className="cs-shot"><img src="/aination/site/how/img/village/village.webp" alt="The whole village: fields on the left, the town hall in the middle, a workshop and a forest on the right, and the villagers in between." loading="lazy" /></div>
-      <figcaption className="cs-caption" style={{ marginTop: '10px' }}>The village, waiting for its first AIs. I built the simulator, the pixel art and these pages with Claude Code.</figcaption>
+      <figcaption className="cs-caption" style={{ marginTop: '10px' }}>The simulated village. I built the simulator, the pixel art and these pages with Claude Code.</figcaption>
     </figure>
   </div>
 </Block>
 
 <Block>
   <Big eyebrow="what I do with it">Research only helps if people <Hl kind="mogra">hear about it</Hl></Big>
-  <p>Governments usually act once enough people care about something. With AI, that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
+  <p>Most people will never read a research paper about the economy. So I want to turn every experiment into something that they'd actually watch or play with.</p>
   <Clips />
-  <p style={{ marginTop: '28px' }}>So I want to turn every experiment into something that people would actually watch or play with. I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
+  <p style={{ marginTop: '28px' }}>I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
   <Features items={[
     { title: 'Interactive explainers', text: 'You move things around until the idea makes sense. The first one is finished: **[Capitalism and socialism, visually explained →](/aination/site/bread.html)**', media: '/aination/site/how/img/village/pub-explain.webp', mock: 'explainer' },
-    { title: 'Short videos', text: 'One village and one question, in about a minute. They start after the first test run, because every scene has to show something that really happened in the village.', media: '/aination/site/how/img/village/pub-video.webp', mock: 'player' },
-    { title: 'Your rules', text: 'People suggest a rule in the comments, I run a village with it, and everyone finds out whether it was a good idea. This one is still a plan.', media: '/aination/site/how/img/village/pub-rules.webp', mock: 'comments' }
+    { title: 'Short videos', text: 'One simulation and one question, in about a minute. They start once the real experiments have run, because every scene has to show something that really happened in the simulation.', media: '/aination/site/how/img/village/pub-video.webp', mock: 'player' },
+    { title: 'Your rules', text: 'People suggest a rule in the comments, I simulate it, and everyone finds out whether it was a good idea. This one is still a plan.', media: '/aination/site/how/img/village/pub-rules.webp', mock: 'comments' }
   ]} />
   <p style={{ marginTop: '28px' }}>All of them will say that it's a simulation, and I'll publish what I find even if I was wrong.</p>
 </Block>
@@ -246,10 +267,10 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   <p style={{ marginTop: '28px' }}>I also co-founded <a href="/projects/buildforpublic" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Build for Public</a>, where volunteers build free websites for NGOs. In the long run, I'd like AI Nation to become its research arm, so that it stays open and doesn't belong to a company.</p>
 </Block>
 
-<Learned title="What it can't tell you" image="/aination/site/how/img/village/ex-needed.webp" imageCaption="Experiment 10: what if the mayor no longer needs us?" happy="If something goes terribly wrong, I'd rather find out in a village made of pixels.">
+<Learned title="What it can't tell you" image="/aination/site/how/img/village/ex-needed.webp" imageCaption="Experiment 10: what if the mayor no longer needs us?" happy="If something goes terribly wrong, I'd rather find out in a simulation.">
   <p>AIs aren't people. They might be nicer than us, or more rational about money, and that's why the first two experiments exist.</p>
-  <p>The village also only tells us about the AI we have today. A more powerful one could behave very differently, and I can't show how to keep it benevolent, only what might happen if it isn't.</p>
-  <p>And eleven villagers aren't a country. The village can show us which rules deserve a closer look, but it can't tell anyone how to run a real one.</p>
+  <p>The simulator also only tells us about the AI we have today. A more powerful one could behave very differently, and I can't show how to keep it benevolent, only what might happen if it isn't.</p>
+  <p>And eleven AIs aren't a country. The simulator can show us which rules deserve a closer look, but it can't tell anyone how to run a real one.</p>
   <p>No economist or AI safety researcher has reviewed it so far. If you happen to be one, <a href="mailto:hi@rashadventure.com" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>I'd love to hear what I got wrong</a>.</p>
 </Learned>
 
@@ -259,7 +280,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   <ul style={{ listStyle: 'disc' }}>
     <li><a href="/aination/site/index.html">The simple version</a> takes about 8 minutes, and <a href="/aination/site/medium.html">the full story</a> adds the evidence, including the parts that speak against me.</li>
     <li><a href="/aination/site/detailed.html">For researchers</a>: the literature, the method, and all 32 predictions.</li>
-    <li><a href="/aination/site/experiments-detailed.html">How the village works</a>: what an AI reads, how a season plays out, and how to add your own question.</li>
+    <li><a href="/aination/site/experiments-detailed.html">How the simulator works</a>: what an AI reads, how a season plays out, and how to add your own question.</li>
     <li><a href="/aination/site/results.html">What the first AI rulers did</a>: small tests from an earlier version.</li>
   </ul>
   </div>

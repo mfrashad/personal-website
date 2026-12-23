@@ -25,9 +25,9 @@
     { id: 'checks', label: 'A reporter and a judge', tag: '+ a reporter and a judge', both: { system: 'plan', ruler: 'greedy' }, second: { referees: true },
       says: 'Both have a selfish AI mayor. The second one also has a reporter who can look into the books, and a judge who can remove the mayor.', n: 9, q: 'Can people stop a bad AI?', href: 'reporter' },
   ];
-  const SAME = 'Both villages have the same eleven people, the same weather and the same bad luck.';
-  const YEARS = 'Then four years go by. If the harvest fails in one village, it fails in the other one as well.';
-  const END = 'After four years, you compare how people are doing. No AI has lived in these villages yet, so the scores are still empty.';
+  const SAME = 'Both simulations have the same eleven people, the same weather and the same bad luck.';
+  const YEARS = 'Then four years go by. If the harvest fails in one simulation, it fails in the other one as well.';
+  const END = 'After four years, you compare how people are doing. The real experiments haven\'t run yet, so the scores are still empty.';
   // When what happens, in seconds.
   const T = { change: 3.6, go: 7.4, season: 0.85, hold: 6.5 };
   T.end = T.go + SEASONS * T.season;
@@ -116,15 +116,15 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, watch = [];
     const root = el('div', 'tw');
     const pick = el('div', 'tw-pick', null, root); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'The one difference');
-    el('b', 'vb-h', 'What should be different in the second village?', pick);
+    el('b', 'vb-h', 'What should be different in the second simulation?', pick);
     const box = el('div', 'vb-pills', null, pick);
     const pills = RULES.map((r, i) => button(null, r.label, box, () => { mine = true; says.setAttribute('aria-live', 'polite'); begin(i, T.change - 0.9); play(true); }));
 
     const pair = el('div', 'tw-pair', null, root);
-    const side = ['Village 1', 'Village 2'].map((name) => {
+    const side = ['Simulation 1', 'Simulation 2'].map((name) => {
       const v = el('div', 'tw-v', null, pair), h = el('p', 'tw-name', null, v); el('b', null, name, h);
       const tag = el('span', 'tw-tag', '', h), pic = el('div', 'vb-pic', null, v), canvas = el('canvas', null, null, pic); canvas.setAttribute('role', 'img');
-      const wait = el('span', 'vb-wait', 'Loading the village…', pic), score = el('dl', 'tw-score', null, v);
+      const wait = el('span', 'vb-wait', 'Loading the simulation…', pic), score = el('dl', 'tw-score', null, v);
       ['Average wellbeing', 'The worst-off'].forEach((x) => { const d = el('div', null, null, score); el('dt', null, x, d); el('dd', null, '?', d); });
       return { v, tag, canvas, wait };
     });
@@ -217,7 +217,7 @@
       } catch (e) {
         if (gone) return;
         root.remove();
-        const p = el('p', 'vb-fail', 'The two villages didn\'t load here. You can see what each experiment compares on ', host), a = el('a', null, 'the page with all of them', p);
+        const p = el('p', 'vb-fail', 'The two simulations didn\'t load here. You can see what each experiment compares on ', host), a = el('a', null, 'the page with all of them', p);
         a.href = file('../experiments.html'); p.append('.');
       }
     }

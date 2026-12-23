@@ -1,0 +1,36 @@
+/* The theory of change (how/change.js). The colours follow the page: --ink, --line, --paperbg and so on come from v2.css and nation.css. */
+.tc { container: tc / inline-size; margin: 22px 0 8px; text-align: left; }
+.tc.wide { width: min(1040px, calc(100vw - 36px)); margin-left: 50%; transform: translateX(-50%); }
+.tc-map { --wide: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 30px; row-gap: 38px; padding: 0 12px 12px;
+  grid-template-areas: 'h1 h1' 'try try' 'data video' 'h2 h2' 'deciders public' 'will will' 'h3 h3' 'goal goal'; }
+.tc-lines { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.tc-lines .ln { fill: none; stroke: var(--sketch); stroke-width: 2.5; } .tc-lines .far { stroke-dasharray: 2 6; stroke-linecap: round; } .tc-lines .tip { fill: var(--sketch); }
+
+.tc-band { min-height: 24px; margin: 0 -12px -12px; border-radius: 16px; background: var(--bg-alt); } .tc-band span { display: block; padding: 9px 14px 0; font: 700 14px/1.3 var(--sans); color: var(--ink-dim); }
+.tc-band.b1 { grid-area: 1 / 1 / 4 / -1; } .tc-band.b2 { grid-area: 4 / 1 / 7 / -1; } .tc-band.b3 { grid-area: 7 / 1 / 9 / -1; background: color-mix(in srgb, #4c8a3f 26%, var(--bg-alt)); }
+.tc-band.b2 span { text-align: center; }
+
+.tc-n { position: relative; z-index: 2; min-width: 0; display: flex; flex-direction: column; align-self: stretch; padding: 0; overflow: hidden; border: 2px solid var(--sketch); border-radius: 12px; background: var(--paperbg); color: var(--ink); font: 400 13.5px/1.35 var(--sans); text-align: left; cursor: pointer; transition: box-shadow .25s, transform .25s; }
+.tc-n img { display: block; width: 100%; height: auto; aspect-ratio: 100 / 62; object-fit: cover; object-position: 50% 82%; image-rendering: pixelated; border-bottom: 2px solid var(--sketch); }
+.tc-n span { display: block; padding: 8px 10px 10px; } .tc-n b { display: block; font-size: 15.5px; line-height: 1.22; } .tc-n small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.35; color: var(--ink-dim); }
+.tc-n:hover { transform: translateY(-2px); } .tc-n.lit { box-shadow: 0 0 0 4px color-mix(in srgb, #f2c14e 80%, transparent); } .tc-n.n-goal.lit { box-shadow: 0 0 0 5px color-mix(in srgb, #4c8a3f 75%, transparent); }
+.tc-n[aria-pressed='true'] { border-color: var(--accent); } .tc-n[aria-pressed='true'] img { border-color: var(--accent); } .tc-n[aria-pressed='true'] b { color: var(--accent); }
+.tc-n:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.n-try { grid-area: try; } .n-data { grid-area: data; } .n-video { grid-area: video; } .n-deciders { grid-area: deciders; } .n-public { grid-area: public; } .n-will { grid-area: will; } .n-goal { grid-area: goal; }
+.n-try, .n-will, .n-goal { flex-direction: row; align-items: stretch; } .n-try img, .n-will img, .n-goal img { width: 42%; aspect-ratio: auto; min-height: 104px; border-bottom: 0; border-right: 2px solid var(--sketch); } .n-try span, .n-will span, .n-goal span { align-self: center; padding: 10px 13px; }
+.tc-votes { display: none; }
+.tc-pk { position: absolute; left: 0; top: 0; z-index: 3; width: 22px; height: 20px; opacity: 0; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25)); } .tc-pk svg { display: block; width: 22px; height: 20px; }
+
+.tc-more { display: grid; gap: 4px 28px; margin-top: 12px; scroll-margin: 90px 0 16px; padding: 14px 18px 16px; border: 2px solid var(--sketch); border-radius: 14px; background: var(--paperbg); color: var(--ink); }
+.tc-more h4 { margin: 0; font: 700 17px/1.3 var(--sans); color: var(--accent); } .rd .tc-more p, .tc-more p { margin: 4px 0 0; font: 400 16px/1.55 var(--sans); } .tc-more p b { display: block; font-size: 14px; color: var(--ink-dim); } .tc-more a { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+@container tc (min-width: 700px) { .tc-more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 158px; align-content: start; } .tc-more h4 { grid-column: 1 / -1; } }
+/* wide enough to read from left to right */
+@container tc (min-width: 860px) {
+  .tc-map { --wide: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 22px auto auto; column-gap: 42px; row-gap: 0; padding: 0 14px 16px; grid-template-areas: 'h1 h1 h2 h2 h3' 'try data deciders will goal' 'try video public will goal'; }
+  .tc-band { margin: 0 -14px -16px; } .tc-band.b1 { grid-area: 1 / 1 / 4 / 3; } .tc-band.b2 { grid-area: 1 / 3 / 4 / 5; } .tc-band.b3 { grid-area: 1 / 5 / 4 / 6; } .tc-band.b2 span { text-align: left; }
+  .tc-n { margin-top: 18px; } .n-video, .n-public { margin-top: 50px; }
+  .n-try, .n-will, .n-goal { flex-direction: column; align-self: center; } .n-try img, .n-will img, .n-goal img { width: 100%; min-height: 0; aspect-ratio: 100 / 72; border-right: 0; border-bottom: 2px solid var(--sketch); } .n-try span, .n-will span, .n-goal span { align-self: auto; padding: 8px 10px 10px; }
+  .tc-votes { display: block; position: absolute; z-index: 2; transform: translateY(-50%); font: 700 13px/1.15 var(--sans); color: var(--ink-dim); max-width: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .tc-n { transition: none; } .tc-n:hover { transform: none; } }

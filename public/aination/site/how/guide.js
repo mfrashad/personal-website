@@ -26,8 +26,8 @@
     // a wide panel that scrolls through the margin gets the space for itself
     var g = nav.getBoundingClientRect(), busy = getComputedStyle(btn).display === 'none' && wide.some(function (w) { var r = w.getBoundingClientRect(); return r.left < g.right + 8 && r.top < g.bottom + 8 && r.bottom > g.top - 8; });
     nav.classList.toggle('away', busy);
-    // on a phone, the button would cover the switches of the village (how/builder.js)
-    var v = main.querySelector('.vb'), r = v && getComputedStyle(btn).display !== 'none' && v.getBoundingClientRect(), covers = r && r.top < h - 20 && r.bottom > h - 70;
+    // on a phone, the button would cover the switches of the village (how/builder.js), the people (how/people.js) and the steps of the plan (how/change.js)
+    var covers = getComputedStyle(btn).display !== 'none' && Array.prototype.some.call(main.querySelectorAll('.vb, .pp, .tc'), function (v) { var r = v.getBoundingClientRect(); return r.top < h - 20 && r.bottom > h - 70; });
     document.body.classList.toggle('guide-on', !covers && hero.getBoundingClientRect().bottom < h * 0.6 && m.bottom > h * 0.35);
     if (at === now) return; now = at; count.textContent = (at + 1) + '/' + secs.length;
     links.forEach(function (a, i) { a.classList.toggle('past', i < at); if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });

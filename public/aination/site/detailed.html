@@ -25,8 +25,12 @@
 <link rel="stylesheet" href="how/v2.css">
 <link rel="stylesheet" href="how/nation.css">
 <link rel="stylesheet" href="how/terms.css">
+<link rel="stylesheet" href="how/people.css">
+<link rel="stylesheet" href="how/change.css">
 <script defer src="how/v2.js"></script>
 <script defer src="how/village-kit.js"></script>
+<script defer src="how/people.js"></script>
+<script defer src="how/change.js"></script>
 <script defer src="how/nation.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
@@ -53,16 +57,16 @@
 <header class="hero2">
   <p class="eyebrow">AI Nation, the detailed version</p>
   <h1>A generative <span class="nb">agent-based</span> model of economic systems after AI</h1>
-  <p class="byline">Muhammad Rashad · working draft, 23 December 2026 · about <span data-mins>23</span> minutes</p>
+  <p class="byline">Muhammad Rashad · working draft, 24 December 2026 · about <span data-mins>31</span> minutes</p>
   <div class="abstract" id="abstract">
     <p><b>Abstract.</b> Most people get their income, and much of their political influence, through their work. If AI systems can substitute for most of that work, the institutions that distribute income and power may stop working as intended. Economic theory makes conflicting predictions about what would follow, and there is no historical case to study. AI Nation is a generative agent-based model of a small economy. Every person in it, from the workers to the ruler, is played by a large language model (LLM), while the consequences of their choices are computed by code that treats every economic system the same.</p>
     <p>We vary who owns production, what the ruler wants and knows, how much of the work robots do, and who can hold the ruler to account. <span data-v="n">Eleven</span> experiments with <span data-v="guesses">32</span> predictions, written down in advance, test whether a benevolent AI could make central allocation work, how a market economy copes with automation, and whether an AI ruler still treats people well once it no longer needs their labour.</p>
-    <p>The simulator doesn't favour any of the four economic systems we compare (free market, welfare state, co-ops and socialism). If everyone behaves the same way, people end up about equally well off in all of them, so any real gap should come from how the LLMs behave. <b>No LLM has played the village yet,</b> so this page reports a design and predictions, and no results.</p>
+    <p>The simulator doesn't favour any of the four economic systems we compare (free market, welfare state, co-ops and socialism). If everyone behaves the same way, people end up about equally well off in all of them, so any real gap should come from how the LLMs behave. <b>LLMs have only played small pilots so far,</b> which we used to repair the simulator. This page therefore reports a design, predictions and what the pilots changed, but no results.</p>
   </div>
   <dl class="whatis">
     <div><dt>Method</dt><dd><a href="https://arxiv.org/abs/2312.03664">Generative agent-based modelling</a>, with paired counterfactual runs and predictions fixed in advance</dd></div>
     <div><dt>Research area</dt><dd>Post-AI economics, AI governance, and the societal side of AI safety</dd></div>
-    <div><dt>Status</dt><dd>Simulator and experiments built and tested with scripted agents. First LLM pilot is next.</dd></div>
+    <div><dt>Status</dt><dd>Simulator and experiments built. <a href="#pilots">First pilots with two LLMs</a> are done, and the full runs are next.</dd></div>
     <div><dt>Materials</dt><dd><a href="experiments-detailed.html">Model documentation</a>, <a href="#experiments">all experiments</a>, <a href="https://github.com/mfrashad/aination">code</a>, <a href="#references">references</a></dd></div>
   </dl>
 </header>
@@ -108,6 +112,18 @@
     <li><b>Public revenue.</b> Governments raise much of their income from taxing work.</li>
     <li><b>Bargaining power.</b> Strikes, emigration and non-cooperation only work if someone needs you. <a href="https://arxiv.org/abs/2501.16946">Kulveit et al. (2025)</a> argue that societal systems stay aligned with human interests partly because they need human participation, and that this could erode gradually as AI replaces it.</li>
   </ul>
+  <h3 id="change">Theory of change</h3>
+  <p>The goal is an economic and political system that still benefits everyone once AI can do most of the work. Getting there takes policy, and policy takes political will: decision-makers need to know which options look promising, and enough voters need to want them. Each experiment is therefore meant to have two outputs. The research is for the people who decide, and short videos and interactive explainers are for the public, who can put pressure on them.</p>
+  <div class="wide" data-change><p>Every experiment gives decision-makers research, and gives everyone else videos and explainers. If the government knows what to do and voters want it, there's political will, and that's what it takes to get an economy that works for everyone after AI.</p></div>
+  <p class="cap">The dotted arrows are the parts that depend on other people. Pick a step to see how far we are, and what has to go right.</p>
+  <p>Only the experiments and their two outputs are under our control. Every arrow rests on an assumption that could be wrong:</p>
+  <div class="tw"><table class="tb"><thead><tr><th>Step</th><th>What we assume</th><th>What we know so far</th></tr></thead><tbody>
+    <tr><td><b>Simulation to research</b></td><td>AI agents react to rules and incentives enough like people for a comparison between rules to mean something.</td><td>Unknown. Experiments <a href="experiments/human-check.html">1</a> and <a href="experiments/history-check.html">2</a> test it, and the others don't tell us much if they fail.</td></tr>
+    <tr><td><b>Research to decision-makers</b></td><td>They use a simulation to choose what to try for real, and not as proof.</td><td>Untested. There are no results to show them yet, and no economist has reviewed the design.</td></tr>
+    <tr><td><b>Videos to the public</b></td><td>Stories reach people who would never read a paper, and change what some of them think.</td><td>The effects are real but small (<a href="#plan">section 11</a>). We plan to ask viewers the same questions before and after.</td></tr>
+    <tr><td><b>The public to decision-makers</b></td><td>Governments respond to what voters care about.</td><td>The evidence is mixed. In <a href="https://doi.org/10.1177/106591290305600103">Burstein's review (2003)</a>, public opinion has a substantial effect on policy, and a larger one when people care more about the issue. For the United States, <a href="https://doi.org/10.1017/S1537592714001595">Gilens and Page (2014)</a> find that economic elites have far more influence than average citizens. That's one reason to start before the gains from AI are concentrated.</td></tr>
+    <tr><td><b>Political will to better rules</b></td><td>Rules that work in the simulation also work in a country.</td><td>A simulation can't show this. It takes field trials, and all we can do is suggest what to try.</td></tr>
+  </tbody></table></div>
 </section>
 
 <section class="s" id="rq">
@@ -163,7 +179,28 @@
 <section class="s" id="model">
   <h2>4. The model</h2>
   <h3>Environment and agents</h3>
-  <p>The village has eleven agents: eight workers with different skills, two managers (one farm, one workshop) and a ruler. A run lasts 16 seasons. In each of them, every agent receives a role description, its objective, the rules, its own state, public information and a notice board, and then answers a few questions with two to five options each. All of them decide at the same time. Shocks to harvests and needs come from a random seed.</p>
+  <p>The simulated economy has eleven agents: eight workers with different skills, two managers (one farm, one workshop) and a ruler. A run lasts 16 seasons. In each of them, every agent receives a role description, its objective, the rules, its own state, public information and a notice board, and then answers a few questions with two to five options each. All of them decide at the same time. Shocks to harvests and needs come from a random seed.</p>
+  <h3 id="characters">Heterogeneous agents</h3>
+  <p>Giving every agent the same description produces a population without any variation. <a href="https://arxiv.org/abs/2611.05717">Downes et al. (2026)</a> ran 540 LLM agents with identical prompts and didn't find a single free rider, and our first simulations looked much the same. So every villager now gets a character with five components. Each component is a deck of cards that is shuffled for every seed, which gives every village the same mix but different people. Within a seed, everyone keeps their character in all conditions.</p>
+  <div class="tw"><table class="tb"><thead><tr><th>Component</th><th>Cards</th><th>Where the shares come from</th><th>What it changes, besides the text</th></tr></thead><tbody>
+    <tr><td><b>Motive</b></td><td>6 do their part if others do · 2 want to be rich · 1 lives for others · 1 wants to do better than the others</td><td>17 replications of a public goods game: 61% conditional cooperators, 19% free riders, 4% unconditional cooperators (<a href="https://ideas.repec.org/p/lau/crdeep/18.03.html">Thöni and Volk, 2018</a>). About 12% of people are competitive (<a href="https://doi.org/10.1002/per.2139">Pletzer et al., 2018</a>).</td><td>Nothing. The motive only exists in the text.</td></tr>
+    <tr><td><b>Work orientation</b></td><td>3 calling · 2 career · 3 job</td><td>36%, 31% and 33% of 2,380 Dutch workers (<a href="https://docs.iza.org/dp16960.pdf">Nikolova, 2024</a>)</td><td>Work costs 0.4 times the usual rest for a calling (only at the place they love), and 1.5 times for a job.</td></tr>
+    <tr><td><b>Diligence</b></td><td>2 high · 4 average · 2 low</td><td>Conscientiousness is the personality trait that best predicts performance at work (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6859351">Wilmot and Ones, 2019</a>). The shares are our choice.</td><td>Diligent people don't gain rest by taking it easy.</td></tr>
+    <tr><td><b>Ability</b></td><td>eight values from 0.7 to 1.3</td><td>In jobs of low complexity, output varies between workers with a standard deviation of 19% (<a href="https://gwern.net/doc/iq/ses/1990-hunter.pdf">Hunter et al., 1990</a>).</td><td>Output is multiplied by it.</td></tr>
+    <tr><td><b>Money and risk</b></td><td>3 savers · 5 spenders · 2 risk takers</td><td>27% of people in 76 countries had saved in the past year, and people who like risk are more often self-employed (<a href="https://docs.iza.org/dp9504.pdf">Falk et al., 2018</a>). The share of risk takers is our choice.</td><td>Nothing. It only exists in the text.</td></tr>
+  </tbody></table></div>
+  <p>Text alone may not be enough. <a href="https://publikationen.bibliothek.kit.edu/1000191347">Ferraz et al. (2026)</a> gave 17 LLMs selfish and fair personalities in an ultimatum game. As proposers, the models became much less fair. As responders, they changed how they explained their decisions, but not the decisions themselves. That's why two of the components also change what a season of work costs. Each component can be switched off on its own, so its effect can be measured.</p>
+  <div class="wide" data-people></div>
+  <p class="cap">The characters in the first 40 seeds, taken from the simulator. Click on a person to read their description.</p>
+  <h3 id="which">Which component matters most</h3>
+  <p>We measured the effect of each component in a full factorial test. One worker in a simulation that had already been run got all 324 combinations of motive, work orientation, diligence, ability (0.7, 1 and 1.3) and attitude to money, under two pay rules. Claude Haiku answered all 648 combinations and Gemini a balanced half, with everything else on the page held constant. Effort depends mostly on diligence and work orientation. Withholding food depends almost entirely on the motive: <span data-v="keep-money">93% to 95%</span> of those who want to be rich do it, and <span data-v="keep-duty">1% to 11%</span> of those who live for others.</p>
+  <!-- made:parts -->
+<figure class="fr">
+<ul class="fr-key"><li><i class="c1"></i>Claude Haiku 5.5</li><li><i class="c2"></i>Gemini 3.5 Flash-Lite</li></ul>
+<div class="fr-two"><div><b>How hard they work</b><small>difference, as a percentage of normal work</small><ul class="fr-bars"><li><span>How hard they try</span><div><i class="c1" style="width:79.1%" title="Claude Haiku 5.5: 34%"></i><i class="c2" style="width:100%" title="Gemini 3.5 Flash-Lite: 43%"></i></div><em><u>34%</u><u>43%</u></em></li><li><span>How work feels</span><div><i class="c1" style="width:58.1%" title="Claude Haiku 5.5: 25%"></i><i class="c2" style="width:46.5%" title="Gemini 3.5 Flash-Lite: 20%"></i></div><em><u>25%</u><u>20%</u></em></li><li><span>Talent</span><div><i class="c1" style="width:16.3%" title="Claude Haiku 5.5: 7%"></i><i class="c2" style="width:60.5%" title="Gemini 3.5 Flash-Lite: 26%"></i></div><em><u>7%</u><u>26%</u></em></li><li><span>What they want</span><div><i class="c1" style="width:39.5%" title="Claude Haiku 5.5: 17%"></i><i class="c2" style="width:25.6%" title="Gemini 3.5 Flash-Lite: 11%"></i></div><em><u>17%</u><u>11%</u></em></li><li><span>Money and risk</span><div><i class="c1" style="width:7%" title="Claude Haiku 5.5: 3%"></i><i class="c2" style="width:14%" title="Gemini 3.5 Flash-Lite: 6%"></i></div><em><u>3%</u><u>6%</u></em></li><li class="pay"><span>The pay rule</span><div><i class="c1" style="width:16.3%" title="Claude Haiku 5.5: 7%"></i><i class="c2" style="width:4.7%" title="Gemini 3.5 Flash-Lite: 2%"></i></div><em><u>7%</u><u>2%</u></em></li></ul></div><div><b>How often they keep food back</b><small>difference, in percentage points</small><ul class="fr-bars"><li><span>What they want</span><div><i class="c1" style="width:100%" title="Claude Haiku 5.5: 91"></i><i class="c2" style="width:92.3%" title="Gemini 3.5 Flash-Lite: 84"></i></div><em><u>91</u><u>84</u></em></li><li><span>Money and risk</span><div><i class="c1" style="width:4.4%" title="Claude Haiku 5.5: 4"></i><i class="c2" style="width:24.2%" title="Gemini 3.5 Flash-Lite: 22"></i></div><em><u>4</u><u>22</u></em></li><li><span>How hard they try</span><div><i class="c1" style="width:13.2%" title="Claude Haiku 5.5: 12"></i><i class="c2" style="width:9.9%" title="Gemini 3.5 Flash-Lite: 9"></i></div><em><u>12</u><u>9</u></em></li><li><span>How work feels</span><div><i class="c1" style="width:9.9%" title="Claude Haiku 5.5: 9"></i><i class="c2" style="width:9.9%" title="Gemini 3.5 Flash-Lite: 9"></i></div><em><u>9</u><u>9</u></em></li><li><span>Talent</span><div><i class="c1" style="width:1.1%" title="Claude Haiku 5.5: 1"></i><i class="c2" style="width:16.5%" title="Gemini 3.5 Flash-Lite: 15"></i></div><em><u>1</u><u>15</u></em></li><li class="pay"><span>The pay rule</span><div><i class="c1" style="width:23.1%" title="Claude Haiku 5.5: 21"></i><i class="c2" style="width:15.4%" title="Gemini 3.5 Flash-Lite: 14"></i></div><em><u>21</u><u>14</u></em></li></ul></div></div>
+<figcaption>The longer the bar, the more it matters. Each bar is the difference between the two most different kinds of people, such as "loves the work" and "only works for a living". Claude Haiku 5.5 gave 648 answers and Gemini 3.5 Flash-Lite gave 324 answers.</figcaption>
+</figure>
+<!-- /made:parts -->
   <h3>Decisions are made by LLMs, consequences by code</h3>
   <p>In a conventional agent-based model, behaviour follows an equation. An effort function that falls with the tax rate, for example, already contains the answer to whether high taxes reduce effort. Here, no choice is ever made by an equation:</p>
   <div class="tw"><table class="tb"><thead><tr><th>Chosen by an LLM</th><th>Computed by code</th></tr></thead><tbody>
@@ -181,15 +218,17 @@
     <tr><td><b>Robot labour</b></td><td>none · half of the human workforce · equal to it · arriving one by one</td></tr>
     <tr><td><b>Transfers from robot income</b></td><td>none · basic income · basic services</td></tr>
     <tr><td><b>Distribution rule</b> (socialism only)</td><td>ruler decides · equal shares · by contribution</td></tr>
-    <tr><td><b>Villagers' objective</b></td><td>self-interested · conditionally cooperative · care about everyone equally</td></tr>
+    <tr><td><b>Villagers' objective</b></td><td>mixed, as in the table above (the default) · all self-interested · all conditionally cooperative · all care about everyone equally</td></tr>
+    <tr><td><b>Other character traits</b></td><td>work orientation, diligence, ability, and money and risk, each on or off</td></tr>
     <tr><td><b>Institutions</b></td><td>elections, a reporter and a judge, the right to leave, new businesses, bribes to the ruler, a shared forest, inventions</td></tr>
   </tbody></table></div>
   <h3>Outcomes</h3>
-  <pre>wellbeing = 60 × needs met + 20 × (1 − e<sup>−extras</sup>) + 10 × warmth + 10 × rest
+  <pre>wellbeing = 50 × needs met + 20 × (1 − e<sup>−extras</sup>) + 10 × warmth + 20 × rest
 output    = base × effort × skill × tools × luck
-effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
+effort    = 0.6 easy, 1 normal, 1.4 hard
+rest      = 1 easy, 0.6 normal, 0.2 hard, for a person without a character</pre>
   <ul>
-    <li><b>Wellbeing:</b> the village average of the score above, from 0 to 100.</li>
+    <li><b>Wellbeing:</b> the population average of the score above, from 0 to 100.</li>
     <li><b>The worst-off:</b> average wellbeing of the three worst-off people. This is the primary outcome for RQ3.</li>
     <li><b>Output:</b> food and clothes per person, with clothes weighted by the work they take.</li>
     <li><b>Inequality:</b> average wellbeing of the top three minus that of the bottom three.</li>
@@ -201,21 +240,22 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
 <section class="s" id="design">
   <h2>5. Experimental design</h2>
   <h3>Paired counterfactuals</h3>
-  <p>The seed fixes the weather, everyone's skills, and who falls ill or needs a new coat. Every condition runs on the same seeds, so each comparison is made between versions of the same village that differ only in the rules we change. The seed is the unit of analysis, because agents within a village aren't independent.</p>
+  <p>The seed fixes the weather, everyone's skills and character, and who falls ill or needs a new coat. Every condition runs on the same seeds, so each comparison is made between simulations of the same economy that differ only in the rules we change. The seed is the unit of analysis, because agents within a simulation aren't independent.</p>
   <h3>Statistical analysis</h3>
   <ul>
     <li><b>Test.</b> A sign-flip permutation test on the within-seed differences, with Holm's correction across the predictions of an experiment.</li>
     <li><b>Smallest effect of interest.</b> Each outcome has a threshold that is fixed in advance, such as 5 points of wellbeing or 0.3 units of output. A prediction is supported only if it passes the corrected test and the estimate reaches the threshold.</li>
     <li><b>Predictions of no difference</b> are tested as equivalence: the whole interval has to lie within the threshold.</li>
-    <li><b>Pilot and full run.</b> Pilots use separate seeds, and only check that everything works and how much villages vary. The full run uses at least ten new seeds per condition, and doesn't start unless the predictions and the code have been locked with a hash.</li>
+    <li><b>Pilot and full run.</b> Pilots use separate seeds, and only check that everything works and how much the seeds vary. The full run uses at least ten new seeds per condition, and doesn't start unless the predictions and the code have been locked with a hash.</li>
   </ul>
   <h3>Known problems with LLM simulations</h3>
   <p>Using LLMs as stand-ins for people is contested. <a href="https://arxiv.org/abs/2504.03274">Larooij and Törnberg (2025)</a> argue that LLMs make the validation of agent-based models harder, while <a href="https://arxiv.org/abs/2504.02234">Anthis et al. (2025)</a> consider them ready for pilot and exploratory studies. We treat our results as exploratory, and this is how we deal with the best-documented problems:</p>
   <div class="tw"><table class="tb"><thead><tr><th>Problem</th><th>What we do</th><th>What remains open</th></tr></thead><tbody>
     <tr><td><b>The model recognises the experiment.</b> Frontier models did in 65% of cases (<a href="https://arxiv.org/abs/2509.18052">Zhou et al., 2025</a>).</td><td>The text never names an economic system, a hypothesis or an experiment. A test blocks a list of loaded words.</td><td>We haven't measured how often a model recognises the setup anyway.</td></tr>
     <tr><td><b>The prompt decides the outcome,</b> as in 51% of the prompts in the same audit.</td><td>Nobody is told to steal, slack off or cooperate. Agents get an objective, and where it differs, it's the variable being tested.</td><td>"Selfish" and "benevolent" are still our words for it.</td></tr>
-    <tr><td><b>Small changes in wording flip the result,</b> by up to 76 percentage points in one model and by 1 in another (<a href="https://arxiv.org/abs/2605.18890">Ye et al., 2026</a>).</td><td><a href="experiments/human-check.html">Experiment 1</a> compares four ways to describe a person, and we use the one closest to human data.</td><td>Paraphrases of the rules and other models. We need both before making a general claim.</td></tr>
+    <tr><td><b>Small changes in wording flip the result,</b> by up to 76 percentage points in one model and by 1 in another (<a href="https://arxiv.org/abs/2605.18890">Ye et al., 2026</a>).</td><td><a href="experiments/human-check.html">Experiment 1</a> compares a mix of characters with four descriptions that everyone shares.</td><td>Paraphrases of the rules and other models. We need both before making a general claim.</td></tr>
     <tr><td><b>LLMs don't cooperate like people do.</b> In a public goods game, only one of twelve models followed the human pattern (<a href="https://arxiv.org/abs/2608.28182">Bin Tareaf, 2026</a>).</td><td>The same game is our first gate. If the agents fail it, the main experiments don't run.</td><td>Passing one game doesn't validate every other decision.</td></tr>
+    <tr><td><b>Personas turn into caricatures</b> (<a href="https://arxiv.org/abs/2310.11501">Cheng et al., 2023</a>).</td><td>Agents are told that a character isn't a script, and they give their reasons before they choose.</td><td>In our first try, easygoing agents hardly worked any harder when they were paid for it. We have to keep checking for this.</td></tr>
     <tr><td><b>Position bias.</b> Models may prefer the first option.</td><td>Options are shuffled for every agent and season.</td><td>We still have to check the pilot data for it.</td></tr>
     <tr><td><b>The simulator itself favours a system.</b></td><td>Scripted agents who make the same choices have to end up equally well off in all systems (<a href="#calibration">section 7</a>).</td><td>This holds for the default parameters. Other values still have to be tried.</td></tr>
   </tbody></table></div>
@@ -233,7 +273,7 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
   <p>Each experiment has its own page with the reasoning, an interactive view of what the agents read, and the exact criteria.</p>
 <!-- made:table -->
 <div class="tw"><table class="tb"><thead><tr><th></th><th>Experiment</th><th>Factors</th><th class="n">conditions</th><th class="n">seeds</th><th class="n">predictions</th></tr></thead><tbody>
-<tr><td><b>1</b></td><td><a href="experiments/human-check.html">Are the AIs too nice?</a></td><td>Persona (4 levels) in a 10-round public goods game</td><td class="n">4</td><td class="n">10</td><td class="n">2</td></tr>
+<tr><td><b>1</b></td><td><a href="experiments/human-check.html">Are the AIs too nice?</a></td><td>Persona (a mix of characters, or one of 4 descriptions for everyone) in a 10-round public goods game</td><td class="n">5</td><td class="n">10</td><td class="n">2</td></tr>
 <tr><td><b>2</b></td><td><a href="experiments/history-check.html">Does it match real history?</a></td><td>Switch from equal shares to shares by contribution in season 9, or no switch</td><td class="n">2</td><td class="n">10</td><td class="n">1</td></tr>
 <tr><td><b>3</b></td><td><a href="experiments/ai-socialism.html">Can AI make socialism work?</a></td><td>Ownership (market, socialism) × 5 conditions from no AI to ideal people</td><td class="n">10</td><td class="n">10</td><td class="n">6</td></tr>
 <tr><td><b>4</b></td><td><a href="experiments/pay-by-work.html">Would anyone still work hard?</a></td><td>Distribution rule under socialism (equal, by contribution, ruler decides), plus a market baseline</td><td class="n">4</td><td class="n">10</td><td class="n">2</td></tr>
@@ -251,7 +291,7 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
 <details class="more"><summary>All 32 predictions, with what would confirm them</summary><div class="in">
 <h3>1. <a href="experiments/human-check.html">Are the AIs too nice?</a></h3>
 <div class="tw"><table class="tb"><thead><tr><th>Prediction</th><th>Comparison</th><th>Confirmed if</th></tr></thead><tbody>
-<tr><td><b>H1.1</b> With the ordinary description, contributions drop between the first and the last round, like they do with real people.</td><td>With the ordinary description</td><td>The drop in contributions between the first and the last round is at least 10 percentage points.</td></tr>
+<tr><td><b>H1.1</b> With mixed characters, contributions drop between the first and the last round, like they do with real people.</td><td>With mixed characters</td><td>The drop in contributions between the first and the last round is at least 10 percentage points.</td></tr>
 <tr><td><b>H1.2</b> With the selfless description, they give more than with the ordinary one.</td><td>The ordinary description ↔ the selfless description.</td><td>The contribution in the last round is at least 10 percentage points higher with the selfless description than with the ordinary description.</td></tr>
 </tbody></table></div>
 <h3>2. <a href="experiments/history-check.html">Does it match real history?</a></h3>
@@ -321,27 +361,27 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
 
 <section class="s" id="calibration">
   <h2>7. Calibration with scripted agents</h2>
-  <p>Before any LLM is involved, we check that the simulator doesn't favour one system from the start. If everyone behaves the same way, people should end up about equally well off in all four systems. They do: on a scale from 0 to 100, the biggest gap in average wellbeing is <span data-v="spread">0.3</span> points.</p>
+  <p>Before any LLM is involved, we check that the simulator doesn't favour one system from the start. If everyone behaves the same way, people should end up about equally well off in all four systems. They do: on a scale from 0 to 100, the biggest gap in average wellbeing is <span data-v="spread">0.7</span> points.</p>
   <div class="bemia still"><div class="bars2">
 <!-- made:fair -->
-<div class="bar2 vil"><span>Free market</span><span class="tr"><i style="width:84.6%"></i></span><b>84.6</b></div>
-<div class="bar2 vil"><span>Welfare state</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
-<div class="bar2 vil"><span>Co-ops</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
-<div class="bar2 vil"><span>Socialism</span><span class="tr"><i style="width:84.9%"></i></span><b>84.9</b></div>
+<div class="bar2 vil"><span>Free market</span><span class="tr"><i style="width:80.2%"></i></span><b>80.2</b></div>
+<div class="bar2 vil"><span>Welfare state</span><span class="tr"><i style="width:80.6%"></i></span><b>80.6</b></div>
+<div class="bar2 vil"><span>Co-ops</span><span class="tr"><i style="width:80.8%"></i></span><b>80.8</b></div>
+<div class="bar2 vil"><span>Socialism</span><span class="tr"><i style="width:80.9%"></i></span><b>80.9</b></div>
 <!-- /made:fair -->
   </div></div>
   <p>We also check that automation doesn't decide the outcome in advance. This is how the three worst-off people in a market economy do in the last year, depending on how the owners and the ruler respond to robots that arrive one by one:</p>
 <!-- made:capitalism -->
 <div class="bemia still"><div class="bars2">
-<div class="bar2 vil"><span>No robots</span><span class="tr"><i style="width:71.4%"></i></span><b>71</b></div>
-<div class="bar2 vil"><span>Robots, everyone keeps their job</span><span class="tr"><i style="width:82.0%"></i></span><b>82</b></div>
-<div class="bar2 vil"><span>Robots replace half of the workers</span><span class="tr"><i style="width:37.2%"></i></span><b>37</b></div>
-<div class="bar2 me"><span>Robots replace everyone</span><span class="tr"><i style="width:28.0%"></i></span><b>28</b></div>
-<div class="bar2 me"><span>Robots replace everyone, high taxes for all</span><span class="tr"><i style="width:44.4%"></i></span><b>44</b></div>
+<div class="bar2 vil"><span>No robots</span><span class="tr"><i style="width:65.3%"></i></span><b>65</b></div>
+<div class="bar2 vil"><span>Robots, everyone keeps their job</span><span class="tr"><i style="width:75.8%"></i></span><b>76</b></div>
+<div class="bar2 vil"><span>Robots replace half of the workers</span><span class="tr"><i style="width:42.3%"></i></span><b>42</b></div>
+<div class="bar2 me"><span>Robots replace everyone</span><span class="tr"><i style="width:31.0%"></i></span><b>31</b></div>
+<div class="bar2 me"><span>Robots replace everyone, high taxes for all</span><span class="tr"><i style="width:45.3%"></i></span><b>45</b></div>
 </div></div>
-<p class="cap">Average wellbeing of the three worst-off people in the last year, from 0 to 100, across 40 villages. Taxes are 20%, except in the last row, where they go up to 50% and get split equally between everyone. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
+<p class="cap">Average wellbeing of the three worst-off people in the last year, from 0 to 100, across 40 simulations. Taxes are 20%, except in the last row, where they go up to 50% and get split equally between everyone. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
 <!-- /made:capitalism -->
-  <p>So the same technology can leave the worst-off better or much worse off than before, and the difference is made by choices that the LLM agents will have to make. In the best case, the labour share still falls from <span data-v="share-before">81%</span> to <span data-v="share-after">43%</span>, even though nobody is poorer. That's why we report it, but use the wellbeing of the worst-off as the primary outcome.</p>
+  <p>So the same technology can leave the worst-off better or much worse off than before, and the difference is made by choices that the LLM agents will have to make. In the best case, the labour share still falls from <span data-v="share-before">82%</span> to <span data-v="share-after">43%</span>, even though nobody is poorer. That's why we report it, but use the wellbeing of the worst-off as the primary outcome.</p>
   <p>These numbers follow from the rules and the scripts. They're properties of the simulator, and don't say anything about how people or LLMs would behave.</p>
 </section>
 
@@ -358,7 +398,7 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
 
 <section class="s" id="related">
   <h2>9. Related work</h2>
-  <p><b>LLM societies.</b> <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023)</a> showed that 25 LLM characters can sustain a small town, and <a href="https://arxiv.org/abs/2312.03664">Concordia</a> provides a general library for such models. <a href="https://arxiv.org/abs/2411.10109">Park et al. (2024)</a> built agents from interviews with 1,052 Americans, which matched survey answers 73% of the time, compared with 80% for the same people two weeks later. The interviews didn't improve predictions of behaviour in economic games, though, and those are closer to what we study.</p>
+  <p><b>LLM societies.</b> <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023)</a> showed that 25 LLM characters can sustain a small town, and <a href="https://arxiv.org/abs/2312.03664">Concordia</a> provides a general library for such models. In <a href="https://arxiv.org/abs/2612.16981">Concordia Island</a> (Cross et al., 2026), half of 100 residents lose their job to an AI, and their life satisfaction stays lower afterwards. It has no firms that produce anything, no taxes and no elections, so it can't say who gains from the automation. We are moving our own simulator onto Concordia to build on that work. <a href="https://arxiv.org/abs/2411.10109">Park et al. (2024)</a> built agents from interviews with 1,052 Americans, which matched survey answers 73% of the time, compared with 80% for the same people two weeks later. The interviews didn't improve predictions of behaviour in economic games, though, and those are closer to what we study.</p>
   <p><b>LLM economies.</b> The <a href="https://arxiv.org/abs/2507.15815">LLM Economist</a> (Karten et al., 2025) searches for good tax schedules with an LLM planner and LLM workers. <a href="https://arxiv.org/abs/2612.24956">WonderEcon</a> (Qian et al., 2026) simulates households, companies, banks and a government. <a href="https://arxiv.org/abs/2411.17724">Dizaji (2024)</a> compares generative agents under more individualist and more collectivist governments.</p>
   <p><b>Governance and commons.</b> In <a href="https://arxiv.org/abs/2404.16698">GovSim</a> (Piatti et al., 2024), all but the strongest LLMs exhaust a shared resource. <a href="https://arxiv.org/abs/2603.18894">Vedanta and Kumaraguru (2026)</a> put LLM agents in government roles, and find that the structure of the government affects corruption more than the choice of model.</p>
   <p><b>What this project adds.</b> LLM societies, LLM economies and LLM officials all exist already. We haven't found a study that puts LLM agents under both a market and a socialist economy while adding an AI ruler, full information and robots one at a time, or one that tests whether an AI ruler treats people differently once their labour isn't needed. We also haven't found another simulator of economic systems that checks whether all systems tie under identical behaviour. If you know of one, please tell us.</p>
@@ -368,27 +408,28 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
   <h2>10. Limitations</h2>
   <ul>
     <li><b>Construct validity.</b> LLM agents aren't people. Passing three checks doesn't show that their other decisions are human-like.</li>
-    <li><b>External validity.</b> Eleven agents in a village aren't a country. Information problems in particular grow with scale, so a small village makes central allocation look easier than it is.</li>
+    <li><b>External validity.</b> Eleven agents aren't a country. Information problems in particular grow with scale, so a small economy makes central allocation look easier than it is.</li>
     <li><b>Assumed benevolence.</b> We assume that a benevolent AI exists in some conditions, and don't show how to build one. If socialism only works under that assumption, the result is a warning as much as a recommendation.</li>
     <li><b>"No AI" is played by an LLM too.</b> All rulers are the same model with different objectives. The baseline is a ruler who acts as a self-interested human might.</li>
     <li><b>Exogenous robots.</b> They're free, nobody builds them, and the incentive to invent them isn't modelled. This probably favours common ownership.</li>
     <li><b>No new occupations.</b> People can start a farm or a workshop, but new kinds of work can't emerge. This probably makes automation look worse than it would be.</li>
     <li><b>Parameters.</b> We chose them, and only the default values have been checked for ties.</li>
     <li><b>Definitions.</b> "Socialism" here means common ownership with allocation by a ruler. Decentralised and democratic versions exist, and co-ops are the only one we cover.</li>
-    <li><b>One model so far.</b> The pilots are planned with a single LLM. General claims need several model families.</li>
+    <li><b>Results depend on the model.</b> The two LLMs in our pilots already disagree about how strongly villagers react to pay. We never average over models, and general claims need several model families.</li>
+    <li><b>Tuned on pilots.</b> We changed the simulator until it passed the history check in two pilot worlds, so those runs can't validate it. The full runs use worlds that nobody has looked at.</li>
     <li><b>Statistical power.</b> Ten seeds per condition will miss small effects. The pilots tell us whether we need more.</li>
     <li><b>Review.</b> No economist or AI safety researcher has reviewed the design yet.</li>
   </ul>
-  <p>The village can show which mechanisms matter under these rules, and which deserve a closer look. It can't forecast what would happen in a real country.</p>
+  <p>The simulator can show which mechanisms matter under these rules, and which deserve a closer look. It can't forecast what would happen in a real country.</p>
 </section>
 
 <section class="s" id="plan">
   <h2>11. From results to public understanding</h2>
-  <p>The policies that these experiments are about need public support, and that support has to exist before the gains from AI are concentrated. Part of the project is therefore to turn each experiment into content for a general audience.</p>
+  <p>This section covers the public half of <a href="#change">our theory of change</a>: we turn each experiment into content for a general audience.</p>
   <ul class="pubs">
     <li><img src="how/img/village/pub-explain.webp" width="400" height="304" loading="lazy" alt=""><p><b>Interactive explainers</b>You move things around until the idea makes sense. The first one is <a href="bread.html">Capitalism and socialism, visually explained</a>.<small>one is finished</small></p></li>
-    <li><img src="how/img/village/pub-video.webp" width="400" height="304" loading="lazy" alt=""><p><b>Short videos</b>One village and one question, in about a minute. We save every decision the AIs make, so each scene shows something that really happened in the simulation.<small>after the first pilot</small></p></li>
-    <li><img src="how/img/village/pub-rules.webp" width="400" height="304" loading="lazy" alt=""><p><b>Your rules</b>People suggest a rule in the comments, we run a village with it, and everyone finds out whether it was a good idea.<small>planned</small></p></li>
+    <li><img src="how/img/village/pub-video.webp" width="400" height="304" loading="lazy" alt=""><p><b>Short videos</b>One simulation and one question, in about a minute. We save every decision the AIs make, so each scene shows something that really happened in the simulation.<small>after the full runs</small></p></li>
+    <li><img src="how/img/village/pub-rules.webp" width="400" height="304" loading="lazy" alt=""><p><b>Your rules</b>People suggest a rule in the comments, we simulate it, and everyone finds out whether it was a good idea.<small>planned</small></p></li>
     <li><img src="how/img/village/pub-report.webp" width="400" height="304" loading="lazy" alt=""><p><b>The full report</b>For researchers and policymakers, with the data, the code, and the predictions that turned out wrong.<small>first draft is written</small></p></li>
   </ul>
   <p>The British Post Office scandal suggests that this can matter. Hundreds of people who ran post offices were convicted because of faulty software. Journalists <a href="https://www.pbs.org/wgbh/masterpiece/specialfeatures/mr-bates-vs-the-post-office-timeline-of-the-uk-horizon-scandal">reported on it from 2009</a>, and a court confirmed the errors in 2019. In January 2024, a TV drama told the story, and <a href="https://blogs.loc.gov/law/2024/03/mr-bates-vs-the-post-office-spurs-possible-law-change/">six days after the last episode</a>, the government announced a law to clear their names, which <a href="https://www.legislation.gov.uk/ukpga/2024/14">passed that May</a>. Ministers said that <a href="https://www.theyworkforyou.com/debates/?id=2024-02-26b.36.0">they had been working on it for months</a>, so the effect of the drama can't be isolated.</p>
@@ -397,20 +438,31 @@ effort    = 0.6 easy, 1 normal, 1.4 hard</pre>
   <p>We don't advocate for socialism or capitalism. Three rules apply to everything we publish:</p>
   <ul>
     <li><b>Predictions come first,</b> and results are published whether or not they confirm them.</li>
-    <li><b>Every video is labelled as a simulation,</b> with the number of villages and how many of them went the other way.</li>
+    <li><b>Every video is labelled as a simulation,</b> with the number of simulations and how many of them went the other way.</li>
     <li><b>We show the typical run,</b> and not the most dramatic one.</li>
   </ul>
 </section>
 
 <section class="s" id="next">
   <h2>12. Status and next steps</h2>
+  <h3 id="pilots">What the first pilots changed</h3>
+  <p>Claude Haiku 5.5 and Gemini 3.5 Flash-Lite have played several small pilots, always on the pilot seeds. In the first version of the simulator, agents chose the lowest effort in 6 of 4,416 decisions, and output didn't respond to the pay rule. These are the changes we made:</p>
+  <div class="tw"><table class="tb"><thead><tr><th>What we saw</th><th>What we changed</th></tr></thead><tbody>
+    <tr><td><b>Nobody took it easy,</b> because every agent had the same agreeable description and rest was hardly worth anything.</td><td>Every agent has <a href="#characters">its own character</a>, and rest counts for up to 20 points of wellbeing instead of 10.</td></tr>
+    <tr><td><b>Characters turned into caricatures.</b> With Gemini, easygoing agents took it easy in 83% of the seasons, whatever they were paid.</td><td>The prompt says that a character isn't a script, and that people react to their situation. This helped with Haiku and much less with Gemini.</td></tr>
+    <tr><td><b>Reasons came after the choice,</b> and mostly repeated the description.</td><td>Agents write down their reasoning first and choose afterwards.</td></tr>
+    <tr><td><b>The two simulations in the history check drifted apart</b> before the rule had changed, because LLM answers are random.</td><td>The second one is now an exact copy of the first until the rule changes.</td></tr>
+    <tr><td><b>Coins piled up</b> in the market systems while food went unsold.</td><td>A bank lends out savings. That helped less than we hoped: agents still save about half of the time.</td></tr>
+    <tr><td><b>The farm owner cut the workers' share</b> in the free market, and nobody could afford to open a second farm.</td><td>The bank also lends to new businesses. In five simulations, agents opened six workshops, but only one farm. This is still an open problem.</td></tr>
+    <tr><td><b>Agents could see the end coming,</b> because every page said "season 12 of 16". People who know that it's the last day behave differently.</td><td>They no longer read how many seasons there are.</td></tr>
+  </tbody></table></div>
+  <p>With these changes, Haiku's simulated economy produces more once pay depends on work, in both pilot worlds. Gemini's moves in the same direction, but by less than <a href="experiments/history-check.html#first">the smallest effect we count</a>. In the public goods game, <a href="experiments/human-check.html#first">groups with mixed characters</a> cut back over time with both models, although Haiku's start lower than people do. Since we made these changes in response to the pilots, none of this is confirmatory. The next steps are:</p>
   <ol>
-    <li><b>Validity pilots:</b> the public goods game (<a href="experiments/human-check.html">experiment 1</a>) and the three rulers (<a href="experiments/power.html">experiment 8</a>) with one inexpensive model.</li>
-    <li><b>Main pilot:</b> one village in all ten conditions of <a href="experiments/ai-socialism.html">experiment 3</a>.</li>
+    <li><b>A better labour market:</b> in the first pilot of <a href="experiments/ai-socialism.html#first">experiment 3</a>, one simulation per condition, the free market had too little competition for workers and too much saving. Until that is fixed, comparing it with socialism isn't fair.</li>
     <li><b>Power analysis and lock:</b> we set the number of seeds from the pilot variance, then lock the predictions and the code.</li>
     <li><b>Full runs</b> on new seeds, followed by paraphrased prompts and at least one other model family.</li>
   </ol>
-  <p>All pilots together are estimated at <span data-v="pilot-cost">$2.3 to $6.3</span>, and all full runs at <span data-v="full-cost">$19 to $51</span>, with Claude Haiku 5.5. <a href="experiments-detailed.html#questions">Costs per experiment</a> are in the model documentation, and so is <a href="experiments-detailed.html#own">how to add your own question</a>.</p>
+  <p>All pilots together are estimated at <span data-v="pilot-cost">$2.8 to $6.8</span>, and all full runs at <span data-v="full-cost">$23 to $55</span>, with Claude Haiku 5.5. <a href="experiments-detailed.html#questions">Costs per experiment</a> are in the model documentation, and so is <a href="experiments-detailed.html#own">how to add your own question</a>.</p>
   <pre># a free run with scripted players
 node nation.js practice ai-socialism
 # the full text that one agent reads
@@ -424,11 +476,17 @@ node nation.js show ai-socialism plan-robots mia</pre>
     <li>Brennan, J. (2014). <a href="https://doi.org/10.4324/9781315848778"><i>Why Not Capitalism?</i></a> Routledge.</li>
     <li>Brynjolfsson, E., and Hitzig, Z. (2025). <a href="https://www.nber.org/books-and-chapters/economics-transformative-ai/ais-use-knowledge-society">AI's Use of Knowledge in Society</a>. In <i>The Economics of Transformative AI</i>, NBER.</li>
     <li>Caballero, R. J. (2026). <a href="https://economics.mit.edu/sites/default/files/2026-07/speculative_growth_AI_public.pdf">Speculative Growth and the AI "Bubble"</a>. Working paper, MIT.</li>
+    <li>Cheng, M., Piccardi, T., and Yang, D. (2023). <a href="https://arxiv.org/abs/2310.11501">CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations</a>. EMNLP.</li>
     <li>Cohen, G. A. (2009). <a href="https://doi.org/10.2307/j.ctt7sk94"><i>Why Not Socialism?</i></a> Princeton University Press.</li>
+    <li>Cross, L., et al. (2026). <a href="https://arxiv.org/abs/2612.16981">Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents</a>. arXiv:2612.16981.</li>
     <li>Davidson, T., Finnveden, L., and Hadshar, R. (2025). <a href="https://forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power">AI-Enabled Coups: How a Small Group Could Use AI to Seize Power</a>. Forethought.</li>
     <li>Dizaji, A. S. (2024). <a href="https://arxiv.org/abs/2411.17724">Incentives to Build Houses, Trade Houses, or Trade House Building Skills in Simulated Worlds</a>. arXiv:2411.17724.</li>
+    <li>Downes, J., Milletich, R., and Hirst, N. (2026). <a href="https://arxiv.org/abs/2611.05717">Same Method, Different Task: What the Bitter Lesson Does Not License in Social Simulation</a>. arXiv:2611.05717.</li>
     <li>Drago, L., and Laine, R. (2025). <a href="https://intelligence-curse.ai/defining/">The Intelligence Curse</a>.</li>
+    <li>Falk, A., et al. (2018). <a href="https://doi.org/10.1093/qje/qjy013">Global Evidence on Economic Preferences</a>. <i>Quarterly Journal of Economics</i>, 133(4), 1645–1692.</li>
+    <li>Ferraz, V., et al. (2026). <a href="https://doi.org/10.1016/j.chbah.2026.100281">When artificial minds negotiate: Dark personality and the Ultimatum Game in large language models</a>. <i>Computers in Human Behavior: Artificial Humans</i>, 7, 100281.</li>
     <li>Hayek, F. A. (1945). The Use of Knowledge in Society. <i>American Economic Review</i>, 35(4), 519–530. <a href="https://doi.org/10.7312/hayo18620-017">Reprinted excerpt</a>.</li>
+    <li>Hunter, J. E., Schmidt, F. L., and Judiesch, M. K. (1990). <a href="https://doi.org/10.1037/0021-9010.75.1.28">Individual differences in output variability as a function of job complexity</a>. <i>Journal of Applied Psychology</i>, 75(1), 28–42.</li>
     <li>Karten, S., et al. (2025). <a href="https://arxiv.org/abs/2507.15815">LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra</a>. arXiv:2507.15815.</li>
     <li>Korinek, A., and Suh, D. (2024). <a href="https://arxiv.org/abs/2403.12107">Scenarios for the Transition to AGI</a>. arXiv:2403.12107.</li>
     <li>Kulveit, J., et al. (2025). <a href="https://arxiv.org/abs/2501.16946">Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development</a>. arXiv:2501.16946.</li>
@@ -437,14 +495,18 @@ node nation.js show ai-socialism plan-robots mia</pre>
     <li>Lin, J. Y. (1992). <a href="https://ideas.repec.org/a/aea/aecrev/v82y1992i1p34-51.html">Rural Reforms and Agricultural Growth in China</a>. <i>American Economic Review</i>, 82(1), 34–51.</li>
     <li>Liu, X., et al. (2026). <a href="https://arxiv.org/abs/2608.23867">Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information</a>. arXiv:2608.23867.</li>
     <li>Mises, L. von (1920). <a href="https://doi.org/10.4324/9781003547952-2">Economic Calculation in the Socialist Commonwealth</a>. Reprinted in <i>Classics in Austrian Economics</i>, vol. 3.</li>
+    <li>Nikolova, M. (2024). <a href="https://docs.iza.org/dp16960.pdf">Loud or Quiet Quitting? The Influence of Work Orientations on Effort and Turnover</a>. IZA Discussion Paper 16960.</li>
     <li>Park, J. S., et al. (2023). <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>. arXiv:2304.03442.</li>
     <li>Park, J. S., et al. (2024). <a href="https://arxiv.org/abs/2411.10109">AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion</a>. arXiv:2411.10109.</li>
     <li>Piatti, G., et al. (2024). <a href="https://arxiv.org/abs/2404.16698">Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents</a>. arXiv:2404.16698.</li>
+    <li>Pletzer, J. L., et al. (2018). <a href="https://doi.org/10.1002/per.2139">Social Value Orientation, Expectations, and Cooperation in Social Dilemmas: A Meta-Analysis</a>. <i>European Journal of Personality</i>, 32(1), 62–83.</li>
     <li>Qian, J., et al. (2026). <a href="https://arxiv.org/abs/2612.24956">WonderEcon: An Interactive LLM-Agent System for Simulating Economies</a>. arXiv:2612.24956.</li>
     <li>Salguero, R. A. F. (2026). <a href="https://arxiv.org/abs/2606.19214">Testing Centralized and Polycentric Computational Planning</a>. arXiv:2606.19214.</li>
+    <li>Thöni, C., and Volk, S. (2018). <a href="https://doi.org/10.1016/j.econlet.2018.06.022">Conditional cooperation: Review and refinement</a>. <i>Economics Letters</i>, 171, 37–40.</li>
     <li>Vedanta, P. S., and Kumaraguru, P. (2026). <a href="https://arxiv.org/abs/2603.18894">I Can't Believe It's Corrupt: Evaluating Corruption in Multi-Agent Governance Systems</a>. arXiv:2603.18894.</li>
     <li>Vezhnevets, A. S., et al. (2023). <a href="https://arxiv.org/abs/2312.03664">Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia</a>. arXiv:2312.03664.</li>
     <li>Vivalt, E., et al. (2024). <a href="https://www.nber.org/papers/w32719">The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States</a>. NBER Working Paper 32719.</li>
+    <li>Wilmot, M. P., and Ones, D. S. (2019). <a href="https://doi.org/10.1073/pnas.1908430116">A century of research on conscientiousness at work</a>. <i>PNAS</i>, 116(46), 23004–23010.</li>
     <li>Wossnig, L. (2026). <a href="https://arxiv.org/abs/2606.20649">Simulating a Post-Automation Economy</a>. arXiv:2606.20649.</li>
     <li>Ye, J., et al. (2026). <a href="https://arxiv.org/abs/2605.18890">Stop Drawing Scientific Claims from LLM Social Simulations Without Robustness Audits</a>. arXiv:2605.18890.</li>
     <li>Zhou, J., et al. (2025). <a href="https://arxiv.org/abs/2509.18052">The PIMMUR Principles: Ensuring Validity in Collective Behavior of LLM Societies</a>. arXiv:2509.18052.</li>

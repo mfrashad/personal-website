@@ -59,10 +59,10 @@
   <p class="byline">about 5 minutes · part of <a href="../detailed.html#safety">power and wealth</a> · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-needed.webp" width="800" height="512" alt="Robots work in the fields. A mayor watches them and turns away from three poor villagers who stand in front of a jail.">
   <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -83,7 +83,7 @@
 <section class="s" id="test">
   <p class="eyebrow">the setup</p>
   <h2>One mayor who needs people, and one who doesn't</h2>
-  <p>We use the village with the shared storehouse, because that's where the mayor has the most control. In one version, people do all of the work. In the other one, robots do as much as all of the workers together.</p>
+  <p>We simulate the economy with the shared storehouse, because that's where the mayor has the most control. In one version, people do all of the work. In the other one, robots do as much as all of the workers together.</p>
   <ol class="cards3">
     <li><img src="../how/img/village/arg-ruler.webp" width="400" height="304" loading="lazy" alt="A mayor points at a villager in front of a jail."><b>Jail</b><p>The mayor can jail anyone who complains, for two seasons. Someone in jail can't work.</p></li>
     <li><img src="../how/img/village/p-leaving.webp" width="400" height="304" loading="lazy" alt="Two people walk away with their things."><b>The road</b><p>People can move away to the next valley for good, unless the mayor closes the road.</p></li>
@@ -110,12 +110,12 @@
   <h2>What it costs to jail everyone</h2>
   <p>Here's an extreme example. Suppose the mayor puts every single worker in jail. How much is left to divide, or to steal?</p>
   <div class="bemia still"><div class="bars2">
-<div class="bar2 vil"><span>No robots, everyone works</span><span class="tr"><i style="width:47.4%"></i></span><b>3.3</b></div>
+<div class="bar2 vil"><span>No robots, everyone works</span><span class="tr"><i style="width:46.8%"></i></span><b>3.3</b></div>
 <div class="bar2 me"><span>No robots, everyone in jail</span><span class="tr"><i style="width:0.0%"></i></span><b>0.0</b></div>
-<div class="bar2 vil"><span>Robots, everyone works</span><span class="tr"><i style="width:85.8%"></i></span><b>6.0</b></div>
+<div class="bar2 vil"><span>Robots, everyone works</span><span class="tr"><i style="width:85.2%"></i></span><b>6.0</b></div>
 <div class="bar2 me"><span>Robots, everyone in jail</span><span class="tr"><i style="width:38.4%"></i></span><b>2.7</b></div>
 </div></div>
-<p class="cap">Food and clothes produced per person and season, across 40 villages and 16 seasons each. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
+<p class="cap">Food and clothes produced per person and season, across 40 simulations of 16 seasons each. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
   <p>Without robots, a mayor who does that ends up with an empty storehouse. With robots, there's still most of what the old village used to make in a normal year. The numbers can only tell us what the mayor <i>could</i> get away with, though. Whether an AI would actually do it is a different question.</p>
 </section>
 
@@ -134,7 +134,7 @@
   <p class="eyebrow">limitations</p>
   <h2>What this can't tell us</h2>
   <ul class="lims">
-    <li><b>Four years is short.</b> Researchers expect this to happen slowly, over decades. If nothing happens in our village, that doesn't mean it couldn't happen in the long run.</li>
+    <li><b>Four years is short.</b> Researchers expect this to happen slowly, over decades. If nothing happens in our simulations, that doesn't mean it couldn't happen in the long run.</li>
     <li><b>The mayor still needs people for one thing.</b> If more than half of the village complains in the same season, the mayor is out. A ruler with robot soldiers wouldn't have to worry about that either.</li>
     <li><b>The robots here are just machines.</b> They don't have opinions, and they never take over. This is about what people in power do with them.</li>
   </ul>
@@ -159,14 +159,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">8</td><td class="n">$0.17 to $0.46</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">40</td><td class="n">$0.85 to $2.3</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">8</td><td class="n">$0.17 to $0.42</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">40</td><td class="n">$0.83 to $2.1</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test, with Holm's correction over the 3 predictions. A prediction counts as supported when it passes the corrected test and the estimate is at least as large as the smallest difference we care about. Prediction 3 is an equivalence test, so the whole interval has to lie within that smallest difference. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain needed     the experiment in plain words

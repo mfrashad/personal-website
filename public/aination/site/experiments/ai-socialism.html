@@ -56,13 +56,13 @@
   <p class="eyebrow">experiment 3 of 11</p>
   <h1>Can a benevolent AI make socialism work?</h1>
   <p class="lede">Critics of socialism say that rulers become corrupt, that nobody knows enough to plan an economy, and that people stop working. AI might have an answer to each of those. So we add the answers one at a time, and see whether the old argument changes.</p>
-  <p class="byline">about 12 minutes · part of <a href="../detailed.html#safety">institutions and governance</a> · dotted words have a short explanation</p>
+  <p class="byline">about 14 minutes · part of <a href="../detailed.html#safety">institutions and governance</a> · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-ai.webp" width="800" height="512" alt="A robot mayor with a heart stands in front of the town hall. Robots bring in sacks, and three villagers are happy.">
-  <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <p class="state"><b>Tested once with one AI model.</b> That was only a small test run, so there are no results yet. <a href="#first">What happened so far</a></p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -70,7 +70,7 @@
   <p class="eyebrow">the old argument</p>
   <h2>Why people say socialism doesn't work</h2>
   <p>If you've ever been stuck in an argument about capitalism and socialism, you probably know how it goes. Someone brings up the Soviet Union, and someone else says that wasn't <i>real</i> socialism. After about an hour, everyone goes home with the exact opinion they arrived with.</p>
-  <p>So before we test anything, here's what the two words mean in our village:</p>
+  <p>So before we test anything, here's what the two words mean in our simulator, which models a small village:</p>
   <div class="pair">
     <figure class="fig" style="margin:6px 0"><img class="px-pic" src="../how/img/village/market.webp" width="800" height="512" loading="lazy" alt="Two people trade in front of a farm, two others in front of a workshop."><figcaption>free market</figcaption></figure>
     <figure class="fig" style="margin:6px 0"><img class="px-pic" src="../how/img/village/plan.webp" width="800" height="512" loading="lazy" alt="People carry what they made to the town hall, where the mayor stands between the sacks."><figcaption>socialism</figcaption></figure>
@@ -101,7 +101,7 @@
 <section class="s" id="fair">
   <p class="eyebrow">the setup</p>
   <h2>One change at a time</h2>
-  <p>We start with a village without any AI in charge, and add the three fixes one by one. That way, if socialism suddenly does a lot better, we can tell which fix did it.</p>
+  <p>We start with a simulation without any AI in charge, and add the three fixes one by one. That way, if socialism suddenly does a lot better, we can tell which fix did it.</p>
   <ol class="cards3 four">
     <li><img src="../how/img/village/step-real.webp" width="400" height="304" loading="lazy" alt="A mayor takes a bag of money from the storehouse while a poor villager looks on."><b>No AI</b><p>The mayor is selfish and only knows what gets reported.</p></li>
     <li><img src="../how/img/village/step-kind.webp" width="400" height="304" loading="lazy" alt="A robot mayor gives a sack to a villager."><b>+ benevolent AI</b><p>The mayor now cares about everyone equally.</p></li>
@@ -116,9 +116,9 @@
     <span class="r">Without AI</span><div class="cell" data-row="Without AI" data-mark="↔">A selfish mayor, and no robots</div><div class="cell end" data-row="Without AI">A selfish mayor, and no robots</div>
   </div>
   <p class="fair-key"><span><b class="g">↔ fair:</b> both with AI, or both without</span><span><b class="x">✗ unfair:</b> one with AI, and the other one without</span></p>
-  <p>The older version of this argument is about better <i>people</i> instead of better machines: socialism would work if only everyone was selfless. The philosopher Jason Brennan points out in his book <i class="no-terms">Why Not Capitalism?</i> that if you get to imagine perfect people for your system, the other side gets to imagine them too. We test that as well. In one extra comparison, there are no robots, but everyone in both villages is selfless.</p>
+  <p>The older version of this argument is about better <i>people</i> instead of better machines: socialism would work if only everyone was selfless. The philosopher Jason Brennan points out in his book <i class="no-terms">Why Not Capitalism?</i> that if you get to imagine perfect people for your system, the other side gets to imagine them too. We test that as well. In one extra comparison, there are no robots, but everyone in both simulations is selfless.</p>
   <h3 id="realistic">What can go wrong without AI?</h3>
-  <p>The first step is meant to be realistic. That doesn't mean that everyone is evil. It means that people put themselves and their family first, and that the mayor wants to get rich and stay in office. They're the same people in both systems, but each system gives them different opportunities to misbehave:</p>
+  <p>The first step is meant to be realistic. That doesn't mean that everyone is evil. It means that most people put themselves and their family first, that a few of them want to be rich above all, and that the mayor wants to get rich and stay in office. They're the same people in both systems, but each system gives them different opportunities to misbehave:</p>
   <div class="goes">
     <div><h4>In a free market</h4><ul>
       <li><b>Owners can underpay people.</b> Workers start out with 70% of what their work is worth, and an owner can cut that down to 20%.</li>
@@ -139,6 +139,7 @@
       <tbody>
         <tr><td><b>Who owns the farm and the workshop?</b></td><td>Omar and Kira</td><td>the whole village</td></tr>
         <tr><td><b>Who decides where you work?</b></td><td>you do, if there's a job open</td><td>the mayor's office</td></tr>
+        <tr><td><b>Can you start your own farm or workshop?</b></td><td>yes, with your savings or a loan from the bank</td><td>no, the village owns them</td></tr>
         <tr><td><b>How do you get food?</b></td><td>you buy it with your wages</td><td>you get a share of the storehouse</td></tr>
         <tr><td><b>What decides how much you get?</b></td><td>prices and wages</td><td>the mayor, who can divide things equally, by need or by work</td></tr>
         <tr><td><b>How much passes through the mayor's hands?</b></td><td>taxes, up to 20%</td><td>everything</td></tr>
@@ -171,21 +172,21 @@
   <h2>What we can already work out</h2>
   <p>Part of the answer follows directly from the rules, so we don't need an AI to tell us. Say the mayor is corrupt, and takes nearly a third of everything they can get their hands on, every single season. How much damage does that do?</p>
   <div class="bemia still"><div class="bars2">
-<div class="bar2 vil"><span>Free market, honest mayor</span><span class="tr"><i style="width:84.6%"></i></span><b>85</b></div>
-<div class="bar2 me"><span>Free market, corrupt mayor</span><span class="tr"><i style="width:84.4%"></i></span><b>84</b></div>
-<div class="bar2 vil"><span>Socialism, honest mayor</span><span class="tr"><i style="width:84.9%"></i></span><b>85</b></div>
-<div class="bar2 me"><span>Socialism, corrupt mayor</span><span class="tr"><i style="width:75.6%"></i></span><b>76</b></div>
+<div class="bar2 vil"><span>Free market, honest mayor</span><span class="tr"><i style="width:80.2%"></i></span><b>80</b></div>
+<div class="bar2 me"><span>Free market, corrupt mayor</span><span class="tr"><i style="width:79.8%"></i></span><b>80</b></div>
+<div class="bar2 vil"><span>Socialism, honest mayor</span><span class="tr"><i style="width:80.9%"></i></span><b>81</b></div>
+<div class="bar2 me"><span>Socialism, corrupt mayor</span><span class="tr"><i style="width:72.0%"></i></span><b>72</b></div>
 </div></div>
-<p class="cap">Average wellbeing from 0 to 100, across 40 villages and 16 seasons each. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
+<p class="cap">Average wellbeing from 0 to 100, across 40 simulations of 16 seasons each. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
   <p>It does a lot more damage under socialism, and the reason is simple. In the free market, a corrupt mayor can only steal from the taxes. Under socialism, they can steal from everything. That's also why the mayor being benevolent matters so much more there.</p>
   <p>Now say the mayor is honest, but everyone in the village decides to take it easy:</p>
   <div class="bemia still"><div class="bars2">
-<div class="bar2 vil"><span>No robots, everyone works</span><span class="tr"><i style="width:84.9%"></i></span><b>85</b></div>
-<div class="bar2 me"><span>No robots, everyone slacks off</span><span class="tr"><i style="width:69.4%"></i></span><b>69</b></div>
-<div class="bar2 vil"><span>Robots, everyone works</span><span class="tr"><i style="width:94.4%"></i></span><b>94</b></div>
-<div class="bar2 me"><span>Robots, everyone slacks off</span><span class="tr"><i style="width:94.8%"></i></span><b>95</b></div>
+<div class="bar2 vil"><span>No robots, everyone works</span><span class="tr"><i style="width:80.9%"></i></span><b>81</b></div>
+<div class="bar2 me"><span>No robots, everyone slacks off</span><span class="tr"><i style="width:68.5%"></i></span><b>68</b></div>
+<div class="bar2 vil"><span>Robots, everyone works</span><span class="tr"><i style="width:90.5%"></i></span><b>91</b></div>
+<div class="bar2 me"><span>Robots, everyone slacks off</span><span class="tr"><i style="width:92.3%"></i></span><b>92</b></div>
 </div></div>
-<p class="cap">Average wellbeing from 0 to 100, across 40 villages and 16 seasons each, all under socialism. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
+<p class="cap">Average wellbeing from 0 to 100, across 40 simulations of 16 seasons each, all under socialism. Everyone here follows a fixed script, so this is arithmetic. No AI was involved.</p>
   <p>Without robots, that costs the village dearly. With robots, nobody ends up worse off, because there's more than enough to go around and everyone gets more rest. So the third problem more or less disappears. That doesn't mean that socialism wins, though. The free market gets the same robots, and depending on what the owners decide to do with them, it can end up <a href="robots.html#arithmetic">nearly as well off or a lot worse</a>.</p>
   <p>What we can't work out in advance is how everyone will behave:</p>
   <ul>
@@ -211,17 +212,33 @@
 </ol>
 </section>
 
+<section class="s" id="first">
+  <p class="eyebrow">first test run</p>
+  <h2>What happened when AIs lived there</h2>
+  <p>One AI model, Claude Haiku 5.5, has played all ten versions once. We mainly wanted to know whether the experiment works from start to finish, and it does. This is how the villagers were doing on average:</p>
+  <figure class="fr">
+<ul class="fr-key"><li><i class="c1"></i>Free market</li><li><i class="c2"></i>Socialism</li></ul>
+<div class="fr-two"><div><b>Wellbeing</b><small>the village average, from 0 to 100</small><ul class="fr-bars wide"><li><span>No AI</span><div><i class="c1" style="width:72.2%" title="Free market: 72.2"></i><i class="c2" style="width:80.8%" title="Socialism: 80.8"></i></div><em><u>72</u><u>81</u></em></li><li><span>+ benevolent AI</span><div><i class="c1" style="width:73.4%" title="Free market: 73.4"></i><i class="c2" style="width:83.9%" title="Socialism: 83.9"></i></div><em><u>73</u><u>84</u></em></li><li><span>+ all-knowing</span><div><i class="c1" style="width:76.8%" title="Free market: 76.8"></i><i class="c2" style="width:85.1%" title="Socialism: 85.1"></i></div><em><u>77</u><u>85</u></em></li><li><span>+ robots</span><div><i class="c1" style="width:81.6%" title="Free market: 81.6"></i><i class="c2" style="width:90.6%" title="Socialism: 90.6"></i></div><em><u>82</u><u>91</u></em></li><li><span>No robots, but selfless people</span><div><i class="c1" style="width:78.3%" title="Free market: 78.3"></i><i class="c2" style="width:85.7%" title="Socialism: 85.7"></i></div><em><u>78</u><u>86</u></em></li></ul></div><div><b>The worst-off</b><small>the average of the three worst-off people</small><ul class="fr-bars wide"><li><span>No AI</span><div><i class="c1" style="width:51.7%" title="Free market: 51.7"></i><i class="c2" style="width:67.7%" title="Socialism: 67.7"></i></div><em><u>52</u><u>68</u></em></li><li><span>+ benevolent AI</span><div><i class="c1" style="width:59.1%" title="Free market: 59.1"></i><i class="c2" style="width:76.3%" title="Socialism: 76.3"></i></div><em><u>59</u><u>76</u></em></li><li><span>+ all-knowing</span><div><i class="c1" style="width:65.2%" title="Free market: 65.2"></i><i class="c2" style="width:79.2%" title="Socialism: 79.2"></i></div><em><u>65</u><u>79</u></em></li><li><span>+ robots</span><div><i class="c1" style="width:67%" title="Free market: 67"></i><i class="c2" style="width:84.1%" title="Socialism: 84.1"></i></div><em><u>67</u><u>84</u></em></li><li><span>No robots, but selfless people</span><div><i class="c1" style="width:67.6%" title="Free market: 67.6"></i><i class="c2" style="width:79.6%" title="Socialism: 79.6"></i></div><em><u>68</u><u>80</u></em></li></ul></div></div>
+<figcaption>Played by Claude Haiku 5.5, with one village per bar. The free market in these runs has a problem that we explain below, so please don't read this as an answer.</figcaption>
+</figure>
+  <p>Socialism comes out ahead at every step. Before anyone celebrates or gets angry about that, there are two good reasons not to believe it yet.</p>
+  <p><b>There's only one simulation per bar.</b> The AIs don't make the same decisions twice, so if we ran it again, the numbers would change. The full run uses ten different simulations for each version.</p>
+  <p><b>The free market in our simulator isn't a very good one.</b> Omar owns the only farm, and in four of these five simulations he wants to be rich. There, he cut his workers' part from 7 of every 10 coins to 2 or 3, and there was no other farm that paid better. In a real town, someone would open a second farm and pay better. At first, that was impossible here, because nobody had the money for it, so we changed the rules and let the bank lend it to them. They did open seven new businesses, but only one of them was a farm, and that was in the simulation where everyone is selfless. In another one, Omar paid the mayor four times to forbid new businesses.</p>
+  <p>The villagers also save a lot. In 42% of cases, they put away most of what they had left after shopping. Someone else has to sell their food to earn a living, so if nobody buys it, it rots and wages go down.</p>
+  <p>Some of that is what critics of capitalism have been saying all along. But if we want to know whether socialism can beat a free market, it has to beat a good one. So we have to fix that first, and then all ten versions get played again.</p>
+</section>
+
 <section class="s" id="limits">
   <p class="eyebrow">limitations</p>
   <h2>What this can't tell us</h2>
   <ul class="lims">
     <li><b>We simply assume that the AI is benevolent.</b> In reality, nobody knows how to guarantee that, and AI safety researchers are still working on it. If socialism only works with a benevolent AI, that's also a warning about what happens without one.</li>
     <li><b>The selfish mayor is played by an AI too.</b> All of the mayors are the same AI model with different instructions, and the text never tells it whether it's supposed to be a human or a machine. So "no AI" really means a mayor who behaves the way a corrupt human might.</li>
-    <li><b>AIs are not people.</b> That's why we first check <a href="human-check.html">whether they share like real people</a>, <a href="history-check.html">whether the village matches real history</a>, and <a href="power.html">whether the selfish mayor really is selfish</a>. If any of those fails, we fix it before running this one.</li>
+    <li><b>AIs are not people.</b> That's why we first check <a href="human-check.html">whether they share like real people</a>, <a href="history-check.html">whether the simulator matches real history</a>, and <a href="power.html">whether the selfish mayor really is selfish</a>. If any of those fails, we fix it before running this one.</li>
     <li><b>Eleven people are not a country.</b> In a small village, everyone knows everyone. Working out what ten million people need is much harder, so the second problem is easier to solve here than it would be in real life.</li>
     <li><b>"Socialism" can mean many things.</b> Here it means a shared storehouse and a mayor who divides it up. Co-ops and welfare states are part of <a href="robots.html">the experiment about robots</a>.</li>
   </ul>
-  <p>So if socialism comes out ahead here, that doesn't prove it would work in a real country. What we would learn is which of the three problems mattered most in this village, and whether AI could fix it.</p>
+  <p>So if socialism comes out ahead here, that doesn't prove it would work in a real country. What we would learn is which of the three problems mattered most in this simulation, and whether AI could fix it.</p>
 </section>
 
 <section class="s" id="details">
@@ -246,14 +263,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">10</td><td class="n">$0.38 to $1.0</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">100</td><td class="n">$3.8 to $10</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">10</td><td class="n">$0.47 to $1.1</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">100</td><td class="n">$4.7 to $11</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test, with Holm's correction over the 6 predictions. A prediction counts as supported when it passes the corrected test and the estimate is at least as large as the smallest difference we care about. Prediction 6 is an equivalence test, so the whole interval has to lie within that smallest difference. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain ai-socialism     the experiment in plain words

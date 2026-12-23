@@ -60,10 +60,10 @@
   <p class="byline">about 5 minutes · part of <a href="../detailed.html#safety">work and income</a> · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-work.webp" width="800" height="512" alt="Two people work in the fields while a third one sleeps under a tree. All three get the same sack.">
   <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -80,14 +80,14 @@
 
 <section class="s" id="test">
   <p class="eyebrow">the setup</p>
-  <h2>Four villages, four ways to get paid</h2>
+  <h2>Four simulations, four ways to get paid</h2>
   <ol class="cards3 four">
     <li><img src="../how/img/village/pay-same.webp" width="400" height="304" loading="lazy" alt="Three people stand next to one sack each."><b>Equal shares</b><p>There's a shared storehouse, and everyone gets the same amount from it.</p></li>
     <li><img src="../how/img/village/pay-work.webp" width="400" height="304" loading="lazy" alt="One person has three sacks, another one has one."><b>Paid by work</b><p>There's a shared storehouse, and the more you hand in, the more you get.</p></li>
     <li><img src="../how/img/village/pay-mayor.webp" width="400" height="304" loading="lazy" alt="A robot mayor with a question mark, two sacks and two people."><b>Mayor decides</b><p>There's a shared storehouse, and the AI mayor chooses how to divide it.</p></li>
     <li><img src="../how/img/village/sys-market.webp" width="400" height="304" loading="lazy" alt="A farm owner hands a coin to a worker."><b>Free market</b><p>There's no storehouse. Omar and Kira pay wages for your work.</p></li>
   </ol>
-  <p>Everything else stays the same. In all four villages, the mayor is benevolent and can see how hard everyone works, so we can't blame the results on a bad ruler. The villagers are ordinary people, who mostly care about themselves and their families but don't wish anyone harm.</p>
+  <p>Everything else stays the same. In all four simulations, the mayor is benevolent and can see how hard everyone works, so we can't blame the results on a bad ruler. The people are the same as well. Some of them love their work, some only do it for the money, and most do their part as long as the others do.</p>
 </section>
 
 <section class="s" id="try">
@@ -113,7 +113,7 @@
 <section class="s" id="look">
   <p class="eyebrow">look closer</p>
   <h2>See what the AI sees</h2>
-  <p>Switch between the four villages. The questions barely change, but what Mia gets for her work does.</p>
+  <p>Switch between the four simulations. The questions barely change, but what Mia gets for her work does.</p>
   <div data-look="pay-by-work"></div>
   <p class="cap">This is live. It runs the actual simulator, and an AI would get exactly this text and these options.</p>
   <details class="more"><summary>Read the full text this AI gets</summary><div class="in">
@@ -137,7 +137,7 @@
   <h2>What this can't tell us</h2>
   <ul class="lims">
     <li><b>Here it's easy to see who produced what.</b> You can count sacks of food. It's much harder to measure the output of a nurse or a teacher, which makes "paid by work" difficult to do fairly in any system.</li>
-    <li><b>The mayor is benevolent in all four villages.</b> A selfish mayor could change the picture. We test that in <a href="ai-socialism.html">the main experiment</a>.</li>
+    <li><b>The mayor is benevolent in all four simulations.</b> A selfish mayor could change the picture. We test that in <a href="ai-socialism.html">the main experiment</a>.</li>
     <li><b>Four years is a short time.</b> In real life, motivation might fade slowly over the years, or people might get used to doing their part.</li>
   </ul>
 </section>
@@ -160,14 +160,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">4</td><td class="n">$0.15 to $0.40</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">40</td><td class="n">$1.5 to $4.0</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">4</td><td class="n">$0.18 to $0.43</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">40</td><td class="n">$1.8 to $4.3</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test, with Holm's correction over the 2 predictions. A prediction counts as supported when it passes the corrected test and the estimate is at least as large as the smallest difference we care about. Prediction 2 is an equivalence test, so the whole interval has to lie within that smallest difference. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain pay-by-work     the experiment in plain words

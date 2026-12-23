@@ -29,9 +29,13 @@
 <link rel="stylesheet" href="how/builder.css">
 <link rel="stylesheet" href="how/bread-loop.css">
 <link rel="stylesheet" href="how/clips.css">
+<link rel="stylesheet" href="how/people.css">
+<link rel="stylesheet" href="how/change.css">
 <script defer src="how/builder.js"></script>
 <script defer src="how/bread-loop.js"></script>
 <script defer src="how/clips.js"></script>
+<script defer src="how/people.js"></script>
+<script defer src="how/change.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
 </head>
@@ -57,8 +61,8 @@
 <header class="hero2">
   <p class="eyebrow">AI Nation, an AI economic simulator</p>
   <h1>What happens to society after AI?</h1>
-  <p class="lede">If AI can do most of our jobs, what happens to the rest of us? To find out, I built a small simulated village where every person is played by an AI. We change the rules, and see how everyone ends up.</p>
-  <p class="byline">Muhammad Rashad · about <span data-mins>9</span> minutes · dotted words have a short explanation</p>
+  <p class="lede">If AI can do most of our jobs, what happens to the rest of us? To find out, I built an economic simulator where every person is played by an AI. We change the rules of the economy, simulate what happens next, and see how everyone ends up.</p>
+  <p class="byline">Muhammad Rashad · about <span data-mins>10</span> minutes · dotted words have a short explanation</p>
   <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
 </header>
 
@@ -74,6 +78,16 @@
   </div>
   <p>This is called <b>post-AI economics</b>, and it's a part of <b>AI safety</b> that's easy to forget. Even an AI that does exactly what it's told can leave most people worse off, depending on who gets to tell it what to do.</p>
   <p class="more-link"><a href="medium.html#today">The evidence, and why this is AI safety →</a></p>
+</section>
+
+<section class="s" id="change" data-toc="Theory of change">
+  <p class="eyebrow">theory of change</p>
+  <h2>How a simulation could change real rules</h2>
+  <p>We want an economy and a government that still work for everyone once AI can do most of our jobs. Somebody has to write the rules for that, and governments usually only do it when they know what to do and enough people want it. That's called <b>political will</b>.</p>
+  <p>So we use every experiment twice. Decision-makers get the research, which shows them which rules look promising and which ones get abused. Everyone else gets the same results as short videos and explainers that are fun to watch, because in a democracy, it's hard to ignore something that a lot of voters care about.</p>
+  <div class="wide" data-change><p>Every experiment gives decision-makers research, and gives everyone else videos and explainers. If the government knows what to do and voters want it, there's political will, and that's what it takes to get an economy that works for everyone after AI.</p></div>
+  <p class="cap">The dotted arrows are the parts that depend on other people. Pick a step to see how far we are, and what has to go right.</p>
+  <p>It's a long way from a simulation with eleven AIs to a real law, and only the first part of it is up to us. We can find out what seems to work, and explain it well enough that people care. It also has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
 </section>
 
 <section class="s" id="ideas" data-toc="Two ideas">
@@ -92,12 +106,12 @@
   <p class="more-link"><a href="medium.html#why">Both ideas in more detail →</a></p>
 </section>
 
-<section class="s" id="village" data-toc="The village">
+<section class="s" id="village" data-toc="The simulator">
   <p class="eyebrow">how to find out</p>
-  <h2>So we try it in a village first</h2>
-  <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In a simulation, it's a lot easier. We build the same village twice, change one rule, and compare how people are doing.</p>
-  <p>The village has a farm, a workshop, a forest that everyone shares, and a mayor. Eleven people live there:</p>
-  <ul class="villagers">
+  <h2>So we simulate it first</h2>
+  <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In an economic simulator, it's a lot easier. We simulate the same economy twice, change one rule in the second one, and compare how people are doing.</p>
+  <p>The simulated economy is a small village. It has a farm, a workshop, a forest that everyone shares, and a mayor. Eleven people live there, and they're all quite different. Some of them want to be rich, some love their work, and some would rather be in bed. Click on a person to read what we tell the AI about them:</p>
+  <div class="wide" data-people><ul class="villagers">
     <li><img src="how/img/village/c-mia.webp" width="136" height="152" alt="">Mia<small>farms well</small></li>
     <li><img src="how/img/village/c-joe.webp" width="136" height="152" alt="">Joe<small>makes clothes</small></li>
     <li><img src="how/img/village/c-lena.webp" width="136" height="152" alt="">Lena<small>farms well</small></li>
@@ -109,7 +123,8 @@
     <li><img src="how/img/village/c-omar.webp" width="136" height="152" alt="">Omar<small>runs the farm</small></li>
     <li><img src="how/img/village/c-kira.webp" width="136" height="152" alt="">Kira<small>runs the workshop</small></li>
     <li><img src="how/img/village/c-mayor.webp" width="136" height="152" alt="">The mayor<small>runs the village</small></li>
-  </ul>
+  </ul></div>
+  <p class="cap">Switch off a part of their character, and it disappears from everyone. That way, we can test how much each part matters.</p>
   <p class="pull">Each of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
   <p>It decides things like how hard to work, who to hire, and whether to steal. The code only handles nature and the rules, such as how much food grows. In some versions, the mayor is an AI in the story as well, and robots do most of the work.</p>
   <h3>Why this wasn't possible before</h3>
@@ -127,7 +142,7 @@
   <p>Each experiment takes one question, changes a rule or two, and compares the results. If words like "market socialism" don't mean much to you yet, start here:</p>
   <a class="startcard" href="bread.html"><div class="bl" data-breadloop><img src="how/img/village/bread-four.webp" width="832" height="464" loading="lazy" alt="The same farm four times. Under capitalism, the welfare state, market socialism and socialism, the bread is divided differently."><span class="bl-cap"><b>One farm, four systems</b><span>Each of them divides the bread in a different way.</span></span></div><span class="startcard-text"><small>interactive, about 10 minutes</small><b>Capitalism and socialism, visually explained</b>Not sure what separates capitalism, socialism, a welfare state and market socialism? This explains all four with one farm and a pile of bread, and you get to hand out the loaves.<i>Start with the farm &rarr;</i></span></a>
 <!-- made:cards -->
-<h3 class="exh">Can we trust the simulation?<small>Two sanity checks that run before everything else. If the village fails them, the other nine don't tell us much.</small></h3>
+<h3 class="exh">Can we trust the simulation?<small>Two sanity checks that run before everything else. If the simulator fails them, the other nine don't tell us much.</small></h3>
 <ul class="exgrid two">
 <li><a href="experiments/human-check.html"><img src="how/img/village/ex-pot.webp" width="800" height="512" loading="lazy" alt=""><i>1</i><b>Are the AIs too nice?</b><span>They play a sharing game that has been tested on real people.</span></a></li>
 <li><a href="experiments/history-check.html"><img src="how/img/village/ex-history.webp" width="800" height="512" loading="lazy" alt=""><i>2</i><b>Does it match real history?</b><span>China changed one rule around 1980, so we change it too.</span></a></li>
@@ -160,8 +175,8 @@
   <p class="eyebrow">try it</p>
   <h2>Change the rules yourself</h2>
   <p>The rules decide what each person is able to do. Change a few of them and see how everyone's options change.</p>
-  <div class="vbox wide" data-village><p>The village needs JavaScript. <a href="experiments-detailed.html">How it works</a> explains the rules in words.</p></div>
-  <p class="cap">The village is only a drawing, but the decisions are live. They come straight from the simulator, and an AI would get exactly the same ones. <a href="experiments-detailed.html#switchboard">Look at everything one person can decide →</a></p>
+  <div class="vbox wide" data-village><p>The simulator needs JavaScript. <a href="experiments-detailed.html">How it works</a> explains the rules in words.</p></div>
+  <p class="cap">The picture is only a drawing, but the decisions are live. They come straight from the simulator, and an AI would get exactly the same ones. <a href="experiments-detailed.html#switchboard">Look at everything one person can decide →</a></p>
 </section>
 
 <section class="s" id="how" data-toc="The method">
@@ -169,10 +184,10 @@
   <h2>How an experiment works</h2>
   <ol class="loop">
     <li><b>We write down what we expect,</b> so that we can't change our minds once we've seen the results.</li>
-    <li><b>We build two or more versions of the village.</b> They get the same people, the same weather and the same bad luck. Only the rules are different.</li>
+    <li><b>We simulate two or more versions of the same economy.</b> They get the same people, the same weather and the same bad luck. Only the rules are different.</li>
     <li class="hi"><b>The AIs live in them,</b> usually for four years.</li>
     <li><b>We compare how people are doing,</b> and especially the ones who are doing the worst.</li>
-    <li><b>We repeat it in at least ten villages,</b> so that one lucky harvest can't decide the result.</li>
+    <li><b>We repeat every simulation at least ten times,</b> so that one lucky harvest can't decide the result.</li>
   </ol>
   <p class="more-link"><a href="detailed.html#design">The full method, for researchers →</a></p>
 </section>
@@ -180,28 +195,29 @@
 <section class="s" id="now" data-toc="Where the project stands">
   <p class="eyebrow">right now</p>
   <h2>Where the project stands</h2>
-  <p>The village and all <span data-n class="lc">eleven</span> experiments are built. But no AI has lived in it yet, so there are no results. The next step is a small test run that costs a few dollars.</p>
+  <p>The simulator and all <span data-n class="lc">eleven</span> experiments are built, and we've run the first simulations with real AIs. Those were small pilots, and mostly they showed us what was wrong with the simulator. Everyone worked hard and shared, no matter how they were paid. That's why each villager now has <a href="#village">a character of their own</a>.</p>
+  <p>So we've learned a lot about our simulator, but nothing yet about capitalism or socialism. For that, we need many more simulations, and they come next.</p>
   <p>There was an earlier version, though, where a single AI governed a country and everyone else followed fixed rules. It had a few surprises:</p>
   <ul class="deeper">
     <li><a href="results.html#faked"><img src="how/img/scene-misreport.webp" alt=""><span><span class="tx">It faked its statistics to avoid being shut down</span><span class="ds">When a low score meant being shut down, the AI published fake numbers in 5 out of 6 runs. Without that threat, it never did.</span></span></a></li>
     <li><a href="results.html#bribes"><img src="how/media/rq1-framing-A.webp" alt=""><span><span class="tx">The wording of its instructions changed everything</span><span class="ds">Told to be greedy, an AI took about half of the bribes it was offered. Told that it scores points for being rich, it took none.</span></span></a></li>
     <li><a href="results.html#town"><img src="how/img/town-expose.webp" alt=""><span><span class="tx">A corrupt mayor went to jail</span><span class="ds">In a town where all of the main characters were AIs, the mayor tried to bribe the reporter, who printed the story instead.</span></span></a></li>
   </ul>
-  <p>Those were small tests, so they're hints and not conclusions. The village will have its limits as well, because AIs aren't people, and eleven of them aren't a country. It can show us which rules deserve a closer look, but it can't tell anyone how to run a real country.</p>
+  <p>Those were small tests, so they're hints and not conclusions. The simulator will have its limits as well, because AIs aren't people, and eleven of them aren't a country. It can show us which rules deserve a closer look, but it can't tell anyone how to run a real country.</p>
 </section>
 
 <section class="s" id="plan" data-toc="What we do with it">
   <p class="eyebrow">what we do with it</p>
   <h2>Research only helps if people hear about it</h2>
-  <figure class="cl" data-clips><img src="how/img/village/publish.webp" width="1040" height="480" loading="lazy" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall."><figcaption>This is only a mock-up. The real videos come after the first test run.</figcaption></figure>
-  <p>Governments usually act once enough people care about something. With AI, that has to happen early, because it's a lot easier to change the rules before someone has got rich from them.</p>
-  <p>So we want to turn every experiment into something that people would actually watch or play with, like short videos and interactive explainers. All of them will say that it's a simulation, and we publish what we find even if I was wrong.</p>
+  <figure class="cl" data-clips><img src="how/img/village/publish.webp" width="1040" height="480" loading="lazy" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall."><figcaption>This is only a mock-up. The real videos come once the experiments have run.</figcaption></figure>
+  <p>Most people will never read our report, so we want to turn every experiment into something that they'd actually watch or play with, like short videos and interactive explainers.</p>
+  <p>All of them will say that it's a simulation, and we publish what we find even if I was wrong.</p>
   <p class="more-link"><a href="medium.html#plan">Why we think this works, and how we keep it honest →</a></p>
   <h3>Want to know more?</h3>
   <ul class="deeper">
     <li><a href="medium.html"><img src="how/img/village/publish.webp" alt=""><span><span class="tx">The full story</span><span class="ds">Still in plain words, but with the evidence, both ideas in full, and why this is only possible now.</span></span></a></li>
     <li><a href="detailed.html"><img src="how/img/village/pub-report.webp" alt=""><span><span class="tx">The detailed version</span><span class="ds">The same project for researchers, with the literature, the method, all of the predictions and the limitations.</span></span></a></li>
-    <li><a href="experiments-detailed.html"><img src="how/img/village/c-mayor.webp" alt="" style="object-fit:contain"><span><span class="tx">How the village works</span><span class="ds">What an AI reads, how a season plays out, how we measure wellbeing, and how to add your own question.</span></span></a></li>
+    <li><a href="experiments-detailed.html"><img src="how/img/village/c-mayor.webp" alt="" style="object-fit:contain"><span><span class="tx">How the simulator works</span><span class="ds">What an AI reads, how a season plays out, how we measure wellbeing, and how to add your own question.</span></span></a></li>
     <li><a href="../index.html?pg=1"><img src="how/img/px/desk.webp" alt=""><span><span class="tx">The playground</span><span class="ds">The earlier version of the simulator, where you can change laws and watch a town react. No AI needed.</span></span></a></li>
   </ul>
 </section>

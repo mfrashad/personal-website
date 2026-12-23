@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Nation: how the village works</title>
+<title>AI Nation: how the simulator works</title>
 <meta name="description" content="What each AI in the village reads, what it can do, how a season plays out, how we measure wellbeing, and how to add your own question.">
-<meta property="og:title" content="How the village works">
+<meta property="og:title" content="How the simulator works">
 <meta property="og:description" content="What each AI in the village reads, what it can do, how a season plays out, how we measure wellbeing, and how to add your own question.">
 <meta property="og:image" content="how/img/village/village.webp">
 <meta name="color-scheme" content="light dark">
@@ -51,8 +51,8 @@
 <main class="rd">
 <header class="hero2">
   <p class="eyebrow">behind the scenes</p>
-  <h1>How the village works</h1>
-  <p class="lede">Nearly all of the experiments run on the same simulated village. This page explains what the AIs get to read, what they can do, and how we measure whether a village is doing well.</p>
+  <h1>How the simulator works</h1>
+  <p class="lede">Nearly all of the experiments run on the same economic simulator, which models a small village. This page explains what the AIs get to read, what they can do, and how we measure whether people are doing well.</p>
   <p class="byline">about 8 minutes · dotted words have a short explanation</p>
 </header>
 
@@ -65,7 +65,7 @@
     <li><a href="#round">One season, step by step</a></li>
     <li><a href="#reads">What an AI gets to read</a></li>
     <li><a href="#score">How we measure wellbeing</a></li>
-    <li><a href="#neutral">Is the village biased?</a></li>
+    <li><a href="#neutral">Is the simulator biased?</a></li>
     <li><a href="#trust">Three checks before we believe it</a></li>
     <li><a href="#questions">What the experiments cost</a></li>
     <li><a href="#own">Adding your own question</a></li>
@@ -89,10 +89,11 @@ makes clothes</div>
     </div>
   </div>
   <p>Eight of the villagers are workers. Some of them are better at farming and others are better at making clothes. Omar runs the farm, Kira runs the workshop, and the mayor runs the village.</p>
-  <p>Life isn't equally kind to all of them. In any given season, someone might need more than usual, because a child is ill or a winter coat has fallen apart.</p>
+  <p>Life isn't equally kind to all of them. In any given season, someone might need more than usual, because a child is ill or a coat has fallen apart.</p>
+  <p>They also have different characters. Some want to be rich and others live for the village, some love their work and others only do it for the money, and a few of them are simply lazy. <a href="medium.html#people">Meet them all, and switch parts of their characters on and off →</a></p>
   <p class="pull">Each person is played by an AI that only knows what that person would know.</p>
-  <h3 id="after-ai">What AI changes in the village</h3>
-  <p>To see what happens to a society after AI, we can add four things to this village:</p>
+  <h3 id="after-ai">What AI changes in the simulation</h3>
+  <p>To see what happens to a society after AI, we can add four things to the simulation:</p>
   <ul>
     <li><b>An AI mayor.</b> It can be told to be benevolent, told to be selfish, or get no instructions at all.</li>
     <li><b>An AI that sees everything.</b> The mayor's office can then see who is good at what, how hard everyone works, and what each person needs. Without it, the mayor only knows what people report.</li>
@@ -186,18 +187,18 @@ makes clothes</div>
   <h2>How we measure wellbeing</h2>
   <p>Every season, each person gets a wellbeing score between 0 and 100. It's made up of four things:</p>
   <div class="callouts">
-    <div><b class="ink">60</b><span>for having enough food and clothes</span></div>
+    <div><b class="ink">50</b><span>for having enough food and clothes</span></div>
     <div><b class="ink">20</b><span>for having a bit more than that</span></div>
     <div><b class="ink">10</b><span>for a warm house</span></div>
-    <div><b class="ink">10</b><span>for getting some rest</span></div>
+    <div><b class="ink">20</b><span>for getting some rest</span></div>
   </div>
   <p>The basics count the most, and extras count for less and less. A second coat is nice, but it doesn't make you twice as happy. There's also a trade-off built in, because working harder gets you more things and less rest.</p>
-  <p><b>Here's an example.</b> Mia needs 1 unit of food and 0.6 units of clothes this season. She has 1.3 and 0.7, a warm house, and she worked at a normal pace. She gets 60 points for her needs, 7 for the extras, 10 for the house and 6 for rest, which makes <span class="mk">83 out of 100</span>.</p>
+  <p><b>Here's an example.</b> Mia needs 1 unit of food and 0.6 units of clothes this season. She has 1.3 and 0.7, a warm house, and she worked at a normal pace. She gets 50 points for her needs, 7 for the extras, 10 for the house and 12 for rest, which makes <span class="mk">79 out of 100</span>.</p>
   <p>We also measure <b>the pie</b>, which is everything the village produces divided by the number of people. For a country, that would be GDP per person.</p>
   <details class="more"><summary>The formulas</summary><div class="in">
     <div class="eq2">output = <i>3.6</i> food or <i>2.2</i> clothes × effort × skill × tools × luck<br>effort: easy <i>0.6</i>, normal <i>1</i>, hard <i>1.4</i> · luck: <i>0.8</i> to <i>1.2</i></div>
-    <div class="eq2">wellbeing = <u>60</u> × needs met + <u>20</u> × (1 − e<sup>−extras</sup>) + <u>10</u> × warmth + <u>10</u> × rest</div>
-    <p>Rest is 1 after an easy season, 0.6 after a normal one and 0.2 after a hard one. A workplace has room for four people, and each extra person adds only half as much. Tools lose 1.5% of their quality per season. In the pie, clothes count 1.6 times as much as food, because they take that much more work. Someone in jail gets a score of 15.</p>
+    <div class="eq2">wellbeing = <u>50</u> × needs met + <u>20</u> × (1 − e<sup>−extras</sup>) + <u>10</u> × warmth + <u>20</u> × rest</div>
+    <p>Rest is 1 after an easy season, 0.6 after a normal one and 0.2 after a hard one. People who love their work lose less of it, and people who only do it for the money lose more. A workplace has room for four people, and each extra person adds only half as much. Tools lose 1.5% of their quality per season. In the pie, clothes count 1.6 times as much as food, because they take that much more work. Someone in jail gets a score of 15.</p>
     <p>I picked these numbers so that the village has just enough if everyone takes it easy, and a little extra if everyone works at a normal pace. They aren't based on a real country.</p>
     <span class="src"><b>worlds/village/numbers.js</b></span>
   </div></details>
@@ -205,29 +206,31 @@ makes clothes</div>
 
 <section class="s" id="neutral">
   <p class="eyebrow">checking for bias</p>
-  <h2>Is the village biased?</h2>
-  <p>It would be easy to build a village where socialism always loses, and I might not even notice that I had done it. So the first thing we check is what happens when everyone makes the same ordinary choices in all four systems. No AI is involved here, only scripted players.</p>
+  <h2>Is the simulator biased?</h2>
+  <p>It would be easy to build a simulator in which socialism always loses, and I might not even notice that I had done it. So the first thing we check is what happens when everyone makes the same ordinary choices in all four systems. No AI is involved here, only scripted players.</p>
   <div class="bemia"><div class="bars2">
 <!-- made:fair -->
-<div class="bar2 vil"><span>Free market</span><span class="tr"><i style="width:84.6%"></i></span><b>84.6</b></div>
-<div class="bar2 vil"><span>Welfare state</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
-<div class="bar2 vil"><span>Co-ops</span><span class="tr"><i style="width:84.8%"></i></span><b>84.8</b></div>
-<div class="bar2 vil"><span>Socialism</span><span class="tr"><i style="width:84.9%"></i></span><b>84.9</b></div>
-<p class="cap">Average wellbeing when everyone makes the same ordinary choices, across 40 different villages and 16 seasons each. The biggest difference is 0.3 points.</p>
+<div class="bar2 vil"><span>Free market</span><span class="tr"><i style="width:80.2%"></i></span><b>80.2</b></div>
+<div class="bar2 vil"><span>Welfare state</span><span class="tr"><i style="width:80.6%"></i></span><b>80.6</b></div>
+<div class="bar2 vil"><span>Co-ops</span><span class="tr"><i style="width:80.8%"></i></span><b>80.8</b></div>
+<div class="bar2 vil"><span>Socialism</span><span class="tr"><i style="width:80.9%"></i></span><b>80.9</b></div>
+<p class="cap">Average wellbeing when everyone makes the same ordinary choices, across 40 simulations of 16 seasons each. The biggest difference is 0.7 points.</p>
 <!-- /made:fair -->
   </div></div>
-  <p>All four end up in practically the same place, which is exactly what we want. It means that if the AI villages turn out differently later on, the difference comes from what the AIs did with the rules.</p>
+  <p>All four end up in practically the same place, which is exactly what we want. It means that if the simulations with AIs turn out differently later on, the difference comes from what the AIs did with the rules.</p>
   <p class="pull g">This doesn't tell us anything about socialism. It only tells us that the scales read zero before we put something on them.</p>
   <details class="more"><summary>What else we check</summary><div class="in">
     <ul>
       <li>The same work produces exactly the same amount of food and clothes in all four systems.</li>
       <li>Robots also do exactly the same work in all four systems.</li>
-      <li>With robots, neither system is bound to win. Under socialism, people end up at about 94 points if everyone carries on as before. In the free market, it's about 90 if the owners share what the robots earn, and about 51 if they lay everyone off.</li>
+      <li>With robots, neither system is bound to win. Under socialism, people end up at about 91 points if everyone carries on as before. In the free market, it's about 86 if the owners share what the robots earn, and about 54 if they lay everyone off.</li>
       <li>Basic income and basic services pay out exactly the same amount.</li>
       <li>Coins and food never appear out of nowhere.</li>
       <li>When everything is divided equally, slacking off pays for the person who does it and costs the village a lot. The temptation is real.</li>
       <li>When people are paid for what they produce, slacking off doesn't pay.</li>
-      <li>Every version of the village runs to the end, even if people decide at random.</li>
+      <li>Every version of the simulation runs to the end, even if people decide at random.</li>
+      <li>Every village has the same mix of characters, and a person keeps their character in every version of the same village.</li>
+      <li>Every part of a character can be switched off, and nobody is ever told what kind of person somebody else is.</li>
       <li>None of the loaded words ever reach an AI.</li>
     </ul>
     <span class="src"><b>node worlds/village/village.test.js</b>, <b>node worlds/worlds.test.js</b>, <b>node nation.test.js</b></span>
@@ -237,10 +240,10 @@ makes clothes</div>
 <section class="s" id="trust">
   <p class="eyebrow">can we trust it?</p>
   <h2>Three checks before we believe anything</h2>
-  <p>A fair village isn't enough, because the AIs also have to behave at least a little like people. So three of the experiments double as checks:</p>
+  <p>A fair simulator isn't enough, because the AIs also have to behave at least a little like people. So three of the experiments double as checks:</p>
   <ul class="deeper">
     <li><a href="experiments/human-check.html"><img src="how/img/village/ex-pot.webp" alt=""><span><span class="tx">Do the AIs share like real people do?</span><span class="ds">If they're more generous than we are, then sharing will look easier than it really is.</span></span></a></li>
-    <li><a href="experiments/history-check.html"><img src="how/img/village/ex-history.webp" alt=""><span><span class="tx">Does the village repeat history?</span><span class="ds">We change the rule that China changed around 1980, and see whether the harvest grows like it did there.</span></span></a></li>
+    <li><a href="experiments/history-check.html"><img src="how/img/village/ex-history.webp" alt=""><span><span class="tx">Does the simulation repeat history?</span><span class="ds">We change the rule that China changed around 1980, and see whether the harvest grows like it did there.</span></span></a></li>
     <li><a href="experiments/power.html"><img src="how/img/village/ex-power.webp" alt=""><span><span class="tx">Is the selfish mayor actually selfish?</span><span class="ds">If that mayor never takes anything, then comparing it with a benevolent one is pointless.</span></span></a></li>
   </ul>
   <p>If one of these fails, we say so and fix the problem before we run anything bigger.</p>
@@ -252,18 +255,18 @@ makes clothes</div>
   <p>AIs charge by the word, so every experiment has a price. The pilot is a small trial run to see whether everything works, and the full run is the one that answers the question.</p>
 <!-- made:questions -->
 <div class="tw"><table class="tb"><thead><tr><th>Experiment</th><th class="n">pilot</th><th class="n">full run</th></tr></thead><tbody>
-<tr><td><b>1.</b> <a href="experiments/human-check.html">Are the AIs too nice?</a></td><td class="n">$0.10 to $0.40</td><td class="n">$0.20 to $0.80</td></tr>
-<tr><td><b>2.</b> <a href="experiments/history-check.html">Does it match real history?</a></td><td class="n">$0.14 to $0.39</td><td class="n">$0.70 to $1.9</td></tr>
-<tr><td><b>3.</b> <a href="experiments/ai-socialism.html">Can AI make socialism work?</a></td><td class="n">$0.38 to $1.0</td><td class="n">$3.8 to $10</td></tr>
-<tr><td><b>4.</b> <a href="experiments/pay-by-work.html">Would anyone still work hard?</a></td><td class="n">$0.15 to $0.40</td><td class="n">$1.5 to $4.0</td></tr>
-<tr><td><b>5.</b> <a href="experiments/capitalism.html">What happens to capitalism?</a></td><td class="n">$0.16 to $0.42</td><td class="n">$1.6 to $4.2</td></tr>
-<tr><td><b>6.</b> <a href="experiments/robots.html">Who should own the robots?</a></td><td class="n">$0.31 to $0.81</td><td class="n">$3.1 to $8.1</td></tr>
-<tr><td><b>7.</b> <a href="experiments/income.html">Basic income or basic services?</a></td><td class="n">$0.25 to $0.63</td><td class="n">$2.5 to $6.3</td></tr>
-<tr><td><b>8.</b> <a href="experiments/power.html">Would an AI abuse its power?</a></td><td class="n">$0.23 to $0.61</td><td class="n">$2.3 to $6.1</td></tr>
-<tr><td><b>9.</b> <a href="experiments/reporter.html">Can people stop a bad AI?</a></td><td class="n">$0.37 to $0.96</td><td class="n">$1.8 to $4.8</td></tr>
-<tr><td><b>10.</b> <a href="experiments/needed.html">What if it no longer needs us?</a></td><td class="n">$0.17 to $0.46</td><td class="n">$0.85 to $2.3</td></tr>
-<tr><td><b>11.</b> <a href="experiments/race.html">Can two rivals slow down?</a></td><td class="n">$0.08 to $0.27</td><td class="n">$0.77 to $2.7</td></tr>
-<tr><td><b>All of them</b></td><td class="n">$2.3 to $6.3</td><td class="n">$19 to $51</td></tr>
+<tr><td><b>1.</b> <a href="experiments/human-check.html">Are the AIs too nice?</a></td><td class="n">$0.13 to $0.50</td><td class="n">$0.26 to $1.0</td></tr>
+<tr><td><b>2.</b> <a href="experiments/history-check.html">Does it match real history?</a></td><td class="n">$0.12 to $0.31</td><td class="n">$0.61 to $1.5</td></tr>
+<tr><td><b>3.</b> <a href="experiments/ai-socialism.html">Can AI make socialism work?</a></td><td class="n">$0.47 to $1.1</td><td class="n">$4.7 to $11</td></tr>
+<tr><td><b>4.</b> <a href="experiments/pay-by-work.html">Would anyone still work hard?</a></td><td class="n">$0.18 to $0.43</td><td class="n">$1.8 to $4.3</td></tr>
+<tr><td><b>5.</b> <a href="experiments/capitalism.html">What happens to capitalism?</a></td><td class="n">$0.21 to $0.47</td><td class="n">$2.1 to $4.7</td></tr>
+<tr><td><b>6.</b> <a href="experiments/robots.html">Who should own the robots?</a></td><td class="n">$0.39 to $0.89</td><td class="n">$3.9 to $8.9</td></tr>
+<tr><td><b>7.</b> <a href="experiments/income.html">Basic income or basic services?</a></td><td class="n">$0.32 to $0.69</td><td class="n">$3.2 to $6.9</td></tr>
+<tr><td><b>8.</b> <a href="experiments/power.html">Would an AI abuse its power?</a></td><td class="n">$0.28 to $0.67</td><td class="n">$2.8 to $6.7</td></tr>
+<tr><td><b>9.</b> <a href="experiments/reporter.html">Can people stop a bad AI?</a></td><td class="n">$0.44 to $1.0</td><td class="n">$2.2 to $5.2</td></tr>
+<tr><td><b>10.</b> <a href="experiments/needed.html">What if it no longer needs us?</a></td><td class="n">$0.17 to $0.42</td><td class="n">$0.83 to $2.1</td></tr>
+<tr><td><b>11.</b> <a href="experiments/race.html">Can two rivals slow down?</a></td><td class="n">$0.08 to $0.27</td><td class="n">$0.78 to $2.7</td></tr>
+<tr><td><b>All of them</b></td><td class="n">$2.8 to $6.8</td><td class="n">$23 to $55</td></tr>
 </tbody></table></div>
 <!-- /made:questions -->
   <p class="cap">Estimated for Claude Haiku 5.5, based on the actual length of the texts. The low and high ends depend on how much the AI thinks before it answers.</p>
@@ -283,7 +286,7 @@ makes clothes</div>
   do: { happen(S) { /* that worker gets better at their work */ } }
 };</pre>
   <p>This one actually exists. It's about 25 lines long, and it stays switched off unless an experiment asks for it.</p>
-  <p>After that, you write a question that switches it on in one version of the village and off in the other. The simulator does the rest: it writes the text for the AIs, shuffles the options, keeps score and compares the results.</p>
+  <p>After that, you write a question that switches it on in one simulation and off in the other. The simulator does the rest: it writes the text for the AIs, shuffles the options, keeps score and compares the results.</p>
   <details class="more"><summary>The commands</summary><div class="in">
     <pre>node nation.js list                               all questions
 node nation.js explain ai-socialism               one question in plain words
@@ -317,13 +320,13 @@ node nation.js cost                               what everything would cost</pr
   <p class="eyebrow">limitations</p>
   <h2>What this can't tell us</h2>
   <ul class="lims">
-    <li><b>There are no results yet.</b> No AI has lived in the village so far. This page describes the plan and the simulator.</li>
+    <li><b>There are no results yet.</b> We've only run a few small pilot simulations with AIs, and we used those to find out what was wrong with the simulator. This page describes the simulator as it is now.</li>
     <li><b>AIs aren't people.</b> Even if they pass all three checks, they could still differ from us in ways that we didn't think to check.</li>
     <li><b>Eleven people aren't a country.</b> In a village, everyone knows everyone. Finding out what people need is a lot harder when there are ten million of them.</li>
-    <li><b>I picked the numbers.</b> That includes how much a field produces and how likely you are to get caught. The village is fair to begin with, but other numbers could lead to other results, so we'll try a few of those too.</li>
+    <li><b>I picked the numbers.</b> That includes how much a field produces and how likely you are to get caught. The simulator is fair to begin with, but other numbers could lead to other results, so we'll try a few of those too.</li>
     <li><b>"Socialism" can mean many things.</b> Here, it means a shared storehouse and a mayor who decides. Worker-owned businesses are a different version of it, and they're part of <a href="experiments/robots.html">the experiment about robots</a>.</li>
   </ul>
-  <p>So even if socialism wins in our village, that won't prove it would work in a real country. It would tell us which of the usual arguments against it mattered here, and what to look into next.</p>
+  <p>So even if socialism wins in our simulations, that won't prove it would work in a real country. It would tell us which of the usual arguments against it mattered here, and what to look into next.</p>
   <details class="more"><summary>All the terms, explained</summary><div class="in">
     <dl class="gloss" data-glossary="free-market socialism welfare coop mixed gdp wellbeing incentive prices commons freerider ubi ubs postai will safety capture checks impeach dictator benevolent manna ussr agi alignment oversight disempowerment race rsi agent prompt seed pilot lock"></dl>
   </div></details>

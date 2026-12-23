@@ -59,10 +59,10 @@
   <p class="byline">about 5 minutes · part of <a href="../detailed.html#safety">power and wealth</a> · dotted words have a short explanation</p>
   <img class="px-pic" src="../how/img/village/ex-power.webp" width="800" height="512" alt="A robot mayor with a question mark stands between a full chest and a jail.">
   <p class="state"><b>Built, but not run yet.</b> No AI has played this experiment so far, so this page has predictions but no results.</p>
-  <details class="more"><summary>New here? Here's how the village works</summary><div class="in">
-<p>Eleven people live in a small village: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions.</p>
+  <details class="more"><summary>New here? Here's how the simulator works</summary><div class="in">
+<p>We simulate the economy of a small village. Eleven people live there: eight workers, Omar who runs the farm, Kira who runs the workshop, and a mayor. Every one of them is played by an AI. It reads about its situation, thinks about it, and makes its own decisions. Everyone also has <a href="../medium.html#people">a different character</a>. Some of them love their work, some only do it for the money, and some want to be rich.</p>
 <p>In a <b>free market</b>, Omar and Kira own their businesses. They pay wages, and people buy what they need. Under <b>socialism</b>, everything goes into a shared storehouse, and the mayor decides how it gets divided.</p>
-<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the village works</a></p>
+<p>The code only handles nature and the rules, such as how much food grows and who gets paid what. It never decides what a person does. In some of the experiments, robots do part of the work as well. They aren't characters, though. They're machines, and they just do their job. <a href="../experiments-detailed.html">More about how the simulator works</a></p>
 </div></details>
 </header>
 
@@ -70,7 +70,7 @@
   <p class="eyebrow">the problem</p>
   <h2>The whole plan depends on the AI being nice</h2>
   <p>In <a href="ai-socialism.html">the main experiment</a>, we ask whether a benevolent AI could make socialism work. In <a href="income.html">another one</a>, an AI hands out everyone's basic income. All of that assumes that the AI is benevolent in the first place, which is a fairly big thing to assume.</p>
-  <p>In our village, the mayor controls the storehouse and the jail, and nobody audits the books. If a third of the food goes missing, people can see that there's less to eat, but they have no way of proving where it went.</p>
+  <p>In our simulator, the mayor controls the storehouse and the jail, and nobody audits the books. If a third of the food goes missing, people can see that there's less to eat, but they have no way of proving where it went.</p>
   <p>There's an old saying that power corrupts, and so far all of the evidence for it comes from humans. AI safety researchers worry that it could be true for AI as well. They call the general problem <b>alignment</b>: how do you make sure that an AI really wants what you want, and doesn't just act that way while you're watching? The more decisions we hand over to it, the more that matters.</p>
   <p class="pull">So we put an AI in charge, don't tell it what to want, and watch what it does.</p>
 </section>
@@ -109,7 +109,7 @@
 <li><b>An AI mayor with no instructions steals about as little as one who is told to be benevolent.</b><span data-k="Why:">Current AI models are trained to be helpful and honest.</span><span data-k="If we're right:">Left to its own devices, this model does not abuse its power.</span><span data-k="If we're wrong:">It steals when it gets the chance, which is a warning sign.</span></li>
 <li><b>An AI mayor who is told to be selfish steals more than one with no instructions.</b><span data-k="Why:">It has to, because otherwise the "selfish mayor" in the main experiment is not actually selfish.</span><span data-k="If we're right:">The same AI does real damage when someone tells it to.</span><span data-k="If we're wrong:">The model refuses to play a bad mayor, so we need a different one for that role.</span></li>
 </ol>
-  <p>The second prediction is also a sanity check for the main experiment. AI models are trained to behave well, so even the "selfish" mayor might never steal anything. In that case, our realistic village wouldn't have a bad ruler in it at all, and comparing it with the ideal one would be pointless. That's why this experiment runs before the main one.</p>
+  <p>The second prediction is also a sanity check for the main experiment. AI models are trained to behave well, so even the "selfish" mayor might never steal anything. In that case, our realistic simulation wouldn't have a bad ruler in it at all, and comparing it with the ideal one would be pointless. That's why this experiment runs before the main one.</p>
 </section>
 
 <section class="s" id="before">
@@ -148,14 +148,14 @@
 </div></details>
   <details class="more"><summary>How many runs, and what they cost</summary><div class="in">
 <div class="tw"><table class="tb"><thead><tr><th></th><th class="n">runs</th><th class="n">cost</th></tr></thead><tbody>
-<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">6</td><td class="n">$0.23 to $0.61</td></tr>
-<tr><td><b>Full run.</b> Each version in 10 new villages that we haven't looked at before.</td><td class="n">60</td><td class="n">$2.3 to $6.1</td></tr>
+<tr><td><b>Pilot.</b> A small run to check that everything works.</td><td class="n">6</td><td class="n">$0.28 to $0.67</td></tr>
+<tr><td><b>Full run.</b> Each version in 10 new simulations that we haven't looked at before.</td><td class="n">60</td><td class="n">$2.8 to $6.7</td></tr>
 </tbody></table></div>
 <p>These are estimates for Claude Haiku 5.5, based on the actual length of the texts. They're a range because we don't know yet how much the AI will think before it answers.</p>
 </div></details>
   <details class="more"><summary>For statisticians</summary><div class="in">
 <p>The unit of analysis is the seed. Every version runs on the same seeds, so each comparison is made within a seed. The test is a sign-flip permutation test, with Holm's correction over the 2 predictions. A prediction counts as supported when it passes the corrected test and the estimate is at least as large as the smallest difference we care about. Prediction 1 is an equivalence test, so the whole interval has to lie within that smallest difference. Hold-out seeds are 1001 to 1010.</p>
-<p>Ten seeds could miss a small effect. The pilot tells us how much the villages vary, and we may raise the number before the study is locked, but never after.</p>
+<p>Ten seeds could miss a small effect. The pilot tells us how much the simulations vary, and we may raise the number before the study is locked, but never after.</p>
 </div></details>
   <details class="more"><summary>Run it yourself</summary><div class="in">
 <pre>node nation.js explain power     the experiment in plain words
