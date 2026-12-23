@@ -1,0 +1,40 @@
+---
+// A card that links to AI Nation's interactive explainer. The picture plays all four systems one after the other, with the page's own code
+// (aination/site/how/bread-loop.js). Without JavaScript or with reduced motion, it stays a still picture.
+interface Props { title: string; meta?: string; cta?: string; href?: string }
+const { title, meta, cta = 'Start with the farm', href = '/aination/site/bread.html' } = Astro.props;
+---
+<link rel="stylesheet" href="/aination/site/how/bread-loop.css" />
+<a class="cs-bread" href={href}>
+    <div class="bl" data-breadloop>
+        <img src="/aination/site/how/img/village/bread-four.webp" width="832" height="464" loading="lazy" decoding="async" alt="The same farm four times. Under capitalism, the welfare state, market socialism and socialism, the bread is divided differently." />
+        <span class="bl-cap"><b>One farm, four systems</b><span>Each of them divides the bread in a different way.</span></span>
+    </div>
+    <span class="cs-bread-text">
+        {meta && <small>{meta}</small>}
+        <strong>{title}</strong>
+        <span><slot /></span>
+        <em>{cta} →</em>
+    </span>
+</a>
+<script is:inline defer src="/aination/site/how/bread-loop.js"></script>
+<style>
+    .cs-bread { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-top: 28px; background: var(--cs-cream, #f8ead0); border: 2px solid #2b2b2b; border-radius: 16px; overflow: hidden; color: #2b2b2b; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .cs-bread:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .4); }
+    .cs-bread:hover em { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .cs-bread:focus-visible { outline: 3px solid var(--cs-accent); outline-offset: 3px; }
+    .cs-bread .bl { border-right: 2px solid #2b2b2b; }
+    .cs-bread .bl img { border-radius: 0; }
+    .cs-bread-text { display: block; align-self: center; padding: 24px 30px 26px; font-size: 17px; line-height: 1.55; }
+    .cs-bread-text small { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; color: var(--cs-accent); }
+    .cs-bread-text strong { display: block; margin-bottom: 10px; font-size: 29px; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+    .cs-bread-text span { display: block; }
+    .cs-bread-text em { display: block; margin-top: 16px; font-style: normal; font-weight: 700; }
+    @media (max-width: 760px) {
+        .cs-bread { grid-template-columns: minmax(0, 1fr); }
+        .cs-bread .bl { border-right: 0; border-bottom: 2px solid #2b2b2b; }
+        .cs-bread-text { padding: 18px 18px 22px; font-size: 16px; }
+        .cs-bread-text strong { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cs-bread { transition: none; } .cs-bread:hover { transform: none; } }
+</style>

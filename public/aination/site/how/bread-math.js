@@ -1,5 +1,5 @@
 /*
- * The arithmetic of "Who gets the bread?" (site/bread.html). Everything here is a rule of the example and nothing about real people:
+ * The arithmetic of "Capitalism and socialism, visually explained" (site/bread.html). Everything here is a rule of the example and nothing about real people:
  * who walks where and who stays in bed is decided by the reader or by a rule that the page spells out. Tested by tools/village/bread.test.js.
  */
 (function (root, f) { var a = f(); if (typeof module === 'object' && module && module.exports) module.exports = a; else root.BreadMath = a; })(typeof window !== 'undefined' ? window : this, function () {

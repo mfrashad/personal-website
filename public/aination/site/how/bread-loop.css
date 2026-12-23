@@ -1,0 +1,17 @@
+/* The moving picture on cards that link to bread.html (how/bread-loop.js). The card around it belongs to the page. */
+.bl { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; background: #fffbf0; color: #1f2618; }
+.bl > img { display: block; width: 100%; height: auto; aspect-ratio: 208 / 116; margin: 0; object-fit: cover; image-rendering: pixelated; }
+.bl.is-on > img { display: none; }
+.bl-pic { position: relative; width: 100%; background: #86a660; overflow: hidden; }
+.bl-pic canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.bl-pic .over { position: absolute; inset: 0; }
+.bl-pic .tag { position: absolute; transform: translate(-50%, 0); padding: 2px 8px 3px; border-radius: 6px; background: rgba(255, 251, 240, .95); color: #1f2618; font-family: var(--sans, inherit); font-size: 12.5px; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.bl-pic .tag[hidden] { display: none; }
+.bl-pic .tag.own { left: 6px !important; transform: none; background: #a3301b; color: #fff; }
+.bl-pic .tag.tax { background: #2b6317; color: #fff; }
+.bl-cap { flex: 1; display: block; padding: 11px 14px 12px; border-top: 2px solid #2b2b2b; font-size: 15px; line-height: 1.4; }
+.bl-cap b { display: block; margin: 0 0 1px; font-weight: 800; font-size: 18px; line-height: 1.25; color: inherit; }
+.bl-cap > span:not(.bl-ticks) { display: block; min-height: 2.8em; }
+.bl-ticks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 9px; }
+.bl-ticks i { height: 5px; border-radius: 3px; background: #ddd3bb; transition: background .25s; } .bl-ticks i.is-now { background: #a3301b; }
+@container (min-width: 480px) { .bl-cap > span:not(.bl-ticks) { min-height: 0; } }

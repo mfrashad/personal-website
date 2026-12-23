@@ -266,5 +266,6 @@
     document.addEventListener('click', function (e) { var b = e.target.closest('[data-do]'); if (!b) return; var k = b.getAttribute('data-do').split('.'), s = scenes[k[0]]; if (!s || !s.do[k[1]]) return; s.st.seen = true; s.do[k[1]](); if (!s.fig.contains(b)) { var f = s.fig.getBoundingClientRect().height < innerHeight - 90 ? s.fig : s.box; f.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } });
     requestAnimationFrame(loop);
   }
-  window.Bread = { scenes: scenes, stages: stages }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.Bread = { scenes: scenes, stages: stages, Stage: Stage, farm: farm, ROAD: ROAD, SPOT: SPOT };   // bread-loop.js draws the same farm on cards that link here
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

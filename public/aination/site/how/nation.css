@@ -127,8 +127,11 @@
 @media (min-width: 700px) { .board2 .sw-row .seg button { font-size: 13px; } }
 
 /* the card on the front page that leads to the interactive explainer */
-.startcard { display: grid; grid-template-columns: 250px minmax(0, 1fr); margin: 24px 0 12px; border: 2px solid var(--sketch); border-radius: 16px; overflow: hidden; background: var(--cream); color: var(--ink); text-decoration: none; font-size: 17px; line-height: 1.5; } .startcard img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; border-right: 2px solid var(--sketch); } .startcard span { padding: 16px 20px 18px; } .startcard small { display: block; font: 400 17px/1.3 var(--script); color: var(--cream-ink); } .startcard b { display: block; font: 800 25px/1.2 var(--display); margin: 1px 0 6px; } .startcard:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-@media (max-width: 620px) { .startcard { grid-template-columns: minmax(0, 1fr); } .startcard img { height: 170px; border-right: 0; border-bottom: 2px solid var(--sketch); } }
+.startcard { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); margin: 24px 0 12px; border: 2px solid var(--sketch); border-radius: 16px; overflow: hidden; background: var(--cream); color: var(--ink); text-decoration: none; font-size: 16.5px; line-height: 1.5; transition: transform .15s ease; }
+.startcard .bl { border-right: 2px solid var(--sketch); } .startcard-text { padding: 18px 20px 20px; align-self: center; }
+.startcard small { display: block; font: 400 17px/1.3 var(--script); color: var(--cream-ink); } .startcard-text > b { display: block; font: 800 23px/1.18 var(--display); letter-spacing: -.01em; margin: 1px 0 8px; text-wrap: balance; } .startcard-text > i { display: block; margin-top: 10px; font-style: normal; font-weight: 700; }
+.startcard:hover { transform: translateY(-2px); } .startcard:hover .startcard-text > i { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 620px) { .startcard { grid-template-columns: minmax(0, 1fr); } .startcard .bl { border-right: 0; border-bottom: 2px solid var(--sketch); } } @media (prefers-reduced-motion: reduce) { .startcard, .startcard:hover { transition: none; transform: none; } }
 
 /* front page, why now: a formula next to a choice */
 .thennow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; margin: 24px 0 26px; } .thennow > div { padding: 15px 18px 17px; border: 2px solid var(--sketch); border-radius: 16px; background: var(--paperbg); } .thennow > div:last-child { background: var(--cream); }

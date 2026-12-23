@@ -17,7 +17,7 @@ links:
   - { label: 'Read the simple version', href: '/aination/site/index.html' }
   - { label: 'For researchers', href: '/aination/site/detailed.html' }
   - { label: 'The full story', href: '/aination/site/medium.html' }
-  - { label: 'Play: who gets the bread?', href: '/aination/site/bread.html' }
+  - { label: 'Play: capitalism vs socialism', href: '/aination/site/bread.html' }
   - { label: 'Code on GitHub', href: 'https://github.com/mfrashad/aination' }
 theme: { accent: '#a63d24', accentDark: '#2a2418', soft: '#eef3e2', cream: '#f8ead0', nav: '#4c8a3f' }
 nav:
@@ -45,6 +45,7 @@ import IdeaCards from '../../components/case-study/IdeaCards.astro';
 import LinkCards from '../../components/case-study/LinkCards.astro';
 import ThenNow from '../../components/case-study/ThenNow.astro';
 import TwinVillages from '../../components/case-study/demos/TwinVillages.astro';
+import BreadCard from '../../components/case-study/demos/BreadCard.astro';
 import VillageBuilder from '../../components/case-study/demos/VillageBuilder.astro';
 
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
@@ -116,6 +117,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 <Block id="experiments">
   <Big eyebrow="what I test"><Hl kind="mogra">Eleven</Hl> experiments <span style={{ display: 'inline-block' }}>on post-AI economics</span></Big>
   <p>Each experiment takes one question, changes a rule or two, and compares the results. The AIs aren't real people, of course, so the first two only check whether they behave enough like us. If they don't, the other nine don't tell us much.</p>
+  <BreadCard title="Capitalism and socialism, visually explained" meta="Interactive, about 10 minutes">Not sure what separates capitalism, socialism, a welfare state and market socialism? You can start here. It explains all four with one farm and a pile of bread, and you get to hand out the loaves.</BreadCard>
   <LinkCards groups={[
     { title: 'Can we trust the simulation?', items: [
       { n: 1, img: '/aination/site/how/img/village/ex-pot.webp', title: 'Are the AIs too nice?', text: 'They play a sharing game that has been tested on real people.', href: '/aination/site/experiments/human-check.html' },
@@ -139,7 +141,6 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
       { n: 11, img: '/aination/site/how/img/village/race.webp', title: 'Can two rivals slow down?', text: 'Neither side wants to rush, and neither trusts the other.', href: '/aination/site/experiments/race.html' }
     ] }
   ]} />
-  <p style={{ marginTop: '36px' }}>If words like "welfare state" or "market socialism" don't mean much to you yet, you can start with <a href="/aination/site/bread.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Who gets the bread?</a> It explains all four systems with one farm and a pile of bread.</p>
 </Block>
 
 <Block id="try">
@@ -226,7 +227,7 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
   <Media src="/aination/site/how/img/village/publish.webp" frame="shot" alt="Eight villagers stand in a square and watch a large screen. It shows a robot mayor, a robot and a villager in front of a town hall." />
   <p style={{ marginTop: '28px' }}>So I want to turn every experiment into something that people would actually watch or play with. I already make videos about topics like this for about 30,000 followers on TikTok and Instagram, so this is the part that worries me the least.</p>
   <Features items={[
-    { title: 'Interactive explainers', text: 'You move things around until the idea makes sense. The first one is finished: **[Who gets the bread? →](/aination/site/bread.html)**', media: '/aination/site/how/img/village/pub-explain.webp' },
+    { title: 'Interactive explainers', text: 'You move things around until the idea makes sense. The first one is finished: **[Capitalism and socialism, visually explained →](/aination/site/bread.html)**', media: '/aination/site/how/img/village/pub-explain.webp' },
     { title: 'Short videos', text: 'One village and one question, in about a minute. They start after the first test run, because every scene has to show something that really happened in the village.', media: '/aination/site/how/img/village/pub-video.webp' },
     { title: 'Your rules', text: 'People suggest a rule in the comments, I run a village with it, and everyone finds out whether it was a good idea. This one is still a plan.', media: '/aination/site/how/img/village/pub-rules.webp' }
   ]} />

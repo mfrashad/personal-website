@@ -1,6 +1,7 @@
 /* site/bread.html: the interactive explainer. Three colours run through the page: red is who owns it, blue is who decides what gets made, green is what gets shared. */
 [data-theme='light'] { --own: #a3301b; --own-bg: #fbdcd0; --price: #1d4f91; --price-bg: #d5e5fa; --share: #2b6317; --share-bg: #d8edc7; }
 [data-theme='dark'] { --own: #ffb79f; --own-bg: #4c2317; --price: #acd2ff; --price-bg: #17324f; --share: #b9e695; --share-bg: #223f17; }
+@media (min-width: 621px) { .simple .hero2 h1 { font-size: 53px; } }   /* the title fits on two lines */
 .own-c { color: var(--own); } .price-c { color: var(--price); } .share-c { color: var(--share); } .rd b.own-c, .rd b.price-c, .rd b.share-c { font-weight: 600; }
 
 /* words that do something */
