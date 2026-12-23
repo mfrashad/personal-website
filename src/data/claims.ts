@@ -123,7 +123,7 @@ export const claims: Claim[] = [
         title: 'Entered university at 15',
         patterns: ['enter(?:ed|ing) university at 15'],
         tooltip:
-            "I started the foundation programme at Universiti Teknologi PETRONAS (UTP) at 15 and my bachelor's at 16. I'd left school after Grade 9 and self-studied the two-year IGCSE syllabus in about four months, with borrowed textbooks and Khan Academy.",
+            "I started the foundation programme at Universiti Teknologi PETRONAS (UTP) at 15 and my bachelor's at 16. I'd left school after Grade 9 and self-studied the two-year IGCSE syllabus in about four months, with borrowed textbooks and Khan Academy, skipping two years of school.",
         image: { src: '/proof/kosmo.webp', alt: 'Kosmo article headline: Dahulu pelajar UTP termuda, kini pengasas syarikat AI', caption: 'Kosmo, Oct 2025: "Once UTP\'s youngest student"' },
         strength: 'partial',
         story: [
