@@ -44,6 +44,7 @@ banner:
 import IdeaCards from '../../components/case-study/IdeaCards.astro';
 import LinkCards from '../../components/case-study/LinkCards.astro';
 import ThenNow from '../../components/case-study/ThenNow.astro';
+import TwinVillages from '../../components/case-study/demos/TwinVillages.astro';
 import VillageBuilder from '../../components/case-study/demos/VillageBuilder.astro';
 
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
@@ -87,7 +88,11 @@ import VillageBuilder from '../../components/case-study/demos/VillageBuilder.ast
 <Card intro="So I try it in a village first" pose="coding_at_computer" id="process">
   <Row title="You can't run experiments on a country" stack>
     <p>To test this on real countries, you'd need two identical ones, a few decades, and a population that doesn't mind. In a simulation, it's a lot easier. I build the same village twice, change one rule, and compare how people are doing.</p>
-    <Media slot="media" src="/aination/site/how/img/village/after-ai.webp" frame="shot" caption="The village after AI. The robots do most of the work, and the money goes to whoever owns them." />
+    <div slot="media" style={{ width: '100%' }}>
+      <Demo title="Two villages, one difference" hint="The villages are only drawings, but the bad harvests and breakdowns come from the simulator.">
+        <TwinVillages />
+      </Demo>
+    </div>
   </Row>
   <Row title="Every person in it is an AI" mediaWidth="42%">
     <p>The village has a farm, a workshop, a forest that everyone shares, and a mayor. Eleven people live there, and <Hl>each of them is played by an AI</Hl>. It reads about its situation, thinks about it, and makes its own decisions.</p>

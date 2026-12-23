@@ -694,7 +694,7 @@
     return { stop() { gone = true; [near, watch, size].forEach((o) => o && o.disconnect()); if (scene) scene.stop(); host.textContent = ''; } };
   }
 
-  window.VillageBuilder = { mount };
+  window.VillageBuilder = { mount, VillageScene, loadAll, START, W, H };   // twins.js uses the same picture
   const auto = () => document.querySelectorAll('[data-village]').forEach(mount);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
