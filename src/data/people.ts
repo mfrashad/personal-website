@@ -30,11 +30,12 @@ export const people: Person[] = [
     {
         slug: "janelle-tan",
         name: "Janelle Tan",
-        role: "Product engineer intern at Cleve",
+        role: "Design engineer intern at Cleve",
         managed: true,
         recommendation: [
             "Janelle has some of the best design taste I've come across. I first noticed her at a hackathon, where she was building an app with its own mascot, and the design immediately stood out. Then I saw her portfolio, which was beautifully polished, and I knew I wanted her on our team.",
-            "At Cleve, Janelle made our product feel more polished, more playful and more human. She helped design our onboarding, built features directly into the product, and turned our mascot into stickers that people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",
+            "At Cleve, Janelle made our product feel more polished, more playful and more human. In her first days with us, she put together detailed notes on bugs, UX issues and ideas for the product. She then went beyond design and built many of the improvements herself. She shaped how images work in our editor, from resizing and cropping to extracting text from them. She also built the navigation panel that helps people find their way around long documents, and worked on our sidebar and onboarding.",
+            "She gave Cleve a lot of its personality too. She illustrated a whole set of faces for our mascot and turned them into stickers, which people loved so much that demand went well past our first batch. When she wanted to bring the mascot to life, she simply learned animation and did it.",
             "She is also a joy to work with. She has high agency, needs very little management, and interviewed students about our product on her own initiative. She likes to help, always volunteers herself for our community events, and even helped manage the other volunteers.",
             "AI has made it easier for anyone to build, which makes taste like Janelle's even more valuable. I highly recommend her to any team that cares about how its product looks and feels.",
         ],
