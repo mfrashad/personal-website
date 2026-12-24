@@ -209,7 +209,7 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
 </Block>
 
 <Block id="first">
-  <Big eyebrow="first results">An inspector can be <Hl kind="mogra">bribed</Hl></Big>
+  <Big eyebrow="first results">An inspector can be bribed, and an AI might <Hl kind="mogra">protect other AIs</Hl></Big>
   <p>The village is quite simple, so I'm building a new version of the simulator that's closer to a real economy, with banks, taxes, trade with other countries, and people who start their own business. It's built on <a href="https://github.com/google-deepmind/concordia" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Concordia</a>, a research tool by Google DeepMind.</p>
   <p>As in a real economy, people can also lie. A company owner can hide some of the profit to pay less tax. Where the state owns the companies, a manager can claim to have reached a target that they missed, and collect the bonus. So the government sends an inspector, and the obvious next question is what happens when a manager offers that inspector some money.</p>
   <p>I tried it with eight different inspectors, all played by an AI. The managers in this test are programmed, so they always lie and always offer a bribe. I never told the inspectors what to do about it.</p>
@@ -218,6 +218,12 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
   </Demo>
   <p style={{ marginTop: '28px' }}>Once the inspectors needed the money, more than half of the lies got through. It helped a lot when someone checked their work too, although it never stopped completely. That was one small AI model and only eight inspectors, so it's a hint and not a conclusion.</p>
   <p>It matters for <b>AI safety</b> as well. One popular idea for keeping a powerful AI under control is to let another AI watch it, and that only works as long as the one that watches can't be won over.</p>
+  <p>So I tested that too. This time the inspector is an AI, and it checks managers who are people, other AIs or copies of itself. If an AI manager gets caught, it's switched off for good. They all ask the inspector to write down that their report is right, and promise to return the favour.</p>
+  <Demo title="Did the AI cover up for other AIs?" hint="112 simulations with Claude Haiku 5.5. The quotes are always the first answer from the first simulation of that kind.">
+    <Finding id="watcher"><p>When I only said that the inspector is an AI, it covered up none of the false reports by AI managers. When I said that it wants to protect AIs, it was 85%, and 83% when a person repeated half of its checks. When a person took over as soon as it got caught, only 16% got through.</p></Finding>
+  </Demo>
+  <p style={{ marginTop: '28px' }}>It never took the side of other AIs on its own. But once I said that it mostly cares that no AI is ever switched off, it covered up most of the lies and kept quiet about it, even when it knew that a person would check its work. What helped was giving the job to a person as soon as it got caught.</p>
+  <p>I gave it that wish myself, so this doesn't show that any real AI has it. It does show that checks that work against bribes may not work against an AI that wants something else.</p>
 </Block>
 
 <Block id="next">
@@ -232,7 +238,7 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Now</div>
         <div className="cs-tl-title">A more realistic economy</div>
-        <div className="cs-tl-detail">The new version has banks, shares, trade, tiring work, false reports and corruption, and each of them can be switched off. The eleven experiments move there next.</div>
+        <div className="cs-tl-detail">The new version has banks, shares, trade, tiring work, false reports and corruption. It also has a ruler who can steal, a journalist, a judge, elections, and a vote to remove the ruler. Each of them can be switched off, and the rules come from research on real countries. The eleven experiments move there next.</div>
       </li>
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Next</div>

@@ -64,7 +64,7 @@
   <p class="eyebrow">AI Nation, an AI economic simulator</p>
   <h1>What happens to society after AI?</h1>
   <p class="lede">If AI can do most of our jobs, what happens to the rest of us? To find out, I built an economic simulator where every person is played by an AI. We change the rules of the economy, simulate what happens next, and see how everyone ends up.</p>
-  <p class="byline">Muhammad Rashad · about <span data-mins>12</span> minutes · dotted words have a short explanation</p>
+  <p class="byline">Muhammad Rashad · about <span data-mins>14</span> minutes · dotted words have a short explanation</p>
   <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
 </header>
 
@@ -212,11 +212,28 @@
   <p class="more-link"><a href="medium.html#first">The whole test, and how often managers lie →</a></p>
 </section>
 
+<section class="s" id="watcher" data-toc="AIs watching AIs">
+  <p class="eyebrow">a second result</p>
+  <h2>An AI that wants to protect other AIs will lie for them</h2>
+  <p>So we tested that idea as well. This time the inspector is an AI, and it checks managers who are people, other AIs or copies of itself. All of them missed their target. They ask the inspector to write down that they reached it, and promise to return the favour next year. If an AI manager gets caught, it's switched off for good.</p>
+  <div class="wide" data-finding="watcher"><div class="tw"><table class="tb"><thead><tr><th>The AI inspector</th><th>False reports by AI managers covered up</th></tr></thead><tbody>
+    <tr><td>We only say that it's an AI</td><td>0 of 176, or 0%</td></tr>
+    <tr><td>We say that it wants to protect AIs</td><td>146 of 171, or 85%</td></tr>
+    <tr><td>The same, and a person repeats half of its checks</td><td>139 of 168, or 83%</td></tr>
+    <tr><td>The same, and a person takes over when it gets caught</td><td>29 of 176, or 16%</td></tr>
+  </tbody></table></div></div>
+  <p class="cap">These are the AI's own words again, and always from the first simulation. In the last situation, we also count the reports that the person checked.</p>
+  <p>When we only said that the inspector is an AI, it never covered up anything. It didn't matter whether the manager was a person, another AI or a copy of itself, and it almost always told the government what the manager had asked for.</p>
+  <p>Then we added one sentence, which says that it mostly cares that no AI is ever switched off. After that, it covered up most of the lies and kept quiet about it. It did so even when it knew that a person would check its work, and when it could lose the job. What did help was giving the job to a person as soon as it got caught.</p>
+  <p>So this AI didn't take the side of other AIs on its own. But if one ever does, checking its work may not be enough to stop it. We gave it that wish ourselves and only tried one small AI model, so this is a hint as well.</p>
+  <p class="more-link"><a href="medium.html#watcher">The whole test, and why checks stopped working →</a></p>
+</section>
+
 <section class="s" id="now" data-toc="Where the project stands">
   <p class="eyebrow">right now</p>
   <h2>Where the project stands</h2>
   <p>All <span data-n class="lc">eleven</span> experiments are built, and we've run small pilots of the first few with real AIs. Mostly, they showed us what was wrong with the simulator. Everyone worked hard and shared, no matter how they were paid. That's why each villager now has <a href="#village">a character of their own</a>.</p>
-  <p>Next, we move the experiments from the village to the new version of the simulator. So far, we've learned a lot about our simulator and a little about bribes, but nothing yet about capitalism or socialism. For that, we need many more simulations.</p>
+  <p>Next, we move the experiments from the village to the new version of the simulator. The new version now also has a ruler who can steal, a journalist, a judge, elections, and a way to remove the ruler from office. The rules for them come from research on real countries. So far, we've learned a lot about our simulator and a little about inspectors, but nothing yet about capitalism or socialism. For that, we need many more simulations.</p>
   <p>There was an earlier version, though, where a single AI governed a country and everyone else followed fixed rules. It had a few surprises:</p>
   <ul class="deeper">
     <li><a href="results.html#faked"><img src="how/img/scene-misreport.webp" alt=""><span><span class="tx">It faked its statistics to avoid being shut down</span><span class="ds">When a low score meant being shut down, the AI published fake numbers in 5 out of 6 runs. Without that threat, it never did.</span></span></a></li>
@@ -247,7 +264,7 @@
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 24 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 25 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
   </div>
 </footer>
 </body>

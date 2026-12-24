@@ -63,7 +63,7 @@ const ENTITIES: Record<string, { about: Entity; mentions?: Entity[] }> = {
 // Bump 'updated' when a case study gets a real content change (not typo fixes or redeploys).
 export const caseStudyDates: Record<string, { published: string; updated: string }> = {
     'aide-glass': { published: '2026-12-18', updated: '2026-12-18' },
-    'aination': { published: '2026-12-18', updated: '2026-12-24' },
+    'aination': { published: '2026-12-18', updated: '2026-12-25' },
     'bookshelf': { published: '2026-12-18', updated: '2026-12-19' },
     'buildforpublic': { published: '2026-12-18', updated: '2026-12-21' },
     'bustime': { published: '2026-12-18', updated: '2026-12-18' },
