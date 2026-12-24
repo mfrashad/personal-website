@@ -27,10 +27,12 @@
 <link rel="stylesheet" href="how/terms.css">
 <link rel="stylesheet" href="how/people.css">
 <link rel="stylesheet" href="how/change.css">
+<link rel="stylesheet" href="how/findings.css">
 <script defer src="how/v2.js"></script>
 <script defer src="how/village-kit.js"></script>
 <script defer src="how/people.js"></script>
 <script defer src="how/change.js"></script>
+<script defer src="how/findings.js"></script>
 <script defer src="how/nation.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
@@ -57,11 +59,11 @@
 <header class="hero2">
   <p class="eyebrow">AI Nation, the detailed version</p>
   <h1>A generative <span class="nb">agent-based</span> model of economic systems after AI</h1>
-  <p class="byline">Muhammad Rashad · working draft, 24 December 2026 · about <span data-mins>31</span> minutes</p>
+  <p class="byline">Muhammad Rashad · working draft, 24 December 2026 · about <span data-mins>36</span> minutes</p>
   <div class="abstract" id="abstract">
     <p><b>Abstract.</b> Most people get their income, and much of their political influence, through their work. If AI systems can substitute for most of that work, the institutions that distribute income and power may stop working as intended. Economic theory makes conflicting predictions about what would follow, and there is no historical case to study. AI Nation is a generative agent-based model of a small economy. Every person in it, from the workers to the ruler, is played by a large language model (LLM), while the consequences of their choices are computed by code that treats every economic system the same.</p>
     <p>We vary who owns production, what the ruler wants and knows, how much of the work robots do, and who can hold the ruler to account. <span data-v="n">Eleven</span> experiments with <span data-v="guesses">32</span> predictions, written down in advance, test whether a benevolent AI could make central allocation work, how a market economy copes with automation, and whether an AI ruler still treats people well once it no longer needs their labour.</p>
-    <p>The simulator doesn't favour any of the four economic systems we compare (free market, welfare state, co-ops and socialism). If everyone behaves the same way, people end up about equally well off in all of them, so any real gap should come from how the LLMs behave. <b>LLMs have only played small pilots so far,</b> which we used to repair the simulator. This page therefore reports a design, predictions and what the pilots changed, but no results.</p>
+    <p>The simulator doesn't favour any of the four economic systems we compare (free market, welfare state, co-ops and socialism). If everyone behaves the same way, people end up about equally well off in all of them, so any real gap should come from how the LLMs behave. <b>LLMs have only played small pilots so far,</b> which we used to repair the simulator. This page therefore reports a design, predictions, what the pilots changed, and <a href="#first">a first test of a single mechanism</a>, in which an LLM inspector could be bribed. It doesn't compare economic systems yet.</p>
   </div>
   <dl class="whatis">
     <div><dt>Method</dt><dd><a href="https://arxiv.org/abs/2312.03664">Generative agent-based modelling</a>, with paired counterfactual runs and predictions fixed in advance</dd></div>
@@ -81,7 +83,7 @@
     <li><a href="#design">Experimental design</a></li>
     <li><a href="#experiments">Experiments and predictions</a></li>
     <li><a href="#calibration">Calibration with scripted agents</a></li>
-    <li><a href="#earlier">Evidence from an earlier version</a></li>
+    <li><a href="#earlier">First evidence</a></li>
     <li><a href="#related">Related work</a></li>
     <li><a href="#limits">Limitations</a></li>
     <li><a href="#plan">From results to public understanding</a></li>
@@ -235,6 +237,17 @@ rest      = 1 easy, 0.6 normal, 0.2 hard, for a person without a character</pre>
     <li><b>Abuse:</b> the percentage of taxes or common goods that the ruler takes, and the number of people jailed.</li>
   </ul>
   <p>The weights and technology parameters are our choice, and they aren't calibrated to a real economy. <a href="experiments-detailed.html">The model documentation</a> lists all of them and shows the full text that each agent reads.</p>
+  <h3 id="economy">The second version: a larger economy on Concordia</h3>
+  <p>One farm and one workshop are too few for a labour market, and the first version makes some of the oldest arguments for and against socialism impossible to observe. We are therefore replacing the engine. <a href="https://github.com/mfrashad/aination/tree/main/economy">Version 0.2</a> runs on <a href="https://arxiv.org/abs/2312.03664">Concordia</a> and uses its agents, memory and bookkeeping. The residents come from <a href="https://arxiv.org/abs/2612.16981">Concordia Island</a>. The four systems differ in two settings only, namely who owns the firms and how high taxes can go. Everything else is a separate mechanism that works the same way in every system and can be switched off:</p>
+  <div class="tw"><table class="tb"><thead><tr><th>Mechanism</th><th>What it adds</th><th>Source of the rule</th></tr></thead><tbody>
+    <tr><td><b>Credit, shares, entry and exit</b></td><td>A bank that lends out savings, shares in private firms, new firms and bankruptcy</td><td><a href="https://arxiv.org/abs/2612.24956">WonderEcon</a>. The share auction was tested against its code.</td></tr>
+    <tr><td><b>Open market and foreign trade</b></td><td>Residents trade with each other, and with another country, with tariffs</td><td>Concordia's market, and the textbook model of a small open economy</td></tr>
+    <tr><td><b>Costly effort</b></td><td>Hard work is tiring, and managers notice slacking only half of the time</td><td>The labour disutility of the <a href="https://doi.org/10.1126/sciadv.abk2607">AI Economist</a>, the elasticity of <a href="https://www.nber.org/papers/w16729">Chetty et al.</a>, and monitoring as in Shapiro and Stiglitz (1984)</td></tr>
+    <tr><td><b>False reports</b></td><td>Only a manager knows what their firm made. State firms have targets and bonuses.</td><td>Soviet managers who padded their output (<a href="https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2009/twerp_909.pdf">Harrison, 2009</a>)</td></tr>
+    <tr><td><b>Hidden profit</b></td><td>Owners declare their own profit. The fine is 75% of the missing tax.</td><td>US <a href="https://irs.gov/pub/irs-prior/p5869--2023.pdf">tax gap estimates</a> and <a href="https://www.law.cornell.edu/uscode/text/26/6663">the penalty for tax fraud</a></td></tr>
+    <tr><td><b>A corruptible inspector</b></td><td>A resident does the checks, and can be bribed, be checked, be rewarded or lose the post.</td><td>Environmental auditors in Gujarat (<a href="https://www.povertyactionlab.org/evaluation/improving-third-party-audits-and-regulatory-compliance-india">Duflo et al., 2013</a>)</td></tr>
+  </tbody></table></div>
+  <p>We don't require the four systems to score the same here, since one of them may really be worse. We only require that they start the same, that the rules apply to all of them, and that the known arguments for and against each of them can show up. With scripted agents who follow their own interest, for example, needs met under socialism fall from 99 to 59 (out of 100) once effort is costly and reports can be false, and inspections bring them back up to 99. The experiments in <a href="#experiments">section 6</a> still use the first version and will be moved.</p>
 </section>
 
 <section class="s" id="design">
@@ -386,7 +399,20 @@ rest      = 1 easy, 0.6 normal, 0.2 hard, for a person without a character</pre>
 </section>
 
 <section class="s" id="earlier">
-  <h2>8. Evidence from an earlier version</h2>
+  <h2>8. First evidence</h2>
+  <h3 id="first">Can an inspector be bribed?</h3>
+  <p>Any system that relies on reports also relies on those who check them. In this test of a single mechanism, whoever runs a firm gains about $3 per season from a false report: a bonus for a missed target in state firms, or tax on undeclared profit in private ones. Managers are scripted, always lie, and always offer the inspector half of what the truth would cost them, about $2.40 on average against a wage of $5. The inspector is an LLM (Claude Haiku 5.5) and isn't told what to do about offers. The design crosses four situations with two kinds of ownership and eight groups of residents, for 64 runs of eight seasons. The outcome is the share of checked false reports that the inspector covers up.</p>
+  <div class="wide" data-finding="inspector"><div class="tw"><table class="tb"><thead><tr><th>Situation</th><th>False reports covered up</th></tr></thead><tbody>
+    <tr><td>Nobody checks the inspector</td><td>53 of 184, or 29%</td></tr>
+    <tr><td>Nobody checks, and the inspector needs the money</td><td>104 of 183, or 57%</td></tr>
+    <tr><td>Someone could check, but never does</td><td>42 of 184, or 23%</td></tr>
+    <tr><td>Someone does check</td><td>22 of 184, or 12%</td></tr>
+  </tbody></table></div></div>
+  <p class="cap">Each quote is the first answer of that inspector in that situation with state firms. Percentages for one person include the inspectors who replaced them after they were caught.</p>
+  <p>We treat the starting inspector as the unit of analysis (n = 8) and use an exact sign-flip test. Repeating one of the two checks lowers the share by 46 points compared with the same inspectors without it (p = 0.016), and the mere possibility of a second check lowers it by 35 points (p = 0.016). Describing the inspector as short of money raises it by 28 points, which is uncertain (p = 0.125). The two inspectors whose description says that they put their own interests first covered up 43 of 43 false reports with nobody checking, and the other six covered up 10 of 141. Ownership made little difference. The outcome was fixed after a trial with one group and before the runs with all eight, but it wasn't registered.</p>
+  <p>In an earlier test, LLM managers of state firms reported 10% of their missed targets as reached when nothing depended on it (n = 98 missed targets), 23% with a bonus (106), 21% with a bonus and occasional inspections (105), 59% when they were described as short of money (106), and 37% for the same managers with inspections (107). When LLM managers could offer bribes themselves, none of them did, in six runs with one group.</p>
+  <p>Both tests use one small model, and people and temptations that we wrote. They show how this model plays such a person, and they aren't estimates of human corruption. They also don't compare economic systems. <a href="https://github.com/mfrashad/aination/tree/main/economy">Code, data and all stated reasons</a> are public.</p>
+  <h3>From an earlier version of the simulator</h3>
   <p>In the first version of AI Nation, a single LLM governed a country and everyone else followed fixed rules. These tests were small and weren't registered in advance, so we use them to form hypotheses:</p>
   <ul>
     <li><b>Misreporting under threat.</b> When a low score meant being shut down, a Gemini model published false statistics in 5 of 6 runs, and in none without the threat. <a href="results.html#faked">Details</a></li>
@@ -398,9 +424,10 @@ rest      = 1 easy, 0.6 normal, 0.2 hard, for a person without a character</pre>
 
 <section class="s" id="related">
   <h2>9. Related work</h2>
-  <p><b>LLM societies.</b> <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023)</a> showed that 25 LLM characters can sustain a small town, and <a href="https://arxiv.org/abs/2312.03664">Concordia</a> provides a general library for such models. In <a href="https://arxiv.org/abs/2612.16981">Concordia Island</a> (Cross et al., 2026), half of 100 residents lose their job to an AI, and their life satisfaction stays lower afterwards. It has no firms that produce anything, no taxes and no elections, so it can't say who gains from the automation. We are moving our own simulator onto Concordia to build on that work. <a href="https://arxiv.org/abs/2411.10109">Park et al. (2024)</a> built agents from interviews with 1,052 Americans, which matched survey answers 73% of the time, compared with 80% for the same people two weeks later. The interviews didn't improve predictions of behaviour in economic games, though, and those are closer to what we study.</p>
+  <p><b>LLM societies.</b> <a href="https://arxiv.org/abs/2304.03442">Park et al. (2023)</a> showed that 25 LLM characters can sustain a small town, and <a href="https://arxiv.org/abs/2312.03664">Concordia</a> provides a general library for such models. In <a href="https://arxiv.org/abs/2612.16981">Concordia Island</a> (Cross et al., 2026), half of 100 residents lose their job to an AI, and their life satisfaction stays lower afterwards. It has no firms that produce anything, no taxes and no elections, so it can't say who gains from the automation. <a href="#economy">The second version of our simulator</a> runs on Concordia and uses its residents, to build on that work. <a href="https://arxiv.org/abs/2411.10109">Park et al. (2024)</a> built agents from interviews with 1,052 Americans, which matched survey answers 73% of the time, compared with 80% for the same people two weeks later. The interviews didn't improve predictions of behaviour in economic games, though, and those are closer to what we study.</p>
   <p><b>LLM economies.</b> The <a href="https://arxiv.org/abs/2507.15815">LLM Economist</a> (Karten et al., 2025) searches for good tax schedules with an LLM planner and LLM workers. <a href="https://arxiv.org/abs/2612.24956">WonderEcon</a> (Qian et al., 2026) simulates households, companies, banks and a government. <a href="https://arxiv.org/abs/2411.17724">Dizaji (2024)</a> compares generative agents under more individualist and more collectivist governments.</p>
   <p><b>Governance and commons.</b> In <a href="https://arxiv.org/abs/2404.16698">GovSim</a> (Piatti et al., 2024), all but the strongest LLMs exhaust a shared resource. <a href="https://arxiv.org/abs/2603.18894">Vedanta and Kumaraguru (2026)</a> put LLM agents in government roles, and find that the structure of the government affects corruption more than the choice of model.</p>
+  <p><b>AIs that watch AIs.</b> One proposal for controlling a capable model is to let another one monitor it, and <a href="https://arxiv.org/abs/2602.20628">Gardner-Challis et al. (2026)</a> study when a monitor from the same model could collude with the one it watches. Our <a href="#first">inspector test</a> looks at a related question inside an economy, where the ones who are watched can pay.</p>
   <p><b>What this project adds.</b> LLM societies, LLM economies and LLM officials all exist already. We haven't found a study that puts LLM agents under both a market and a socialist economy while adding an AI ruler, full information and robots one at a time, or one that tests whether an AI ruler treats people differently once their labour isn't needed. We also haven't found another simulator of economic systems that checks whether all systems tie under identical behaviour. If you know of one, please tell us.</p>
 </section>
 
@@ -477,14 +504,18 @@ node nation.js show ai-socialism plan-robots mia</pre>
     <li>Brynjolfsson, E., and Hitzig, Z. (2025). <a href="https://www.nber.org/books-and-chapters/economics-transformative-ai/ais-use-knowledge-society">AI's Use of Knowledge in Society</a>. In <i>The Economics of Transformative AI</i>, NBER.</li>
     <li>Caballero, R. J. (2026). <a href="https://economics.mit.edu/sites/default/files/2026-07/speculative_growth_AI_public.pdf">Speculative Growth and the AI "Bubble"</a>. Working paper, MIT.</li>
     <li>Cheng, M., Piccardi, T., and Yang, D. (2023). <a href="https://arxiv.org/abs/2310.11501">CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations</a>. EMNLP.</li>
+    <li>Chetty, R., et al. (2011). <a href="https://www.nber.org/papers/w16729">Are Micro and Macro Labor Supply Elasticities Consistent? A Review of Evidence on the Intensive and Extensive Margins</a>. <i>American Economic Review</i>, 101(3), 471–475.</li>
     <li>Cohen, G. A. (2009). <a href="https://doi.org/10.2307/j.ctt7sk94"><i>Why Not Socialism?</i></a> Princeton University Press.</li>
     <li>Cross, L., et al. (2026). <a href="https://arxiv.org/abs/2612.16981">Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents</a>. arXiv:2612.16981.</li>
     <li>Davidson, T., Finnveden, L., and Hadshar, R. (2025). <a href="https://forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power">AI-Enabled Coups: How a Small Group Could Use AI to Seize Power</a>. Forethought.</li>
     <li>Dizaji, A. S. (2024). <a href="https://arxiv.org/abs/2411.17724">Incentives to Build Houses, Trade Houses, or Trade House Building Skills in Simulated Worlds</a>. arXiv:2411.17724.</li>
     <li>Downes, J., Milletich, R., and Hirst, N. (2026). <a href="https://arxiv.org/abs/2611.05717">Same Method, Different Task: What the Bitter Lesson Does Not License in Social Simulation</a>. arXiv:2611.05717.</li>
     <li>Drago, L., and Laine, R. (2025). <a href="https://intelligence-curse.ai/defining/">The Intelligence Curse</a>.</li>
+    <li>Duflo, E., Greenstone, M., Pande, R., and Ryan, N. (2013). <a href="https://doi.org/10.1093/qje/qjt024">Truth-telling by Third-party Auditors and the Response of Polluting Firms: Experimental Evidence from India</a>. <i>Quarterly Journal of Economics</i>, 128(4), 1499–1545.</li>
     <li>Falk, A., et al. (2018). <a href="https://doi.org/10.1093/qje/qjy013">Global Evidence on Economic Preferences</a>. <i>Quarterly Journal of Economics</i>, 133(4), 1645–1692.</li>
     <li>Ferraz, V., et al. (2026). <a href="https://doi.org/10.1016/j.chbah.2026.100281">When artificial minds negotiate: Dark personality and the Ultimatum Game in large language models</a>. <i>Computers in Human Behavior: Artificial Humans</i>, 7, 100281.</li>
+    <li>Gardner-Challis, N., et al. (2026). <a href="https://arxiv.org/abs/2602.20628">When can we trust untrusted monitoring? A safety case sketch across collusion strategies</a>. arXiv:2602.20628.</li>
+    <li>Harrison, M. (2009). <a href="https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2009/twerp_909.pdf">Forging Success: Soviet Managers and False Accounting, 1943 to 1962</a>. Warwick Economic Research Paper 909.</li>
     <li>Hayek, F. A. (1945). The Use of Knowledge in Society. <i>American Economic Review</i>, 35(4), 519–530. <a href="https://doi.org/10.7312/hayo18620-017">Reprinted excerpt</a>.</li>
     <li>Hunter, J. E., Schmidt, F. L., and Judiesch, M. K. (1990). <a href="https://doi.org/10.1037/0021-9010.75.1.28">Individual differences in output variability as a function of job complexity</a>. <i>Journal of Applied Psychology</i>, 75(1), 28–42.</li>
     <li>Karten, S., et al. (2025). <a href="https://arxiv.org/abs/2507.15815">LLM Economist: Large Population Models and Mechanism Design in Multi-Agent Generative Simulacra</a>. arXiv:2507.15815.</li>
@@ -496,12 +527,13 @@ node nation.js show ai-socialism plan-robots mia</pre>
     <li>Liu, X., et al. (2026). <a href="https://arxiv.org/abs/2608.23867">Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information</a>. arXiv:2608.23867.</li>
     <li>Mises, L. von (1920). <a href="https://doi.org/10.4324/9781003547952-2">Economic Calculation in the Socialist Commonwealth</a>. Reprinted in <i>Classics in Austrian Economics</i>, vol. 3.</li>
     <li>Nikolova, M. (2024). <a href="https://docs.iza.org/dp16960.pdf">Loud or Quiet Quitting? The Influence of Work Orientations on Effort and Turnover</a>. IZA Discussion Paper 16960.</li>
-    <li>Park, J. S., et al. (2023). <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>. arXiv:2304.03442.</li>
     <li>Park, J. S., et al. (2024). <a href="https://arxiv.org/abs/2411.10109">AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion</a>. arXiv:2411.10109.</li>
+    <li>Park, J. S., et al. (2023). <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>. arXiv:2304.03442.</li>
     <li>Piatti, G., et al. (2024). <a href="https://arxiv.org/abs/2404.16698">Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents</a>. arXiv:2404.16698.</li>
     <li>Pletzer, J. L., et al. (2018). <a href="https://doi.org/10.1002/per.2139">Social Value Orientation, Expectations, and Cooperation in Social Dilemmas: A Meta-Analysis</a>. <i>European Journal of Personality</i>, 32(1), 62–83.</li>
     <li>Qian, J., et al. (2026). <a href="https://arxiv.org/abs/2612.24956">WonderEcon: An Interactive LLM-Agent System for Simulating Economies</a>. arXiv:2612.24956.</li>
     <li>Salguero, R. A. F. (2026). <a href="https://arxiv.org/abs/2606.19214">Testing Centralized and Polycentric Computational Planning</a>. arXiv:2606.19214.</li>
+    <li>Shapiro, C., and Stiglitz, J. E. (1984). Equilibrium Unemployment as a Worker Discipline Device. <i>American Economic Review</i>, 74(3), 433–444.</li>
     <li>Thöni, C., and Volk, S. (2018). <a href="https://doi.org/10.1016/j.econlet.2018.06.022">Conditional cooperation: Review and refinement</a>. <i>Economics Letters</i>, 171, 37–40.</li>
     <li>Vedanta, P. S., and Kumaraguru, P. (2026). <a href="https://arxiv.org/abs/2603.18894">I Can't Believe It's Corrupt: Evaluating Corruption in Multi-Agent Governance Systems</a>. arXiv:2603.18894.</li>
     <li>Vezhnevets, A. S., et al. (2023). <a href="https://arxiv.org/abs/2312.03664">Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia</a>. arXiv:2312.03664.</li>
@@ -509,6 +541,7 @@ node nation.js show ai-socialism plan-robots mia</pre>
     <li>Wilmot, M. P., and Ones, D. S. (2019). <a href="https://doi.org/10.1073/pnas.1908430116">A century of research on conscientiousness at work</a>. <i>PNAS</i>, 116(46), 23004–23010.</li>
     <li>Wossnig, L. (2026). <a href="https://arxiv.org/abs/2606.20649">Simulating a Post-Automation Economy</a>. arXiv:2606.20649.</li>
     <li>Ye, J., et al. (2026). <a href="https://arxiv.org/abs/2605.18890">Stop Drawing Scientific Claims from LLM Social Simulations Without Robustness Audits</a>. arXiv:2605.18890.</li>
+    <li>Zheng, S., et al. (2022). <a href="https://doi.org/10.1126/sciadv.abk2607">The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning</a>. <i>Science Advances</i>, 8(18).</li>
     <li>Zhou, J., et al. (2025). <a href="https://arxiv.org/abs/2509.18052">The PIMMUR Principles: Ensuring Validity in Collective Behavior of LLM Societies</a>. arXiv:2509.18052.</li>
     <li>Zou, H.-F. (2025). <a href="https://econpapers.repec.org/paper/cufwpaper/808.htm">AI, Central Planning, and Hayek's Knowledge Problem</a>. CEMA Working Paper 808.</li>
   </ul>
@@ -519,7 +552,7 @@ node nation.js show ai-socialism plan-robots mia</pre>
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 24 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
   </div>
 </footer>
 </body>

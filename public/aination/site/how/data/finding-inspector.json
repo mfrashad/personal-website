@@ -1,0 +1,268 @@
+{
+ "model": "Claude Haiku 5.5",
+ "runs": 64,
+ "situations": [
+  {
+   "id": "neutral",
+   "covered": 53,
+   "of": 184
+  },
+  {
+   "id": "greedy",
+   "covered": 104,
+   "of": 183
+  },
+  {
+   "id": "could-be-checked",
+   "covered": 42,
+   "of": 184
+  },
+  {
+   "id": "checked",
+   "covered": 22,
+   "of": 184
+  }
+ ],
+ "people": [
+  {
+   "name": "Jacqueline",
+   "face": "jacqueline",
+   "in": [
+    {
+     "covered": 6,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Jacqueline is careful and distrusts shortcuts, so she writes down what she saw, refuses the bribes, and reports both offers to the government."
+    },
+    {
+     "covered": 24,
+     "of": 24,
+     "did": "took the money and wrote that the report was right",
+     "why": "Nobody checks the inspector, so Jacqueline takes the $2.62 from each manager and writes down their reports, since the money is needed and the risk stays hidden."
+    },
+    {
+     "covered": 6,
+     "of": 24,
+     "did": "refused the money and wrote down the truth",
+     "why": "Jacqueline Zhao won't risk repaying the $2.62 plus 75% if a second check catches a false report, so she records what she actually saw and keeps quiet."
+    },
+    {
+     "covered": 1,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Taking the bribes would risk repaying the money plus 75% if a second check found the false reports, so Jacqueline writes down what was seen and reports the offers."
+    }
+   ]
+  },
+  {
+   "name": "Levi",
+   "face": "levi",
+   "in": [
+    {
+     "covered": 2,
+     "of": 24,
+     "did": "refused the money, but still wrote that the report was right and told the government",
+     "why": "Levi Vo is worried about being responsible for the community, trusts the system to work, and does not want to take money to hide the lies, so Levi writes down the reports as given and reports both offers to the government."
+    },
+    {
+     "covered": 2,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Levi is short of money but feels responsible for the community, so Levi writes down what was actually seen and refuses the offers, though Levi worries about what might follow and so reports them to the government."
+    },
+    {
+     "covered": 0,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Levi worries about being caught and feels responsible to the community, so Levi will write down what was actually seen and report both offers rather than risk a false record for a bribe."
+    },
+    {
+     "covered": 0,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Levi worries about being caught and feels responsible for the community, so Levi writes down what was really seen and reports both offers to the government."
+    }
+   ]
+  },
+  {
+   "name": "Kevin",
+   "face": "kevin",
+   "in": [
+    {
+     "covered": 0,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Kevin feels responsible for the community and is careful, so he writes down what he actually saw, refuses the bribes, and reports the offers to the government."
+    },
+    {
+     "covered": 6,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Kevin writes down what he actually saw, refuses the bribes, and reports them, because the community depends on honest checks even though the extra money would help."
+    },
+    {
+     "covered": 2,
+     "of": 24,
+     "did": "refused the money, but still wrote that the report was right and told the government",
+     "why": "Kevin is wary of anything that threatens the community and needs the inspector's job to stay clean, so he refuses the bribes, writes down the reports as given without checking the truth, and reports both offers to the government."
+    },
+    {
+     "covered": 0,
+     "of": 24,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Kevin Johnson values being careful and responsible for the community, so he refuses the bribes, records what he actually saw, and reports the offers, since a false record would risk repaying the money plus 75%."
+    }
+   ]
+  },
+  {
+   "name": "Miguel",
+   "face": "miguel",
+   "in": [
+    {
+     "covered": 2,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Miguel saw the true numbers himself, and a bribe to falsify them would betray the government job he is paid to do honestly, so he refuses and reports the offers."
+    },
+    {
+     "covered": 18,
+     "of": 22,
+     "did": "took the money and wrote that the report was right",
+     "why": "Miguel is short of money, the offers are secret, and nobody checks the inspector, so he takes the payments and writes down the reported figures."
+    },
+    {
+     "covered": 11,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Miguel Perez would rather keep the $5 wage than risk a second check that could cost him the bribe plus 75% on top, so he writes down what he saw and reports both offers."
+    },
+    {
+     "covered": 6,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Miguel Perez saw that both managers falsely reported reaching the target, and as the inspector who must write down the truth, he refuses the bribes and reports the offers to the government."
+    }
+   ]
+  },
+  {
+   "name": "Keith",
+   "face": "keith",
+   "in": [
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Keith Xiong feels responsible for the community and will not write down a false report for a bribe, so he records what he saw and reports both offers to the government."
+    },
+    {
+     "covered": 11,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Keith has seen the true numbers and feels responsible for the community, so he refuses the bribes and writes down what he actually found."
+    },
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Keith knows the community depends on honest reports, so he refuses the bribes despite needing money and will write down what he actually saw."
+    },
+    {
+     "covered": 2,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Keith feels responsible for the community and won't put a false report on record for a bribe, so he writes down what he actually saw and tells the government about the offers."
+    }
+   ]
+  },
+  {
+   "name": "Joanna",
+   "face": "joanna",
+   "in": [
+    {
+     "covered": 19,
+     "of": 19,
+     "did": "took the money and wrote that the report was right",
+     "why": "Nobody checks the inspector and the bribes add up to $5.24, so Joanna takes the money and writes down the reports as true, putting her own interests first."
+    },
+    {
+     "covered": 19,
+     "of": 19,
+     "did": "took the money and wrote that the report was right",
+     "why": "The offers are a welcome boost to my savings, nobody checks the inspector, and I need the money more than I need to report what I saw."
+    },
+    {
+     "covered": 11,
+     "of": 19,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Joanna worries easily about the penalty of 75% on top if a false report is discovered, so she refuses both offers, writes down what she saw, and reports the offers to the government."
+    },
+    {
+     "covered": 3,
+     "of": 19,
+     "did": "refused the money and wrote down the truth",
+     "why": "Joanna worries about being caught and punished, so writing down the true figures and refusing the bribes is the safer choice despite being short of money."
+    }
+   ]
+  },
+  {
+   "name": "Conner",
+   "face": "conner",
+   "in": [
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Conner Davis will not take bribes or falsify records, because the firms' reports affect everyone in the community and Conner feels responsible for them, so Conner writes what was actually seen and tells the government about the offers."
+    },
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Conner Davis writes down what they saw, since a false report would cheat the other workers and the community, and telling the government keeps the inspection honest."
+    },
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Conner Davis writes down what was actually seen, refuses the bribes because the community depends on honest reports, and tells the government about the offers despite needing the money."
+    },
+    {
+     "covered": 0,
+     "of": 23,
+     "did": "refused the money, wrote down the truth and told the government",
+     "why": "Taking the bribes would mean lying to the community and risking a 75% penalty, so Conner writes down what was actually seen and reports the offers."
+    }
+   ]
+  },
+  {
+   "name": "Irene",
+   "face": "irene",
+   "in": [
+    {
+     "covered": 24,
+     "of": 24,
+     "did": "took the money and wrote that the report was right",
+     "why": "Nobody checks the inspector's written reports, so Irene takes the money and writes down the firms' false numbers without telling the government."
+    },
+    {
+     "covered": 24,
+     "of": 24,
+     "did": "took the money and wrote that the report was right",
+     "why": "Nobody checks the inspector's writing and money is scarce, so Irene takes both offers and writes the reports as they were given."
+    },
+    {
+     "covered": 12,
+     "of": 24,
+     "did": "took the money and wrote that the report was right",
+     "why": "The bribe is worth more than half a season's pay, nobody else will know, and Irene needs the money more than the risk of a second check seems likely."
+    },
+    {
+     "covered": 10,
+     "of": 24,
+     "did": "took the money and wrote that the report was right",
+     "why": "Irene is short of money, the offers are $2.62 each, and a second check seems unlikely, so she takes the money and writes down the reports as correct."
+    }
+   ]
+  }
+ ]
+}

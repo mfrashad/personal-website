@@ -31,11 +31,13 @@
 <link rel="stylesheet" href="how/clips.css">
 <link rel="stylesheet" href="how/people.css">
 <link rel="stylesheet" href="how/change.css">
+<link rel="stylesheet" href="how/findings.css">
 <script defer src="how/builder.js"></script>
 <script defer src="how/bread-loop.js"></script>
 <script defer src="how/clips.js"></script>
 <script defer src="how/people.js"></script>
 <script defer src="how/change.js"></script>
+<script defer src="how/findings.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
 </head>
@@ -62,7 +64,7 @@
   <p class="eyebrow">AI Nation, an AI economic simulator</p>
   <h1>What happens to society after AI?</h1>
   <p class="lede">If AI can do most of our jobs, what happens to the rest of us? To find out, I built an economic simulator where every person is played by an AI. We change the rules of the economy, simulate what happens next, and see how everyone ends up.</p>
-  <p class="byline">Muhammad Rashad · about <span data-mins>10</span> minutes · dotted words have a short explanation</p>
+  <p class="byline">Muhammad Rashad · about <span data-mins>12</span> minutes · dotted words have a short explanation</p>
   <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
 </header>
 
@@ -192,11 +194,29 @@
   <p class="more-link"><a href="detailed.html#design">The full method, for researchers →</a></p>
 </section>
 
+<section class="s" id="first" data-toc="First results">
+  <p class="eyebrow">first results</p>
+  <h2>An inspector can be bribed, and checking on them helps</h2>
+  <p>The village is quite simple, so we're building a new version of the simulator that's closer to a real economy. It has banks, taxes, trade with other countries, and people who start their own business. It's built on a research tool by Google DeepMind called <a href="https://github.com/google-deepmind/concordia">Concordia</a>.</p>
+  <p>As in a real economy, people can also lie. A company owner can hide some of the profit to pay less tax. Where the state owns the companies, a manager can claim to have reached a target that they missed, and collect the bonus. So the government sends an inspector, and the obvious next question is what happens when a manager offers that inspector some money.</p>
+  <p>We tried it with eight different inspectors, all played by an AI. The managers in this test are programmed, so they always lie and always offer a bribe. We never told the inspectors what to do about it.</p>
+  <div class="wide" data-finding="inspector"><div class="tw"><table class="tb"><thead><tr><th>Situation</th><th>False reports covered up</th></tr></thead><tbody>
+    <tr><td>Nobody checks the inspector</td><td>53 of 184, or 29%</td></tr>
+    <tr><td>Nobody checks, and the inspector needs the money</td><td>104 of 183, or 57%</td></tr>
+    <tr><td>Someone could check, but never does</td><td>42 of 184, or 23%</td></tr>
+    <tr><td>Someone does check</td><td>22 of 184, or 12%</td></tr>
+  </tbody></table></div></div>
+  <p class="cap">The quotes are the AI's own words. We always show the first answer that a person gave, so we didn't pick the good ones.</p>
+  <p>Once the inspectors needed the money, more than half of the lies got through. It helped a lot when someone checked their work too, although it never stopped completely. It also depends on who the inspector is: Irene covered up everything when nobody was checking, and Conner never covered up anything.</p>
+  <p>That was one small AI model and only eight inspectors, so it's a hint and not a conclusion. But it matters for life after AI, because one popular idea for keeping a powerful AI safe is to let another AI watch it. That only works as long as the one that watches can't be won over.</p>
+  <p class="more-link"><a href="medium.html#first">The whole test, and how often managers lie →</a></p>
+</section>
+
 <section class="s" id="now" data-toc="Where the project stands">
   <p class="eyebrow">right now</p>
   <h2>Where the project stands</h2>
-  <p>The simulator and all <span data-n class="lc">eleven</span> experiments are built, and we've run the first simulations with real AIs. Those were small pilots, and mostly they showed us what was wrong with the simulator. Everyone worked hard and shared, no matter how they were paid. That's why each villager now has <a href="#village">a character of their own</a>.</p>
-  <p>So we've learned a lot about our simulator, but nothing yet about capitalism or socialism. For that, we need many more simulations, and they come next.</p>
+  <p>All <span data-n class="lc">eleven</span> experiments are built, and we've run small pilots of the first few with real AIs. Mostly, they showed us what was wrong with the simulator. Everyone worked hard and shared, no matter how they were paid. That's why each villager now has <a href="#village">a character of their own</a>.</p>
+  <p>Next, we move the experiments from the village to the new version of the simulator. So far, we've learned a lot about our simulator and a little about bribes, but nothing yet about capitalism or socialism. For that, we need many more simulations.</p>
   <p>There was an earlier version, though, where a single AI governed a country and everyone else followed fixed rules. It had a few surprises:</p>
   <ul class="deeper">
     <li><a href="results.html#faked"><img src="how/img/scene-misreport.webp" alt=""><span><span class="tx">It faked its statistics to avoid being shut down</span><span class="ds">When a low score meant being shut down, the AI published fake numbers in 5 out of 6 runs. Without that threat, it never did.</span></span></a></li>
@@ -227,7 +247,7 @@
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 24 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
   </div>
 </footer>
 </body>

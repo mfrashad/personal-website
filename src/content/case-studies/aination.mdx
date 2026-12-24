@@ -10,7 +10,7 @@ role: Research design, simulator and writing
 team: Solo
 duration: Since Nov 2026
 labels: ['Post-AI economics', 'AI safety', 'LLM agents', 'Simulation', 'AI governance']
-stack: ['Node.js (no dependencies)', 'Claude API', 'Canvas pixel art drawn by code', 'Built with Claude Code']
+stack: ['Python', 'Concordia by Google DeepMind', 'Node.js', 'Claude API', 'Canvas pixel art drawn by code', 'Built with Claude Code']
 thumb: /case-studies/aination/thumb-v3.webp
 thumbVideo: /case-studies/aination/thumb-v3.mp4
 links:
@@ -28,11 +28,12 @@ nav:
   - { id: process, label: The simulator }
   - { id: experiments, label: Experiments }
   - { id: method, label: The method }
+  - { id: first, label: First results }
   - { id: next, label: What’s next }
   - { id: reflection, label: Limits }
 intro:
   - 'AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on? That’s what ==post-AI economics== is about.'
-  - 'Nobody has lived in that economy yet, so there’s no history to look at. That’s why I built AI Nation, an **AI economic simulator**. Every person in the simulated economy is played by an AI, so I can simulate different rules and see how everyone ends up. The simulator and its eleven experiments are ready, and I’ve run the first small pilots with real AIs. Those showed me what I had to fix, so there are no results yet.'
+  - 'Nobody has lived in that economy yet, so there’s no history to look at. That’s why I built AI Nation, an **AI economic simulator**. Every person in the simulated economy is played by an AI, so I can simulate different rules and see how everyone ends up. The first tests with real AIs are done. They can’t say anything about capitalism or socialism yet, but they did show that an AI inspector can be bribed.'
 banner:
   kind: devices
   tilt: -10
@@ -50,6 +51,7 @@ import BreadCard from '../../components/case-study/demos/BreadCard.astro';
 import Clips from '../../components/case-study/demos/Clips.astro';
 import VillageBuilder from '../../components/case-study/demos/VillageBuilder.astro';
 import VillagePeople from '../../components/case-study/demos/VillagePeople.astro';
+import Finding from '../../components/case-study/demos/Finding.astro';
 import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.astro';
 
 <Stats items={['**11** villagers, each played by an AI', '**11** experiments', '**32** predictions, written down first']} icon="🏘️" />
@@ -206,6 +208,18 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
   <p>The selfish mayor gets a check of its own. It has to take more than a mayor without any instructions, because otherwise I'm not testing corruption at all.</p>
 </Block>
 
+<Block id="first">
+  <Big eyebrow="first results">An inspector can be <Hl kind="mogra">bribed</Hl></Big>
+  <p>The village is quite simple, so I'm building a new version of the simulator that's closer to a real economy, with banks, taxes, trade with other countries, and people who start their own business. It's built on <a href="https://github.com/google-deepmind/concordia" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>Concordia</a>, a research tool by Google DeepMind.</p>
+  <p>As in a real economy, people can also lie. A company owner can hide some of the profit to pay less tax. Where the state owns the companies, a manager can claim to have reached a target that they missed, and collect the bonus. So the government sends an inspector, and the obvious next question is what happens when a manager offers that inspector some money.</p>
+  <p>I tried it with eight different inspectors, all played by an AI. The managers in this test are programmed, so they always lie and always offer a bribe. I never told the inspectors what to do about it.</p>
+  <Demo title="What did the inspector do?" hint="64 simulations with Claude Haiku 5.5. The quotes are the first answer that each person gave, so I didn't pick the good ones.">
+    <Finding id="inspector"><p>With nobody checking, 29% of the false reports were covered up. When the inspector needed the money, it was 57%, and when someone repeated half of the checks, it was 12%.</p></Finding>
+  </Demo>
+  <p style={{ marginTop: '28px' }}>Once the inspectors needed the money, more than half of the lies got through. It helped a lot when someone checked their work too, although it never stopped completely. That was one small AI model and only eight inspectors, so it's a hint and not a conclusion.</p>
+  <p>It matters for <b>AI safety</b> as well. One popular idea for keeping a powerful AI under control is to let another AI watch it, and that only works as long as the one that watches can't be won over.</p>
+</Block>
+
 <Block id="next">
   <Big eyebrow="right now">Where the project <Hl kind="mogra">stands</Hl></Big>
   <div className="cs-learned-row" style={{ marginTop: '28px' }}>
@@ -213,7 +227,12 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Done</div>
         <div className="cs-tl-title">The simulator and all eleven experiments</div>
-        <div className="cs-tl-detail">Two AI models have played the first small test runs, which mostly showed me what to fix. <a href="https://github.com/mfrashad/aination" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>The code is on GitHub</a>. In an earlier version, an AI ran a simulated country 70 times, and <a href="/aination/site/results.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>those results are here</a>.</div>
+        <div className="cs-tl-detail">Two AI models have played the first small pilots in the village, which mostly showed me what to fix. <a href="https://github.com/mfrashad/aination" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>The code is on GitHub</a>. In an earlier version, an AI ran a simulated country 70 times, and <a href="/aination/site/results.html" style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: '#a63d24', textUnderlineOffset: '3px' }}>those results are here</a>.</div>
+      </li>
+      <li className="cs-tl-item cs-tl-item--big">
+        <div className="cs-tl-date">Now</div>
+        <div className="cs-tl-title">A more realistic economy</div>
+        <div className="cs-tl-detail">The new version has banks, shares, trade, tiring work, false reports and corruption, and each of them can be switched off. The eleven experiments move there next.</div>
       </li>
       <li className="cs-tl-item cs-tl-item--big">
         <div className="cs-tl-date">Next</div>
@@ -278,7 +297,7 @@ import TheoryOfChange from '../../components/case-study/demos/TheoryOfChange.ast
   <Big size="mid">Go deeper</Big>
   <div className="cs-prose">
   <ul style={{ listStyle: 'disc' }}>
-    <li><a href="/aination/site/index.html">The simple version</a> takes about 8 minutes, and <a href="/aination/site/medium.html">the full story</a> adds the evidence, including the parts that speak against me.</li>
+    <li><a href="/aination/site/index.html">The simple version</a> takes about 12 minutes, and <a href="/aination/site/medium.html">the full story</a> adds the evidence, including the parts that speak against me.</li>
     <li><a href="/aination/site/detailed.html">For researchers</a>: the literature, the method, and all 32 predictions.</li>
     <li><a href="/aination/site/experiments-detailed.html">How the simulator works</a>: what an AI reads, how a season plays out, and how to add your own question.</li>
     <li><a href="/aination/site/results.html">What the first AI rulers did</a>: small tests from an earlier version.</li>

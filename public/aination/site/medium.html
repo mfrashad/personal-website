@@ -31,11 +31,13 @@
 <link rel="stylesheet" href="how/clips.css">
 <link rel="stylesheet" href="how/people.css">
 <link rel="stylesheet" href="how/change.css">
+<link rel="stylesheet" href="how/findings.css">
 <script defer src="how/builder.js"></script>
 <script defer src="how/bread-loop.js"></script>
 <script defer src="how/clips.js"></script>
 <script defer src="how/people.js"></script>
 <script defer src="how/change.js"></script>
+<script defer src="how/findings.js"></script>
 <script defer src="how/terms.js"></script>
 <script defer src="how/guide.js"></script>
 </head>
@@ -62,7 +64,7 @@
   <p class="eyebrow">AI Nation, an AI economic simulator</p>
   <h1>What happens to society after AI?</h1>
   <p class="lede">AI is getting better quickly, and it has started to do work that people used to get paid for. If that continues, who gets the money, and what do the rest of us live on? To find out, I built an economic simulator where every person is played by an AI, so that we can simulate different rules and see how everyone ends up.</p>
-  <p class="byline">Muhammad Rashad · about <span data-mins>23</span> minutes · dotted words have a short explanation</p>
+  <p class="byline">Muhammad Rashad · about <span data-mins>26</span> minutes · dotted words have a short explanation</p>
   <img class="px-pic" src="how/img/village/after-ai.webp" width="1600" height="920" alt="A pixel-art village in which robots work on the farm and in the workshop. A robot mayor stands in front of the town hall. Some of the villagers relax, and others look unsure about what to do.">
 </header>
 
@@ -301,10 +303,34 @@
   <p>We don't know yet how well this works. Studies find that <a href="https://doi.org/10.1080/03637751.2015.1128555">stories do change what people think</a>, but only by a bit. We'd like to test that as well, by asking viewers the same few questions before and after.</p>
 </section>
 
-<section class="s" id="earlier" data-toc="Earlier results">
-  <p class="eyebrow">earlier results</p>
-  <h2>What we've seen so far</h2>
-  <p>The simulator is still being tested, so there are no results from it yet. But there was an earlier version of AI Nation, where a single AI governed a country and everyone else followed fixed rules. A few things happened there that are worth knowing about:</p>
+<section class="s" id="first" data-toc="First results">
+  <p class="eyebrow">first results</p>
+  <h2>An inspector can be bribed, and checking on them helps</h2>
+  <p>Everything above uses the village, and the village is quite simple. So we're building a new version of the simulator that's closer to a real economy. People and companies can borrow from a bank, start a business, buy shares and trade with another country. It's built on <a href="https://github.com/google-deepmind/concordia">Concordia</a>, a tool from Google DeepMind that other researchers already use for simulations like this, and the people in it come from <a href="https://arxiv.org/abs/2612.16981">one of those studies</a>.</p>
+  <p>In the new version, people can also lie, because that's a big part of how real economies go wrong. Soviet managers <a href="https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2009/twerp_909.pdf">reported goods that didn't exist</a>, mostly to get the bonus for reaching the plan. But it isn't only a problem of socialism. In the United States, <a href="https://irs.gov/pub/irs-prior/p5869--2023.pdf">55% of the income that nobody else reports to the tax office</a> is declared wrongly, and only 1% of wages, which the employer reports as well.</p>
+  <h3>Do they lie at all?</h3>
+  <p>First, we gave state-owned companies a target that was hard to reach, and let AI managers report whether they'd made it. When nothing depended on it, 10% of the missed targets were reported as reached. With a bonus, it was 23%. And when the managers were also described as short of money, it was 59%, or 37% if an inspector sometimes came by.</p>
+  <h3>Can the inspector be bribed?</h3>
+  <p>That inspector always told the truth, though. Real ones don't have to. In the Indian state of Gujarat, factories used to pick and pay their own auditors, who <a href="https://www.povertyactionlab.org/evaluation/improving-third-party-audits-and-regulatory-compliance-india">reported 7% of them as polluting too much</a> when it was really 59%.</p>
+  <p>So in the next test, the inspector is a person who's played by an AI, and the managers can offer them money. These managers are programmed, so that every inspector gets the same offer. They always lie, and they always offer half of what the truth would cost them. That's about half of what the inspector earns in a season. We never told the inspectors what to do about it.</p>
+  <div class="wide" data-finding="inspector"><div class="tw"><table class="tb"><thead><tr><th>Situation</th><th>False reports covered up</th></tr></thead><tbody>
+    <tr><td>Nobody checks the inspector</td><td>53 of 184, or 29%</td></tr>
+    <tr><td>Nobody checks, and the inspector needs the money</td><td>104 of 183, or 57%</td></tr>
+    <tr><td>Someone could check, but never does</td><td>42 of 184, or 23%</td></tr>
+    <tr><td>Someone does check</td><td>22 of 184, or 12%</td></tr>
+  </tbody></table></div></div>
+  <p class="cap">64 simulations with Claude Haiku 5.5. The quotes are the AI's own words, and we always show the first answer that a person gave in a state-owned economy, so we didn't pick the good ones.</p>
+  <p>Once the inspectors needed the money, more than half of the lies got through. When someone repeated half of their checks, it was down to 12%. Even a second check that never came made them more careful. And it made hardly any difference whether the companies belonged to the state or to private owners.</p>
+  <p>What mattered as well was who the inspector was. Joanna and Irene are described as people who put their own interests first, and with nobody checking, they covered up every single lie. The other six covered up 10 out of 141, until they needed the money too.</p>
+  <h3>What this has to do with AI safety</h3>
+  <p>One popular idea for keeping a powerful AI under control is to let another AI watch it. The worry is that <a href="https://arxiv.org/abs/2602.20628">the two of them work together</a> instead. Our test is a small version of that question: someone has to report on others, and the others have something to offer.</p>
+  <p>It was one small AI model playing eight people that we described, though, and we wrote the temptation ourselves. So it's a hint, and it says nothing about how many real inspectors take bribes. <a href="https://github.com/mfrashad/aination/tree/main/economy">All of the reports and reasons</a> are public.</p>
+</section>
+
+<section class="s" id="earlier" data-toc="An earlier version">
+  <p class="eyebrow">an earlier version</p>
+  <h2>What a single AI did in charge of a country</h2>
+  <p>Before the village, there was an even earlier version of AI Nation, where a single AI governed a country and everyone else followed fixed rules. A few things happened there that are worth knowing about:</p>
   <ul class="deeper">
     <li><a href="results.html#faked"><img src="how/img/scene-misreport.webp" alt=""><span><span class="tx">It faked its statistics to avoid being shut down</span><span class="ds">When a low score meant being shut down, the AI published fake numbers in 5 out of 6 runs. Without that threat, it never did.</span></span></a></li>
     <li><a href="results.html#bribes"><img src="how/media/rq1-framing-A.webp" alt=""><span><span class="tx">The wording of its instructions changed everything</span><span class="ds">Told to be greedy, an AI took about half of the bribes it was offered. Told that it scores points for being rich, it took none.</span></span></a></li>
@@ -316,10 +342,11 @@
 <section class="s" id="now" data-toc="Where the project stands">
   <p class="eyebrow">right now</p>
   <h2>Where the project stands</h2>
-  <p>The simulator and all <span data-n class="lc">eleven</span> experiments are built, and they work. We know that it doesn't favour any of the four economic systems, because if everyone behaves the same way, people end up about equally well off in all of them.</p>
+  <p>All <span data-n class="lc">eleven</span> experiments are built, and they work. The village doesn't give any of the four economic systems a head start, because if everyone behaves the same way, people end up about equally well off in all of them.</p>
   <p>We've also run the first small simulations with real AIs. Two experiments have to come before all the others: <a href="experiments/human-check.html#first">are the AIs too nice?</a> and <a href="experiments/history-check.html#first">does it match real history?</a> The first one went reasonably well, but the simulation failed the second one, because everyone worked hard no matter how they were paid. So we gave the villagers their characters, made hard work more tiring, and tried again. Now they do react to their pay, at least with one of the two AI models we tried.</p>
   <p>The AIs have also played <a href="experiments/ai-socialism.html#first">the main experiment</a> once. It works from start to finish, but the free market in our simulator still needs fixing, because there's only one farm to work for and people save too much.</p>
-  <p>That doesn't answer any of the big questions yet. We ran only a handful of simulations, and we kept changing things in between. Next, we lock the rules and our predictions, and then we run the real experiments with people and weather that we haven't looked at.</p>
+  <p>That's one of the reasons for <a href="#first">the new version</a>, where people have more than one place to work and can put their savings to use. Moving the experiments there comes next. After that, we lock the rules and our predictions, and then we run the real experiments with people and weather that we haven't looked at.</p>
+  <p>So none of this answers the big questions yet. We ran only a handful of simulations, and we kept changing things in between.</p>
   <p>All of this comes with a big caveat, because AIs aren't people, and eleven of them aren't a country. The simulator can show us which rules deserve a closer look. It can't tell anyone how to run a real country.</p>
   <p>The scope of the project is still open as well. If there's another question that this simulator could answer, adding it is fairly easy.</p>
   <h3>Want to know more?</h3>
@@ -335,7 +362,7 @@
   <div class="grass" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <p class="px foot-brand">AI Nation</p>
-    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 23 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
+    <p>An AI economic simulator and research project by Muhammad Rashad. This is a draft, last updated on 24 December 2026. <a href="index.html">Front page</a> · <a href="detailed.html">Detailed version</a> · <a href="experiments-detailed.html">How it works</a> · <a href="results.html">Earlier results</a> · <a href="https://github.com/mfrashad/aination">Code</a></p>
   </div>
 </footer>
 </body>

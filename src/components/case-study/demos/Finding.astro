@@ -1,0 +1,15 @@
+---
+// What the AIs did in a test, situation by situation and person by person. The code and the data are AI Nation's own (aination/site/how/findings.js).
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<link rel="stylesheet" href="/aination/site/how/findings.css" />
+<div data-finding={id}><slot /></div>
+<script is:inline defer src="/aination/site/how/findings.js"></script>
+<style is:global>
+    /* findings.css takes its colours from AI Nation's own pages, so they are named again here */
+    .cs-demo [data-finding] { --sketch: #2a2418; --paperbg: #fffdf3; --ink: #2a2418; --ink-dim: #5c5546; --ink-faint: #7d7565; --line: #ddd2ba; --bg-alt: #ece5d3; --accent: #a63d24; --sans: 'Manrope', system-ui, sans-serif; margin: 0; }
+    .cs-demo .fd-who { margin: 16px 0 8px; font-weight: 700; } .cs-demo .fd-big { margin: 0 0 14px; }
+    .cs-demo .fd-sheet h4 { font-size: 14px; font-weight: 700; }
+    .cs-demo .fd-sheet blockquote { font-style: normal; quotes: none; }
+</style>
