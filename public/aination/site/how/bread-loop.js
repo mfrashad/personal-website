@@ -88,3 +88,12 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Short silent loops, <video data-loop>: they play while somebody can see them, and stay a picture for whoever prefers less motion. */
+(function () {
+  'use strict';
+  const all = document.querySelectorAll('video[data-loop]');
+  if (!all.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const eye = new IntersectionObserver((seen) => seen.forEach((s) => { if (s.isIntersecting) s.target.play().catch(() => {}); else s.target.pause(); }), { threshold: 0.2 });
+  all.forEach((v) => eye.observe(v));
+})();

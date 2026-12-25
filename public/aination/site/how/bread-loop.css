@@ -15,3 +15,5 @@
 .bl-ticks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 9px; }
 .bl-ticks i { height: 5px; border-radius: 3px; background: #ddd3bb; transition: background .25s; } .bl-ticks i.is-now { background: #a3301b; }
 @container (min-width: 480px) { .bl-cap > span:not(.bl-ticks) { min-height: 0; } }
+.bl > video { display: block; width: 100%; height: auto; margin: 0; background: #1f2618; image-rendering: pixelated; }
+.startcard.tall { grid-template-columns: minmax(0, 1fr); } .startcard.tall .bl { border-right: 0; border-bottom: 2px solid var(--sketch); }

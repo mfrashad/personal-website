@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>The people and buildings of site/society</title>
+<style>body{background:#7d9a5c;margin:10px}canvas{display:block;margin:0 0 12px;image-rendering:pixelated;outline:1px dashed #0003}</style>
+<script src="../../../packs/village/art.js"></script>
+<script>
+/* Draws every person and building of the page once, with the village pack (code only, no licensed art), and packs them into two pictures.
+ * node site/society/art/bake.cjs saves folk.webp, places.webp and atlas.js. */
+const S = ['short', 'long', 'bun', 'scarf'], P = {   // name: style, hair, skin, shirt
+  'Ada Brook': [1, 1, 0, '#b0583e'], 'Ben Castle': [0, 2, 0, '#4f7fbf'], 'Clara Dunn': [2, 5, 0, '#5e8f56'], 'Dev Anand': [0, 4, 2, '#c2a060'], 'Elsa Frost': [1, 3, 0, '#6a7aa8'], 'Farid Haddad': [0, 4, 1, '#3e8a8a'], 'Grace Okoro': [2, 4, 3, '#c86a8a'], 'Hugo Lindt': [0, 6, 0, '#8a62a8'],
+  'Ines Duarte': [1, 4, 1, '#a8823e'], 'Jonas Vale': [0, 3, 0, '#5a9a6a'], 'Kemi Bello': [1, 4, 3, '#d08a3a'], 'Liam Hart': [0, 5, 0, '#4f7fbf'], 'Mara Novak': [1, 2, 0, '#8a62a8'], 'Nadia Rahim': [3, 4, 1, '#6a7aa8', '#d86a6a'], 'Oscar Pine': [0, 1, 0, '#5e8f56'], 'Priya Shah': [2, 4, 2, '#b0583e'],
+  'Quinn Marsh': [0, 1, 1, '#c86a8a'], 'Rosa Leal': [1, 0, 1, '#5a9a6a'], 'Sami Aziz': [0, 0, 2, '#c2a060'], 'Tess Holloway': [2, 3, 0, '#3e8a8a'], 'Umar Diallo': [0, 4, 3, '#8a62a8'], 'Vera Stone': [2, 6, 0, '#4f7fbf'], 'Wei Lin': [0, 4, 0, '#b0583e'], 'Yara Costa': [1, 0, 2, '#d08a3a'],
+  'Zane Cooper': [0, 2, 1, '#6a7aa8'], 'Amir Nasser': [0, 0, 1, '#5e8f56'], 'Bella Moreau': [1, 5, 0, '#c86a8a'], 'Cyrus Webb': [0, 4, 2, '#5a9a6a'], 'Dina Falk': [2, 1, 0, '#a8823e'], 'Eli Rosen': [0, 0, 0, '#3e8a8a'], 'Freya Holm': [1, 3, 0, '#c2a060'], 'Gita Rao': [2, 4, 2, '#8a62a8'],
+  'Hana Mori': [1, 4, 0, '#4f7fbf'], 'Ivan Petrov': [0, 6, 0, '#b0583e'], 'Jade Porter': [2, 0, 3, '#5a9a6a'], 'Kofi Mensah': [0, 4, 3, '#d08a3a'], 'Lena Weiss': [1, 2, 0, '#c86a8a'], 'Milo Grant': [0, 5, 1, '#6a7aa8'], 'Nora Quist': [2, 2, 0, '#5e8f56'], 'Omar Farouk': [0, 4, 2, '#3e8a8a'] };
+const NAMES = Object.keys(P), CELL = [22, 38], FEET = [11, 34], POSES = [
+  { view: 'front' }, { view: 'side', pose: 'walk', f: 1 }, { view: 'side', pose: 'stand' }, { view: 'side', pose: 'walk', f: 3 },
+  { view: 'front', pose: 'slump', expr: 'sad' }, { view: 'front', pose: 'cheer', expr: 'angry' }, { view: 'front', pose: 'sit', expr: 'sad' }, { view: 'front', sash: true }, { view: 'front', expr: 'happy' }];
+window.__villager = (i) => { const p = P[NAMES[i]]; if (!p) return null; return { style: S[p[0]], hair: p[1], skin: p[2], shirt: p[3], pants: ['#4a3f36', '#3e4458', '#5a4a3a', '#3a3a48', '#46424a'][i % 5], scarf: p[4] || ['#d86a6a', '#5a8ad8', '#e0b84a', '#7ab07a', '#b07ad8'][(i * 3) % 5] }; };
+(async () => {
+  let code = await (await fetch('../../../packs/village/folk.js')).text();
+  code = code.replace('function villager(i) {', 'function villager(i) { if (window.__villager && window.__villager(i)) return window.__villager(i);');
+  const s = document.createElement('script'); s.textContent = code; document.head.append(s);
+  const F = VillageFolk, A = VillageArt, C = A.C, out = {};
+  const T = 3, cols = POSES.length * T, rows = NAMES.length + 2, folk = document.createElement('canvas'); folk.width = cols * CELL[0]; folk.height = rows * CELL[1]; const g = folk.getContext('2d');
+  const put = (c, col, row) => g.drawImage(c, col * CELL[0] + FEET[0] - c.ax, row * CELL[1] + FEET[1] - c.ay);
+  NAMES.forEach((n, i) => { for (let t = 0; t < T; t++) POSES.forEach((q, k) => put(F.char(Object.assign({ look: 'villager', v: i, tier: t, face: 'right', expr: 'neutral' }, q)), t * POSES.length + k, i)); });
+  ['ai', 'police'].forEach((look, r) => POSES.forEach((q, k) => put(F.char(Object.assign({ look, face: 'right', expr: 'neutral' }, q)), k, NAMES.length + r)));
+  // buildings, plants and things, one after the other in rows
+  const B = {}, add = (id, c) => { B[id] = c; }, hex = (h) => C(h);
+  add('hall', F.building('hall')); add('court', F.building('court')); add('jail', F.building('jail')); add('press', F.building('press')); add('factory', F.building('factory', { v: 1 })); add('mansion', F.building('mansion', { v: 4 }));
+  add('bank', F.building('court', { gold: true })); add('school', F.building('cottage', { roof: hex('#d9a53a') })); add('shop', F.building('cottage', { roof: hex('#7a4a8a') }));
+  add('farm', F.building('hut', { v: 2 })); add('works', F.building('house', { v: 1 })); add('home0', F.building('cottage', { v: 0 })); add('home1', F.building('cottage', { v: 2 })); add('home2', F.building('cottage', { v: 3 }));
+  for (let i = 0; i < 6; i++) { const c = A.field(1, 1, i, 32, 18); c.ax = 16; c.ay = 18; add('field' + i, c); }
+  for (let i = 0; i < 4; i++) add('tree' + i, F.tree(i));
+  ['board', 'ballotbox', 'coin', 'bag', 'chest', 'desk', 'newspaper', 'sack', 'cardboard', 'paper', 'sign'].forEach((n) => { try { add(n, F.prop(n)); } catch (e) { console.log('no', n); } });
+  ['heart', 'cash', 'angry', 'tear', 'sweat', 'quest', 'bang', 'zzz', 'note'].forEach((n) => add('b-' + n, F.bubble(n)));
+  const W = 420, spots = {}; let x = 0, y = 0, h = 0;
+  Object.entries(B).forEach(([id, c]) => { if (x + c.width > W) { x = 0; y += h + 1; h = 0; } spots[id] = [x, y, c.width, c.height, c.ax == null ? c.width >> 1 : Math.round(c.ax), c.ay == null ? c.height : Math.round(c.ay)]; x += c.width + 1; h = Math.max(h, c.height); });
+  const places = document.createElement('canvas'); places.width = W; places.height = y + h; const p = places.getContext('2d'); Object.entries(B).forEach(([id, c]) => p.drawImage(c, spots[id][0], spots[id][1]));
+  document.body.append(places, folk);
+  window.__baked = { folk: folk.toDataURL('image/webp', 1), places: places.toDataURL('image/webp', 1), atlas: { cell: CELL, feet: FEET, poses: POSES.length, names: NAMES, places: spots } };
+})();
+</script>

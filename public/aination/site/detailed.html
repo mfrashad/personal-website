@@ -59,7 +59,7 @@
 <header class="hero2">
   <p class="eyebrow">AI Nation, the detailed version</p>
   <h1>A generative <span class="nb">agent-based</span> model of economic systems after AI</h1>
-  <p class="byline">Muhammad Rashad · working draft, 25 December 2026 · about <span data-mins>41</span> minutes</p>
+  <p class="byline">Muhammad Rashad · working draft, 25 December 2026 · about <span data-mins>42</span> minutes</p>
   <div class="abstract" id="abstract">
     <p><b>Abstract.</b> Most people get their income, and much of their political influence, through their work. If AI systems can substitute for most of that work, the institutions that distribute income and power may stop working as intended. Economic theory makes conflicting predictions about what would follow, and there is no historical case to study. AI Nation is a generative agent-based model of a small economy. Every person in it, from the workers to the ruler, is played by a large language model (LLM), while the consequences of their choices are computed by code that treats every economic system the same.</p>
     <p>We vary who owns production, what the ruler wants and knows, how much of the work robots do, and who can hold the ruler to account. <span data-v="n">Eleven</span> experiments with <span data-v="guesses">32</span> predictions, written down in advance, test whether a benevolent AI could make central allocation work, how a market economy copes with automation, and whether an AI ruler still treats people well once it no longer needs their labour.</p>
@@ -501,6 +501,8 @@ rest      = 1 easy, 0.6 normal, 0.2 hard, for a person without a character</pre>
 
 <section class="s" id="next">
   <h2>12. Status and next steps</h2>
+  <h3 id="country">A second simulator with a whole country</h3>
+  <p>The village varies one or two rules over a few years. For the comparison of private and state ownership over a generation, we built a second simulator, also on Concordia. Fourteen adults and their children live through 32 years with a labour market, firms, loans, elections, police, a press and courts, and a game master turns free-text actions into effects that the code checks. So far, there are 175 simulated countries in three rounds, all with Claude Haiku 5.5 as the people. The design, the comparison with real history, the results and what still disagrees with history are on <a href="society/index.html">a page of their own</a>, and the experiments on loss of control, misuse and AI-enabled takeovers are on <a href="safety/index.html">another one</a>. Everything is exploratory, with four to eight groups of people per condition.</p>
   <h3 id="pilots">What the first pilots changed</h3>
   <p>Claude Haiku 5.5 and Gemini 3.5 Flash-Lite have played several small pilots, always on the pilot seeds. In the first version of the simulator, agents chose the lowest effort in 6 of 4,416 decisions, and output didn't respond to the pay rule. These are the changes we made:</p>
   <div class="tw"><table class="tb"><thead><tr><th>What we saw</th><th>What we changed</th></tr></thead><tbody>
