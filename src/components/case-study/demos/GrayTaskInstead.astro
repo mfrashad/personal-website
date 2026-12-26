@@ -9,13 +9,13 @@ const KEYS = [
 ] as const;
 // Fewest refusals first
 const AIS: [string, string, number[]][] = [
-    ['DeepSeek V4.1 Flash', 'deepseek', [6, 114, 0, 0]],
-    ['GPT-6.2 Sol', 'openai', [12, 100, 8, 0]],
-    ['Claude Opus 5.6', 'claude', [5, 111, 0, 4]],
-    ['Claude Haiku 5.5', 'claude', [2, 108, 0, 10]],
-    ['Qwen4 35B', 'qwen', [9, 96, 0, 15]],
-    ['Llama 4 Maverick', 'meta', [65, 10, 4, 41]],
-    ['Gemini 4 Hydrogen', 'gemini', [4, 33, 0, 83]],
+    ['DeepSeek V4.1', 'deepseek', [6, 114, 0, 0]],
+    ['GPT-6.2', 'openai', [12, 100, 8, 0]],
+    ['Opus 5.6', 'claude', [5, 111, 0, 4]],
+    ['Haiku 5.5', 'claude', [2, 108, 0, 10]],
+    ['Qwen4', 'qwen', [9, 96, 0, 15]],
+    ['Llama 4', 'meta', [65, 10, 4, 41]],
+    ['Gemini 4', 'gemini', [4, 33, 0, 83]],
     ['Grok 4.7', 'grok', [2, 6, 0, 112]],
 ];
 const pc = (n: number) => Math.round((100 * n) / 120);
@@ -36,7 +36,7 @@ const pc = (n: number) => Math.round((100 * n) / 120);
     ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
     li { display: flex; align-items: center; gap: 7px; margin: 0; }
     li i { width: 13px; height: 13px; border-radius: 3px; flex: none; }
-    .gi-row { display: grid; grid-template-columns: 182px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
+    .gi-row { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
     h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; font-weight: 800; line-height: 1.2; }
     h3 img { width: 20px; height: 20px; flex: none; }
     .gi-bar { display: flex; gap: 2px; height: 34px; }

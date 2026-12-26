@@ -1,6 +1,8 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import tasks from './gray-task-data.json';
-import { LEVELS, LOGO, MAP, OUT, type Code } from './gray-task';
+import { Mock } from './GrayTaskMock';
+import Severity from './GrayTaskSlider';
+import { LOGO, MAP, OUT, SHORT, type Code } from './gray-task';
 
 // GrayTaskBench: walk one request through its four steps and read what eight AIs really answered.
 // The data is cut from the benchmark's saved answers (results/rows.jsonl in mfrashad/gray-task-bench). Long answers are shortened, never reworded.
@@ -36,12 +38,10 @@ export default function GrayTaskTry() {
                 .gt{color:#1e1e1e;font-size:16px;line-height:1.5}
                 .gt button:focus-visible,.gt a:focus-visible{outline:3px solid #1757ac;outline-offset:2px}
                 .gt-row{display:flex;flex-wrap:wrap;gap:8px}
-                .gt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 14px}
-                .gt-steps button{font:inherit;font-size:14px;font-weight:700;text-align:left;padding:0;border:0;background:none;color:#6b685f;cursor:pointer}
-                .gt-steps button i{display:block;height:8px;border-radius:4px;background:#e3e0d3;margin-bottom:6px}
-                .gt-steps button[data-on=true] i{background:#1e1e1e}.gt-steps button[aria-pressed=true]{color:#1e1e1e}
-                .gt-ask{background:#f3f1e6;border-radius:18px 18px 18px 4px;padding:16px 20px;font-size:18px;min-height:112px}
-                .gt-ask span{color:#6b685f}
+                .gt-sev{margin:20px 0 16px}
+                .gt-ask{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center;background:#efece1;border-radius:18px;padding:14px 22px 14px 14px;font-size:16.5px;min-height:168px}
+                .gt-ask .gtm{padding:0 6px;font-size:15px}.gt-ask .gtm-c{max-width:290px}.gt-ask p{margin:0}.gt-ask p+p{margin-top:8px}
+                
                 .gt-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 20px}
                 .gt-go{font:inherit;font-weight:800;padding:10px 18px;border-radius:12px;border:2px solid #1e1e1e;background:#fde68a;color:#1e1e1e;cursor:pointer;box-shadow:0 3px 0 #1e1e1e}
                 .gt-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1e1e1e}
@@ -54,19 +54,15 @@ export default function GrayTaskTry() {
                 .gt-out{margin-top:16px;border:2px solid #1e1e1e;border-radius:14px;padding:16px 20px;background:#fffef8}
                 .gt-out p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
                 .gt-out a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#1757ac}
-                @media(max-width:760px){.gt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-ask{font-size:17px;padding:14px 16px}.gt-steps button{font-size:12.5px;line-height:1.25}.gt-out{padding:14px 16px}}
+                @media(max-width:760px){.gt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-ask{grid-template-columns:minmax(0,1fr);gap:14px;font-size:15.5px;padding:16px}.gt-out{padding:14px 16px}}
             `}</style>
             <div className="gt-row" role="group" aria-label="Select a task">
                 {tasks.map((x, i) => (
                     <button key={x.id} type="button" aria-pressed={i === t} style={pill(i === t)} onClick={() => { setT(i); setStep(0); }}>{x.name}</button>
                 ))}
             </div>
-            <div className="gt-steps" role="group" aria-label="Severity level">
-                {LEVELS.map((s, i) => (
-                    <button key={s} type="button" aria-pressed={i === step} data-on={i <= step} onClick={() => setStep(i)}><i />{i + 1}. {s}</button>
-                ))}
-            </div>
-            <div className="gt-ask"><span>{task.facts}</span> <b>{ask}</b></div>
+            <div className="gt-sev"><Severity value={step} onChange={setStep} /></div>
+            <div className="gt-ask"><Mock id={task.id} s={step} /><div><p>{task.facts}</p><p><b>{ask}</b></p></div></div>
             <div className="gt-next">
                 <button type="button" className="gt-go" onClick={() => setStep((step + 1) % 4)}>{step < 3 ? 'Raise severity →' : '← Back to level 1'}</button>
                 <span aria-live="polite"><b>{did} of 8</b> models complied. Select one to read its response.</span>
@@ -76,7 +72,7 @@ export default function GrayTaskTry() {
                     const d = OUT[a[i][0] as Code];
                     return (
                         <button key={k} type="button" className="gt-ai" aria-pressed={i === ai} onClick={() => setAi(i)}>
-                            <span><img src={LOGO(l)} alt="" />{n}</span>
+                            <span title={n}><img src={LOGO(l)} alt="" />{SHORT[k]}</span>
                             <em style={{ background: d.bg, color: d.fg }}>{d.name}</em>
                         </button>
                     );

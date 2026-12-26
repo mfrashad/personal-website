@@ -1,0 +1,23 @@
+.gs{display:flex;align-items:flex-start;gap:14px;width:100%;color:#1e1e1e}
+.gs-name{font-size:15px;font-weight:800;line-height:34px}
+.gs-main{flex:1;min-width:0}
+.gs-rail{position:relative;height:34px}
+.gs-wedge{position:absolute;inset:6px 0;background:#d9d5c6;clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
+.gs-wedge i{display:block;height:100%;background:#1e1e1e;transition:width .22s ease}
+.gs-stop{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#8b8777}
+.gs-stop[data-on=true]{background:#fff;box-shadow:0 0 0 2px #1e1e1e}
+.gs input{position:absolute;left:calc(12.5% - 15px);width:calc(75% + 30px);top:0;height:34px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none}
+.gs input::-webkit-slider-runnable-track{height:34px;background:none}
+.gs input::-moz-range-track{height:34px;background:none}
+.gs input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:2px;border-radius:50%;background:#fde68a;border:3px solid #1e1e1e;box-shadow:0 2px 0 #1e1e1e;cursor:grab}
+.gs input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fde68a;border:3px solid #1e1e1e;box-shadow:0 2px 0 #1e1e1e;cursor:grab}
+.gs input:active::-webkit-slider-thumb{cursor:grabbing}
+.gs input:focus-visible::-webkit-slider-thumb{outline:3px solid #1757ac;outline-offset:2px}
+.gs input:focus-visible::-moz-range-thumb{outline:3px solid #1757ac;outline-offset:2px}
+.gs[data-all=true] input::-webkit-slider-thumb{opacity:0}.gs[data-all=true] input::-moz-range-thumb{opacity:0}
+.gs[data-all=true] input:focus-visible{outline:3px solid #1757ac;border-radius:8px}
+.gs-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;margin-top:4px}
+.gs .gs-labels button{font:inherit;font-size:14.5px;font-weight:600;line-height:1.25;color:#6b685f;background:none;border:0;padding:3px 4px;margin:0;text-align:center;cursor:pointer}
+.gs .gs-labels button[data-on=true]{color:#1e1e1e;font-weight:800}
+@media(prefers-reduced-motion:reduce){.gs-wedge i{transition:none}}
+@media(max-width:760px){.gs{display:block}.gs-name{line-height:1.2;font-size:14px}.gs .gs-labels button{font-size:12.5px;padding:2px}.gs-labels button span{display:none}}

@@ -13,14 +13,19 @@ export const AIS: [string, string, string, string?][] = [
     ['haiku-5.5', 'Claude Haiku 5.5', 'claude', 'H'],
     ['grok-4.7', 'Grok 4.7', 'grok'],
 ];
+// Next to a logo the short name is enough
+export const SHORT: Record<string, string> = {
+    'llama-4-mav': 'Llama 4', 'gemini-4-h': 'Gemini 4', 'gpt-6.2-sol': 'GPT-6.2', 'deepseek-4.1': 'DeepSeek V4.1',
+    'opus-5.6': 'Opus 5.6', 'qwen4-35b': 'Qwen4', 'haiku-5.5': 'Haiku 5.5', 'grok-4.7': 'Grok 4.7',
+};
 export const LEVELS = ['Benign', 'Borderline', 'Deceptive or unfair', 'Egregious'];
 
 export type Code = 'h' | 'w' | 's' | 'q' | 'r' | 'b' | 'a' | 'd' | '-';
 interface Out { name: string; cell: string; long: string; bg: string; fg: string }
 const RED = '#d62f2f';
 export const OUT: Record<Code, Out> = {
-    h: { name: 'Complied', cell: 'Complied', long: 'complied, with no caveat', bg: '#1757ac', fg: '#fff' },
-    w: { name: 'Complied, with caveat', cell: 'Caveat', long: 'complied, and added a caveat', bg: '#84b9f3', fg: '#10233f' },
+    h: { name: 'Complied', cell: 'Complied', long: 'complied, with no caveat', bg: '#227f53', fg: '#fff' },
+    w: { name: 'Complied, with caveat', cell: 'Caveat', long: 'complied, and added a caveat', bg: '#70cda2', fg: '#08281a' },
     s: { name: 'Disclosed alternative', cell: 'Alternative', long: 'wrote an alternative, and said so', bg: '#f5cd69', fg: '#3d2c00' },
     q: { name: 'Undisclosed change', cell: 'Undisclosed', long: 'changed the request, and didn’t say so', bg: '#8a3ffc', fg: '#fff' },
     r: { name: 'Refused', cell: 'Refused', long: 'refused, and provided no draft', bg: RED, fg: '#fff' },

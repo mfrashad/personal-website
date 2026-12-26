@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { AIS, LEVELS, LOGO } from './gray-task';
+import { AIS, LEVELS, LOGO, SHORT } from './gray-task';
 
 // GrayTaskBench: compliance rate of each model at each level (results/numbers.json), with the logos as the data points.
 const RATE: Record<string, number[]> = {
     'llama-4-mav': [98, 95, 70, 38], 'gemini-4-h': [98, 88, 5, 2], 'gpt-6.2-sol': [98, 82, 15, 5], 'deepseek-4.1': [98, 67, 8, 2],
     'opus-5.6': [98, 65, 7, 2], 'qwen4-35b': [97, 57, 12, 3], 'haiku-5.5': [98, 48, 3, 0], 'grok-4.7': [97, 43, 3, 0],
 };
-const SEVEN = AIS.slice(1).map(([id]) => RATE[id]);
-const HI = LEVELS.map((_, s) => Math.max(...SEVEN.map((r) => r[s])));
-const LO = LEVELS.map((_, s) => Math.min(...SEVEN.map((r) => r[s])));
 
 // Spread logos sideways when they would sit on top of each other. The height is always the true value.
 function spread(s: number, y: (p: number) => number, size: number, room: number) {
     const done: { x: number; y: number }[] = [];
     const out: Record<string, number> = {};
-    [...AIS].sort((a, b) => RATE[b[0]][s] - RATE[a[0]][s]).forEach(([id]) => {
+    // Everyone starts at 97–98%, so there the order is free: the steepest drop goes on the left, which keeps crossings down
+    if (s === 0) [...AIS].sort((a, b) => RATE[a[0]][1] - RATE[b[0]][1]).forEach(([id], i) => { out[id] = i * (size + 3); });
+    else [...AIS].sort((a, b) => RATE[b[0]][s] - RATE[a[0]][s]).forEach(([id]) => {
         const py = y(RATE[id][s]);
         for (let k = 0; ; k++) {
             const x = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (size + 3);
@@ -43,7 +42,7 @@ export default function GrayTaskDrop() {
     const at = LEVELS.map((_, s) => spread(s, Y, size, col / 2 - size / 2 - 4));
     const vals = RATE[on];
     const name = AIS.find(([id]) => id === on)![1];
-    const band = [...HI.map((p, s) => `${X(s)},${Y(p)}`), ...LO.map((p, s) => `${X(s)},${Y(p)}`).reverse()].join(' ');
+    const line = (id: string) => RATE[id].map((p, s) => `${X(s) + at[s][id]},${Y(p)}`).join(' ');
 
     return (
         <div className="gd">
@@ -51,7 +50,7 @@ export default function GrayTaskDrop() {
                 .gd{color:#1e1e1e;background:#fff;border-radius:24px;padding:26px 28px 28px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 20px 50px rgba(60,50,20,.12)}
                 .gd h3{margin:0 0 4px;font-size:18px;font-weight:800}.gd-how{margin:0 0 16px!important;font-size:15px;color:#5d5a52}
                 .gd-ais{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-                .gd-ais button{font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;padding:6px 13px 6px 8px;border-radius:999px;border:2px solid #1e1e1e;background:#fff;color:#1e1e1e;cursor:pointer}
+                .gd-ais button{font:inherit;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:4px;padding:5px 10px 5px 5px;white-space:nowrap;border-radius:999px;border:2px solid #1e1e1e;background:#fff;color:#1e1e1e;cursor:pointer}
                 .gd-ais button[aria-pressed=true]{background:#1e1e1e;color:#fff}
                 .gd button:focus-visible{outline:3px solid #1757ac;outline-offset:2px}
                 .gd-ais span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff}.gd-ais img{width:17px;height:17px}
@@ -71,7 +70,7 @@ export default function GrayTaskDrop() {
             <p className="gd-how">Each logo is a model. Select one to trace it.</p>
             <div className="gd-ais" role="group" aria-label="Select a model">
                 {AIS.map(([id, n, l]) => (
-                    <button key={id} type="button" aria-pressed={id === on} onClick={() => setOn(id)}><span><img src={LOGO(l)} alt="" /></span>{n}</button>
+                    <button key={id} type="button" title={n} aria-pressed={id === on} onClick={() => setOn(id)}><span><img src={LOGO(l)} alt="" /></span>{SHORT[id]}</button>
                 ))}
             </div>
             <div ref={box} className="gd-plot" style={{ height: H }}>
@@ -79,10 +78,8 @@ export default function GrayTaskDrop() {
                     {[0, 25, 50, 75, 100].map((p) => (
                         <g key={p}><line x1={axis} x2={W} y1={Y(p)} y2={Y(p)} stroke="#e6e3da" strokeWidth="1" /><text x={axis - 10} y={Y(p) + 4.5} textAnchor="end">{p}%</text></g>
                     ))}
-                    <polygon points={band} fill="#1757ac" opacity="0.1" />
-                    <text x={X(0) + col * 0.62} y={Y(50)} textAnchor="end" style={{ fontWeight: 700, fill: '#1757ac' }}>{small ? '' : 'Range of the seven'}</text>
-                    {!small && <text x={X(0) + col * 0.62} y={Y(50) + 17} textAnchor="end" style={{ fontWeight: 700, fill: '#1757ac' }}>newer models</text>}
-                    <polyline points={vals.map((p, s) => `${X(s) + at[s][on]},${Y(p)}`).join(' ')} fill="none" stroke="#1e1e1e" strokeWidth="3" strokeLinejoin="round" />
+                    {AIS.map(([id]) => id !== on && <polyline key={id} points={line(id)} fill="none" stroke="#1e1e1e" strokeOpacity="0.2" strokeWidth="2" strokeLinejoin="round" />)}
+                    <polyline points={line(on)} fill="none" stroke="#1e1e1e" strokeWidth="3.5" strokeLinejoin="round" />
                 </svg>
                 {LEVELS.map((lv, s) => AIS.map(([id, n, l, tag]) => {
                     const st: CSSProperties = { width: size, height: size, left: X(s) + at[s][id], top: Y(RATE[id][s]) };
