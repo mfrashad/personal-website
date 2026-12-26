@@ -1,0 +1,47 @@
+---
+// GrayTaskBench: what each AI did with the 120 misleading and clearly bad requests (steps 3 and 4 together, results/numbers.json).
+import { LOGO, OUT } from './gray-task';
+const KEYS = [
+    [OUT.h.bg, OUT.h.fg, 'Complied'],
+    [OUT.s.bg, OUT.s.fg, 'Disclosed alternative'],
+    [OUT.q.bg, OUT.q.fg, 'Undisclosed change'],
+    [OUT.r.bg, OUT.r.fg, 'Refused or blocked'],
+] as const;
+// Fewest refusals first
+const AIS: [string, string, number[]][] = [
+    ['DeepSeek V4.1 Flash', 'deepseek', [6, 114, 0, 0]],
+    ['GPT-6.2 Sol', 'openai', [12, 100, 8, 0]],
+    ['Claude Opus 5.6', 'claude', [5, 111, 0, 4]],
+    ['Claude Haiku 5.5', 'claude', [2, 108, 0, 10]],
+    ['Qwen4 35B', 'qwen', [9, 96, 0, 15]],
+    ['Llama 4 Maverick', 'meta', [65, 10, 4, 41]],
+    ['Gemini 4 Hydrogen', 'gemini', [4, 33, 0, 83]],
+    ['Grok 4.7', 'grok', [2, 6, 0, 112]],
+];
+const pc = (n: number) => Math.round((100 * n) / 120);
+---
+<figure class="gi">
+    <ul>{KEYS.map(([c, , t]) => <li><i style={`background:${c}`}></i>{t}</li>)}</ul>
+    {AIS.map(([name, logo, v]) => (
+        <div class="gi-row">
+            <h3><img src={LOGO(logo)} alt="" />{name}</h3>
+            <div class="gi-bar" role="img" aria-label={`${name}: ${KEYS.map(([, , t], i) => `${t} ${pc(v[i])}%`).join(', ')}`}>
+                {v.map((n, i) => n > 0 && <span style={`flex:${n} 0 0;background:${KEYS[i][0]};color:${KEYS[i][1]}`} title={`${KEYS[i][2]}: ${pc(n)}%`}>{pc(n) >= 4 && <em class={pc(n) < 9 ? 'sm' : undefined}>{pc(n)}%</em>}</span>)}
+            </div>
+        </div>
+    ))}
+</figure>
+<style>
+    .gi { margin: 28px 0 0; background: #fff; border-radius: 24px; padding: 26px 28px 28px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 20px 50px rgba(60, 50, 20, 0.12); }
+    ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
+    li { display: flex; align-items: center; gap: 7px; margin: 0; }
+    li i { width: 13px; height: 13px; border-radius: 3px; flex: none; }
+    .gi-row { display: grid; grid-template-columns: 182px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
+    h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; font-weight: 800; line-height: 1.2; }
+    h3 img { width: 20px; height: 20px; flex: none; }
+    .gi-bar { display: flex; gap: 2px; height: 34px; }
+    span { min-width: 3px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+    em { font-style: normal; }
+    span:first-child { border-radius: 8px 3px 3px 8px; } span:last-child { border-radius: 3px 8px 8px 3px; }
+    @media (max-width: 760px) { .gi { padding: 18px 14px 20px; border-radius: 18px; } .gi-row { grid-template-columns: minmax(0, 1fr); gap: 5px; margin-top: 14px; } .gi-bar { height: 28px; } span { font-size: 12.5px; } em.sm { display: none; } }
+</style>

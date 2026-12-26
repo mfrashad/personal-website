@@ -9,6 +9,7 @@ export const prerender = true;
 const all = (await getCollection('case-studies')).filter((e) => !e.data.draft).sort((a, b) => a.data.order - b.data.order);
 const groups: { key: string; title: string; blurb: string }[] = [
     { key: 'startup', title: 'Startup', blurb: 'The company I co-founded and still build every day.' },
+    { key: 'ai-safety', title: 'AI safety', blurb: 'Research on how AI behaves when it governs a society, and when a request is ethically questionable.' },
     { key: 'impact', title: 'Tech for good', blurb: 'Free websites and open tools for NGOs and communities, mostly under Build for Public.' },
     { key: 'ml', title: 'Machine learning', blurb: 'GANs, text-to-art and a research paper with MIT.' },
     { key: 'hardware', title: 'Hardware & hackathons', blurb: 'Robots, smart glasses and 48-hour builds.' },

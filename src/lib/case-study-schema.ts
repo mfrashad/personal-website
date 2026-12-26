@@ -76,6 +76,7 @@ export const caseStudyDates: Record<string, { published: string; updated: string
     'dot-hit': { published: '2026-12-18', updated: '2026-12-19' },
     'dsc-utp': { published: '2026-12-18', updated: '2026-12-18' },
     'gancreate': { published: '2026-12-18', updated: '2026-12-19' },
+    'gray-task-bench': { published: '2026-12-26', updated: '2026-12-26' },
     'hazwan-dental': { published: '2026-12-18', updated: '2026-12-19' },
     'humaine': { published: '2026-12-20', updated: '2026-12-20' },
     'ioasis': { published: '2026-12-18', updated: '2026-12-18' },

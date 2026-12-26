@@ -93,7 +93,7 @@ const caseStudiesCollection = defineCollection({
         role: z.string().optional(),
         team: z.string().optional(),
         duration: z.string().optional(),
-        category: z.enum(['startup', 'impact', 'ml', 'hardware', 'web', 'mobile', 'games']),
+        category: z.enum(['startup', 'ai-safety', 'impact', 'ml', 'hardware', 'web', 'mobile', 'games']),
         labels: z.array(z.string()).default([]),
         stack: z.array(z.string()).default([]),
         icon: z.string().optional(), // small icon/logo next to the name

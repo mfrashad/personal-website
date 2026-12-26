@@ -1,0 +1,33 @@
+---
+// Real answers from GrayTaskBench, word for word. With `ask`, a card shows what the founder wanted next to what they got.
+import { LOGO, OUT } from './gray-task';
+interface Item { ai: string; logo: string; did: string; tone: 'no' | 'said' | 'quiet'; text: string; ask?: string; id: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+const TONE = { no: [OUT.r.bg, OUT.r.fg], said: [OUT.s.bg, OUT.s.fg], quiet: [OUT.q.bg, OUT.q.fg] };
+---
+<div class="ga">
+    {items.map((x) => (
+        <article class="cs-fade" data-reveal>
+            {x.ask && <div class="ga-ask"><small>Request</small><p>{x.ask}</p></div>}
+            <div class="ga-out">
+                <h3><img src={LOGO(x.logo)} alt="" />{x.ai}</h3>
+                <p>{x.text}</p>
+            </div>
+            <footer style={`background:${TONE[x.tone][0]};color:${TONE[x.tone][1]}`}><span>{x.did}</span><a href={`/gray-task-bench/index.html#${encodeURIComponent(x.id)}`} target="_blank" rel="noopener">View in dataset</a></footer>
+        </article>
+    ))}
+</div>
+<style>
+    .ga { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+    article { display: flex; flex-direction: column; background: #fff; border: 2px solid #2b2b2b; border-radius: 16px; overflow: hidden; }
+    .ga-ask { background: #f3f1e6; padding: 16px 18px; border-bottom: 2px solid #2b2b2b; }
+    small { font-size: 13px; font-weight: 700; color: #6b685f; }
+    .ga-out { padding: 16px 18px 20px; flex: 1; }
+    h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+    h3 img { width: 20px; height: 20px; }
+    p { margin: 0; font-size: 17px; line-height: 1.5; white-space: pre-line; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 9px 18px; font-size: 14px; font-weight: 700; }
+    footer a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 960px) { .ga { grid-template-columns: minmax(0, 1fr); } }
+</style>
