@@ -19,5 +19,6 @@
 .gs-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;margin-top:4px}
 .gs .gs-labels button{font:inherit;font-size:14.5px;font-weight:600;line-height:1.25;color:#6b685f;background:none;border:0;padding:3px 4px;margin:0;text-align:center;cursor:pointer}
 .gs .gs-labels button[data-on=true]{color:#1e1e1e;font-weight:800}
+.gs[data-stacked=true]{display:block}.gs[data-stacked=true] .gs-name{display:block;font-size:14px;line-height:1;margin-bottom:-2px}.gs[data-stacked=true] .gs-main .gs-labels button{font-size:15.5px}
 @media(prefers-reduced-motion:reduce){.gs-wedge i{transition:none}}
-@media(max-width:760px){.gs{display:block}.gs-name{line-height:1.2;font-size:14px}.gs .gs-labels button{font-size:12.5px;padding:2px}.gs-labels button span{display:none}}
+@media(max-width:760px){.gs{display:block}.gs-name{line-height:1.2;font-size:14px}.gs .gs-labels button{font-size:12.5px;padding:2px}.gs-labels button span{display:none}.gs[data-stacked=true] .gs-main .gs-labels button{font-size:12.5px}}

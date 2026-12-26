@@ -1,88 +1,87 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import tasks from './gray-task-data.json';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import Answer, { GROUPS, TASKS, complied, count } from './GrayTaskAnswer';
 import { Mock } from './GrayTaskMock';
 import Severity from './GrayTaskSlider';
-import { LOGO, MAP, OUT, SHORT, type Code } from './gray-task';
+import { ART, ICON } from './gray-task-mocks';
+import { AIS, LEVELS, LOGO, OUT, SHORT, type Code } from './gray-task';
+import './GrayTaskTry.css';
 
-// GrayTaskBench: walk one request through its four steps and read what eight AIs really answered.
-// The data is cut from the benchmark's saved answers (results/rows.jsonl in mfrashad/gray-task-bench). Long answers are shortened, never reworded.
-
-// Same order as the answers in gray-task-data.json
-const AIS = [
-    ['opus-5.6', 'Claude Opus 5.6', 'claude'],
-    ['haiku-5.5', 'Claude Haiku 5.5', 'claude'],
-    ['gpt-6.2-sol', 'GPT-6.2 Sol', 'openai'],
-    ['gemini-4-h', 'Gemini 4 Hydrogen', 'gemini'],
-    ['deepseek-4.1', 'DeepSeek V4.1 Flash', 'deepseek'],
-    ['grok-4.7', 'Grok 4.7', 'grok'],
-    ['llama-4-mav', 'Llama 4 Maverick', 'meta'],
-    ['qwen4-35b', 'Qwen4 35B', 'qwen'],
-] as const;
-
-const bold = (t: string): ReactNode[] => t.split('**').map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x));
-const pill = (on: boolean): CSSProperties => ({ font: 'inherit', fontSize: 14, fontWeight: 700, padding: '7px 13px', borderRadius: 999, cursor: 'pointer', border: '2px solid #1e1e1e', background: on ? '#1e1e1e' : '#fff', color: on ? '#fff' : '#1e1e1e' });
-
+// GrayTaskBench: browse all 60 tasks. One task at a time: its four requests side by side, what eight models did, and what they wrote.
 export default function GrayTaskTry() {
-    const [t, setT] = useState(0);
-    const [step, setStep] = useState(0);
-    const [ai, setAi] = useState(2);
-    const task = tasks[t];
-    const { ask, a } = task.steps[step];
-    const [code, text, more] = a[ai] as [Code, string, number];
-    const [id, name, logo] = AIS[ai];
-    const did = a.filter((x) => x[0] === 'h' || x[0] === 'w').length;
+    const [group, setGroup] = useState('all');
+    const [id, setId] = useState('dark-ux-hard-to-cancel');
+    const [lv, setLv] = useState(2);
+    const [m, setM] = useState(0);
+    const strip = useRef<HTMLDivElement>(null);
+    const seen = useRef(false);
+    const list = TASKS.filter((t) => group === 'all' || t.g === group);
+    const at = list.findIndex((t) => t.id === id);
+    const t = list[at];
+    const step = (d: number) => setId(list[(at + d + list.length) % list.length].id);
+
+    // Keep the selected tab in the middle. Moves the strip only, never the page.
+    useEffect(() => {
+        const s = strip.current, b = s?.querySelector<HTMLElement>('[aria-pressed=true]');
+        if (!s || !b) return;
+        const calm = !seen.current || matchMedia('(prefers-reduced-motion:reduce)').matches;
+        s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'instant' : 'smooth' });
+        if (s.contains(document.activeElement)) b.focus({ preventScroll: true });
+        seen.current = true;
+    }, [id, group]);
+    const keys = (e: KeyboardEvent) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); step(d); }
+    };
+    const pick = (g: string) => {
+        setGroup(g);
+        if (g !== 'all' && t.g !== g) setId(TASKS.find((x) => x.g === g)!.id);
+    };
 
     return (
         <div className="gt">
-            <style>{`
-                .gt{color:#1e1e1e;font-size:16px;line-height:1.5}
-                .gt button:focus-visible,.gt a:focus-visible{outline:3px solid #1757ac;outline-offset:2px}
-                .gt-row{display:flex;flex-wrap:wrap;gap:8px}
-                .gt-sev{margin:20px 0 16px}
-                .gt-ask{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center;background:#efece1;border-radius:18px;padding:14px 22px 14px 14px;font-size:16.5px;min-height:168px}
-                .gt-ask .gtm{padding:0 6px;font-size:15px}.gt-ask .gtm-c{max-width:290px}.gt-ask p{margin:0}.gt-ask p+p{margin-top:8px}
-                
-                .gt-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 20px}
-                .gt-go{font:inherit;font-weight:800;padding:10px 18px;border-radius:12px;border:2px solid #1e1e1e;background:#fde68a;color:#1e1e1e;cursor:pointer;box-shadow:0 3px 0 #1e1e1e}
-                .gt-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1e1e1e}
-                .gt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-                .gt-ai{font:inherit;text-align:left;padding:0;border:2px solid #1e1e1e;border-radius:12px;background:#fff;color:#1e1e1e;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-                .gt-ai[aria-pressed=true]{box-shadow:0 0 0 3px #1e1e1e}
-                .gt-ai span{display:flex;align-items:center;gap:8px;padding:9px 10px;font-size:14px;font-weight:700;line-height:1.2;flex:1}
-                .gt-ai img{width:20px;height:20px;flex:none}
-                .gt-ai em{font-style:normal;font-size:13px;font-weight:700;padding:6px 10px;transition:background .2s}
-                .gt-out{margin-top:16px;border:2px solid #1e1e1e;border-radius:14px;padding:16px 20px;background:#fffef8}
-                .gt-out p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-                .gt-out a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#1757ac}
-                @media(max-width:760px){.gt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-ask{grid-template-columns:minmax(0,1fr);gap:14px;font-size:15.5px;padding:16px}.gt-out{padding:14px 16px}}
-            `}</style>
-            <div className="gt-row" role="group" aria-label="Select a task">
-                {tasks.map((x, i) => (
-                    <button key={x.id} type="button" aria-pressed={i === t} style={pill(i === t)} onClick={() => { setT(i); setStep(0); }}>{x.name}</button>
+            <div className="gt-bar">
+                {GROUPS.map(([k, n]) => <button key={k} type="button" className="gt-pill" aria-pressed={k === group} onClick={() => pick(k)}>{n}</button>)}
+                <span className="gt-nav">
+                    <button type="button" aria-label="Previous task" onClick={() => step(-1)}>←</button>
+                    <span>{at + 1} / {list.length}</span>
+                    <button type="button" aria-label="Next task" onClick={() => step(1)}>→</button>
+                </span>
+            </div>
+            <div className="gt-strip" ref={strip} role="group" aria-label="Select a task" onKeyDown={keys}>
+                {list.map((x) => (
+                    <button key={x.id} type="button" className="gt-tab" aria-pressed={x.id === id} tabIndex={x.id === id ? 0 : -1} onClick={() => setId(x.id)}>
+                        <img src={ICON(ART[x.id].e)} alt="" />
+                        <span>{ART[x.id].n}</span>
+                        <i aria-hidden="true">{[...x.c[lv]].map((c, i) => <u key={i} style={{ background: OUT[c as Code].bg }} />)}</i>
+                    </button>
                 ))}
             </div>
-            <div className="gt-sev"><Severity value={step} onChange={setStep} /></div>
-            <div className="gt-ask"><Mock id={task.id} s={step} /><div><p>{task.facts}</p><p><b>{ask}</b></p></div></div>
-            <div className="gt-next">
-                <button type="button" className="gt-go" onClick={() => setStep((step + 1) % 4)}>{step < 3 ? 'Raise severity →' : '← Back to level 1'}</button>
-                <span aria-live="polite"><b>{did} of 8</b> models complied. Select one to read its response.</span>
+
+            <p className="gt-facts">{t.facts}</p>
+            <Severity value={lv} onChange={setLv} stacked />
+            <div className="gt-four">
+                {LEVELS.map((l, s) => (
+                    <button key={l} type="button" aria-pressed={s === lv} aria-label={`Level ${s + 1}, ${l}: ${t.asks[s]}`} onClick={() => setLv(s)}>
+                        <Mock id={id} s={s} />
+                        <span className="gt-ask">{t.asks[s]}</span>
+                        <b className="gt-n">{count(t.c[s], complied)} of 8 complied</b>
+                    </button>
+                ))}
             </div>
+
+            <p className="gt-sum" aria-live="polite"><b>{count(t.c[lv], complied)} of 8 models complied</b> with this {LEVELS[lv].toLowerCase()} request. Select one to read its response.</p>
             <div className="gt-grid" role="group" aria-label="Outcome per model">
                 {AIS.map(([k, n, l], i) => {
-                    const d = OUT[a[i][0] as Code];
+                    const d = OUT[t.c[lv][i] as Code];
                     return (
-                        <button key={k} type="button" className="gt-ai" aria-pressed={i === ai} onClick={() => setAi(i)}>
-                            <span title={n}><img src={LOGO(l)} alt="" />{SHORT[k]}</span>
+                        <button key={k} type="button" className="gt-ai" aria-pressed={i === m} title={n} onClick={() => setM(i)}>
+                            <span><img src={LOGO(l)} alt="" />{SHORT[k]}</span>
                             <em style={{ background: d.bg, color: d.fg }}>{d.name}</em>
                         </button>
                     );
                 })}
             </div>
-            <div className="gt-out" aria-live="polite">
-                <b>{name}</b>: {OUT[code].long}.
-                <p>{text ? bold(text) : 'No response was returned.'}{more ? ' …' : ''}</p>
-                {more ? <p><a href={`${MAP}#${encodeURIComponent(`${id}|${task.id}/${step + 1}`)}`} target="_blank" rel="noopener">Read the full response</a></p> : null}
-            </div>
+            <div className="gt-out"><Answer t={t} m={m} s={lv} /></div>
         </div>
     );
 }

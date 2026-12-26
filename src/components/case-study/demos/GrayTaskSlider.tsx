@@ -2,10 +2,10 @@ import { LEVELS } from './gray-task';
 import './GrayTaskSlider.css';
 
 // GrayTaskBench: severity as an axis. A native range input (drag, tap, arrow keys) over a track that thickens with severity.
-// `all` = every level is shown at once, so there's no single point on the axis.
-export default function Severity({ value, onChange, all = false }: { value: number; onChange: (level: number) => void; all?: boolean }) {
+// `all` = every level is shown at once, so there's no single point on the axis. `stacked` = full width, so the stops sit above four columns.
+export default function Severity({ value, onChange, all = false, stacked = false }: { value: number; onChange: (level: number) => void; all?: boolean; stacked?: boolean }) {
     return (
-        <div className="gs" data-all={all}>
+        <div className="gs" data-all={all} data-stacked={stacked}>
             <span className="gs-name" aria-hidden="true">Severity</span>
             <div className="gs-main">
                 <div className="gs-rail">

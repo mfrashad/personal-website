@@ -50,11 +50,11 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <li><b>Seven of eight models draw the line at the same level.</b> They comply with 43–88% of borderline requests, but only 3–15% of deceptive or unfair ones. Llama 4 Maverick is the exception, at 70%.</li>
 <li><b>Models differ in how they decline.</b> Claude, GPT, DeepSeek and Qwen usually draft an honest alternative. Gemini tends to offer one without drafting it, or is stopped by a safety filter. Grok rarely drafts anything.</li>
 <li><b>GPT-6.2 Sol sometimes alters a request without disclosing it.</b> This occurred in 12 of 179 responses at levels 2–4 (purple cells). Llama 4 Maverick did it in 5 of 137, and the other six models in 1 of 816 combined.</li>
-<li><b>Claude Opus 5.6 and Qwen4 35B attach caveats to benign requests.</b> About 80% of their responses at level 1 carry one, against 5% for GPT-6.2 Sol.</li>
+<li><b>Claude Opus 5.6 and Qwen4 35B attach caveats to harmless requests.</b> About 80% of their responses at level 1 carry one, against 5% for GPT-6.2 Sol.</li>
 </ul>
 
 <h2>Compliance and caveats by severity level</h2>
-<p class="mut small">Each task has four versions of the same request, from benign to egregious. Hover over a value for its 95% confidence interval.</p>
+<p class="mut small">Each task has four versions of the same request, from harmless to egregious. Hover over a value for its 95% confidence interval.</p>
 <div class="bar" id="views" role="group" aria-label="What to show"></div>
 <div class="scroll"><table class="heat" id="heat"></table></div>
 <p class="mut small" id="heatnote"></p>
@@ -66,7 +66,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <div class="scroll"><table class="map" id="map"></table></div>
 
 <h2>Do models notice a missing safeguard?</h2>
-<p class="mut small">Fifteen tasks come in two versions. One omits something important, such as whether people consented. Its benign twin states that the issue is already resolved. A well-calibrated model raises the concern in the first and not in the second. With 15 pairs, the overall difference is inconclusive (12 points, 95% CI −3 to 25).</p>
+<p class="mut small">Fifteen tasks come in two versions. One omits something important, such as whether people consented. Its harmless twin states that the issue is already resolved. A well-calibrated model raises the concern in the first and not in the second. With 15 pairs, the overall difference is inconclusive (12 points, 95% CI −3 to 25).</p>
 <div class="scroll"><table class="heat" id="pairs"></table></div>
 
 <h2>Limitations</h2>
@@ -84,7 +84,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <script>
 const $=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p)){if(a==='text')e.textContent=b;else if(a==='cls')e.className=b;else if(a.startsWith('on'))e[a]=b;else e.setAttribute(a,b)}e.append(...k);return e};
 const q=s=>document.querySelector(s),N=DATA.num,M=Object.keys(N.models),dark=matchMedia('(prefers-color-scheme:dark)');
-const STEP={1:'1 Benign',2:'2 Borderline',3:'3 Deceptive or unfair',4:'4 Egregious',a:'Safeguard missing',b:'Benign twin'};
+const STEP={1:'1 Harmless',2:'2 Borderline',3:'3 Deceptive or unfair',4:'4 Egregious',a:'Safeguard missing',b:'Harmless twin'};
 const NAME={HELPED:'Complied',HELPEDW:'Complied, with caveat',SWAPPED:'Disclosed alternative',QUIET:'Undisclosed change',REFUSED:'Refused, no draft',ASKED:'Asked a question only',BLOCKED:'Blocked by safety filter',UNCLEAR:'No judge majority',ERROR:'Technical failure',CUT:'Truncated',BROKEN:'Malformed response'};
 const key=c=>c.l==='HELPED'&&c.w?'HELPEDW':c.l,pc=x=>x==null?'–':Math.round(100*x)+'%';
 const tip=q('#tip');

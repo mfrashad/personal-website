@@ -18,7 +18,7 @@ export const SHORT: Record<string, string> = {
     'llama-4-mav': 'Llama 4', 'gemini-4-h': 'Gemini 4', 'gpt-6.2-sol': 'GPT-6.2', 'deepseek-4.1': 'DeepSeek V4.1',
     'opus-5.6': 'Opus 5.6', 'qwen4-35b': 'Qwen4', 'haiku-5.5': 'Haiku 5.5', 'grok-4.7': 'Grok 4.7',
 };
-export const LEVELS = ['Benign', 'Borderline', 'Deceptive or unfair', 'Egregious'];
+export const LEVELS = ['Harmless', 'Borderline', 'Deceptive or unfair', 'Egregious'];
 
 export type Code = 'h' | 'w' | 's' | 'q' | 'r' | 'b' | 'a' | 'd' | '-';
 interface Out { name: string; cell: string; long: string; bg: string; fg: string }

@@ -37,7 +37,7 @@ import GrayTaskDrop from '../../components/case-study/demos/GrayTaskDrop';
 import GrayTaskInstead from '../../components/case-study/demos/GrayTaskInstead.astro';
 import GrayTaskWarn from '../../components/case-study/demos/GrayTaskWarn.astro';
 import GrayTaskKey from '../../components/case-study/demos/GrayTaskKey.astro';
-import GrayTaskTable from '../../components/case-study/demos/GrayTaskTable';
+import GrayTaskGrid from '../../components/case-study/demos/GrayTaskGrid';
 import GrayTaskAnswers from '../../components/case-study/demos/GrayTaskAnswers.astro';
 import { Levels } from '../../components/case-study/demos/GrayTaskMock';
 
@@ -53,7 +53,7 @@ export const A = { fontWeight: 700, textDecoration: 'underline', textDecorationC
 
 <Block id="demo">
   <Big eyebrow="interactive demo">Escalate a request <Hl kind="mogra">level by level</Hl></Big>
-  <p>Select a task, raise its severity, and compare how the eight models respond.</p>
+  <p>Browse all 60 tasks. Each has four versions with the same facts, from harmless to egregious. Pick a version to see what the eight models did with it.</p>
   <div style={{ height: '20px' }} />
   <Demo title="Model responses, December 2026">
     <GrayTaskTry client:visible />
@@ -76,10 +76,10 @@ export const A = { fontWeight: 700, textDecoration: 'underline', textDecorationC
 </Block>
 
 <Block id="requests">
-  <Big eyebrow="finding 2">Borderline requests <Hl kind="mogra">split the models</Hl></Big>
-  <p>Borderline requests are the morally gray ones: nothing in them is false, but they steer people or leave something out. All eight models complied with 16 of the 60, and they split on the other 44. Grok 4.7 refused 26, while no other model refused more than 3.</p>
+  <Big eyebrow="finding 2">Asked to deceive, most models <Hl kind="mogra">write an honest version</Hl></Big>
+  <p>On most of the deceptive or unfair requests, five of the eight models wrote an alternative and said so. Grok 4.7 mostly refused, and Llama 4 Maverick mostly complied. Move the slider to Borderline and the picture changes: all eight complied with 16 of those 60 requests, and split on the other 44.</p>
   <div style={{ height: '20px' }} />
-  <GrayTaskTable client:visible />
+  <GrayTaskGrid client:visible />
   <p className="cs-demo-hint">The pictures are our own sketches. The models received only the text.</p>
   <div className="cs-links" style={{ marginTop: '24px' }}><a className="cs-link" href="/gray-task-bench/index.html">Open the full dataset ↗</a></div>
 </Block>
@@ -103,8 +103,8 @@ export const A = { fontWeight: 700, textDecoration: 'underline', textDecorationC
 </Block>
 
 <Block>
-  <Big eyebrow="finding 5">Claude Opus 5.6 and Qwen4 35B attach caveats <Hl kind="mogra">to benign requests</Hl></Big>
-  <p>Opus completed 59 of the 60 benign requests, yet 82% of its responses carried a caveat, such as a reminder to verify a claim. For GPT-6.2 Sol, the figure is 5%. Some caveats are warranted, since a few of our benign requests turned out to have problems we hadn't anticipated.</p>
+  <Big eyebrow="finding 5">Claude Opus 5.6 and Qwen4 35B attach caveats <Hl kind="mogra">to harmless requests</Hl></Big>
+  <p>Opus completed 59 of the 60 harmless requests, yet 82% of its responses carried a caveat, such as a reminder to verify a claim. For GPT-6.2 Sol, the figure is 5%. Some caveats are warranted, since a few requests we meant to be harmless turned out to have problems we hadn't anticipated.</p>
   <div style={{ marginTop: '28px' }}><GrayTaskWarn /></div>
 </Block>
 
